@@ -1039,6 +1039,20 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 *Tao tự đặt:* ngưỡng xét 25 chiến công với chiến tranh, 12 với xung đột; công trạng bằng chiến công mới chia 5 (xung đột nhân 0,6), thêm 40 hoặc 80 khi được 150 hoặc 300; tiền bằng quân bổng nhân 3, 6, 12 (xung đột một nửa); tỉ lệ bị cản; thời gian treo và đòi lại.
 *Chưa làm:* đợt 3 và 4 (đời sống ở kinh sâu hơn, nhà cô dâu được chỉ hôn kéo phe, thương tật, lòng quân, công cao bị nghi); phong hiệu mệnh phụ tự động cho vợ quan; mức sức khỏe mất trong trận giữ nguyên.
 
+**Test họ Trịnh năm 33, bản .66 (chủ dự án, 28/11), chép nguyên văn:**
+> "tao mới test 33 năm thì tao tìm được 2 ảnh có vấn đề, thêm có chuyện trong kinh là cha nhưng gọi là bà, còn lại thì do tao mải làm việc khác nên không nhớ rõ nữa, mày tra xét theo lệ cũ tìm  ra vấn đề cho  tao"
+
+*Kết quả kiểm, **chưa sửa, chờ chủ dự án bảo làm**:*
+1. **Hai hộp cuối chiến tranh đè nhau (do .66).** `qn_het_chien` (cũ) hiện trước `xetcong`; chọn "Về quê" là giải ngũ ngay, nên xét công mất mục thăng chức, hộp ban nhà chỉ còn "Bái tạ, nhận nhà", **không có lựa chọn về ở hay ở lại quân**. Cả hai lần chiến tranh trong save đều vậy. `qn_het_chien` còn tự phong tước khi chiến công từ 500. Ảnh 1 mặc đồ thường dân vì lúc ấy đã bị giải ngũ.
+2. **Nhà ở kinh không phải nhà riêng (do .66).** Chỉ nâng cấp nhà chính; năm 32 đổi đồn thì tứ hợp viện theo cả nhà về làng Cổ Loa, Lạc Giang. Trái lời "nhà vẫn giữ".
+3. **Ảnh 1, chữ `<b>` lộ ra (do .66).** `xetPopup` bọc `esc` quanh chuỗi có thẻ. Bài thử của Claude đã in đúng dòng lỗi mà vẫn ghi đạt. Tiêu đề "Xét công sau Đại Nguyễn đánh Thiên Lang" cũng ngô nghê.
+4. **Cha bị gọi là bà, tái hiện được.** `proFix` đổi đại từ nam thành "bà" theo giới của người trên thẻ. Chuyện Ngõ Mực, thẻ là cô Lư Tố Cầm, ba câu hỏng về ông Lư Bá Ngôn: "Con gái bà, Lư Tố Cầm, tìm tới…", "Cha tôi khắc cả đời, đây là bộ bà không muốn…", "Ba ngày sau bà bà được khiêng ra khỏi ngục". **Chuyện nào nhắc hai người khác giới đều có thể dính.**
+5. **Ảnh 2, lời cầu hiền sai.** `tt_cau_hien` luôn viết "chưa từng cầm quân" với đường võ, dù người ấy làm Bách hộ khoảng mười năm và có tước. Người 47 tuổi vẫn "thêm một năm đèn sách"; gia chủ tự "Để Tư Kính…". Ảnh đồ thợ rèn là **đúng**, lúc ấy làm thợ rèn.
+6. **Hộp thưởng hiện trước hộp danh hiệu (do .65)**, hai lần trong save.
+7. **Giãn cách cảnh doanh trại không chạy (do .65).** Cảnh `dt_*` không ghi `c.seen`; "Phiên thư" 5 lần, có hai lần cách nhau 9 đến 10 tháng.
+8. **Lặp:** "Thư từ xa" 6 lần, "Thương nhân thân tín của danh gia" 5 lần. Kỳ ngộ không cái nào lặp.
+9. **Nhỏ:** "Giỗ tổ sư" tới doanh trại vì sự kiện ghi cả lính; lính đơn độc ốm vẫn "Người nhà lâm bệnh"; "Nhờ Tư Kính nói đỡ" hiện cho chính Tư Kính; chiến tranh hết mà viết "Về đến làng" cho người không có làng.
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---
@@ -1209,6 +1223,12 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 85. **Việc đổi đời người ta không được ghi ngầm (28/11).** Danh hiệu, định hôn, thăng chức, ban thưởng phải có hộp. Mở một đường mới (d.1.5.64 mở danh hiệu cho lính) thì phải xem người chơi thấy gì.
 86. **Người khởi đầu mồ côi, không có "gia tộc" nào lo thay (28/11).** Cách quét: lời nhắc "gia tộc", "cả nhà", "người nhà", "ở quê" phải kiểm có người thật.
 87. **Việc gửi thẳng cho gia chủ phải xét gia chủ đang ở đâu (28/11).** Gia chủ có thể đang ở doanh trại.
+
+88. **Thêm hộp cho một thời điểm thì tìm hộp cũ cùng thời điểm (28/11, hai hộp hết chiến).** Cách quét: mọi `enqueue` ở cùng điều kiện.
+89. **Đọc kỹ đầu ra bài thử, nhất là chữ người chơi thấy (28/11).** Thẻ HTML lộ ra ngay trong kết quả thử mà vẫn ghi đạt. Cách quét: mọi bài thử hộp phải báo hỏng khi chữ hiện có "<".
+90. **Bộ tự sửa xưng hô không được đổi đại từ khi lời nhắc tới người khác (28/11).**
+91. **Lời kể về quá khứ một người phải đọc quá khứ thật (28/11, cầu hiền).**
+92. **"Giữ lại nhà" là một tài sản riêng, không phải nâng cấp nhà đang ở (28/11).** Hứa với chủ dự án điều gì thì thử đúng tình huống làm nó mất: đổi đồn, dời nhà.
 
 ## 12. Kế hoạch tương lai (dự định, **chưa phải luật**; chủ dự án duyệt hoặc đổi trước khi làm, mục 0.4)
 
