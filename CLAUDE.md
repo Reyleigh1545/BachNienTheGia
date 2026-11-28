@@ -1053,6 +1053,20 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 8. **Lặp:** "Thư từ xa" 6 lần, "Thương nhân thân tín của danh gia" 5 lần. Kỳ ngộ không cái nào lặp.
 9. **Nhỏ:** "Giỗ tổ sư" tới doanh trại vì sự kiện ghi cả lính; lính đơn độc ốm vẫn "Người nhà lâm bệnh"; "Nhờ Tư Kính nói đỡ" hiện cho chính Tư Kính; chiến tranh hết mà viết "Về đến làng" cho người không có làng.
 
+**Soi thêm save họ Trịnh và họ Triệu năm 17 (chủ dự án, 28/11), chép nguyên văn:**
+> "được, nhưng mày kiểm tra lại giúp tao xem vì  sao trong save đó nhà ở trong thành vẫn gặp chuyện ngoài thành, và đựa theo cấp nhà và số người thì tao thấy chi tiêu  mỗi tháng vẫn khá ít, tao phải nói một điều rằng việc đi học và chăm thai, rõ ràng cùng một nơi cùng một người cùng 1 tác dụng mà chỉ vì nhà giàu hơn lại tốn nhiều tiền hơn thì không đúng, kiểm tra tiếp vì có sự kiện mua mẩu giấy bài thi nhưng lại xuất hiện sau khi thi xong, xem các loạt sự  kiện liên quan đến thi cử thì nên xảy ra trước sát lúc thi cử. Kiểm tra lại lần nữa xem thẻ hiển thị con nuôi trước và sau khi nhận về có đảm bảo giống  nhau hay không. Tiếp theo là tiền di chuyển nhậm chức, chỉ nhận tiền mà lại không mất phí đi đường, trên đường đi  phải tạo ra các phí đi đường để giảm lượng tiền đi, nếu không di chuyển sẽ chỉ giúp gia tộc thêm tiền. Thêm nữa  mày đọc save mới sẽ thấy vấn  đề thăng tiến quan, save cũ cũng bị hiện hộp thăng tiến liên tục nhưng lần này mới lộ  ra lỗi thật"
+
+*Kết quả kiểm, **chưa sửa, chờ chủ dự án bảo làm** (đánh số tiếp chín lỗi trên):*
+
+10. **Ở thành vẫn gặp chuyện quê.** Hai nguyên nhân. (a) Quan đổi chức sang tỉnh khác thì mã gọi `startMove(to,0,…)`, số 0 là **làng ghi cứng** (từ d.1.5.49): đang ở thành cũng bị đưa về làng. (b) Luật làng, trấn, thành chỉ áp cho sự kiện viết từ .43; sự kiện cũ **không có bộ lọc theo `S.loc.t`**. Save Trịnh lúc ở kinh (13/3 đến 30/8) vẫn gặp trùng tu đình làng (2 lần), gãy cầu đầu làng, chăn trâu bị rắn cắn, phát gạo cả làng, đòi lệ xuống làng, hội làng chọi gà, người làng đi tìm trẻ lạc, rủ lên chùa trong làng.
+11. **Chi tiêu ít.** Trịnh: 5 người, tứ hợp viện, sung túc, sổ dòng tiền ghi chi sống khoảng 4.800 đồng một tháng, thu khoảng 143.000 (**3%**). Triệu: 4 người, nhà ngói, 1.150 trên 6.700 (17%). Bảo dưỡng tứ hợp viện 640 một tháng; **không có lương gia nhân** dù nhà tả có gia đinh canh cổng, quản gia. Phần người lớn tự trả bằng tiền riêng không hiện trong sổ.
+12. **Giá theo độ giàu cho cùng một tác dụng.** Chăm thai gọi `mm()` theo bậc gia thế: bồi bổ 120 một tháng lúc Thường dân, 600 lúc Hương thân (save Triệu), tới 18.000 ở bậc cao nhất. **Trái luôn luật A4 24/11** (sinh con dùng mức chung). Học phí trường niêm yết **không** theo bậc, nhưng việc rảnh Đọc sách, Luyện võ nhân theo mức sống (tới gấp đôi), thói quen cũng vậy. Cùng kiểu: chữa bệnh mời danh y (1.950 rồi 2.700 trong một ván), thầy cũ ở lại dạy, đường đột phá chỉ số, mua đề.
+13. **Chuyện thi cử sai thời điểm.** `lw_53` (mua mẩu giấy) hiện **sau ba vòng thi** cùng tháng (Triệu 5/2) vì chỉ đòi `c.exam`, mà hộp thi xếp hàng trước sự kiện ngẫu nhiên; bị bắt thì còn xoá luôn kỳ thi sau. `qt1_truong_thi`, `lw_54` (thi thay) cùng điều kiện, có thể ra cả năm trước kỳ thi. `qt1_yen_tan_khoa` (yến tân khoa) hiện **bốn năm sau khi đỗ** (Triệu đỗ 11/3, yến 15/7). Cần rà cả `lw_56`, chấm khoa thi, học trò đỗ thi Hương.
+14. **Thẻ con nuôi lệch, tái hiện được trong game.** (a) `nuoi_chau_mo_coi` có đường riêng, thẻ ghi số tính từ gen, nhận xong ra số khác hẳn (76/54/83/79 thành 29/24/64/34). **Bản .63 Claude báo đã sửa là thiếu.** (b) `np_tre_chon_nghe` "Đón về nhà": chỉ số, tư chất sinh mới hoàn toàn (66/55/43/60 thành 41/22/37/32). (c) Người đứng ra nhận là **con dâu**: thẻ mang họ mẹ, nhận xong đổi sang họ chồng và **đổi cả khuôn mặt** (đúng cả ba đường). Gia chủ nhận ở `nuoi_tre_bo_roi`, `nuoi_hiem_muon` thì giống hệt.
+15. **Đi nhậm chức lời tiền (do .63, Claude hiểu sai).** Vừa cấp tiền đi đường vừa cho xe ngựa miễn phí, dọc đường không có khoản trừ nào ngoài sự kiện ngẫu nhiên. Triệu nhận ba lần cộng 32.480 đồng, chi đò 750 mỗi lần gặp.
+16. **Thăng tiến quan văn, lỗi gốc.** Danh sách chờ **không bị xoá khi được bổ ghế khác**, và lúc gọi lên **không xét ghế chờ có cao hơn ghế đang ngồi**. Triệu: chờ Đô sự Đông Lai (2) ở 15/2, được Đô sự Phong Dương (1) ở 16/3, tới 17/4 bị chuyển về ghế chờ **cùng chức cùng phẩm**, cả nhà đi 1.160 dặm quay lại, thêm một lần cấp tiền. Trái luật "chỉ thăng lên ghế cao hơn".
+17. **Hộp Xin chức võ lặp.** Bách hộ chưa có ghế thì `termTick` mở hộp mỗi 10 tháng **bỏ qua `noPromoUntil`**: chọn "Ở lại đồn" (hẹn 18 tháng) vẫn bị hỏi lại sau 10 tháng (Trịnh 3/6 rồi 4/4). Lúc mới nhập ngạch hiện hai lần cách một tháng (1/9, 1/10). **Danh sách chờ quan võ là giả:** `waitTick` xoá ngay vì người chờ không phải `quan`, dù hộp hứa đã ghi tên.
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---
@@ -1229,6 +1243,12 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 90. **Bộ tự sửa xưng hô không được đổi đại từ khi lời nhắc tới người khác (28/11).**
 91. **Lời kể về quá khứ một người phải đọc quá khứ thật (28/11, cầu hiền).**
 92. **"Giữ lại nhà" là một tài sản riêng, không phải nâng cấp nhà đang ở (28/11).** Hứa với chủ dự án điều gì thì thử đúng tình huống làm nó mất: đổi đồn, dời nhà.
+
+93. **Lời hẹn đang treo phải được kiểm lại lúc thực hiện (28/11, danh sách chờ ghế).** Trạng thái đổi thì cờ hẹn cũ có thể sai. Cách quét: mỗi cờ hẹn, thử đổi chức, dời nhà, đổi nghề trước khi nó nổ.
+94. **Sửa một lỗi hiển thị thì liệt kê mọi đường dẫn tới cùng cảnh rồi thử từng đường (28/11, con nuôi).** Có bốn đường và có người nhận là dâu, bản .63 chỉ thử một đường với gia chủ.
+95. **Cấp tiền cho một việc thì việc ấy phải có chi phí (28/11, đi nhậm chức).** Đọc ý phải ra cả hai vế. Cách thử: đo quỹ trước và sau cả chuyến.
+96. **Luật giá đã chốt phải áp cho mọi khoản cùng loại (28/11, chăm thai sót khỏi luật A4).**
+97. **Mốc thời gian của chuyện gắn với sự việc phải khoá theo lịch của sự việc, không chỉ theo cờ đang bật (28/11, thi cử).**
 
 ## 12. Kế hoạch tương lai (dự định, **chưa phải luật**; chủ dự án duyệt hoặc đổi trước khi làm, mục 0.4)
 
