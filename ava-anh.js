@@ -25,7 +25,7 @@ function trangPhuc(c,giau){const j=c.job;
 /* người ngoài gia tộc: đọc lời mô tả. Thứ tự quan trọng: thân phận tu hành, ăn mày trước, nghề sau */
 const TA=[[/ni cô|ni sư|sư cô|sư bà/,['nico']],[/trụ trì|hòa thượng|nhà sư|sư thầy|sư già|tăng nhân|thiền sư|tiểu tăng|vị tăng|sư ông/,['tang','nico']],[/đạo sĩ|đạo nhân|đạo cô|chân nhân/,['daosi']],[/ăn mày|hành khất/,['anmay']],
   [/quốc vương|hoàng đế/,['hoangbao']],[/thầy thuốc|lang y|danh y|y sư|thầy lang|nữ y/,['thaythuoc']],[/thầy đồ|nho sinh|thư sinh|nho sĩ|đồng khoa/,['nhosi']],[/hiệp khách|kiếm khách|kiếm sĩ|võ lâm|chưởng môn|sư huynh|sư tỷ|người giang hồ/,['hiepkhach']],
-  [/thợ rèn/,['thoren']],[/thợ săn/,['thosan']],[/ngư phủ|dân chài|lái đò|chủ thuyền/,['nguphu']],[/đầu bếp|bà bếp|ông bếp/,['daubep']],[/đào hát|kép hát|ca kỹ|gảy đàn|phường hát|hát rong/,['daokep']],
+  [/trấn thủ|trại chủ|thủ lĩnh|đầu lĩnh/,['linh','nulinh']],[/thợ rèn/,['thoren']],[/thợ săn/,['thosan']],[/ngư phủ|dân chài|lái đò|chủ thuyền/,['nguphu']],[/đầu bếp|bà bếp|ông bếp/,['daubep']],[/đào hát|kép hát|ca kỹ|gảy đàn|phường hát|hát rong/,['daokep']],
   [/tri huyện|tri phủ|quan huyện|thượng thư|án sát|ngự sử|quan viên|vị quan|tuần phủ|bố chính/,['quan','nuquan']],[/tướng|người lính|lính |võ quan|đội trưởng|bách hộ|thiên hộ|đồng đội/,['linh','nulinh']],[/thương nhân|lái buôn|phú thương|chủ tiệm|chưởng quỹ|chủ hiệu/,['thuongnhan']]];
 function trangPhucNgoai(c){const t=(' '+String(c._nghe||'')+' ').toLowerCase();const x=TA.find(z=>z[0].test(t));if(x)return x[1];if((c._vai||[]).includes('quan'))return c.g==='nữ'?['nuquan','phunhan']:['quan'];return null}
 const TU=['nico','tang','daosi','anmay','hoangbao']; /* thân phận hiếm: chỉ vài khuôn có, người ngoài mang thân phận này lấy đúng các khuôn ấy */
@@ -45,12 +45,15 @@ function kieu(c,k,a,giau){const co=CO[k]||[];const gia=co.includes('truongthanh'
   if(song&&tam>=85)return lay('vui',lon);return lay(lon)}
 let so=0;
 function chon(c,a,S,giau){const r=rieng(c);if(r)return [r,a>=60&&CO[r].includes('gia')?'gia':'goc'];
-  let k=khuon(c,S);if(!k)return null;
+  let k=khuon(c,S);if(!k)return null;k=nguoiLon(c,k,a);
   if(c._np&&a>=18){const T=trangPhucNgoai(c);if(T){const co=x=>(CO[x]||[]);const gia=a>=60;
       for(const v of T){const L=(c.g==='nữ'?BO.nu:BO.nam).filter(x=>co(x).includes(v));if(!L.length)continue;
         if(gia&&!TU.includes(v))break; /* người già thường dùng ảnh tóc bạc */
-        return [co(k).includes(v)?k:L[bam((c.surname||'')+' '+(c.given||''))%L.length],v]}}}
+        const L2=L.filter(x=>nguoiLon(c,x,a)===x);const LL=L2.length?L2:L;return [co(k).includes(v)&&LL.includes(k)?k:LL[bam((c.surname||'')+' '+(c.given||''))%LL.length],v]}}}
   return [k,kieu(c,k,a,giau)]}
+/* d.1.5.67: hai khuôn nét mềm trông như con gái, đàn ông từ 30 tuổi không dùng (ảnh 29/11: trấn thủ 56 tuổi mang mặt bé gái) */
+const MEM=['nam_5','nam_8'];
+const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}return k}
 function svg(c,size,a,S,giau){if(TAT)return null;const z=chon(c,a,S,giau);if(!z)return null;const k=z[0],v=z[1];const s=size||40;const id='anh'+(++so);const mat=c.dead!=null||c.left;
   return `<svg class="ava anh" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" data-av="${k}/${v}"${mat?' style="filter:grayscale(1);opacity:.75"':''}><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath><circle cx="32" cy="32" r="32" fill="#f4efdf"/><image href="av/${k}/${v}.webp" x="0" y="0" width="64" height="64" clip-path="url(#${id})"/><circle cx="32" cy="32" r="31" fill="none" stroke="${mat?'#b5b8b0':c.g==='nữ'?'#d99aa4':'#7fa8cf'}" stroke-width="2"/></svg>`}
 window.BN_ANH={svg,khuon,kieu,chon,trangPhuc,trangPhucNgoai,BO};

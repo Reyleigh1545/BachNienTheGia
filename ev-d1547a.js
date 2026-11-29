@@ -35,9 +35,12 @@ function find(){const L=[];for(const p of G.alive()){if(!fit(p))continue;
 const keep=d=>{const p=d&&d.oid?G.P(d.oid):null;return p&&fit(p)&&d.key&&G.seatFree(d.key)?p:null};
 e.c=function(){return !!find()};
 e.x=function(c,d){d=d||{};if(!keep(d)){const f=find();if(!f)return 'Triều đình cần người tài.';d.oid=f.p.id;d.key=f.key;d.mil=f.mil?1:0;d.ten=G.ctName(f.p,f.mil?'vo':'tri')}
-  const p=G.P(d.oid);return `Trong triều đang khuyết chức ${esc(G.seatName(d.key))}. Tiếng ${N(p)}, ${G.age(p)} tuổi, được người đời gọi là ${esc(d.ten)}, truyền tới tai vua ${esc(emp())}, dù người ấy chưa từng ${d.mil?'cầm quân':'ra làm quan'}. Triều đình cho người đến hỏi thăm riêng.`};
+  const p=G.P(d.oid);const m0=p.mexp||{};const tung=d.mil?!!(m0.quan_ngu||p.lastJob==='quan_ngu'||(p.merit||0)>0):!!(m0.quan||p.lastJob==='quan');
+  if(tung)return `Trong triều đang khuyết chức ${esc(G.seatName(d.key))}. ${N(p)}, ${G.age(p)} tuổi, từng ${d.mil?'cầm quân':'làm quan'}, tiếng ${esc(d.ten)} lại truyền tới tai vua ${esc(emp())}. Triều đình cho người đến mời trở lại.`;
+  return `Trong triều đang khuyết chức ${esc(G.seatName(d.key))}. Tiếng ${N(p)}, ${G.age(p)} tuổi, được người đời gọi là ${esc(d.ten)}, truyền tới tai vua ${esc(emp())}, dù người ấy chưa từng ${d.mil?'cầm quân':'ra làm quan'}. Triều đình cho người đến hỏi thăm riêng.`};
 e.o=function(c,d){const p=keep(d||{});if(!p)return [{l:'Đành để cơ hội trôi qua',f:()=>''}];
-  return [{l:`Để ${p.given} nhận chức ${d.mil?'võ':'quan'}`,ax:{tv:1},f:cc=>{if(!G.takeSeat(p,d.key))return 'Chức ấy vừa có người khác nhận.';return `${N(p)} được bổ làm ${esc(G.seatName(d.key))}.`+fx(p,{fame:8,tam:8})}},
-    {l:`Để ${p.given} từ chối, giữ nếp ở nhà`,ax:{tiet:1},f:cc=>`${N(p)} cảm tạ rồi cáo từ. Người ta khen người ấy không màng danh lợi.`+fx(p,{fame:3,tam:2})},
-    {l:`Xin cho ${p.given} thêm một năm đèn sách, luyện tập rồi mới ra`,ax:{cc:1},f:cc=>{S().cool.tt_cau_hien=S().t+12;return `Triều đình bằng lòng chờ, nhưng ghế này không giữ cho ai.`+fx(p,d.mil?{vo:2,tam:1}:{tri:2,tam:1})}}]};
+  const minh=p.id===c.id;
+  return [{l:minh?`Nhận chức ${d.mil?'võ':'quan'}`:`Để ${p.given} nhận chức ${d.mil?'võ':'quan'}`,ax:{tv:1},f:cc=>{if(!G.takeSeat(p,d.key))return 'Chức ấy vừa có người khác nhận.';return `${N(p)} được bổ làm ${esc(G.seatName(d.key))}.`+fx(p,{fame:8,tam:8})}},
+    {l:minh?'Từ chối, giữ nếp ở nhà':`Để ${p.given} từ chối, giữ nếp ở nhà`,ax:{tiet:1},f:cc=>`${N(p)} cảm tạ rồi cáo từ. Người ta khen người ấy không màng danh lợi.`+fx(p,{fame:3,tam:2})},
+    {l:G.age(p)>=35?(minh?'Xin thêm một năm thu xếp việc nhà rồi mới ra':`Xin cho ${p.given} thêm một năm thu xếp việc nhà`):(minh?'Xin thêm một năm đèn sách, luyện tập rồi mới ra':`Xin cho ${p.given} thêm một năm đèn sách, luyện tập rồi mới ra`),ax:{cc:1},f:cc=>{S().cool.tt_cau_hien=S().t+12;return `Triều đình bằng lòng chờ, nhưng ghế này không giữ cho ai.`+fx(p,d.mil?{vo:2,tam:1}:{tri:2,tam:1})}}]};
 });

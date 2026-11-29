@@ -133,7 +133,7 @@ L.push(
   {l:'Cáo bệnh không đến',f:c=>fx(c,{risk:10})+' Càng trốn càng bị nghi.'}]},
 {id:'qt4_giao_binh_quyen',t:'Lệnh giao nộp binh quyền',k:'Quân ngũ',job:['quan_ngu'],cd:120,c:c=>c.lv>=5&&V.d().k.nghi>=55,
  x:c=>`Vua ${emp()} sai sứ đến doanh trại: ${N(c)} phải giao binh quyền, về kinh nhận chức nhàn.`,
- o:c=>[{l:'Giao nộp binh quyền',ax:{ht:1},f:c=>fx(c,{lv:-1,fame:3,fav:20})+' Vua yên tâm.'},
+ o:c=>[{l:'Giao nộp binh quyền',ax:{ht:1},f:c=>{c.flags.hamNhan=1;c.flags.oNha=1;c.away=null;G.veKinh(c);return 'Nộp ấn tín, nhận hàm nhàn. Bổng giữ nguyên, từ nay không cầm quân, không phải ra trại. Vua yên tâm.'+fx(c,{fame:3,fav:20,tam:-6})}},
   {l:'Xin giữ thêm ít lâu vì biên ải chưa yên',r:[{eq:1,tri:0.6},60],y:c=>'Vua tạm chuẩn.'+fx(c,{fav:-5}),n:c=>'Vua nghi ngờ.'+fx(c,{fav:-15,risk:20})},
   {l:'Kháng lệnh, giữ quân',ax:{gan:2,ht:-2},f:c=>{Q.add(c,{crime:5});return 'Cả triều chấn động. '+Q.sentence(c,5,'kháng lệnh giao binh quyền')}}]},
 {id:'qt4_than_vuong_nghi',t:'Thân vương bị nghi mưu phản',k:'Quan trường',job:['quan'],cd:180,w:0.4,c:c=>c.lv>=4&&V.d().k.nghi>=50,

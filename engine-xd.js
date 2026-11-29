@@ -166,7 +166,7 @@ function pageCosngoi(){const S=X.S;
     <p class="kvline" style="margin-top:8px">${hhCount(main)}/${H.cap} người · bảo dưỡng ${money(X.EC.homeUp(h.home))}/tháng · ăn tiêu cả nhà ${money(e.total)}/tháng</p>
     <div class="field" style="margin-top:8px"><label for="life_${main}">Mức sống</label><select class="sel" id="life_${main}" data-life="${main}">${LIFE.map(([n,c],i)=>`<option value="${i}" ${h.life===i?'selected':''}>${n} · ${money(c)}/người/tháng</option>`).join('')}</select></div>
     ${h.life<exp?`<p class="kvline down">Dưới mức ${LIFE[exp][0].toLowerCase()} của gia thế, cả nhà mất mặt</p>`:''}
-    ${nx?`<button class="btn" data-build="${main}" style="margin-top:8px;width:100%" ${S.money<X.EC.homeCost(h.home+1)?'disabled':''}><strong>Xây ${nx.n}</strong><small>${money(X.EC.homeCost(h.home+1))} công quỹ · ở được ${nx.cap} người · danh vọng +${nx.fame}</small></button>`:''}</section>`;
+    ${nx?`<button class="btn" data-build="${main}" style="margin-top:8px;width:100%" ${S.money<X.EC.homeCost(h.home+1)||X.EC.homeWhy()?'disabled':''}><strong>Xây ${nx.n}</strong><small>${money(X.EC.homeCost(h.home+1))} công quỹ · ở được ${nx.cap} người · danh vọng +${nx.fame}</small></button>${X.EC.homeWhy()?`<p class="kvline muted">${X.EC.homeWhy()}.</p>`:''}`:''}</section>`;
   const fund=`<section class="card"><span class="eyebrow">${I('money','Công quỹ')}</span><h2>${money(S.money)}</h2>
     <p class="kvline muted">Tháng ${S.flow?'trước':'tới'}: ${L.net!=null?`<b class="num ${L.net<0?'down':'up'}">${L.net>=0?'+':''}${money(L.net)}</b>`:''}</p>
     <dl class="kv">${rows(L.in,'up')}<dt><b>Tổng thu</b></dt><dd class="num"><b>${money(sum(L.in))}</b></dd>${rows(L.out,'down')}<dt><b>Tổng chi</b></dt><dd class="num"><b>${money(sum(L.out))}</b></dd></dl>

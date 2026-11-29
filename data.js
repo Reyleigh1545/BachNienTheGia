@@ -426,7 +426,7 @@ const TRAITS61={
   ythu:{n:'Y thư truyền đời',c:'p',d:'Trí tuệ tới 110, thông thạo nghề y tăng nhanh',capUp:{tri:10},mm:.4,mmJobs:['y','nguy']},
   tongsu:{n:'Võ đạo đại ngộ',c:'p',d:'Võ lực rèn được tới 118, ra trận lập công nhanh',capUp:{vo:18},merit:.3},
   kimthan:{n:'Thân thể đúc thép',c:'p',gene:'D',p:.012,d:'Võ lực tới 110, ít bệnh tật.',capUp:{vo:10},sick:.6},
-  truongtho:{n:'Trường thọ',c:'p',gene:'D',p:.015,d:'Già chậm hơn 22%.',lao:.22},
+  truongtho:{n:'Trường thọ',c:'p',gene:'D',p:.03,d:'Già chậm hơn 35%.',lao:.35},
   phongnha:{n:'Phong nhã danh sĩ',c:'p',d:'Mị lực rèn được tới 115, danh vọng tự tăng',capUp:{mi:15},fame:3},
   thaunhan:{n:'Thấu nhân tâm',c:'p',d:'EQ rèn được tới 115, gia tộc ổn định hơn',capUp:{eq:15},on:2},
   tamtinh:{n:'Tâm tĩnh như nước',c:'p',d:'EQ tới 110, tâm trạng luôn vững',capUp:{eq:10},tam:6}};
@@ -644,7 +644,7 @@ const CT_TXT={
   cond:v=>`việc khó dễ thành hơn (+${CT_NUM(+(v*100).toFixed(1))}%)`,hp:v=>`hồi sức +${CT_NUM(v)} mỗi tháng`,
   sick:v=>`khi có dịch chỉ còn ${Math.round(v*100)}% nguy cơ nhiễm`,lao:v=>`già chậm hơn ${Math.round(v*100)}%`,
   tam:v=>`tâm trạng +${CT_NUM(v)}`,duyen:v=>`cơ duyên +${v}`,on:v=>`nhà hòa thuận thêm ${CT_NUM(v)}`,
-  match:v=>`gặp được mối tốt hơn khi mai mối`,inc:v=>`thu nhập nghề liên quan +${Math.round(v*100)}%`};
+  match:v=>`gặp được mối tốt hơn khi mai mối`,inc:v=>`thu nhập tự kiếm ở nghề liên quan +${Math.round(v*100)}%`};
 (function(){
   for(const k in CTFX){const F=CTFX[k];
     STITLE[k].forEach(([th,name],i)=>{
@@ -653,7 +653,7 @@ const CT_TXT={
         if(f==='mm')parts.push(`thông thạo nghề liên quan +${CT_NUM(v)} mỗi năm`);
         else if(f==='inc')parts.push(`thu nhập nghề liên quan +${Math.round(v*100)}%`);
         else parts.push(CT_TXT[f](v))}
-      if(F.mmJobs){if(F.mm)T.mmJobs=F.mmJobs;if(F.inc)T.incJobs=F.mmJobs}
+      if(F.mmJobs){if(F.mm)T.mmJobs=F.mmJobs;if(F.inc)T.incJobs=F.mmJobs.filter(j=>!['quan','quan_ngu','vua'].includes(j))} /* d.1.5.67 cách A: danh hiệu không cộng phần trăm vào bổng quan và quân bổng */
       const txt=parts.map((s,j)=>j?s:s.charAt(0).toUpperCase()+s.slice(1)).join('; ');
       T.d=k==='suc'?`${txt}. Sinh ra đã có.`:`${txt}.`; /* v6.7.0-d2: chỉ ghi tác dụng */
       TRAITS['ct_'+k+'_'+i]=T})}

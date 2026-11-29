@@ -1095,6 +1095,9 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 
 *Phạm vi đợt d.1.5.67:* mọi mục tìm được ở nghề quan võ (1 đến 10, 15, 17 đến 28, 30) cùng 31 đến 33 và 35 đến 37; mục 16 sửa cùng vì chung đoạn mã danh sách chờ. **Chưa làm:** 11 đến 14 (chi tiêu, giá chung, lịch thi văn, con nuôi), chờ chủ dự án bảo.
 
+**Bổ sung giữa đợt d.1.5.67 (chủ dự án, 29/11), chép nguyên văn:**
+> "ý tao 3 vòng thì có 2 vòng  lấy điểm võ, 1 vòng lấy điểm trí để làm giảm điểm trung bình đi, về tuổi thọ nên thay đổi chút, 60 tuổi là tuổi thọ trung bình của thường dân, 70 của hương thân đến hào phú, 80 đến 90 là từ thế giá, điều này chứng tỏ mức sống, ăn uống, nơi ở ảnh hưởng nhiều tới tuổi thọ, võ lực cao cũng cần ảnh hưởng nhiều hơn thay vì chỉ 3-5 năm.  Tao muốn ít nhất trong 1 save cũng phải có vài người sống được đến 90 tuổi, cũng phải có người sinh ra với những đặc tính hỗ trợ sống lâu hơn để có ít nhất 1 người có thể sống trên 100 tuổi"
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---

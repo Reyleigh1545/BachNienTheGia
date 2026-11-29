@@ -4,7 +4,7 @@ const {R,pick,chance,fx,esc}=G;
 const S=()=>G.S();const m=v=>G.mm(v);const FM=v=>G.fmtMoney(v);const N=c=>esc(c.given);
 
 return [
-{id:'ill_chua',t:'Người nhà lâm bệnh',k:'Bệnh tật',fixed:1,tags:{},
+{id:'ill_chua',t:'Lâm bệnh',k:'Bệnh tật',fixed:1,tags:{},
  x:(c,d)=>{const D=G.ill.DIS[d.ill]||{n:'bệnh'};const i=(c.ill||[]).find(x=>x.id===d.ill);d.sev=i?i.sev:2;const bs=G.ill.doctorOf(c,d);if(bs)d.bs=bs.id;else delete d.bs;
   return `${N(c)} lâm bệnh: ${D.n.toLowerCase()}${d.sev>=3?', khá nặng':''}. ${D.mort>0.015?'Bệnh này không chữa kịp thì nguy hiểm đến tính mạng. ':''}${bs?`Trong nhà có ${esc(bs.given)} làm nghề y. `:''}Cách chữa nào cũng tốn kém và có kết quả khác nhau.`},
  o:(c,d)=>{const i=(c.ill||[]).find(x=>x.id===d.ill);if(!i)return [{l:'Thôi',f:()=>''}];const cd=m(5),cy=m(25);return [

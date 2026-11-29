@@ -114,6 +114,8 @@ const FIT={P:a=>a.K.rank<=2?0.15:a.K.rank===3?0.08:0,F:a=>0.08+(((S().dyn&&S().d
 G.pm={sc:()=>{const a=arc();if(!a)return 0;const c=a.c;let s=((c.pf||0)+(c.wit||0)+(c.all||0)+(c.pw||0)+(c.dt||0))/400;s+=(FIT[a.lock.br]?FIT[a.lock.br](a):0)-0.05*(c.fail||0);s+=(a.fl.duyOk?0.08:0)-(a.fl.duyBad?0.07:0);return s},
  kp:()=>{const a=arc();if(!a)return 1;return 0.14+0.05*(a.K.rank||0)+0.10*((a.K.pow||0)/100)+0.08*((a.c.ky||0)/100)+0.04*((a.c.hn||0)/100)},up,E,O,F,after,ORG,org,kind,kv,KF,KG,DN,RK,RT,cnt,AA,arc};
 
+/* d.1.5.67: người sống một mình không gặp lời kể có họ hàng, con cháu */
+const motMinh=c=>!G.alive().some(p=>p.id!==c.id&&G.inClan(p)&&G.age(p)>=16);
 return [
 /* ===================== CHƯƠNG 1 · BÓNG PHẠM GIA ===================== */
 E('pm_a1','Chuyện cũ được nhắc lại',
@@ -156,8 +158,10 @@ E('pm_a6','Lời cảnh cáo',
    F('Nén giận, coi như không thấy',{t:'Không ai nhắc lại, nhưng đêm ấy trong nhà không ai ngủ. Họ Phạm thấy nhà mình không phản ứng, và hiểu như một sự nhường.',u:{ky:-2,hn:8},f:{tam:-6}})],
  {ch:1,vw:4,vc:after('pm_a4',3)}),
 E('pm_a7','Người trong họ chia ý',
- c=>`Trong họ bắt đầu xì xào: người bảo "đừng đụng vào họ Phạm, cả nhà mình còn phải sống", người bảo "mộ tổ, danh tiết mà không đòi thì còn mặt mũi nào". ${N(c)} phải làm người giữ lẽ giữa hai tiếng nói.`,
- c=>[F('Giữ gia pháp, ai tự ý đụng đến họ Phạm đều phải hỏi gia chủ',{t:'Gia pháp được nhắc lại trước bàn thờ tổ. Nhà mình bớt tiếng ồn, và người nóng tính phải ngồi yên.',u:{pw:3,ky:-1},f:{tam:1}}),
+ c=>motMinh(c)?`Đêm khuya, ${N(c)} ngồi một mình trước bàn thờ, hai tiếng nói giằng nhau trong lòng: đừng đụng vào họ Phạm, còn phải sống, hay mộ tổ, danh tiết mà không đòi thì còn mặt mũi nào.`:`Trong họ bắt đầu xì xào: người bảo "đừng đụng vào họ Phạm, cả nhà mình còn phải sống", người bảo "mộ tổ, danh tiết mà không đòi thì còn mặt mũi nào". ${N(c)} phải làm người giữ lẽ giữa hai tiếng nói.`,
+ c=>motMinh(c)?[F('Tự răn mình chưa đủ chứng cứ thì chưa động',{t:'Nén được cơn nóng, đầu óc tỉnh táo hơn.',u:{pw:3,ky:-1},f:{tam:1}}),
+   F('Lùi một bước, tạm gác chuyện cũ',{t:'Gác lại được ít lâu, lòng vẫn không yên.',u:{pw:-3,ky:-3,hn:3},f:{tam:-3}}),
+   F('Quyết đòi cho ra lẽ, được mất mặc trời',{t:'Từ đêm ấy chỉ còn một đường đi tới.',u:{pw:-4,hn:5,all:1},f:{tam:-3}})]:[F('Giữ gia pháp, ai tự ý đụng đến họ Phạm đều phải hỏi gia chủ',{t:'Gia pháp được nhắc lại trước bàn thờ tổ. Nhà mình bớt tiếng ồn, và người nóng tính phải ngồi yên.',u:{pw:3,ky:-1},f:{tam:1}}),
    F('Nghe người nhún nhường, bảo lùi một bước',{t:'Người nhún nhường thấy mình thắng thế. Người nóng nảy lặng lẽ tìm đường riêng.',u:{pw:-3,ky:-3,hn:3},f:{tam:-3}}),
    F('Cho phép những người nóng tính ra ở riêng, tự lo',{t:'Một nhánh nhỏ tách ra, mang theo lòng uất. Nhà mình nhẹ gánh, nhưng cũng bớt người.',u:{pw:-4,hn:5,all:1},f:{tam:-3}})],
  {ch:1,vw:3,vc:after('pm_a5',2)}),

@@ -87,7 +87,7 @@ GH({id:'gj_21',t:'Môn phái chiêu đồ',job:['hiep'],age:[16,45],c:c=>c.vo>=4
  o:c=>{const s=sectFor(c,'chinh');return [
   {l:`Xin bái sư ở ${esc(s.n)}, nhập phái thật sự`,r:[{vo:0.6,suc:0.4,eq:0.3},55],y:c=>{c.flags.gh=1;c.flags.ghs=s.id;return `${esc(s.n)} nhận làm môn sinh. Từ nay có chỗ nương tựa, có sư phụ, nhưng cũng có môn quy và bổn phận.`+fx(c,{vo:R(3,6),suc:2,fame:2,tam:4})},n:c=>'Người ta chê "chưa đủ căn cơ", bảo trở lại sau.'+fx(c,{tam:-3})},
   {l:'Từ chối, tiếp tục lang bạt một mình',f:c=>'Người ta chắp tay đi, bảo nếu đổi ý cứ tìm tới sơn môn.'+fx(c,{tam:-1})}]}}),
-GH({id:'gj_29',t:'Giỗ tổ sư',job:['hiep','tieu','quan_ngu'],age:[22,65],w:0.5,
+GH({id:'gj_29',t:'Giỗ tổ sư',job:['hiep','tieu'],age:[22,65],w:0.5,
  x:c=>{const s=sectOf(c)||sectFor(c,'trung');return `Đến ngày giỗ tổ của ${esc(s.n)}, người cũ trong môn phái gửi thư mời ${N(c)} về dự. Nhiều năm rồi mình chưa về. Trong buổi giỗ, chưởng môn thường chọn một người đứng ra dâng hương và truyền một đoạn tâm pháp.`},
  o:c=>{const s=sectOf(c)||sectFor(c,'trung');return [
   {l:'Về dự, mang lễ trọng',c:()=>G.money()>=m(8),r:[{eq:0.7,tri:0.4},60],y:c=>{const miss=bkMiss(c);let t='';if(rk(c)>=1&&miss.length&&chance(0.4))t=' Chưởng môn gọi mình lên đứng bên, truyền một đoạn '+bkLearn(c,pick(miss))+'.';s.pow=Math.min(100,(s.pow||50)+1);return 'Gặp lại sư huynh, sư đệ cũ, cùng uống chén rượu thương nhớ.'+t+fx(c,{money:-m(8),tam:6,fame:R(2,5),eq:1})},n:c=>'Về muộn, buổi giỗ đã xong. Anh em không trách nhưng lòng ngượng.'+fx(c,{money:-m(8),tam:-2})},

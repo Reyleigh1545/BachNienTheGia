@@ -89,7 +89,7 @@ function w_home(){const S=X.S;
     else{S.war.until=w.until;S.war.near=near}}
   else if(S.war){
     if(S.war.wid||S.t>=S.war.until){log('Chiến sự kết thúc. Sau chiến tranh, dịch bệnh dễ phát sinh.','gd');S.war=null;S.epiRisk=Math.max(S.epiRisk,0.4);
-      alive().filter(p=>p.job==='quan_ngu'&&p.away).forEach(p=>enqueue('ev',p.id,{ev:'qn_het_chien'}))}}
+      /* d.1.5.67: hộp "Chiến tranh kết thúc" cũ hiện trước Xét công nên đè nhau; việc ở lại hay về do hộp Sau chiến sự của engine-cong.js hỏi sau khi xét công xong */}}
 }
 function w_jobKind(c){const j=c.job;return ['tieunhi','hangrong','chu','thulai'].includes(j)?'buon':['tho','tho_ren','det','bep'].includes(j)?'tho':['su','diaky'].includes(j)?'hoc':['quan','nguy'].includes(j)?'quan':['y','mo'].includes(j)?'thuoc':['quan_ngu','tieu','hiep','nhadich'].includes(j)?'vo':'nong'}
 function w_houseSur(p,c){const S=X.S;
@@ -106,7 +106,7 @@ function w_markHouses(p){const S=X.S;
     c.house={tier,title:pick(HOUSE_TITLE[c.job]||HOUSE_TITLE.nong)};w_houseSur(p,c);
     c.fame=Math.max(c.fame,tier===5?R(215,255):R(150,200));c.wealth=Math.max(c.wealth,R(58,82))})}
 function w_genClan(p){const S=X.S;
-  const P0=PROV[p],W=S.w;const used=new Set((W.clans[p]||[]).map(c=>c.sur));used.add(S.surname);
+  const P0=PROV[p],W=S.w;const used=new Set((W.clans[p]||[]).map(c=>c.sur));used.add(S.surname);used.add('Phạm'); /* d.1.5.67: họ Phạm chỉ là nhà trong ân oán, không bốc làm láng giềng (ảnh 29/11) */
   let n,g='nam';for(let i=0;i<30;i++){n=outsiderName('nam',P0.r);if(!used.has(n.surname))break}
   const pool={kinh:['quan','hoc','buon','thuoc','tho','vo'],phu:['buon','tho','hoc','quan','nong'],cang:['buon','buon','tho','vo','nong'],bien:['vo','vo','quan','buon','nong'],lang:['nong','nong','nong','tho','buon','hoc']}[P0.k];
   const fMax={kinh:260,phu:170,cang:170,bien:110,lang:90}[P0.k];
