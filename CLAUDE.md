@@ -1088,6 +1088,13 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 
 *Lỗi cũ gặp lại trong ván này:* 1 (hết chiến hai hộp, 47/8), 7 và 8 (cảnh doanh trại lặp: Mấy ngày được nghỉ 9 lần; thuế phụ 39/3 rồi 40/3 cách 12 tháng, trái luật 120 tháng), 10 và 2 (đổi chức là về làng, nhà ở kinh bị bỏ), 15 (cấp 60 bạc đi đường).
 
+**Trả lời và bổ sung sau khi soi save nghề lính (chủ dự án, 29/11), chép nguyên văn:**
+> "1. A; 2. Vấn đề chỉ một mình là do tao cố tình chọn chỉ 1 mình để tập trung vào việc test duy nhất 1 quá trình của một người. Bên cạnh những lỗi  mày chỉ ra,  mày đã không để ý  tới việc chiến công dừng cứng tại mốc 1500, ở trong doanh trại thì những thói quen tốn tiền lại trở thành không mất tiền, ở xa nhà vẫn có thể nâng nhà ở quê, bản đồ còn trống  nhiều chỗ, suy tính về  việc lấp đầy các  chỗ trống đó bằng các tiểu quốc khác, hộp nghỉ hưu  hiện quá nhiều, chỉ hiện khi sức khỏe giảm về dưới 10, việc và tiền thêm hộp nghỉ  hưu, từ nay người có công  việc, tùy theo mức nặng nhọc về trí hay võ mà  tăng tốc độ giảm tuổi thọ, nhưng người võ lực cao cường sẽ già chậm hơn người khác, các danh hiệu giảm tốc độ giảm tuổi thọ thì không cố định già chậm hơn bao nhiêu năm mà già chậm hơn bao nhiêu phần trăm. Nhớ rằng người xưa có nhiều người làm việc tới tận khi qua đời, mày làm lại rồi tính toán sao cho tốc độ tuổi thọ giảm hợp lí, tuổi thọ trung bình phải ở ngưỡng 60 tuổi, và bên cạnh đó, việc thi quan võ  khá dễ dàng, người chỉ  cần võ 60-70 cũng đủ qua và nhận được chức bách hộ rồi, cần tăng độ khó lên, thi cử thì nên yêu cầu  cả trí cả võ, làm thành 3 vòng như thi văn. Tổng hợp lại tất cả những gì đã tìm được ở nghề quan võ này lại, suy nghĩ kĩ, rồi điều chỉnh  cho hợp lí"
+
+*Đánh số tiếp:* 31 chiến công dừng cứng ở 1.500; 32 trong doanh trại thói quen tốn tiền thành miễn phí; 33 ở xa vẫn nâng được nhà ở quê; 34 bản đồ còn trống, **suy tính** lấp bằng tiểu quốc khác (đề xuất, chưa vẽ); 35 hộp nghỉ hưu chỉ hiện khi sức khỏe dưới 10, trang Việc và tiền có nút nghỉ hưu; 36 làm lại tuổi thọ; 37 võ cử khó hơn, đòi cả trí lẫn võ, ba vòng. Câu 1 chọn **cách A**. Mục 29 **không phải lỗi** (chủ dự án cố ý chơi một người).
+
+*Phạm vi đợt d.1.5.67:* mọi mục tìm được ở nghề quan võ (1 đến 10, 15, 17 đến 28, 30) cùng 31 đến 33 và 35 đến 37; mục 16 sửa cùng vì chung đoạn mã danh sách chờ. **Chưa làm:** 11 đến 14 (chi tiêu, giá chung, lịch thi văn, con nuôi), chờ chủ dự án bảo.
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---
@@ -1275,6 +1282,8 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 99. **Lựa chọn người chơi đã chốt phải được kiểm bằng các hộp xuất hiện về sau (29/11, về ở hẳn).** Thử đúng lúc bấm là chưa đủ.
 100. **Mỗi hộp phải hỏi: người này, lúc này, có thật thứ lời kể nhắc không (29/11):** vợ con, đất, làng, doanh trại, chiến sự, tuổi. Phải thử cả người sống một mình.
 101. **Quy trình soi save, tự làm đủ trước khi báo (chủ dự án 29/11: "tự phát hiện vấn đề trước… sau này tự biết làm"):** (1) mở mọi ảnh mới, đọc từng chữ, nhãn, mặt và áo; (2) mọi người trong save: tuổi, nghề, nơi ở, đất, tiền, gia đình; (3) đọc **toàn bộ** hộp đã hiện và nhật ký, tách việc người chơi thấy với dòng ghi ngầm; (4) đếm sự kiện lặp và khoảng cách; (5) tìm chữ lạ như dấu đô la ngoặc nhọn, thẻ HTML, undefined; (6) đối chiếu từng hộp với trạng thái lúc đó; (7) **xem thứ đã hứa mà không xảy ra** và thứ đáng lẽ phải có mà vắng cả ván; (8) điều gì nghi thì đo hoặc tái hiện trong game, rồi tìm gốc trong mã; (9) mỗi lỗi quét cả loại cùng kiểu; (10) nói rõ lỗi nào do Claude, lỗi cũ nào gặp lại.
+
+102. **Soi save còn phải soi ranh giới và trạng thái đặc biệt (29/11; bổ sung bước vào bài 101):** chỉ số chạm **trần** thì có dừng cứng không; ở **trạng thái đặc biệt** (doanh trại, đi xa, đi đường) khoản chi nào bỗng miễn phí; nút nào **làm được việc ở nơi mình không có mặt**; hộp nào **hỏi đi hỏi lại**; việc nào **quá dễ** so với phần thưởng (đo chỉ số tối thiểu để qua); con số cả đời như tuổi thọ có hợp lẽ không.
 
 ## 12. Kế hoạch tương lai (dự định, **chưa phải luật**; chủ dự án duyệt hoặc đổi trước khi làm, mục 0.4)
 
