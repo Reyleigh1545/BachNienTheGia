@@ -2,10 +2,10 @@
    "Người ở nước nào thì làm quan ở nước đó, cuộc sống xoay quanh nước đó", "tranh ngôi … không phải lúc nào cũng chỉ 2 người, không phải tất cả hoàng tử đều tranh, chỉ những hoàng tử đa mưu đa tài, có tham vọng lớn, các thế lực quan lại sẽ phò tá").
    Dữ liệu ở S.vq[nat]; logic ở window.BN_VQ (engine gọi); sự kiện triều đình tiểu quốc ở cuối file. */
 (function(){
-const NATS=['lang_bo','van_dao','lam_quoc','sa_quoc'];
-const KINH={lang_bo:'soc_do',van_dao:'van_dao',lam_quoc:'cam_thanh',sa_quoc:'sa_thanh'};
-const TEN={lang_bo:['Sóc Yên','Huyền Sóc','Thiên Lang','Hàn Dã','Bắc Mạc'],van_dao:['Lam Hải','Hải Lăng','Thương Lan','Vân Dương','Đông Doanh'],lam_quoc:['Viêm Lĩnh','Xích Giang','Mộc Lâm','Nam Chướng','Viêm Việt'],sa_quoc:['Kim Sa','Bạch Ngọc','Tinh Sa','Hạo Nguyệt','Tây Cực']};
-const HO={lang_bo:['Hô Diên','Thác Bạt','Mộ Dung','Độc Cô','Vũ Văn'],van_dao:['Trịnh','Mạc','Thái','Chu','Tạ'],lam_quoc:['Đoàn','Lương','Phùng','Khúc','Triệu'],sa_quoc:['Hạ Lan','Uất Trì','Mã','An','Thạch']};
+const NATS=['lang_bo','van_dao','lam_quoc','sa_quoc','lieu_quoc','tuyet_vuc','huong_dao','oc_quoc'];
+const KINH={lang_bo:'soc_do',van_dao:'van_dao',lam_quoc:'cam_thanh',sa_quoc:'sa_thanh',lieu_quoc:'lieu_thanh',tuyet_vuc:'van_cung',huong_dao:'dinh_huong',oc_quoc:'nguyet_nha'};
+const TEN={lieu_quoc:['Liêu Hải','Bột Hải','Hàn Lâm','Tuyết Hải','Đông Liêu'],tuyet_vuc:['Tuyết Vực','Vân Lĩnh Tạng','Thiên Trúc Nguyên','Cổ Cách','Tây Khương'],huong_dao:['Hương Đảo','Quế Hải','Trầm Nam','Lữ Tống','Hương Dương'],oc_quoc:['Nguyệt Nha','Quy Tư','Lâu Lan','Y Ngô','Sơ Lặc'],lang_bo:['Sóc Yên','Huyền Sóc','Thiên Lang','Hàn Dã','Bắc Mạc'],van_dao:['Lam Hải','Hải Lăng','Thương Lan','Vân Dương','Đông Doanh'],lam_quoc:['Viêm Lĩnh','Xích Giang','Mộc Lâm','Nam Chướng','Viêm Việt'],sa_quoc:['Kim Sa','Bạch Ngọc','Tinh Sa','Hạo Nguyệt','Tây Cực']};
+const HO={lieu_quoc:['Đại','Cao','Ô','Da Luật','Hoàn Nhan'],tuyet_vuc:['Tang','Đạt','La','Cách','Mạt'],huong_dao:['Phan','Lâm','Trần','Hứa','Ông'],oc_quoc:['Bạch','Khang','Sử','Uất','Tào'],lang_bo:['Hô Diên','Thác Bạt','Mộ Dung','Độc Cô','Vũ Văn'],van_dao:['Trịnh','Mạc','Thái','Chu','Tạ'],lam_quoc:['Đoàn','Lương','Phùng','Khúc','Triệu'],sa_quoc:['Hạ Lan','Uất Trì','Mã','An','Thạch']};
 const NIEN=['Kiến Hòa','Thiệu Bảo','Long Hưng','Gia Thái','Quang Khải','Thuận Thiên','Đại Khánh','Vĩnh Ninh','Chính Hòa','Hưng Long','Cảnh Phúc','Thái Hanh'];
 const QUY=['Quốc công','Quận công','Hầu','Quốc cữu','Đại tướng công'];
 let G=null;
@@ -24,7 +24,7 @@ function tao(nat){const ho=pk(HO[nat]);const d={nat,ten:pk(TEN[nat]),ho,kinh:KIN
   /* ba phe quan: mỗi phe có người đứng đầu thật, có thể phò một hoàng tử */
   d.phe=[{n:'Phe Cựu thần',chu:d.quy[0],the:R(30,70),tu:null},{n:`Phe ${d.gia[0].sur} Gia`,chu:d.gia[0].chu,the:R(30,70),tu:null},{n:'Phe Tân tiến',chu:nguoi(pk(['Lý','Lê','Đỗ','Vũ','Tô']),'nam',R(32,52),{tuoc:'Thị lang'}),the:R(25,60),tu:null}];
   return d}
-function ensure(){const s=S();if(!s)return null;if(!s.vq){s.vq={};NATS.forEach(n=>s.vq[n]=tao(n))}apTen();return s.vq}
+function ensure(){const s=S();if(!s)return null;if(!s.vq)s.vq={};NATS.forEach(n=>{if(!s.vq[n])s.vq[n]=tao(n)});apTen();return s.vq}
 /* tên nước đổi theo từng thế giới: ghi vào NAT.n (giữ tên gốc ở NAT.goc) */
 function apTen(){const s=G&&S();if(!s||!s.vq)return;const NAT=window.D.NAT;NATS.forEach(n=>{if(!NAT[n].goc)NAT[n].goc=NAT[n].n;NAT[n].n=s.vq[n].ten;NAT[n].d=`Tiểu quốc ${s.vq[n].ten}, vua xưng vương, họ ${s.vq[n].ho}.`})}
 const natNha=()=>{const s=S();const p=s&&s.loc&&s.loc.p;return p?window.D.PROV[p].nat:'trieu'};
