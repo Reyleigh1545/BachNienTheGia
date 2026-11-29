@@ -17,26 +17,27 @@ const BUON=['chu','tieunhi','hangrong'];
 /* khuôn mà ảnh gốc (và các nét mặt đi theo) là đồng phục: giáp, mũ quan, đồ võ */
 const DONG_PHUC={nam_6:'linh',nam_9:'quan',nu_8:'vo'};
 /* d.1.5.62: trả về danh sách kiểu hợp, xếp theo ưu tiên; khuôn nào thiếu kiểu đầu thì lấy kiểu sau */
-const NGHE_RIENG={su:['nhosi'],hiep:['hiepkhach'],tho_ren:['thoren','danthuong'],ngu:['nguphu','danthuong'],laido:['nguphu','danthuong'],thosan:['thosan','danthuong'],bep:['daubep','danthuong'],nghe:['daokep']};
+const NGHE_RIENG={nong:['nongdan','danthuong'],hau:['gianhan','danthuong'],tieuphu:['tieuphu','danthuong'],chan:['muctu','danthuong'],diaky:['diaky','nhosi'],su:['nhosi'],hiep:['hiepkhach'],tho_ren:['thoren','danthuong'],ngu:['nguphu','danthuong'],laido:['nguphu','danthuong'],thosan:['thosan','danthuong'],bep:['daubep','danthuong'],nghe:['daokep']};
 function trangPhuc(c,giau){const j=c.job;
   if(c.g==='nữ'){if(j==='quan')return ['nuquan','phunhan'];if(j==='quan_ngu')return ['nulinh'];if((c.tuoc||0)>0||j==='vua'||(giau&&(j==='none'||j==='noi')))return ['phunhan'];if(j==='y'||j==='nguy'||j==='mo')return ['thaythuoc'];if(j==='det'||j==='tho')return ['thodet'];if(NGHE_RIENG[j])return NGHE_RIENG[j];if(DAN.includes(j))return ['danthuong'];return []}
   if(j==='y'||j==='nguy')return ['thaythuoc'];if(j==='vua')return ['hoangbao','quan'];
-  if(j==='quan'||j==='thulai')return ['quan'];if(j==='quan_ngu'||j==='tieu'||j==='nhadich')return ['linh'];if(NGHE_RIENG[j])return NGHE_RIENG[j];if(BUON.includes(j)||(c.tuoc||0)>0)return ['thuongnhan'];if(DAN.includes(j))return ['danthuong'];return []}
+  if(j==='quan')return ['quan'];if(j==='thulai')return ['thulai','nhosi'];if(j==='quan_ngu')return ['linh'];if(j==='tieu')return ['tieusu','hiepkhach'];if(j==='nhadich')return ['nhadich','linh'];if(NGHE_RIENG[j])return NGHE_RIENG[j];if(BUON.includes(j)||(c.tuoc||0)>0)return ['thuongnhan'];if(DAN.includes(j))return ['danthuong'];return []}
 /* người ngoài gia tộc: đọc lời mô tả. Thứ tự quan trọng: thân phận tu hành, ăn mày trước, nghề sau */
 const TA=[[/ni cô|ni sư|sư cô|sư bà/,['nico']],[/trụ trì|hòa thượng|nhà sư|sư thầy|sư già|tăng nhân|thiền sư|tiểu tăng|vị tăng|sư ông/,['tang','nico']],[/đạo sĩ|đạo nhân|đạo cô|chân nhân/,['daosi']],[/ăn mày|hành khất/,['anmay']],
   [/quốc vương|hoàng đế/,['hoangbao']],[/thầy thuốc|lang y|danh y|y sư|thầy lang|nữ y/,['thaythuoc']],[/thầy đồ|nho sinh|thư sinh|nho sĩ|đồng khoa/,['nhosi']],[/hiệp khách|kiếm khách|kiếm sĩ|võ lâm|chưởng môn|sư huynh|sư tỷ|người giang hồ/,['hiepkhach']],
+  [/nha dịch|bộ khoái|sai nha/,['nhadich','linh']],[/tiêu sư|tiêu đầu|tiêu cục/,['tieusu','hiepkhach']],[/thư lại|đề lại|điển lại/,['thulai','nhosi']],[/thầy địa lý|thầy phong thủy/,['diaky','nhosi']],[/tiều phu|đốn củi/,['tieuphu']],[/mục đồng|người chăn/,['muctu']],[/nông dân|lão nông|tá điền/,['nongdan']],[/gia nhân|người hầu|quản gia/,['gianhan']],
   [/trấn thủ|trại chủ|thủ lĩnh|đầu lĩnh/,['linh','nulinh']],[/thợ rèn/,['thoren']],[/thợ săn/,['thosan']],[/ngư phủ|dân chài|lái đò|chủ thuyền/,['nguphu']],[/đầu bếp|bà bếp|ông bếp/,['daubep']],[/đào hát|kép hát|ca kỹ|gảy đàn|phường hát|hát rong/,['daokep']],
   [/tri huyện|tri phủ|quan huyện|thượng thư|án sát|ngự sử|quan viên|vị quan|tuần phủ|bố chính/,['quan','nuquan']],[/tướng|người lính|lính |võ quan|đội trưởng|bách hộ|thiên hộ|đồng đội/,['linh','nulinh']],[/thương nhân|lái buôn|phú thương|chủ tiệm|chưởng quỹ|chủ hiệu/,['thuongnhan']]];
 function trangPhucNgoai(c){const t=(' '+String(c._nghe||'')+' ').toLowerCase();const x=TA.find(z=>z[0].test(t));if(x)return x[1];if((c._vai||[]).includes('quan'))return c.g==='nữ'?['nuquan','phunhan']:['quan'];return null}
 const TU=['nico','tang','daosi','anmay','hoangbao']; /* thân phận hiếm: chỉ vài khuôn có, người ngoài mang thân phận này lấy đúng các khuôn ấy */
 /* khuôn mặt riêng cho nhân vật cốt truyện, ảnh ở av/<tên>/; chưa có ảnh thì dùng khuôn chung */
-const RIENG={'Nguyễn Thành Trung':'hoangde','Phạm Trung Kiên':'pham_kien','Phạm Nhật Vượng':'pham_vuong','Phạm Xuân Huấn':'pham_huan','Phạm Thái Phi':'pham_thaiphi','Phạm Thái phi':'pham_thaiphi'};
+const RIENG={'Lư Tố Cầm':'tk_cam','Lư Bá Ngôn':'tk_ngon','Vũ Minh Khải':'tk_khai','Hà Nương':'tk_ha','Cố Văn Tụ':'tk_tu','Tạ Thị Nhài':'tk_nhai','Nguyễn Thành Trung':'hoangde','Phạm Trung Kiên':'pham_kien','Phạm Nhật Vượng':'pham_vuong','Phạm Xuân Huấn':'pham_huan','Phạm Thái Phi':'pham_thaiphi','Phạm Thái phi':'pham_thaiphi'};
 const rieng=c=>{const k=RIENG[((c.surname||'')+' '+(c.given||'')).trim()];return k&&CO[k]?k:null};
 /* kiểu ảnh: theo tuổi trước, rồi buồn, giận, trang phục theo thân phận, vui; thiếu ảnh nào thì lùi về ảnh gốc */
 function kieu(c,k,a,giau){const co=CO[k]||[];const gia=co.includes('truongthanh'); /* khuôn mà ảnh gốc là người già */
   const lon=gia?'truongthanh':'goc';const lay=(...ds)=>ds.find(x=>x&&co.includes(x))||'goc';
   if(a<=11)return lay('tre');if(a<=17)return lay('thieunien',lon);
-  if(a>=60){const t0=trangPhuc(c,giau)[0];if((t0==='linh'||t0==='quan')&&co.includes(t0+'_gia'))return t0+'_gia'; /* d.1.5.68: người già vẫn giữ giáp, áo quan khi đã có ảnh */return lay(gia?'goc':'gia','goc')}
+  if(a>=60){const t0=trangPhuc(c,giau)[0];if(['linh','quan','nulinh','nuquan'].includes(t0)&&co.includes(t0+'_gia'))return t0+'_gia'; /* d.1.5.68: người già vẫn giữ giáp, áo quan khi đã có ảnh */return lay(gia?'goc':'gia','goc')}
   const song=c.dead==null&&!c._np;const tam=c.tam==null?50:c.tam;
   if(!DONG_PHUC[k]){if(song&&tam<=25)return lay('buon',lon);if(song&&c.flags&&c.flags.ran)return lay('gian',lon)}
   const t=trangPhuc(c,giau).find(x=>co.includes(x));if(t)return t;
