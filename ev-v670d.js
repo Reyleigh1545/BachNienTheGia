@@ -114,6 +114,8 @@ const FIT={P:a=>a.K.rank<=2?0.15:a.K.rank===3?0.08:0,F:a=>0.08+(((S().dyn&&S().d
 G.pm={sc:()=>{const a=arc();if(!a)return 0;const c=a.c;let s=((c.pf||0)+(c.wit||0)+(c.all||0)+(c.pw||0)+(c.dt||0))/400;s+=(FIT[a.lock.br]?FIT[a.lock.br](a):0)-0.05*(c.fail||0);s+=(a.fl.duyOk?0.08:0)-(a.fl.duyBad?0.07:0);return s},
  kp:()=>{const a=arc();if(!a)return 1;return 0.14+0.05*(a.K.rank||0)+0.10*((a.K.pow||0)/100)+0.08*((a.c.ky||0)/100)+0.04*((a.c.hn||0)/100)},up,E,O,F,after,ORG,org,kind,kv,KF,KG,DN,RK,RT,cnt,AA,arc};
 
+/* d.1.5.67: người sống một mình không gặp lời kể có họ hàng, con cháu */
+const motMinh=c=>!G.alive().some(p=>p.id!==c.id&&G.inClan(p)&&G.age(p)>=16);
 return [
 /* ===================== CHƯƠNG 1 · BÓNG PHẠM GIA ===================== */
 E('pm_a1','Chuyện cũ được nhắc lại',
@@ -156,8 +158,10 @@ E('pm_a6','Lời cảnh cáo',
    F('Nén giận, coi như không thấy',{t:'Không ai nhắc lại, nhưng đêm ấy trong nhà không ai ngủ. Họ Phạm thấy nhà mình không phản ứng, và hiểu như một sự nhường.',u:{ky:-2,hn:8},f:{tam:-6}})],
  {ch:1,vw:4,vc:after('pm_a4',3)}),
 E('pm_a7','Người trong họ chia ý',
- c=>`Trong họ bắt đầu xì xào: người bảo "đừng đụng vào họ Phạm, cả nhà mình còn phải sống", người bảo "mộ tổ, danh tiết mà không đòi thì còn mặt mũi nào". ${N(c)} phải làm người giữ lẽ giữa hai tiếng nói.`,
- c=>[F('Giữ gia pháp, ai tự ý đụng đến họ Phạm đều phải hỏi gia chủ',{t:'Gia pháp được nhắc lại trước bàn thờ tổ. Nhà mình bớt tiếng ồn, và người nóng tính phải ngồi yên.',u:{pw:3,ky:-1},f:{tam:1}}),
+ c=>motMinh(c)?`Đêm khuya, ${N(c)} ngồi một mình trước bàn thờ, hai tiếng nói giằng nhau trong lòng: đừng đụng vào họ Phạm, còn phải sống, hay mộ tổ, danh tiết mà không đòi thì còn mặt mũi nào.`:`Trong họ bắt đầu xì xào: người bảo "đừng đụng vào họ Phạm, cả nhà mình còn phải sống", người bảo "mộ tổ, danh tiết mà không đòi thì còn mặt mũi nào". ${N(c)} phải làm người giữ lẽ giữa hai tiếng nói.`,
+ c=>motMinh(c)?[F('Tự răn mình chưa đủ chứng cứ thì chưa động',{t:'Nén được cơn nóng, đầu óc tỉnh táo hơn.',u:{pw:3,ky:-1},f:{tam:1}}),
+   F('Lùi một bước, tạm gác chuyện cũ',{t:'Gác lại được ít lâu, lòng vẫn không yên.',u:{pw:-3,ky:-3,hn:3},f:{tam:-3}}),
+   F('Quyết đòi cho ra lẽ, được mất mặc trời',{t:'Từ đêm ấy chỉ còn một đường đi tới.',u:{pw:-4,hn:5,all:1},f:{tam:-3}})]:[F('Giữ gia pháp, ai tự ý đụng đến họ Phạm đều phải hỏi gia chủ',{t:'Gia pháp được nhắc lại trước bàn thờ tổ. Nhà mình bớt tiếng ồn, và người nóng tính phải ngồi yên.',u:{pw:3,ky:-1},f:{tam:1}}),
    F('Nghe người nhún nhường, bảo lùi một bước',{t:'Người nhún nhường thấy mình thắng thế. Người nóng nảy lặng lẽ tìm đường riêng.',u:{pw:-3,ky:-3,hn:3},f:{tam:-3}}),
    F('Cho phép những người nóng tính ra ở riêng, tự lo',{t:'Một nhánh nhỏ tách ra, mang theo lòng uất. Nhà mình nhẹ gánh, nhưng cũng bớt người.',u:{pw:-4,hn:5,all:1},f:{tam:-3}})],
  {ch:1,vw:3,vc:after('pm_a5',2)}),
@@ -248,7 +252,9 @@ E('pm_b13','Món nợ cũ của họ Phạm với họ khác',
    F('Chưa vội, chờ họ tự tìm tới',{t:'Có họ tìm tới nhà mình thật, vài tháng sau, sau khi bị họ Phạm làm khó.',u:{all:3,ky:-1}})],
  {ch:2,vw:2,vc:(c,a)=>cnt('all')>=3||a.done.pm_b10!=null}),
 E('pm_b14','Mừng thọ Quốc công',
- c=>`Quốc công Phạm Nhật Vượng, con trưởng Phạm Xuân Huấn, mừng thọ. Ông là võ tướng, hiền hơn em, người ta bảo không thích những chuyện ${KG()} làm. Nhà ${N(c)} nhận thiếp mời.`,
+ (c,d)=>{ /* d.1.5.68: Quốc công là người thật trong hoàng tộc, phải có thẻ */
+  try{const v=(G.fam.ens().qc||[]).find(z=>z.dead==null&&/Vượng$/.test(z.n||''));if(v&&d&&G.led&&G.led.np){const n=G.led.np.fam(v);if(n)d.npc=n.id}}catch(e){}
+  return `Quốc công Phạm Nhật Vượng, con trưởng Phạm Xuân Huấn, mừng thọ. Ông là võ tướng, hiền hơn em, người ta bảo không thích những chuyện ${KG()} làm. Nhà ${N(c)} nhận thiếp mời.`},
  c=>[F('Đi dự, tặng một món quà ý nhị',{t:'Quốc công tiếp hòa nhã, hỏi thăm gia cảnh nhà mình, ánh mắt như muốn nói gì mà không nói. Nhà mình đọc được thế lực thật của họ Phạm qua cách mọi người đứng và ngồi.',u:{pf:2,all:2,ky:1,hn:-2},f:{fame:2},cost:12}),
    O('Đi dự, quan sát kỹ quan hệ giữa các bên',{tri:0.8,eq:0.6},55,{y:'Nhận ra Quốc công và Kiên không hợp: hai anh em không nhìn nhau suốt tiệc. Một kẽ hở.',yu:{all:4,pf:3},n:'Quan sát lộ liễu, bị gia nhân nhắc "mời quý khách dùng tiệc".',nu:{ky:5,lo:3},cost:12}),
    F('Cáo bệnh không đến, gửi quà',{t:'Quốc công nhận quà mà không nói gì. Nhà mình bỏ lỡ một dịp.',u:{ky:-1},cost:5})],

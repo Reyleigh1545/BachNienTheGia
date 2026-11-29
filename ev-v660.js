@@ -9,12 +9,12 @@ const N=c=>esc(c.given);const KR='Thế cờ',KW='Gia sản';
 const hasOff=()=>G.alive().some(p=>G.inClan(p)&&p.job==='quan'&&p.lv>=3);
 const pay=(l,v,o)=>Object.assign({l:`${l} (${FM(m(v))})`,c:()=>G.money()>=m(v)},o);
 return [
-{id:'rv_thon_tinh',t:'Họ lớn nhòm ngó ruộng đất',k:KR,fixed:1,
+{id:'rv_thon_tinh',t:'Họ lớn nhòm ngó đất nhà',k:KR,fixed:1,
  x:c=>`Một họ lớn trong vùng sai người đến, nói đất nhà ${N(c)} nằm sát đất họ, xin nhường lại với giá rẻ. Ai cũng hiểu: không nhường thì sẽ có chuyện.`,
  o:c=>[
   pay('Kiện lên quan',90,{r:[{tri:0.5,khau:0.7},55],y:c=>'Quan xử cho nhà thắng, họ lớn mất mặt.'+fx(c,{money:-m(90),cfame:6}),n:c=>{RV.add(1);return 'Thua kiện, mất thêm án phí, họ lớn càng hằn học.'+fx(c,{money:-m(130),cfame:-4})}}),
-  {l:'Nhường một phần ruộng',f:c=>{const f=S().farm;if(f.own>0){f.own=Math.max(0,f.own-1);return 'Nhường một phần ruộng cho yên chuyện.'+fx(c,{cfame:-3,tam:-4})}return 'Không còn ruộng riêng để nhường, đành bù bằng tiền.'+fx(c,{money:-m(60),tam:-3})}},
-  pay('Dâng lễ để họ lớn bỏ ý định',60,{f:c=>{RV.add(-0.5);return 'Họ lớn nhận lễ, tạm thôi nhắc chuyện ruộng.'+fx(c,{money:-m(60)})}})]},
+  {l:'Nhường một mẫu đất',c:()=>G.landMat()>0,f:c=>{G.landLose(1);return 'Nhường một mẫu cho yên chuyện.'+'<span class="fx"><span class="down">Đất -1 mẫu</span></span>'+fx(c,{cfame:-3,tam:-4})}},
+  pay('Dâng lễ để họ lớn bỏ ý định',60,{f:c=>{RV.add(-0.5);return 'Họ lớn nhận lễ, tạm thôi nhắc chuyện đất.'+fx(c,{money:-m(60)})}})]},
 {id:'rv_to_cao',t:'Bị tố trốn thuế',k:KR,fixed:1,
  x:c=>`Có người làm đơn tố nhà ${N(c)} khai thiếu ruộng, thiếu cơ sở để trốn thuế. Quan sở tại cử người xuống tra sổ.`,
  o:c=>{const o=[pay('Nộp bù và chịu phạt',120,{f:c=>'Nộp đủ, vụ việc khép lại.'+fx(c,{money:-m(120),cfame:-2})})];
@@ -27,9 +27,10 @@ return [
   pay('Thay toàn bộ người làm mới',70,{f:c=>'Thay hết người, tốn kém nhưng yên tâm.'+fx(c,{money:-m(70)})}),
   {l:'Mặc kệ',f:c=>{RV.add(1);return 'Để mặc, thiệt hại cứ lớn dần.'+fx(c,{money:-m(110)})}}]},
 {id:'rv_lien_hon',t:'Họ lớn ngỏ ý kết thông gia',k:KR,fixed:1,
- x:c=>`Một họ lớn trong vùng cho người sang ngỏ ý kết thông gia với nhà ${N(c)}. Nhận lời thì được chỗ dựa, nhưng sính lễ không nhỏ. Từ chối thì có thể mất lòng.`,
- o:c=>[
-  pay('Nhận lời, sính lễ hậu',100,{f:c=>{RV.add(-1);return 'Hai họ thân thiết hơn, người đời nể nhà thêm.'+fx(c,{money:-m(100),cfame:10})}}),
+ /* d.1.5.67: thông gia phải có họ thật, có người cưới thật (ảnh 29/11: mất 180 bạc mà không ai cưới) */
+ x:(c,d)=>{const k=G.P(d.kin)&&G.inClan(G.P(d.kin))&&!G.spouseOf(G.P(d.kin))?G.P(d.kin):G.rvKin();if(!k)return 'Họ lớn trong vùng cho người sang thăm hỏi.';d.kin=k.id;d.ho=d.ho||G.rvHo();return `Họ ${esc(d.ho)}, một họ lớn trong vùng, cho người sang ngỏ ý kết thông gia, nhắm tới ${N(k)}, ${G.age(k)} tuổi, chưa lập gia thất. Nhận lời thì được chỗ dựa, nhưng sính lễ không nhỏ. Từ chối thì có thể mất lòng.`},
+ o:(c,d)=>!d.kin?[{l:'Tiếp trà rồi tiễn khách',f:()=>''}]:[
+  pay('Nhận lời, sính lễ hậu',100,{f:c=>{const k=G.P(d.kin);if(!k||G.spouseOf(k))return 'Chuyện đã lỡ, hai nhà thôi nhắc.';const p=G.mkMatch(k,{g:k.g==='nam'?'nữ':'nam'});p.surname=d.ho;const sp=G.mkSpouse(k,false,p);if(!sp)return 'Mối ấy không thành.';RV.add(-1);return `${N(k)} thành thân với ${esc(sp.surname+' '+sp.given)}. Hai họ thành thông gia, người đời nể nhà thêm.`+fx(c,{money:-m(100),cfame:10})}}),
   {l:'Khéo từ chối',f:c=>{RV.add(1.2);return 'Họ lớn giữ phép, nhưng ai cũng thấy họ không vui.'+fx(c,{cfame:-2})}},
   {l:'Hứa hẹn mập mờ',r:[{eq:0.8,khau:0.5},50],y:c=>'Hai bên giữ được thể diện, chưa ai buộc ai.'+fx(c,{cfame:3}),n:c=>{RV.add(1.5);return 'Họ lớn nhận ra là câu giờ, càng khó chịu.'}}]},
 {id:'rv_che_gieu',t:'Lời gièm pha dâng lên triều',k:KR,fixed:1,

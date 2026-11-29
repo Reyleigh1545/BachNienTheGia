@@ -34,7 +34,9 @@ const QD_ID=/^(qn|cp_|lq_|cx_|qs_|ct_|dt_|ill_|xc_|dl_|tinh_thu|v641_vo|qh_|np_q
 const QD_K=/Quân|Chiến|Binh|Danh hiệu|Thư nhà|Đi đường|Đột phá/;
 function laQuan(e){if(!e)return true;const j=[].concat(e.job||[]);return j.includes('quan_ngu')||QD_ID.test(e.id)||QD_K.test(String(e.k||''))||!!e.ct}
 /* trả về 'qua' nếu được hiện, 'bo' nếu bỏ, 'chuyen' nếu đã chuyển cho người ở nhà */
-function chan(c,e,it){if(!linh(c)||!e)return 'qua';
+/* d.1.5.67 (lỗi chủ dự án gặp 29/11: chọn về ở hẳn mà vẫn gặp cảnh trại, tướng địch xin hàng lúc yên giặc): người lính đang ở nhà thì không gặp chuyện quân ngũ */
+const oNhaChan=(c,e)=>!!(c&&e&&c.job==='quan_ngu'&&c.flags&&c.flags.oNha&&!c.away&&(([].concat(e.job||[]).includes('quan_ngu'))||QD_ID.test(e.id)||QD_K.test(String(e.k||''))));
+function chan(c,e,it){if(oNhaChan(c,e))return 'bo';if(!linh(c)||!e)return 'qua';
   if((c.flags.nghiTran||0)>S().t&&/^(qn_tran|qn_giao|qn_tran_lon|cp_|qn631_tien|qn631_gac_ai|cx_tran)/.test(e.id))return 'bo';
   if(laQuan(e))return 'qua';
   if(e.arc){const L=nguoiLonONha(c);if(!L.length)return 'qua'}
@@ -46,7 +48,7 @@ function month(){const s=S();if(!s||s.over||!G().tie)return;
     if(!E().isCtrl(c))return;
     if(c.suc<35&&(c.flags.duongHoi||0)<=s.t){c.flags.duongHoi=s.t+10;enqueue('ev',c.id,{ev:'dt_duong_thuong',data:{}});return}
     if((c.flags.canhT||0)<=s.t&&chance(s.war?0.07:0.12)){c.flags.canhT=s.t+R(5,9);
-      const L=['dt_ruou','dt_dong_doi_xin','dt_tuong_goi','dt_thu_nha','dt_nghi_ngoi'].filter(id=>((c.seen||{})[id]||-999)<s.t-24);if(L.length)enqueue('ev',c.id,{ev:pick(L),data:{}})}})}
+      const L=['dt_ruou','dt_dong_doi_xin','dt_tuong_goi','dt_thu_nha','dt_nghi_ngoi'].filter(id=>((c.seen||{})[id]||-999)<s.t-24);if(L.length){const id=pick(L);(c.seen=c.seen||{})[id]=s.t;enqueue('ev',c.id,{ev:id,data:{}})}}})}
 /* ---------- hôn sự do người lớn trong họ lo: có người cụ thể, có hộp, được từ chối ---------- */
 function dinhHon(c){const L=nguoiLonHo(c);if(!L.length)return false;const nguoi=L.find(z=>E().isHead(z))||L.find(z=>(c.parents||[]).includes(z.id))||L[0];
   const p=E().mkMatch(c,{g:c.g==='nam'?'nữ':'nam'});E().ensurePersona(p);c.flags.honHoi=S().t;enqueue('honsu',c.id,{p,lo:nguoi.id});return true}
@@ -59,12 +61,12 @@ function honPopup(c,it){const p=it.p;const lo=P(it.lo);if(!p||!lo||c.dead!=null|
 function danhHieuPopup(c,it){if(c.dead!=null||!inClan(c)){setTimeout(X.EC.nextPopup,0);return}
   const xa=c.away?(linh(c)?'trong doanh trại':'ở nơi xa'):'trong vùng';
   X.infoPopup(c,'Danh hiệu',`Được gọi là ${it.ten}`,`${esc(nameOf(c))} lâu nay được người ta nhìn bằng con mắt khác. Nay ${xa} đã quen gọi ${c.g==='nữ'?'nàng':'chàng'} là <b>${esc(it.ten)}</b>.<span class="fx"><span class="up">Danh hiệu ${esc(it.ten)}</span><span class="up">Danh vọng +${it.fame}</span></span>`)}
-function baoDanhHieu(c,k,i){const ten=window.D.STITLE[k][i][1];if(inClan(c))enqueue('danhhieu',c.id,{ten,fame:Math.round(6+i*5)})}
+function baoDanhHieu(c,k,i){const ten=window.D.STITLE[k][i][1];if(inClan(c))enqueue('danhhieu',c.id,{ten,fame:Math.round(6+i*5)},true)} /* hiện trước hộp thưởng đi kèm */
 /* ---------- bà mối nơi đóng quân: mỗi năm một lần, một hai người, không làm khi đang chiến sự ---------- */
 function moiWhy(c){if(!linh(c))return '';if(E().spouseOf(c))return 'đã lập gia thất';if(S().war)return 'đang chiến sự';if((c.flags.mkDT||0)>S().t)return `đợi thêm ${c.flags.mkDT-S().t} tháng`;return ''}
 function moi(c){if(!linh(c)||moiWhy(c))return;const tq=thuongQuan(c);const dd=dongDoi(c).sort((a,b)=>(b.rel||0)-(a.rel||0))[0];
   const tot=tq&&(tq.rel||0)>=25;const nguon=tot?`Thượng quan ${tq.n} làm mai`:dd&&(dd.rel||0)>=25?`${dd.n} muốn gả em gái cho bạn đồng đội`:'Bà mối quanh đồn dẫn con gái nhà dân';
   const f0=S().money;E().matchmaker(c,{max:tot?2:1,noOut:1,eyebrow:`Mối nơi đóng quân · ${nguon}`,boost:tot?0.6:0});if(S().money<f0||document.querySelector('#modal [data-now],#modal [data-know]'))c.flags.mkDT=S().t+12}
-X.EC.G.dt={linh,choO,duocDuaVo,doi,dongDoi,thuongQuan,tamNen,hpThem,laQuan,chan,month,dinhHon,nguoiLonHo,nguoiLonONha,coThu,baoDanhHieu,moi,moiWhy};
+X.EC.G.dt={oNhaChan,linh,choO,duocDuaVo,doi,dongDoi,thuongQuan,tamNen,hpThem,laQuan,chan,month,dinhHon,nguoiLonHo,nguoiLonONha,coThu,baoDanhHieu,moi,moiWhy};
 Object.assign(X.fn,{honPopup,danhHieuPopup,dtMonth:month});
 });

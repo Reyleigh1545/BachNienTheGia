@@ -13,10 +13,10 @@ const diem=c=>(c.merit||0)+((c.flags&&c.flags.thanAn)||0)*5;
 function month(){const s=S();if(!s||s.over)return;const now=chienSu();
   alive().forEach(c=>{if(!inClan(c)||c.job!=='quan_ngu'||age(c)<16)return;
     /* người đã về ở nhà được gọi ra trại khi có chiến sự, hết chiến lại về */
-    if(c.flags.oNha&&now&&!c.away){c.away={type:'army'};log(`${nameOf(c)} được gọi ra trại vì chiến sự.`,'hi')}
+    if(c.flags.oNha&&!c.flags.hamNhan&&now&&!c.away){c.away={type:'army'};log(`${nameOf(c)} được gọi ra trại vì chiến sự.`,'hi')}
     const cs=c.cs;
     if(now&&c.away&&c.away.type==='army'){if(!cs)c.cs={kind:now.kind,ten:now.ten,m0:diem(c),mm0:c.merit||0,t0:s.t};else if(now.kind==='war'&&cs.kind==='xung'){cs.kind='war';cs.ten=now.ten}}
-    else if(!now&&cs){delete c.cs;if(s.t-cs.t0>=2)xet(c,cs);if(c.flags.oNha&&c.away&&c.away.type==='army')c.away=null}});
+    else if(!now&&cs){delete c.cs;if(s.t-cs.t0>=2)xet(c,cs);if(c.flags.oNha&&c.away&&c.away.type==='army')c.away=null;else if(cs.kind==='war')enqueue('hetchien',c.id)}});
   const den=(s.xcCho||[]).filter(z=>z.t<=s.t);if(den.length){s.xcCho=s.xcCho.filter(z=>z.t>s.t);den.forEach(z=>{const c=P(z.cid);if(c&&c.dead==null&&inClan(c))enqueue('xcden',c.id,{z})})}}
 /* ---------- ai cản ---------- */
 const song=id=>{const n=id&&G().tie&&G().tie.get(id);return n&&n.ok!==0?n:null};
@@ -59,7 +59,7 @@ function xetPopup(c,it){if(c.dead!=null||!inClan(c)){setTimeout(C().nextPopup,0)
   const kc=keCan(c);const chac=[],hoan=[],cuop=[];
   it.items.forEach(x=>{if(kc.L.length&&chance(kc.risk)){const k=pick(kc.L);const mat={tien:0.5,thang:0.45,nha:0.4,hon:0.6,dat:0.4}[x.k]||0.5;(chance(mat)?cuop:hoan).push(Object.assign({by:k},x))}else chac.push(x)});
   const dsCan=[...hoan,...cuop];
-  const mota=`${esc(it.dong.join(' '))}<br>${chac.length?'Được ban ngay: '+chac.map(x=>TENTH(c,x)).join(', ')+'.':''}`
+  const mota=`Luận công sau ${esc(it.ten)}.<br>${it.dong.join(' ')}<br>${chac.length?'Được ban ngay: '+chac.map(x=>TENTH(c,x)).join(', ')+'.':''}`
     +(hoan.length?'<br>'+hoan.map(x=>`<b>${esc(TENTH(c,x))}</b> bị gác lại: ${esc(x.by.ten)}, ${esc(x.by.vi)}.`).join('<br>'):'')
     +(cuop.length?'<br>'+cuop.map(x=>`<b>${esc(TENTH(c,x))}</b> bị đoạt: ${esc(x.by.ten)}, ${esc(x.by.vi)}.`).join('<br>'):'');
   const traChac=cc=>chac.map(x=>nhan(cc,x)).join('');
@@ -76,7 +76,7 @@ function xetPopup(c,it){if(c.dead!=null||!inClan(c)){setTimeout(C().nextPopup,0)
     if(kc.tro)opts.push({l:`Nhờ ${kc.tro.name||'quý nhân'} nói giúp`,f:cc=>{const t=traChac(cc);const s=giai(cc,0.6);if(window.BNHELP)window.BNHELP.use(kc.tro,'office',`nói giúp ${cc.given} khi xét công`);return 'Có người lên tiếng, hồ sơ được lật lại.'+s+t+fx(cc,{tam:4})}});
     opts.push({l:`Lo lót người coi sổ công (${money(phi)})`,c:()=>S().money>=phi,f:cc=>{S().money-=phi;const t=traChac(cc);return 'Tiền đi trước, sổ sách đổi theo.'+giai(cc,0.4)+t+fx(cc,{liem:-4})}});
     opts.push({l:'Nhịn, nhận phần được ban',f:cc=>{const t=traChac(cc);hoan.forEach(x=>treo(cc,x));cuop.forEach(x=>mat(cc,x));return 'Nuốt giận mà chờ.'+t+fx(cc,{tam:-7,eq:1})}})}
-  C().choicePopup(c,'Xét công',`Xét công sau ${it.ten}`,mota,opts)}
+  C().choicePopup(c,'Xét công','Luận công ban thưởng',mota,opts)}
 /* ---------- phần bị gác lại hoặc bị đoạt, nhiều tháng sau ---------- */
 function xcdenPopup(c,it){const z=it.z;if(!z||c.dead!=null||!inClan(c)){setTimeout(C().nextPopup,0);return}
   if((z.k==='nha'&&c.flags.nhaKinh)||(z.k==='hon'&&C().spouseOf(c))){setTimeout(C().nextPopup,0);return}
@@ -91,15 +91,21 @@ function xcdenPopup(c,it){const z=it.z;if(!z||c.dead!=null||!inClan(c)){setTimeo
 function nhaKinhPopup(c){if(c.dead!=null||!inClan(c)||c.flags.nhaKinh){setTimeout(C().nextPopup,0);return}
   const E=C();const hn=nuocNha();const kinh=Object.keys(PV()).find(p=>PV()[p].k==='kinh'&&PV()[p].nat===hn);if(!kinh){setTimeout(E.nextPopup,0);return}
   const cap=(c.tuoc||0)>=4?4:3;const ten=E.HOMES[cap].n.toLowerCase();c.flags.nhaKinh=cap;const chu=E.isHead(c);
-  const don=()=>{if(chu){const h=E.HH(E.mainHH());h.home=Math.max(h.home,cap);if(S().loc.p!==kinh&&!S().journey)E.startMove(kinh,2,false,true)}
+  /* d.1.5.67 (chủ dự án 28/11: "Có thể về ở luôn hoặc chọn ở lại trong quân ngũ, nhà vẫn giữ"): nhà ở kinh là một ngôi nhà riêng nằm ở kinh; gia chủ đổi đồn đi đâu thì nhà vẫn ở đó */
+  const don=()=>{if(chu){S().nhaKinhP={p:kinh,cap};E.nhaKinhHop()}
     else{const id=E.newBranch(c,cap,0);const h=E.HH(id);if(kinh!==S().loc.p){h.far=1;h.p=kinh}const sp=E.spouseOf(c);[c,sp].concat(E.kidsOf(c).filter(k=>inClan(k)&&k.dead==null&&age(k)<16)).filter(Boolean).forEach(q=>q.hh=id)}};
   const veNha=cc=>{if(cc.job!=='quan_ngu')return;cc.flags.oNha=1;if(cc.away&&cc.away.type==='army'&&!chienSu())cc.away=null;alive().forEach(q=>{if(q.away&&q.away.type==='follow'&&q.away.of===cc.id)q.away=null})};
-  const mota=`Triều đình ban cho ${esc(nameOf(c))} một ${ten} ở ${esc(PV()[kinh].n)}. ${chu?(S().loc.p===kinh?'Cả nhà dọn sang nhà mới.':'Gia chủ được ban nhà thì cả nhà dời về kinh, xe ngựa do triều đình lo.'):'Người ấy lập một chi riêng ở kinh, đem theo vợ con.'}`;
-  const L=c.job==='quan_ngu'?[
-    {l:'Về ở hẳn, chỉ ra trại khi có chiến sự',f:cc=>{don();veNha(cc);return 'Cởi giáp, bước qua cửa nhà mình.'+fx(cc,{tam:14,fame:10})}},
-    {l:'Giữ nhà đó, vẫn ở lại quân ngũ',f:cc=>{don();cc.flags.oNha=0;return 'Nhà có người trông, còn mình vẫn ở với quân.'+fx(cc,{tam:6,fame:10})}}]
-    :[{l:'Bái tạ, nhận nhà',f:cc=>{don();return 'Chìa khóa nằm nặng trong tay.'+fx(cc,{tam:10,fame:10})}}];
-  E.choicePopup(c,'Ân thưởng','Ban nhà ở kinh đô',mota,L)}
+  const mota=`Triều đình ban cho ${esc(nameOf(c))} một ${ten} ở ${esc(PV()[kinh].n)}. ${chu?'Nhà đứng tên gia tộc, ở đâu về cũng có chỗ.':'Người ấy lập một chi riêng ở kinh, đem theo vợ con.'}`;
+  C().choicePopup(c,'Ân điển','Được ban nhà ở kinh đô',mota,[{l:'Bái tạ, nhận nhà',f:cc=>{don();if(cc.job==='quan_ngu'&&!chienSu())enqueue('hetchien',cc.id,{nha:1});return 'Chìa khóa trao tay, biển nhà treo lên cổng.'+fx(cc,{tam:8,fame:10})}}])}
+/* ---------- sau chiến sự, hoặc vừa được ban nhà lúc yên giặc: ở lại quân, về nhà, hay giải ngũ ---------- */
+function hetChienPopup(c,it){const s=S();if(c.dead!=null||!inClan(c)||c.job!=='quan_ngu'||c.flags.oNha&&!c.away){setTimeout(C().nextPopup,0);return}
+  if((s.queue||[]).some(q=>q.cid===c.id&&(q.kind==='xetcong'||q.kind==='nhakinh'||q.kind==='hetchien'))){if((it&&it.cho||0)<3)enqueue('hetchien',c.id,{cho:((it&&it.cho)||0)+1,nha:it&&it.nha});setTimeout(C().nextPopup,0);return}
+  if(c.flags.hetT===s.t){setTimeout(C().nextPopup,0);return}c.flags.hetT=s.t;const coNha=!!c.flags.nhaKinh;
+  const veNha=cc=>{cc.flags.oNha=1;cc.away=null;alive().forEach(q=>{if(q.away&&q.away.type==='follow'&&q.away.of===cc.id)q.away=null});const k=S().nhaKinhP;if(k&&C().isHead(cc)&&S().loc.p!==k.p&&!S().journey)C().startMove(k.p,2,false,true)};
+  const L=[{l:coNha?'Giữ nhà đó, vẫn ở lại quân ngũ':'Ở lại quân ngũ',f:cc=>{cc.flags.oNha=0;if(!cc.away)cc.away={type:'army'};return 'Tiếp tục sống đời binh nghiệp.'+fx(cc,{m:2})}}];
+  if(coNha)L.unshift({l:'Về ở hẳn nhà được ban, chỉ ra trại khi có chiến sự',f:cc=>{veNha(cc);return 'Cởi giáp, bước qua cửa nhà mình.'+fx(cc,{tam:14})}});
+  L.push({l:'Xin giải ngũ',f:cc=>{const v=Math.round(C().ARMY[cc.lv][1]*3);C().discharge(cc);enqueue('job',cc.id);return 'Nộp lại giáp trụ, lĩnh tiền đưa chân mà về.'+fx(cc,{money:v,fame:Math.round(Math.min(cc.merit||0,1500)/20),tam:8})}});
+  C().choicePopup(c,'Quân ngũ',it&&it.nha?'Về nhà hay ở lại quân':'Sau chiến sự',`${it&&it.nha?'Đã có nhà ở kinh.':'Chiến sự đã yên.'} ${esc(c.given)} lập được ${Math.round(c.merit||0)} chiến công. Từ đây tính sao?`,L)}
 /* ---------- chỉ hôn ---------- */
 function tuHonPopup(c){const E=C();if(c.dead!=null||!inClan(c)||E.spouseOf(c)){setTimeout(E.nextPopup,0);return}
   const p=E.mkMatch(c,{g:'nữ'});p.born=S().t-18*12-R(0,11);p.mi=R(82,96);p.tri=R(70,90);p.eq=R(68,90);E.ensurePersona(p);
@@ -137,5 +143,5 @@ function thuongNuPopup(c,it){const E=C();if(c.dead!=null||!inClan(c)){setTimeout
     {l:'Nhận vàng bạc, gấm lụa làm của riêng',f:cc=>{cc.purse=(cc.purse||0)+v;return `Rương gấm lụa khiêng vào phòng riêng.<span class="fx"><span class="up">Tiền riêng +${money(v)}</span></span>`+fx(cc,{tam:8})}},
     {l:'Nhận trâm vàng, áo mũ ban riêng',f:cc=>'Áo mũ ban riêng, mặc vào là khác hẳn.'+fx(cc,{mi:5,fame:18,tam:8})}])}
 X.EC.G.cong={chienSu,month,nguoiNhan,tuocNu,thomLay,keCan,xet};
-Object.assign(X.fn,{congMonth:month,xetPopup,xcdenPopup,nhaKinhPopup,tuHonPopup,thuongNuPopup,tuocNu,thomLay});
+Object.assign(X.fn,{hetChienPopup,congMonth:month,xetPopup,xcdenPopup,nhaKinhPopup,tuHonPopup,thuongNuPopup,tuocNu,thomLay});
 });

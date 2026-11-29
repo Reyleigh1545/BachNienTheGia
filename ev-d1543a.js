@@ -63,7 +63,7 @@ const KHO={
   const L=[{l:`${K.cl} (${FM(cost)})`,c:()=>G.money()>=cost,f:cc=>saved(cc,18,8,'Có tiền kịp thời, người ấy qua được cơn ngặt.',{money:-cost,tam:3})},
     {l:`Giúp một phần (${FM(Math.round(cost/3))})`,c:()=>G.money()>=Math.round(cost/3),f:cc=>{G.tie.rel(n,6,'được giúp một phần');return 'Đỡ được phần nào, người ấy cảm kích dù còn chật vật.'+fx(cc,{money:-Math.round(cost/3),qh:[n.n,6]})}}];
   if(k==='benh'){const p=doctor();if(p)L.push({l:`Cử ${p.given} sang chữa tận nơi`,r:[{tri:0.7,eq:0.3},45],y:cc=>{G.addStat(p,'tri',1);return saved(cc,26,10,`${who(p)} ở lại mấy ngày, người bệnh qua khỏi.`,{cfame:3,tam:5})},n:cc=>{G.tie.rel(n,6,'đã cố chữa');return `${who(p)} dốc sức nhưng bệnh quá nặng. Người ấy vẫn ghi lòng.`+fx(cc,{tam:-4,qh:[n.n,6]})}})}
-  if(k==='kien'){const p=official();if(p)L.push({l:`Nhờ ${p.given} nói đỡ ở nha môn`,f:cc=>saved(cc,28,10,`Một lời của ${who(p)}, vụ kiện được xét lại, người ấy được minh oan.`,{cfame:4,fame:3})});
+  if(k==='kien'){const p=official();if(p&&p.id!==c.id)L.push({l:`Nhờ ${p.given} nói đỡ ở nha môn`,f:cc=>saved(cc,28,10,`Một lời của ${who(p)}, vụ kiện được xét lại, người ấy được minh oan.`,{cfame:4,fame:3})});
     const q=scholar();if(q)L.push({l:`Nhờ ${q.given} viết đơn kêu oan`,r:[{tri:0.8,eq:0.2},55],y:cc=>saved(cc,22,8,`Đơn viết chặt chẽ, quan trên xử lại.`,{cfame:3}),n:cc=>{G.tie.rel(n,5,'viết đơn giúp');return 'Đơn gửi đi không có hồi âm.'+fx(cc,{qh:[n.n,5]})}})}
   if(k==='mat_nghe'){const b=(S().biz||[])[0];if(b)L.push({l:'Nhận vào làm ở cơ sở của nhà',f:cc=>saved(cc,24,10,'Có việc làm, người ấy làm hết sức mình.',{on:1,tam:3})});
     else if(G.tierIdx()>=3)L.push({l:'Đem thể diện nhà giới thiệu một chỗ làm',f:cc=>saved(cc,16,6,'Có người nể nhà mình mà nhận.',{fame:1})})}

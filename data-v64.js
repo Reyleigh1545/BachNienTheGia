@@ -242,7 +242,7 @@ D.seatKeys=function(tid,nat){
   const out=[];T.units.forEach(u=>{if(D.unitNat(u)!==n)return;const U=UNITS[u];const k=U&&(U.t==='K'||U.t==='B')?Math.max(1,Math.min(T.k,Math.round(T.k*soKhu/16))):T.k;for(let i=0;i<k;i++)out.push(`${tid}|${u}|${i}`)});return out;
 };
 (function vqUnits(){
-  const KINH={lang_bo:'soc_do',van_dao:'van_dao',lam_quoc:'cam_thanh',sa_quoc:'sa_thanh'};const them={K:[],B:[],P:[],F:[],C:[],H:[],A:[],G:[]};
+  const KINH={lang_bo:'soc_do',van_dao:'van_dao',lam_quoc:'cam_thanh',sa_quoc:'sa_thanh',lieu_quoc:'lieu_thanh',tuyet_vuc:'van_cung',huong_dao:'dinh_huong',oc_quoc:'nguyet_nha'};const them={K:[],B:[],P:[],F:[],C:[],H:[],A:[],G:[]};
   Object.keys(KINH).forEach(nat=>{const kinh=KINH[nat];const khu=Object.keys(D.PROV).filter(p=>D.PROV[p].nat===nat);
     const add=(t,k,o)=>{UNITS[k]=Object.assign({k,t},o);them[t].push(k)};
     add('K','K@'+nat,{p:kinh,n:'Vương đô'});UL.B.filter(k=>k.indexOf('@')<0).forEach(k=>{const U=UNITS[k];add('B',k+'@'+nat,{p:kinh,n:U.n,s:U.s,goc:k})});

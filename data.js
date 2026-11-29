@@ -144,7 +144,7 @@ const TRAITS={
   khokhao:{n:'Khờ khạo',c:'r',ax:1,d:'Trí thấp mà thật thà. Tốt bụng nhưng dễ bị lừa',fame:.03},
   muuluoc:{n:'Mưu lược',c:'g',ax:1,d:'Trí cao và cơ mưu giỏi. Khó bị lừa, giỏi tính kế',cond:.02},
   thongminh:{n:'Sáng dạ',c:'g',gene:'D',p:.08,d:'Trí tuệ tăng nhanh hơn 30%',grow:{tri:.3}},
-  khoemanh:{n:'Thân thể cường tráng',c:'g',gene:'D',p:.08,d:'Hồi sức nhanh, già chậm hơn 5 năm',hp:.3,decl:5},
+  khoemanh:{n:'Thân thể cường tráng',c:'g',gene:'D',p:.08,d:'Hồi sức nhanh, già chậm hơn 12%',hp:.3,lao:.12},
   duyendang:{n:'Duyên dáng',c:'g',gene:'D',p:.08,d:'Mị lực tăng nhanh hơn 30%',grow:{mi:.3}},
   khoeo:{n:'Khéo tay',c:'g',gene:'r',p:.25,d:'Thông thạo nghề thợ, y, nghệ tăng thêm 0,5/năm',mmJobs:['tho','tho_ren','y','nghe'],mm:.5},
   lacquan:{n:'Lạc quan',c:'g',gene:'D',p:.1,d:'Tâm trạng +6',tam:6},
@@ -152,11 +152,11 @@ const TRAITS={
   khieubuon:{n:'Có khiếu buôn bán',c:'g',gene:'r',p:.2,d:'Đi buôn và kinh doanh lãi thêm 10%',trade:.1},
   trinho:{n:'Trí nhớ tốt',c:'g',gene:'r',p:.2,d:'Điểm thi +5',exam:5},
   nhanhau:{n:'Nhân hậu',c:'g',d:'Danh vọng cá nhân tăng dần',fame:.15},
-  omyeu:{n:'Ốm yếu',c:'r',gene:'r',p:.2,d:'Hồi sức chậm, dễ nhiễm bệnh, già sớm 5 năm',hp:-.3,decl:-5,sick:1.6},
+  omyeu:{n:'Ốm yếu',c:'r',gene:'r',p:.2,d:'Hồi sức chậm, dễ nhiễm bệnh, già nhanh hơn 12%',hp:-.3,lao:-.12,sick:1.6},
   thamlam:{n:'Tham lam',c:'r',d:'Liêm chính giảm dần, dễ nhận hối lộ',liem:-.5},
   hoangphi:{n:'Hoang phí',c:'r',d:'Chi tiêu của bản thân tăng 50%',spend:.5},
   danghi:{n:'Đa nghi',c:'r',d:'Tâm trạng -4, khó hòa thuận',tam:-4,on:-1},
-  doanmenh:{n:'Đoản mệnh',c:'r',gene:'r',p:.15,d:'Già sớm 8 năm',decl:-8},
+  doanmenh:{n:'Đoản mệnh',c:'r',gene:'r',p:.15,d:'Già nhanh hơn 20%',lao:-.2},
   vungve:{n:'Vụng về',c:'r',d:'Thông thạo nghề thợ, y, nghệ tăng chậm 0,5/năm',mmJobs:['tho','tho_ren','y','nghe'],mm:-.5},
   xauxa:{n:'Ăn nói khó nghe',c:'r',d:'EQ tăng chậm, dễ mất lòng',grow:{eq:-.3}},
   thientai:{n:'Thiên tài',c:'p',gene:'r',p:.06,d:'Mọi chỉ số tăng nhanh 40%, dễ phá giới hạn',growAll:.4,brk:10},
@@ -426,7 +426,7 @@ const TRAITS61={
   ythu:{n:'Y thư truyền đời',c:'p',d:'Trí tuệ tới 110, thông thạo nghề y tăng nhanh',capUp:{tri:10},mm:.4,mmJobs:['y','nguy']},
   tongsu:{n:'Võ đạo đại ngộ',c:'p',d:'Võ lực rèn được tới 118, ra trận lập công nhanh',capUp:{vo:18},merit:.3},
   kimthan:{n:'Thân thể đúc thép',c:'p',gene:'D',p:.012,d:'Võ lực tới 110, ít bệnh tật.',capUp:{vo:10},sick:.6},
-  truongtho:{n:'Trường thọ',c:'p',gene:'D',p:.015,d:'Già chậm hơn 10 năm.',decl:10},
+  truongtho:{n:'Trường thọ',c:'p',gene:'D',p:.03,d:'Già chậm hơn 35%.',lao:.35},
   phongnha:{n:'Phong nhã danh sĩ',c:'p',d:'Mị lực rèn được tới 115, danh vọng tự tăng',capUp:{mi:15},fame:3},
   thaunhan:{n:'Thấu nhân tâm',c:'p',d:'EQ rèn được tới 115, gia tộc ổn định hơn',capUp:{eq:15},on:2},
   tamtinh:{n:'Tâm tĩnh như nước',c:'p',d:'EQ tới 110, tâm trạng luôn vững',capUp:{eq:10},tam:6}};
@@ -631,7 +631,7 @@ const CTFX={
     mmJobs:['y','su','thulai','diaky','nguy','quan']},
   vo:{merit:[.1,.15,.2,.3,.4,.5,.65,.8,1],cond:[.008,.012,.016,.02,.026,.034,.044,.055,.07],mm:[.3,.35,.4,.5,.6,.7,.85,1,1.3],fame:[1,1.5,2,3,4,5,6,8,10],inc:[.04,.05,.06,.08,.1,.12,.15,.18,.22],
     mmJobs:['tieu','quan_ngu','hiep','khuanvac','nhadich','tho','tho_ren']},
-  suc:{hp:[.2,.25,.3,.4,.5,.6,.7,.8,1],sick:[.85,.75,.65,.55,.45,.35,.25,.15,.05],decl:[2,3,4,5,7,9,11,14,17],tam:[1,1.5,2,2.5,3,3.5,4,4.5,5.5],inc:[.04,.05,.06,.08,.1,.12,.15,.18,.22],
+  suc:{hp:[.2,.25,.3,.4,.5,.6,.7,.8,1],sick:[.85,.75,.65,.55,.45,.35,.25,.15,.05],lao:[.05,.08,.11,.14,.18,.22,.26,.3,.35],tam:[1,1.5,2,2.5,3,3.5,4,4.5,5.5],inc:[.04,.05,.06,.08,.1,.12,.15,.18,.22],
     mmJobs:['khuanvac','tho','tho_ren','ngu','tieuphu','nhadich','tieu','quan_ngu']},
   mi:{duyen:[3,5,7,9,12,15,18,22,27],fame:[1,1.5,2,3,4,5,6,8,10],match:[.5,.7,1,1.3,1.7,2.2,2.7,3.2,3.8],mm:[.3,.35,.4,.5,.6,.7,.85,1,1.3],inc:[.04,.05,.06,.08,.1,.12,.15,.18,.22],
     mmJobs:['nghe','det','tieunhi','hangrong','bep']},
@@ -642,18 +642,18 @@ const CT_TXT={
   exam:v=>`điểm thi +${v}`,teach:v=>`con cháu học nhanh thêm ${Math.round(v*100)}%`,
   fame:v=>`danh vọng +${CT_NUM(v)} mỗi năm`,merit:v=>`chiến công thêm ${Math.round(v*100)}%`,
   cond:v=>`việc khó dễ thành hơn (+${CT_NUM(+(v*100).toFixed(1))}%)`,hp:v=>`hồi sức +${CT_NUM(v)} mỗi tháng`,
-  sick:v=>`khi có dịch chỉ còn ${Math.round(v*100)}% nguy cơ nhiễm`,decl:v=>`già chậm ${v} năm`,
+  sick:v=>`khi có dịch chỉ còn ${Math.round(v*100)}% nguy cơ nhiễm`,lao:v=>`già chậm hơn ${Math.round(v*100)}%`,
   tam:v=>`tâm trạng +${CT_NUM(v)}`,duyen:v=>`cơ duyên +${v}`,on:v=>`nhà hòa thuận thêm ${CT_NUM(v)}`,
-  match:v=>`gặp được mối tốt hơn khi mai mối`,inc:v=>`thu nhập nghề liên quan +${Math.round(v*100)}%`};
+  match:v=>`gặp được mối tốt hơn khi mai mối`,inc:v=>`thu nhập tự kiếm ở nghề liên quan +${Math.round(v*100)}%`};
 (function(){
   for(const k in CTFX){const F=CTFX[k];
     STITLE[k].forEach(([th,name],i)=>{
       const T={n:name,c:'p',ct:1,ck:k,ci:i};const parts=[];
       for(const f in F){if(f==='mmJobs')continue;const v=F[f][i];T[f]=v;
         if(f==='mm')parts.push(`thông thạo nghề liên quan +${CT_NUM(v)} mỗi năm`);
-        else if(f==='inc')parts.push(`thu nhập nghề liên quan +${Math.round(v*100)}%`);
+        else if(f==='inc')parts.push(`thu nhập tự kiếm ở nghề liên quan +${Math.round(v*100)}%`);
         else parts.push(CT_TXT[f](v))}
-      if(F.mmJobs){if(F.mm)T.mmJobs=F.mmJobs;if(F.inc)T.incJobs=F.mmJobs}
+      if(F.mmJobs){if(F.mm)T.mmJobs=F.mmJobs;if(F.inc)T.incJobs=F.mmJobs.filter(j=>!['quan','quan_ngu','vua'].includes(j))} /* d.1.5.67 cách A: danh hiệu không cộng phần trăm vào bổng quan và quân bổng */
       const txt=parts.map((s,j)=>j?s:s.charAt(0).toUpperCase()+s.slice(1)).join('; ');
       T.d=k==='suc'?`${txt}. Sinh ra đã có.`:`${txt}.`; /* v6.7.0-d2: chỉ ghi tác dụng */
       TRAITS['ct_'+k+'_'+i]=T})}
