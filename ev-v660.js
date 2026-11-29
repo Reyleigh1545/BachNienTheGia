@@ -13,7 +13,7 @@ return [
  x:c=>`Một họ lớn trong vùng sai người đến, nói đất nhà ${N(c)} nằm sát đất họ, xin nhường lại với giá rẻ. Ai cũng hiểu: không nhường thì sẽ có chuyện.`,
  o:c=>[
   pay('Kiện lên quan',90,{r:[{tri:0.5,khau:0.7},55],y:c=>'Quan xử cho nhà thắng, họ lớn mất mặt.'+fx(c,{money:-m(90),cfame:6}),n:c=>{RV.add(1);return 'Thua kiện, mất thêm án phí, họ lớn càng hằn học.'+fx(c,{money:-m(130),cfame:-4})}}),
-  {l:'Nhường một mẫu đất',c:()=>G.landTot()>0,f:c=>{G.landLose(1);return 'Nhường một mẫu cho yên chuyện.'+'<span class="fx"><span class="down">Đất -1 mẫu</span></span>'+fx(c,{cfame:-3,tam:-4})}},
+  {l:'Nhường một mẫu đất',c:()=>G.landMat()>0,f:c=>{G.landLose(1);return 'Nhường một mẫu cho yên chuyện.'+'<span class="fx"><span class="down">Đất -1 mẫu</span></span>'+fx(c,{cfame:-3,tam:-4})}},
   pay('Dâng lễ để họ lớn bỏ ý định',60,{f:c=>{RV.add(-0.5);return 'Họ lớn nhận lễ, tạm thôi nhắc chuyện đất.'+fx(c,{money:-m(60)})}})]},
 {id:'rv_to_cao',t:'Bị tố trốn thuế',k:KR,fixed:1,
  x:c=>`Có người làm đơn tố nhà ${N(c)} khai thiếu ruộng, thiếu cơ sở để trốn thuế. Quan sở tại cử người xuống tra sổ.`,

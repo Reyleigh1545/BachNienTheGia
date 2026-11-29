@@ -651,7 +651,7 @@ const CT_TXT={
       const T={n:name,c:'p',ct:1,ck:k,ci:i};const parts=[];
       for(const f in F){if(f==='mmJobs')continue;const v=F[f][i];T[f]=v;
         if(f==='mm')parts.push(`thông thạo nghề liên quan +${CT_NUM(v)} mỗi năm`);
-        else if(f==='inc')parts.push(`thu nhập nghề liên quan +${Math.round(v*100)}%`);
+        else if(f==='inc')parts.push(`thu nhập tự kiếm ở nghề liên quan +${Math.round(v*100)}%`);
         else parts.push(CT_TXT[f](v))}
       if(F.mmJobs){if(F.mm)T.mmJobs=F.mmJobs;if(F.inc)T.incJobs=F.mmJobs.filter(j=>!['quan','quan_ngu','vua'].includes(j))} /* d.1.5.67 cách A: danh hiệu không cộng phần trăm vào bổng quan và quân bổng */
       const txt=parts.map((s,j)=>j?s:s.charAt(0).toUpperCase()+s.slice(1)).join('; ');
