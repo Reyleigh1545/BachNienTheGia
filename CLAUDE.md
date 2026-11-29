@@ -1067,6 +1067,27 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 16. **Thăng tiến quan văn, lỗi gốc.** Danh sách chờ **không bị xoá khi được bổ ghế khác**, và lúc gọi lên **không xét ghế chờ có cao hơn ghế đang ngồi**. Triệu: chờ Đô sự Đông Lai (2) ở 15/2, được Đô sự Phong Dương (1) ở 16/3, tới 17/4 bị chuyển về ghế chờ **cùng chức cùng phẩm**, cả nhà đi 1.160 dặm quay lại, thêm một lần cấp tiền. Trái luật "chỉ thăng lên ghế cao hơn".
 17. **Hộp Xin chức võ lặp.** Bách hộ chưa có ghế thì `termTick` mở hộp mỗi 10 tháng **bỏ qua `noPromoUntil`**: chọn "Ở lại đồn" (hẹn 18 tháng) vẫn bị hỏi lại sau 10 tháng (Trịnh 3/6 rồi 4/4). Lúc mới nhập ngạch hiện hai lần cách một tháng (1/9, 1/10). **Danh sách chờ quan võ là giả:** `waitTick` xoá ngay vì người chờ không phải `quan`, dù hộp hứa đã ghi tên.
 
+**Test nghề lính, save họ Quách năm 63 và 10 ảnh, bản .66 (chủ dự án, 29/11), chép nguyên văn:**
+> "save mới có  nhiều vấn đề khi test ở nghề lính, bên cạnh các ảnh là vấn đề đang trong doanh trại vẫn có thể chuyển nhà đi nếu muốn, nhận được kỳ ngộ tăng % tiền lương  nghề  nhưng  tiền lương lại vẫn không hề thay đổi, cả các danh hiệu nữa tăng % nhưng tiền chẳng tăng, mày đọc lại toàn bộ save, xong xem ảnh rồi đối chiếu lại, tự phát hiện vấn đề  trước, sai thì tao sửa, sửa rồi thì học và ghi nhớ, sau này tự biết làm"
+
+*Kết quả soi, **chưa sửa, chờ chủ dự án bảo làm**. Ván: một người, lính mồ côi, 63 năm, tuyệt tự ở 81 tuổi.*
+
+18. **Phần trăm thu nhập vô tác dụng, đo trong game.** `income` trả lương cố định rồi thoát với **quan, quân ngũ**; **chủ cơ sở, hiệp khách** trả 0 ở hàm này. Thưởng "Thu nhập +20%", danh tiếng "+15%", danh hiệu phần trăm (45 đặc tính và danh hiệu, nhiều cái ghi cả quan, quân ngũ) đều không đổi đồng nào; thông thạo cũng vậy. Tá điền chỉ ăn thông thạo. Nghề thợ, buôn, y, thư lại chạy đúng. **Gốc:** luật bổng cố định d.1.5.48 (chủ dự án 27/11) được áp vào công thức nhưng **không dọn các lời hứa phần trăm** (lỗi Claude).
+19. **Lính đang ở doanh trại vẫn dời cả nhà được:** `moveBlock` chỉ xét người làm quan.
+20. **"Về ở hẳn" không có hiệu lực (do .66).** Chọn ở 33/8, về sau còn 19 hộp quân trại, trận mạc; chắc chắn có chuyện lúc hòa bình (49/2 quân phí, 51/8 tướng địch xin hàng, 52/7 phép về quê). 43/12 lệnh điều đồn dời nhà đi.
+21. **Người sống một mình gặp chuyện có con cháu:** Soạn di chúc "Chia đều cho con cháu… Con cháu đọc xong"; "Người trong họ chia ý"; lũ "cả nhà cùng làm"; lúc tuyệt tự vẫn có tang lễ "Danh vọng gia tộc +221" và gia bảo Bùa cầu tự.
+22. **Họ lớn nhòm ngó ruộng đất:** hiện cả khi không có đất (47/9, ảnh 2). Nút "Nhường một phần ruộng" đọc `farm.own` (luôn 0 từ khi có hệ đất mới) nên **không bao giờ lấy được đất** dù nhà có 36 mẫu; trái luật đi qua `G.landLose`; còn chữ "ruộng".
+23. **Thông gia giả** (ảnh 8): không tên họ nào, không ai cưới, gia chủ 73 tuổi không con cháu, mất 180 bạc.
+24. **"Họ Phạm" ngẫu nhiên** làm láng giềng vỡ nợ, được giúp, trả ơn, đúng lúc đang ân oán với họ Phạm quyền thế (ảnh 7). Thế giới trong save có 2 họ khác mang họ Phạm.
+25. **Lệnh giao nộp binh quyền** (ảnh 1): lời nói "về kinh nhận chức nhàn" nhưng chỉ trừ một bậc, không về kinh, không có chức; bốn năm sau lại vượt cấp. Nhãn "Bậc -1", "Thánh ân" không nói được gì.
+26. **Lòi mã trong nhật ký:** "Sào huyệt bị phá, ${esc(f.n)} tan hẳn" (`tlb_dep_cuop`). Quét 160 file: chỉ chỗ này thật.
+27. **Trấn thủ nam 56 tuổi mang mặt bé gái** (ảnh 5, `nam_5/goc`); "trấn thủ" không có trong bảng trang phục người ngoài.
+28. **Từ 60 tuổi tướng và quan mất giáp áo:** `kieu` trả ảnh tóc bạc trước khi xét trang phục (ảnh 1: đang ở doanh trại mà mặc áo thường).
+29. **63 năm không một hộp hôn sự.** Lính mồ côi không có người lớn lo hôn sự; sự kiện không thuộc quân ngũ bị lọc bỏ khi không có người ở nhà nên chuyện tình không tới được. Chỉ còn nút Mối, game không nhắc. *Cần chủ dự án nói ý.*
+30. Nhỏ: kỳ ngộ góp vốn gọi người 32 tuổi là "bà"; Quốc công mừng thọ không có thẻ; một lần khai hoang đổ 15 cộng 15 dòng giống hệt vào nhật ký.
+
+*Lỗi cũ gặp lại trong ván này:* 1 (hết chiến hai hộp, 47/8), 7 và 8 (cảnh doanh trại lặp: Mấy ngày được nghỉ 9 lần; thuế phụ 39/3 rồi 40/3 cách 12 tháng, trái luật 120 tháng), 10 và 2 (đổi chức là về làng, nhà ở kinh bị bỏ), 15 (cấp 60 bạc đi đường).
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---
@@ -1249,6 +1270,11 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 95. **Cấp tiền cho một việc thì việc ấy phải có chi phí (28/11, đi nhậm chức).** Đọc ý phải ra cả hai vế. Cách thử: đo quỹ trước và sau cả chuyến.
 96. **Luật giá đã chốt phải áp cho mọi khoản cùng loại (28/11, chăm thai sót khỏi luật A4).**
 97. **Mốc thời gian của chuyện gắn với sự việc phải khoá theo lịch của sự việc, không chỉ theo cờ đang bật (28/11, thi cử).**
+
+98. **Mọi con số hứa với người chơi phải đo được trên con số thật (29/11, phần trăm lương).** Đổi một công thức thì quét mọi mô tả, phần thưởng, danh hiệu dựa vào công thức cũ, rồi đo trước và sau cho **từng nghề**.
+99. **Lựa chọn người chơi đã chốt phải được kiểm bằng các hộp xuất hiện về sau (29/11, về ở hẳn).** Thử đúng lúc bấm là chưa đủ.
+100. **Mỗi hộp phải hỏi: người này, lúc này, có thật thứ lời kể nhắc không (29/11):** vợ con, đất, làng, doanh trại, chiến sự, tuổi. Phải thử cả người sống một mình.
+101. **Quy trình soi save, tự làm đủ trước khi báo (chủ dự án 29/11: "tự phát hiện vấn đề trước… sau này tự biết làm"):** (1) mở mọi ảnh mới, đọc từng chữ, nhãn, mặt và áo; (2) mọi người trong save: tuổi, nghề, nơi ở, đất, tiền, gia đình; (3) đọc **toàn bộ** hộp đã hiện và nhật ký, tách việc người chơi thấy với dòng ghi ngầm; (4) đếm sự kiện lặp và khoảng cách; (5) tìm chữ lạ như dấu đô la ngoặc nhọn, thẻ HTML, undefined; (6) đối chiếu từng hộp với trạng thái lúc đó; (7) **xem thứ đã hứa mà không xảy ra** và thứ đáng lẽ phải có mà vắng cả ván; (8) điều gì nghi thì đo hoặc tái hiện trong game, rồi tìm gốc trong mã; (9) mỗi lỗi quét cả loại cùng kiểu; (10) nói rõ lỗi nào do Claude, lỗi cũ nào gặp lại.
 
 ## 12. Kế hoạch tương lai (dự định, **chưa phải luật**; chủ dự án duyệt hoặc đổi trước khi làm, mục 0.4)
 
