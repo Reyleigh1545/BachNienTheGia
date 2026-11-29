@@ -8,15 +8,15 @@ const G=X.EC.G;const S=()=>X.S;
 /* d: suc mất mỗi tháng; dur: số tháng; mort: xác suất chết mỗi tháng khi không chữa; ch: xác suất để lại di chứng (giảm sức khỏe tối đa); sea: mùa dễ mắc */
 const DIS={
  cam:{n:'Cảm lạnh',sev:1,dur:[1,2],d:2,mort:0,ch:0,sea:['dong','xuan']},
- ho_phoi:{n:'Ho phổi',sev:2,dur:[3,8],d:3,mort:0.004,ch:0.25,sea:['dong']},
- sot_ret:{n:'Sốt rét',sev:2,dur:[2,5],d:4,mort:0.006,ch:0.12,sea:['ha','thu']},
- thuong_han:{n:'Thương hàn',sev:3,dur:[3,6],d:5,mort:0.03,ch:0.3,sea:['ha','thu']},
- lao:{n:'Lao phổi',sev:3,dur:[14,40],d:3,mort:0.02,ch:0.6,chronic:1,sea:null},
+ ho_phoi:{n:'Ho phổi',sev:2,dur:[3,8],d:3,mort:0.002,ch:0.25,sea:['dong']},
+ sot_ret:{n:'Sốt rét',sev:2,dur:[2,5],d:3,mort:0.003,ch:0.12,sea:['ha','thu']},
+ thuong_han:{n:'Thương hàn',sev:3,dur:[3,6],d:4,mort:0.012,ch:0.3,sea:['ha','thu']},
+ lao:{n:'Lao phổi',sev:3,dur:[14,40],d:1.5,mort:0.006,ch:0.6,chronic:1,sea:null},
  dau_lung:{n:'Đau lưng, khớp',sev:1,dur:[999,999],d:1,mort:0,ch:0,chronic:1,sea:null,old:1},
- tim:{n:'Bệnh tim',sev:3,dur:[999,999],d:2,mort:0.012,ch:0,chronic:1,sea:null,old:1},
+ tim:{n:'Bệnh tim',sev:3,dur:[999,999],d:1.5,mort:0.005,ch:0,chronic:1,sea:null,old:1},
  dai:{n:'Bệnh dại',sev:4,dur:[2,3],d:9,mort:0.45,ch:0,sea:null},
  thuong_noi:{n:'Thương nội',sev:2,dur:[3,9],d:3,mort:0.004,ch:0.3,sea:null},
- viem_phoi:{n:'Viêm phổi',sev:3,dur:[2,5],d:6,mort:0.03,ch:0.35,sea:null},
+ viem_phoi:{n:'Viêm phổi',sev:3,dur:[2,5],d:5,mort:0.012,ch:0.35,sea:null},
  gay_xuong:{n:'Gãy xương',sev:2,dur:[2,4],d:3,mort:0,ch:0.1,sea:null},
  hoa_lieu:{n:'Bệnh hoa liễu',sev:1,dur:[6,18],d:1,mort:0.001,ch:0.2,sea:null},
  chua_dut:{n:'Bệnh chưa dứt',sev:2,dur:[3,6],d:3,mort:0.003,ch:0.2,sea:null}
