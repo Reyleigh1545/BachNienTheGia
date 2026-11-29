@@ -34,6 +34,7 @@ function sheetHTML(c){const S=X.S;
   if(bigAvail(c).length)can('big','Việc lớn');
   if(c.viec){const bb=BIGS.find(x=>x.id===c.viec.id);h+=`<span class="kvline muted">Đang làm việc lớn: ${bb?esc(bb.n.toLowerCase()):''}, xong khoảng ${dateStr(c.viec.end)}</span>`}
   if(c.job==='quan_ngu'&&a>=16)can('resign','Xin giải ngũ');
+  if(a>=16&&!['none','huu','noi','vua'].includes(c.job)&&X.EC.isCtrl(c))can('nghihuu','Nghỉ hưu'); /* d.1.5.67: xin nghỉ bất cứ lúc nào */
   if(!c.away){
     if(a>=16&&!['quan','vua','nguy','quan_ngu','hiep'].includes(c.job))can('job',c.job==='none'||c.job==='huu'?'Chọn nghề':'Đổi nghề',c.flags.jobRetry>S.t);
     if(c.job==='quan'){{const w=promoWhy(c);can('office',w?`Thăng tiến <small>${esc(w)}</small>`:'Thăng tiến',!!w)};can('resign','Từ quan')}
