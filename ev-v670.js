@@ -33,7 +33,7 @@ LAW({id:'lw_16',t:'Chuyến muối lậu',job:['tieunhi','tieuphu','hangrong'],a
  o:c=>[{l:'Nhận chuyến',r:[{muu:0.7,eq:0.5},50],y:c=>'Chuyến đi trót lọt, túi nặng thêm.'+fx(c,{money:m(25),fame:-1}),n:c=>'Bị bắt tại trạm. Hàng bị tịch thu, còn nộp phạt.'+fx(c,{money:-m(40),fame:-6,liem:-4})},
   {l:'Từ chối',f:c=>'Người lạ cười nhạt rồi đi tìm người khác.'+fx(c,{liem:2})},
   {l:'Báo cho thư lại',f:c=>'Thư lại khen, nhưng người trong nghề từ đó nhìn mình khác.'+fx(c,{fame:3,liem:3})}]}),
-LAW({id:'lw_53',t:'Mang sách vào trường thi',c:c=>!!c.exam&&G.age(c)>=16,age:[16,50],w:0.8,
+LAW({id:'lw_53',fixed:1,t:'Mang sách vào trường thi',c:c=>!!c.exam&&G.age(c)>=16,age:[16,50],w:0.8,
  x:c=>`Ngày vào trường thi, một bạn học ghé tai ${N(c)}: có người bán mẩu giấy chép sẵn những đoạn dễ ra đề. Ai cũng thấy lính canh lơ là.`,
  o:c=>[{l:'Mua mẩu giấy',r:[{muu:0.7,eq:0.5},50],y:c=>'Không ai phát hiện. Bài làm trôi chảy bất ngờ.'+fx(c,{liem:-6,tam:2,fame:1}),n:c=>{c.flags.noExam=S().t+36;c.exam=null;return 'Giám thị lục ra mẩu giấy. Bị đuổi khỏi trường thi, ba năm cấm thi.'+fx(c,{fame:-12,liem:-8})}},
   {l:'Từ chối, làm bài bằng sức mình',f:c=>'Bước vào phòng thi với đầu óc thanh thản.'+fx(c,{liem:3,tam:2})},

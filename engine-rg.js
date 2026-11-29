@@ -52,13 +52,19 @@ const bonus=(vai,min)=>act(vai).filter(n=>(n.rel||0)>=(min==null?30:min)).length
 /* d9.12.66: việc hẹn cho NPC chưa đủ 18 tuổi (báo ơn, tạ lễ, nhờ việc…) lùi tới khi bé trưởng thành; chỉ sự kiện của trẻ (np_tre_*) mới ra khi còn nhỏ */
 function laterNpc(n,c,evId,months,extra){const a=n&&n.born!=null?Math.floor((S().t-n.born)/12):99;if(a<18&&!/^np_tre_/.test(evId))months=Math.max(months,(18-a)*12+R(0,18));later(c,evId,months,Object.assign({npc:n.id},extra||{}))}
 /* d9.12.66 (chủ dự án 24/11: "con nuôi không hiện avatar, không biết tiềm năng"): đứa bé được tạo ngay lúc kể chuyện để hiện thẻ và tư chất TRƯỚC khi chọn; kidOffer tạo bé (người chưa vào gia phả) kèm NPC để hiện thẻ; kidTake đưa đúng bé đó vào nhà; kidAway để bé sống nơi khác và hẹn chuỗi lớn lên (np_tre_*) */
-function kidOffer(c,d,o){o=o||{};const g=o.g||(chance(0.5)?'nam':'nữ');const a=o.age!=null?o.age:R(3,8);const kid=G.mkPerson({g,age:a,young:true,surname:c.surname});
+/* d.1.5.68: con theo họ nào khi nhận thì thẻ ghi họ ấy ngay từ đầu; con dâu đứng ra nhận thì bé mang họ chồng */
+const hoNuoi=c=>{const sp=c.inLaw&&c.spouse?G.P(c.spouse):null;return sp?sp.surname:c.surname};
+const matCua=n=>{try{const w=String(n.n).split(' ');return window.BN_ANH?window.BN_ANH.khuon({surname:w[0],given:w.slice(1).join(' '),g:n.g},null):null}catch(e){return null}};
+function kidOffer(c,d,o){o=o||{};const g=o.g||(chance(0.5)?'nam':'nữ');const a=o.age!=null?o.age:R(3,8);const kid=G.mkPerson({g,age:a,young:true,surname:hoNuoi(c)});
   const avg=k=>Math.round(((kid.gn&&kid.gn[k]?kid.gn[k][0]+kid.gn[k][1]:100)/2));d.kid={g,a,given:kid.given,gn:kid.gn,tg:kid.tg};
   const n=ensure(c,{vai:['quen'],name:kid.surname+' '+kid.given,g,age:a,st:{tri:avg('tri'),vo:avg('vo'),mi:avg('mi'),eq:avg('eq')},nghe:o.nghe||(a<=1?'trẻ sơ sinh, chưa nơi nương tựa':'trẻ '+a+' tuổi, chưa nơi nương tựa'),tier:1,rel:0,why:o.why||'cần người nuôi',noHouse:true});
   /* d.1.5.63 (chủ dự án 28/11: "chỉ số trên thẻ con nuôi hiện ra trước khi nhận nuôi khác xa so với khi đã nhận"): thẻ đọc n.now là chỉ số thật lúc này; nhận thì giữ đúng các số ấy */
-  const KS=['tri','vo','suc','mi','eq','tam','duyen'];d.kid.now={};KS.forEach(k=>d.kid.now[k]=kid[k]);d.kid.cap=Object.assign({},kid.cap);n.now={tri:kid.tri,vo:kid.vo,mi:kid.mi,eq:kid.eq};
+  const KS=['tri','vo','suc','mi','eq','tam','duyen'];d.kid.now={};KS.forEach(k=>d.kid.now[k]=kid[k]);d.kid.cap=Object.assign({},kid.cap);n.now={tri:kid.tri,vo:kid.vo,mi:kid.mi,eq:kid.eq};n.goc={gn:kid.gn,tg:kid.tg,cap:Object.assign({},kid.cap)};
   d.npc=n.id;d.pot=G.potLine?G.potLine(kid):'';return n}
-function kidTake(c,d){const k=G.adopt(c,{age:d.kid.a,g:d.kid.g,given:d.kid.given,gn:d.kid.gn,tg:d.kid.tg});if(d.kid.now){Object.assign(k,d.kid.now);k.cap=Object.assign({},d.kid.cap)}const n=d.npc?get(d.npc):null;if(n){n.ok=0}return k}
+function kidTake(c,d){const k=G.adopt(c,{age:d.kid.a,g:d.kid.g,given:d.kid.given,gn:d.kid.gn,tg:d.kid.tg});if(d.kid.now){Object.assign(k,d.kid.now);k.cap=Object.assign({},d.kid.cap)}const n=d.npc?get(d.npc):null;if(n){const m=matCua(n);if(m)k.mat=m;n.ok=0}return k}
+/* đón một đứa bé đã quen về làm con: giữ đúng chỉ số, tư chất, khuôn mặt người ấy đang có trên thẻ */
+function kidVe(c,n){const w=String(n.n).split(' ');const gc=n.goc||{};const o={age:Math.floor((S().t-n.born)/12),g:n.g,given:w.slice(1).join(' ')||n.n};if(gc.gn){o.gn=gc.gn;o.tg=gc.tg}
+  const k=G.adopt(c,o);const st=n.now||n.st||{};['tri','vo','mi','eq'].forEach(x=>{if(st[x]!=null){k[x]=st[x];if(k.cap&&k.cap[x]!=null&&k.cap[x]<st[x])k.cap[x]=Math.ceil(st[x])}});const m=matCua(n);if(m)k.mat=m;n.ok=0;return k}
 function kidAway(c,d,how,months){const n=d.npc?get(d.npc):null;if(!n)return null;delete n.now; /* ở nơi khác thì lớn lên theo đời sống người ngoài */n.guard=how||'người nuôi';n.gt=1;n.rel=Math.max(n.rel||0,5);const a=Math.floor((S().t-n.born)/12);laterNpc(n,c,'np_tre_thu',a<5?(6-a)*12+R(0,12):(months||R(10,24)),{how:n.guard});return n}
 /* ---------- đồ thị quan hệ (cạnh có kiểu) ---------- */
 const K=(a,b,k)=>a+'|'+b+'|'+k;
@@ -126,6 +132,6 @@ G.tax={base:taxBase,ex:taxEx,state:taxS,pol:taxSetPol,POLN};
 /* thu nhập của chức võ sư dân binh và chủ võ đường (v641_vo_do) */
 function statusYear(){alive().filter(p=>inClan(p)&&p.dead==null&&p.flags).forEach(p=>{if(p.flags.vosinh){p.purse=(p.purse||0)+mm(1.5)*3}if(p.flags.vodduong){p.purse=(p.purse||0)+mm(4);if(chance(0.1))G.addStat(p,'vo',1)}})}
 X.yearly.push(tieYear,romYear,taxYear,statusYear);Object.assign(X.fn,{taxCollect});
-Object.assign(G,{tie:{ensure,adopt,kidOffer,kidTake,kidAway,get,rel,on,oan,act,bonus,later:laterNpc,note,VAI,trouble,stable:npStable},rg:{set:rgSet,get:rgGet,of:rgOf}});
+Object.assign(G,{tie:{ensure,adopt,kidOffer,kidTake,kidVe,kidAway,get,rel,on,oan,act,bonus,later:laterNpc,note,VAI,trouble,stable:npStable},rg:{set:rgSet,get:rgGet,of:rgOf}});
 Object.assign(X.fn,{tieYear,rgFamilyYear});
 });

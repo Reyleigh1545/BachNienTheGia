@@ -182,7 +182,7 @@ const D=[
  x:`Một thanh niên ở tỉnh khác đi bộ nhiều ngày đường tìm đến xin thọ giáo, bảo đọc bài của {n} mà thấy thông suốt. Anh ta chưa từng gặp mặt.`,
  sa:{tri:1,eq:0.6},a:['Nhận làm học trò và truyền hết sở học',`Học trò trở về quê, đi đâu cũng nhắc tên thầy. Chẳng bao lâu sĩ phu gọi {n} là danh nho.`,`Học trò nóng vội, học chưa tới đã khoe khoang, tiếng thầy chịu chung.`],
  sb:{tri:0.8,eq:0.8},b:['Cho ở lại vài hôm, chỉ điểm vài điều rồi tiễn đi',`Mấy hôm ấy anh ta chép lại từng lời. Tập chép sau đó lưu truyền, gọi {n} là bậc danh nho.`,`Chưa kịp chỉ điểm gì, anh ta đã cáo từ.`]},
-{k:'tri',i:2,v:'b',t:'Mời chấm khoa thi',c:c=>['quan','thulai','su'].includes(c.job)&&age(c)>=30,
+{k:'tri',i:2,v:'b',t:'Mời chấm khoa thi',c:c=>['quan','thulai','su'].includes(c.job)&&age(c)>=30&&G.thiGan(0,1),
  x:`Quan trên cần người thạo kinh sử để chấm kỳ thi hương trong tỉnh, bàn nhau mãi rồi nhắc đến tên {n}.`,
  sa:{tri:1,eq:0.4,fame:0.2},a:['Nhận chấm, đọc kỹ từng quyển',`Kỳ thi xong, không sĩ tử nào kêu oan. Sĩ phu trong tỉnh bắt đầu gọi {n} là bậc đại nho.`,`Bài chấm có chỗ bị bắt lỗi, kiện tụng kéo dài mấy tháng.`],
  sb:{tri:1,ql:0.4},b:['Xin chấm cùng hội đồng, mỗi quyển hai người đọc',`Hội đồng chấm công tâm, ai cũng nhận {n} là đại nho đứng đầu.`,`Hội đồng chia bè, ý kiến của {n} bị gạt.`]},
