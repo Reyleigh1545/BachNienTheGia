@@ -1119,6 +1119,11 @@ Chủ dự án sửa bản đầu, chép nguyên văn:
 *Số Claude tự đặt:* mọi hệ số tuổi thọ, chỉ tiêu võ cử, tỉ lệ chết của bệnh; phí đi đường (mỗi tháng 85% tiền cấp chia số tháng, cộng 150 đồng mỗi người và 300 mỗi năm người); trông nhà kinh bằng nửa tiền bảo dưỡng; khuôn `nam_5`, `nam_8` không dùng cho đàn ông từ 30.
 *Chưa làm:* **11 đến 14** (chi tiêu, giá chung cho cùng tác dụng, lịch sự kiện thi văn, thẻ con nuôi); **28** (từ 60 tuổi mất giáp áo, cần vẽ ảnh già mặc đồng phục); thẻ Quốc công; **sự kiện thôn quê cũ vẫn chưa lọc theo trấn, thành** (mục 10 mới sửa nửa lỗi quan bị đưa về làng); **34 bản đồ** chờ duyệt đề xuất. Một lần thử đi nhậm chức thấy quỹ tăng khoảng 23.000 khi đang đi, **không tái hiện được** qua 21 chuyến và các lần sau. Mục 29 không phải lỗi.
 
+**Làm nốt (chủ dự án, 29/11), chép nguyên văn:**
+> "còn gì chưa làm không, chưa thì  làm nốt, hết rồi thì push lên"
+
+*Hiểu của Claude:* làm các mục còn nợ của đợt .67: 11 đến 14, lọc sự kiện thôn quê cũ, 28 và ảnh còn dở, thẻ Quốc công, bản đồ (34) theo đề xuất bốn góc; số của mục 11 và 12 theo đề xuất đã gửi ngày 28/11. Xong thì push nhánh, không merge `main`.
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---
