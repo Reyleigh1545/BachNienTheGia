@@ -1164,6 +1164,15 @@ Thử ở game thật: bài thử đợt .67 40/40, bài thử đợt này 12/12
 
 *Kết quả d.1.5.72:* `nam_10` đủ 29 ảnh, đã vào game; vẽ lại hai tấm áo quan vì cánh mũ rũ. `nam_12` mới có 21 ảnh đạt thì **hết hạn mức miễn phí trong ngày**, còn thiếu 7 (`thoren`, `nguphu`, `thosan`, `quan`, `nhosi`, `quan_gia`, `linh_gia`), đang nằm ở `bo_cho/`, chạy lại `gen10.js nam_12` là vẽ nốt. `nam_11` vẽ ba lần không đạt (ra trẻ con hoặc lệch nét vẽ) nên bỏ. *Tự thấy, chưa sửa:* mũ thầy đồ của các khuôn nam là mũ vuông mặt phẳng, nhìn gần giống mũ tốt nghiệp kiểu Tây.
 
+**Hỏi việc còn lại (chủ dự án, 30/11), chép nguyên văn:**
+> "còn gì  chưa làm không nhỉ, hoặc còn chỗ nào chưa sâu không, tạm thời tao đang khá mệt nên không thể test từng chút một được, tao muốn làm hết một lượt đi khi nào khỏe rồi test nốt"
+
+*Kiểm (30/11), **chờ chủ dự án trả lời "làm"**. Danh sách này thay cho các ghi chú cũ ở mục 11 và 12 đã lỗi thời.*
+- **Đợt 1, sửa và đo, không cần quyết gì:** đọc tay cảnh báo `evlint` về gắn người (R28a 34, R30 34 cha mẹ, 3 anh em, 5 thầy trò, R26 6, R25 1, R2 16; có cả báo nhầm; R1 132); quỹ tăng khi đang đi đường chưa tái hiện; đo tuổi thọ; vẽ nốt `nam_12`.
+- **Đợt 2, đào sâu phần đã có hướng:** nét riêng làng, trấn, thành còn lại của E13 và lựa chọn riêng cho sự kiện hay gặp; đời lính đợt 3 phần đời ở kinh, đợt 4 (thương tật, lòng quân, công cao bị nghi, đồng đội và con cháu họ quay lại); phong hiệu mệnh phụ cho vợ quan; lựa chọn quan theo thông thạo (N11).
+- **Đợt 3, nội dung mới:** bốn tiểu quốc lớn mới có rất ít chuyện riêng, bốn nước nhỏ chưa có chuyện nào; sau khi làm phò mã tiểu quốc và thế gia tiểu quốc (N6); gia nhập sơn trại, hội giáo, danh môn (N1); chuyện thành khác ngoài Thiên Kinh (N4).
+- **Để sau (mục 0.2):** cân bằng số (X2, X3 và các con số chưa đo).
+
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
 ---
