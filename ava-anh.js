@@ -31,7 +31,7 @@ const TA=[[/ni cô|ni sư|sư cô|sư bà/,['nico']],[/trụ trì|hòa thượng
 function trangPhucNgoai(c){const t=(' '+String(c._nghe||'')+' ').toLowerCase();const x=TA.find(z=>z[0].test(t));if(x)return x[1];if((c._vai||[]).includes('quan'))return c.g==='nữ'?['nuquan','phunhan']:['quan'];return null}
 const TU=['nico','tang','daosi','nudaosi','anmay','hoangbao']; /* thân phận hiếm: chỉ vài khuôn có, người ngoài mang thân phận này lấy đúng các khuôn ấy */
 /* khuôn mặt riêng cho nhân vật cốt truyện, ảnh ở av/<tên>/; chưa có ảnh thì dùng khuôn chung */
-const RIENG={'Lư Tố Cầm':'tk_cam','Lư Bá Ngôn':'tk_ngon','Vũ Minh Khải':'tk_khai','Hà Nương':'tk_ha','Cố Văn Tụ':'tk_tu','Tạ Thị Nhài':'tk_nhai','Nguyễn Thành Trung':'hoangde','Phạm Trung Kiên':'pham_kien','Phạm Nhật Vượng':'pham_vuong','Phạm Xuân Huấn':'pham_huan','Phạm Thái Phi':'pham_thaiphi','Phạm Thái phi':'pham_thaiphi'};
+const RIENG={'Nguyễn Hoàng Long Vũ':'dg_nguyen','Vũ Quang Tuấn':'dg_vu','Dương Văn Phương':'dg_duong','Kiều Quang Duy':'dg_kieu','Nguyễn Thành Duy':'nv_duy','Lư Tố Cầm':'tk_cam','Lư Bá Ngôn':'tk_ngon','Vũ Minh Khải':'tk_khai','Hà Nương':'tk_ha','Cố Văn Tụ':'tk_tu','Tạ Thị Nhài':'tk_nhai','Nguyễn Thành Trung':'hoangde','Phạm Trung Kiên':'pham_kien','Phạm Nhật Vượng':'pham_vuong','Phạm Xuân Huấn':'pham_huan','Phạm Thái Phi':'pham_thaiphi','Phạm Thái phi':'pham_thaiphi'};
 const rieng=c=>{const k=RIENG[((c.surname||'')+' '+(c.given||'')).trim()];return k&&CO[k]?k:null};
 /* kiểu ảnh: theo tuổi trước, rồi buồn, giận, trang phục theo thân phận, vui; thiếu ảnh nào thì lùi về ảnh gốc */
 function kieu(c,k,a,giau){const co=CO[k]||[];const gia=co.includes('truongthanh'); /* khuôn mà ảnh gốc là người già */
