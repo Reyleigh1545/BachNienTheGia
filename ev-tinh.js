@@ -161,7 +161,10 @@ A({id:'lnh_c',t:'Lạc gia phục hồi',k:'Lạc Nhạn',
 
 /* ================= CHUYỆN TRONG NHÀ ================= */
 {id:'gd_anh_em_cai',t:'Anh em xích mích',k:'Gia đình',age:[10,60],pair:(o,c)=>sib(o,c)&&age(o)>=10,pcd:36,
- x:(c,d)=>`${N(c)} và ${esc(O(d).given)} cãi nhau to vì ${pick(['chuyện chia phần ruộng','một món đồ cha mẹ để lại','lời qua tiếng lại của vợ con','chuyện ai phải chăm cha mẹ'])}.`,
+ x:(c,d)=>{ /* d.1.5.75: lý do cãi phải hợp cảnh nhà: có đất mới chia đất, có vợ con mới vì vợ con, cha mẹ còn mới tranh việc chăm */
+  const b=O(d);const A=G.S().people;const co=p=>!!p.spouse||A.some(k=>(k.parents||[]).includes(p.id)&&k.dead==null);const cm=(c.parents||[]).some(i=>{const q=G.P(i);return q&&q.dead==null&&!q.left});
+  const L=['chuyện ai làm nhiều ai làm ít trong nhà'];if((G.S().farm&&G.S().farm.own)>0)L.push('chuyện chia phần đất');if((c.parents||[]).length)L.push('một món đồ cha mẹ để lại');if(co(c)||co(b))L.push('lời qua tiếng lại của vợ con');if(cm)L.push('chuyện ai phải chăm cha mẹ');
+  return `${N(c)} và ${esc(b.given)} cãi nhau to vì ${pick(L)}.`},
  o:[{l:'Nhường nhịn',f:(c,d)=>{G.addStat(O(d),'tam',5);return 'Anh em làm lành.'+fx(c,{eq:1,tam:-3,on:2})}},
     {l:'Nói phải trái cho ra lẽ',r:[{eq:1,tri:0.5},55],y:(c,d)=>'Người kia nhận sai.'+fx(c,{eq:1}),n:(c,d)=>{G.addStat(O(d),'tam',-8);return 'Càng nói càng to chuyện.'+fx(c,{tam:-6,on:-4})}},
     {l:'Không nhìn mặt nhau',f:(c,d)=>{G.addStat(O(d),'tam',-6);return 'Cả nhà khó xử.'+fx(c,{tam:-4,on:-6})}}]},
