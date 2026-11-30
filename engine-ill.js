@@ -53,7 +53,7 @@ function illTick(c,a){const L=c.ill;if(!L||!L.length||c.dead!=null)return;const 
     const dd=(D.d*(i.sev/2))*(1-tr*0.6);c.suc=Math.max(i.sev>=3&&!tr?1:3,c.suc-dd);c.tam=Math.max(5,c.tam-(i.sev>=2?1.2:0.4));
     /* chết: bệnh nặng không chữa (hoặc chữa yếu), tăng theo tuổi và lúc sức yếu */
     if(D.mort>0){const pm=D.mort*(1-tr*0.85)*(a>=60?1.6:a<8?1.4:1)*(c.suc<20?2:1)*(has(c,'tim')&&D.sev>=3?1.3:1);
-      if(chance(pm)){X.EC.die?X.EC.die(c,'bệnh '+D.n.toLowerCase()):G.die(c,'bệnh '+D.n.toLowerCase());return}}
+      if(chance(pm)){X.EC.die?X.EC.die(c,(/^bệnh /i.test(D.n)?'':'bệnh ')+D.n.toLowerCase() /* d.1.5.73: hết "bệnh bệnh dại" */):G.die(c,(/^bệnh /i.test(D.n)?'':'bệnh ')+D.n.toLowerCase() /* d.1.5.73: hết "bệnh bệnh dại" */);return}}
     if(!i.ch&&t>=i.until){/* khỏi, có thể để lại di chứng nếu chưa chữa */
       L.splice(k,1);if(D.ch&&chance(D.ch*(1-tr*0.8))&&c.cap){c.cap.suc=Math.max(30,c.cap.suc-R(1,3));if(inClan(c))log(`${nameOf(c)} khỏi ${D.n.toLowerCase()} nhưng để lại di chứng, sức khỏe không còn như trước.`,'hi')}else if(inClan(c)&&i.sev>=2)log(`${nameOf(c)} đã khỏi ${D.n.toLowerCase()}.`,'gd')}
     else if(i.ch&&D.dur[0]<999&&t>=i.until){/* bệnh mạn: sau thời gian dài chuyển nhẹ hơn nếu có chữa */

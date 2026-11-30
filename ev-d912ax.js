@@ -81,6 +81,6 @@ KN({id:'kn_96',t:'Thầy cãi giỏi',c:()=>G.mem.get('lw_tong')>=2,
   {l:'Đồng ý tục huyền',f:c=>{G.tie.rel(n,14,'mối thành');G.mkSpouse(c,true);return `Bắt đầu lại. ${nm(n)} mừng ra mặt vì mối lái thành.`+fx(c,{tam:4,qh:[n.n,14]})}},
   {l:'Xin gặp mặt trước vài lần rồi mới quyết',r:[{eq:0.7,mi:0.3,duyen:0.3},56],y:c=>{G.tie.rel(n,16,'gặp mặt trước rồi quyết');G.mkSpouse(c,true);return `Hai bên gặp vài lần, hợp tính hợp nết, ngày cưới chọn không vội. Gặp mặt kỹ nên cả hai đều yên lòng.`+fx(c,{tam:6,eq:1,qh:[n.n,16]})},n:c=>{G.tie.rel(n,4,'gặp mặt nhưng không hợp');return `Gặp rồi mới thấy khác nhau nhiều; hai bên cảm ơn nhau và thôi. ${nm(n)} vẫn mừng vì mình biết quyết.`+fx(c,{tam:-1,qh:[n.n,4]})}},
   {l:'Ở vậy thờ người cũ',f:c=>{G.tie.rel(n,-4,'từ chối mối');return `Người đời khen là thủy chung.`+fx(c,{fame:4,tam:-2,qh:[n.n,-4]})}},
-  {l:'Nhờ bà để ý người hợp với tính con cái trong nhà, mình tính sau',c:()=>G.kinList(c,p=>G.age(p)<=22).length>0,f:c=>{G.tie.rel(n,10,'nhờ để ý cho con cái');return `${nm(n)} nhận lời, cười: "Nhà nào có con ngoan thì mối cũng dễ". Mình đã chọn đặt các con lên trước.`+fx(c,{eq:1,tam:2,cfame:1,qh:[n.n,10]})+G.fxAll({tam:2})}}]}}
+  {l:'Nhờ bà để ý người hợp với tính con cái trong nhà, mình tính sau',c:()=>G.S().people.some(k=>(k.parents||[]).includes(c.id)&&k.dead==null&&!k.left&&G.age(k)<=22),f:c=>{G.tie.rel(n,10,'nhờ để ý cho con cái');return `${nm(n)} nhận lời, cười: "Nhà nào có con ngoan thì mối cũng dễ". Mình đã chọn đặt các con lên trước.`+fx(c,{eq:1,tam:2,cfame:1,qh:[n.n,10]})+G.fxAll({tam:2})}}]}}
 ];
 });

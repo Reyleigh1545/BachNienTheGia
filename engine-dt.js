@@ -6,7 +6,7 @@ window.ENGX.push(X=>{
 const {R,chance,log,alive,inClan,P,head,enqueue,mm,nameOf,pick,clamp,age,esc,money}=X;
 const S=()=>X.S;const E=()=>X.EC;const G=()=>X.EC.G;
 const linh=c=>!!c&&c.dead==null&&c.job==='quan_ngu'&&!!c.away&&c.away.type==='army';
-const choO=c=>c.lv<=1?'lều chung mười người':c.lv===2?'lều riêng của đội':c.lv===3?'một gian riêng trong doanh':'dinh riêng trong doanh, được đưa vợ con theo';
+const choO=c=>c.lv<=1?'lều chung mười người':c.lv===2?'lều riêng của đội':c.lv===3?'một gian riêng trong doanh':'dinh riêng trong doanh'+(c.spouse&&X.P(c.spouse)&&X.P(c.spouse).dead==null?', được đưa gia quyến theo':''); /* d.1.5.73: lính chưa vợ không tả "đưa vợ con theo" */
 const duocDuaVo=c=>c.lv>=4;
 /* ---------- đồng đội và thượng quan ---------- */
 const song=id=>{const n=id&&G().tie&&G().tie.get(id);return n&&n.ok!==0?n:null};
