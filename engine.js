@@ -567,7 +567,7 @@ function monthlyPerson(c,a){
     {const alert=!S.war&&S.w&&S.w.ph&&Object.values(S.w.ph).some(v=>v>=2);
      const vm=clamp((c.vo-20)/45,0.5,1.8),rk=1+c.lv*0.12;
      const hit=S.war?chance(0.18)?R(3,9):0:alert?chance(0.14)?R(2,5):0:chance(0.12)?R(1,4):0;
-     if(hit){c.merit+=hit*vm*rk*(0.75+Math.min(c.tri,100)/400)*(1+tsum(c,'merit')+(rule('thuongvo')?0.2:0));meritFold(c)}}}
+     if(hit){c.merit+=hit*vm*rk*(0.75+Math.min(c.tri,100)/400)*(1+tsum(c,'merit')+(rule('thuongvo')?0.2:0))*(c.lv>=3&&c.flags.qtam!=null?1+(c.flags.qtam-50)/250:1);if(S.war)c.flags.thuongDot=S.t;meritFold(c)}}}
   // giang hồ
   if(c.job==='hiep'&&c.away){c.purse-=Math.round(LIFE[1][1]*1.5);{const ch=c.flags&&c.flags.ghc;if(ch)c.purse+=Math.round(mm({hophap:1.5,truonglao:4}[ch]||0))} /* d9.10: bổng chức trong phái */
     if(chance(0.0015*(1.5-c.vo/150)*(c.flags.bk&&c.flags.bk.khinh?0.6:1))){die(c,'bỏ mạng nơi giang hồ');return}
@@ -1099,7 +1099,7 @@ function evBand(...a){return ENGX.fn.evBand(...a)}
 /* d9.12.63: hồ sơ người ngoài gia tộc (bấm vào thẻ NPC). Không hiện mục tiêu ẩn. */
 function personBrief(id){const p=CAND[id]||P(id);if(!p||typeof document==='undefined')return;const old=document.getElementById('npov');if(old)old.remove();const a=age(p);
   const L=AXES.map(x=>[x,axv(p,x[0])-50]).sort((u,v)=>Math.abs(v[1])-Math.abs(u[1])).slice(0,2).map(([x,dv])=>dv>=0?x[2]:x[3]);
-  const ci=cardInfo(p);const rows=[['Nét nổi bật',L.join(', ').toLowerCase()],['Tài',`trí ${Math.round(p.tri)}, võ ${Math.round(p.vo)}, mị ${Math.round(p.mi)}, EQ ${Math.round(p.eq)}`],['Sức khỏe',Math.round(p.suc)+'/100'],['Tâm trạng',p.tam>=70?'vui vẻ':p.tam>=45?'bình thường':p.tam>=25?'buồn phiền':'chán nản'],ci.incTxt?['Thu nhập',ci.incTxt]:null,p.tuoc?['Tước',TUOC[p.tuoc]]:null,p.away?['Hiện',awayText(p)]:null,p._cand?['Gia thế',famLine(p)]:null,p._cand&&traitsOf(p).filter(t=>!TRAITS[t].ct).length?['Đặc điểm',traitsOf(p).filter(t=>!TRAITS[t].ct).slice(0,4).map(t=>TRAITS[t].n).join(', ')]:null].filter(Boolean);
+  const ci=cardInfo(p);const rows=[['Nét nổi bật',L.join(', ').toLowerCase()],['Tài',`trí ${Math.round(p.tri)}, võ ${Math.round(p.vo)}, mị ${Math.round(p.mi)}, EQ ${Math.round(p.eq)}`],['Sức khỏe',Math.round(p.suc)+'/100'],['Tâm trạng',p.tam>=70?'vui vẻ':p.tam>=45?'bình thường':p.tam>=25?'buồn phiền':'chán nản'],ci.incTxt?['Thu nhập',ci.incTxt]:null,p.flags&&p.flags.menhTen?['Mệnh phụ',p.flags.menhTen]:null,p.tuoc?['Tước',TUOC[p.tuoc]]:null,p.away?['Hiện',awayText(p)]:null,p._cand?['Gia thế',famLine(p)]:null,p._cand&&traitsOf(p).filter(t=>!TRAITS[t].ct).length?['Đặc điểm',traitsOf(p).filter(t=>!TRAITS[t].ct).slice(0,4).map(t=>TRAITS[t].n).join(', ')]:null].filter(Boolean);
   const d=document.createElement('div');d.id='npov';d.className='npov';
   d.innerHTML=`<div class="npbox" role="dialog" aria-label="Thông tin sơ bộ"><button type="button" class="npx" aria-label="Đóng">×</button><div class="nphead"><span class="npav">${avatarSVG(p,84)}</span><div><b>${esc(nameOf(p))}</b><small>${a} tuổi · ${esc(relation(p))} · ${esc(jobName(p))}</small></div></div>${rows.map(r=>`<div class="nprow"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}${p._cand?'':`<div class="npfull"><button type="button" class="btn" data-npfull="${p.id}">Xem hồ sơ đầy đủ</button></div>`}</div>`;
   document.body.appendChild(d);const close=()=>{const x=document.getElementById('npov');if(x)x.remove()};

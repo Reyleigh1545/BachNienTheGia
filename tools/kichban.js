@@ -29,7 +29,7 @@ function dung(k){ad.setS(structuredClone(GOC));ad.closeModal();const S=G.S();S.t
   if(k.cuoi){const vo=G.mkSpouse(h,true);vo.born=S.t-((k.tuoi||22)-2)*12;h.love=vo.love=75;S.queue=S.queue.filter(q=>q.kind!=='wed')}
   (k.lon||[]).forEach(([g,p],i)=>{const vo=S.people.find(x=>x.id===h.spouse);const kid=ad.childOf(vo,h,g);kid.born=S.t-(18+i)*12;kid.surname=h.surname;S.people.push(kid);['tri','vo','mi','eq'].forEach(s=>kid[s]=Math.max(kid[s]||0,55));kid.suc=85;nghe(kid,p);con.push(kid)});
   return {S,h}}
-const CAM_CUOI=/cưới|tục huyền|đón dâu|kết duyên|Nhận làm dâu|Đồng ý, định ngày|Gả đi|Đi ở rể|thành thân|nên duyên/i,CAM_NUOI=/nuôi|Đón .{0,20}về nhà|Nhận làm con/i,CAM_DUONG=/giải ngũ|từ quan|Từ chức|rửa tay|gác kiếm|Nghỉ hưu|bỏ nghề|đổi nghề|Về quê ở ẩn|cáo quan|Từ chối chức|Về nhà(?=Không|s*$)/i;
+const CAM_CUOI=/cưới|tục huyền|đón dâu|kết duyên|Nhận làm dâu|Đồng ý, định ngày|Gả đi|Đi ở rể|thành thân|nên duyên/i,CAM_NUOI=/nuôi|Đón .{0,20}về nhà|Nhận làm con/i,CAM_DUONG=/giải ngũ|từ quan|Từ chức|rửa tay|gác kiếm|Nghỉ hưu|bỏ nghề|đổi nghề|Về quê ở ẩn|cáo quan|Từ chối chức|Khép lại tại đây|Về nhà(?=Không|\s*$)/i;
 const R=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function kiem(txt,c,k,S){const out=[];const t=txt;
   if(/undefined|NaN|\[object|\$\{|<\/?[a-z]+>/.test(t))out.push('chữ hỏng');
@@ -46,7 +46,7 @@ function kiem(txt,c,k,S){const out=[];const t=txt;
   if(!coQuan&&/(nha môn của mình|công đường nơi mình|đồng liêu của|thượng quan của mình ở nha)/i.test(t))out.push('chuyện quan khi nhà không có quan');
   return out}
 const tong=[];const T0=Date.now();
-for(let i=a;i<=b&&i<KB.length;i++){const k=KB[i];const loi={},co={},lap={},loiJS=[],doc={};let hop=0,ket=0,thang=0,roiDuong=null;const doiNghe=[],chetLog=new Set();let jobCu=null,vuaBam='';
+for(let i=a;i<=b&&i<KB.length;i++){const k=KB[i];const loi={},co={},lap={},loiJS=[],doc={};let hop=0,ket=0,thang=0,roiDuong=null;const doiNghe=[],chetLog=new Set(),cuoiHop=[];let jobCu=null,vuaBam='';
   let S,h;try{({S,h}=dung(k))}catch(e){tong.push('## '+i+' '+k.n+'\n  LỖI DỰNG: '+e.message+' '+String(e.stack).split('\n')[1]);continue}
   const gochead=h.id;const t1=Date.now();let cuoi=S;
   for(let thm=0;thm<NAM*12&&Date.now()-t1<45000;thm++){if(!G.S()||G.S().over)break;S=cuoi=G.S();
@@ -66,7 +66,7 @@ for(let i=a;i<=b&&i<KB.length;i++){const k=KB[i];const loi={},co={},lap={},loiJS
       let loc=btn.filter(x=>{const s=x.textContent;if(!k.cuoi&&CAM_CUOI.test(s))return false;if((k.con===0||!k.cuoi)&&CAM_NUOI.test(s))return false;return !CAM_DUONG.test(s)});
       if(loc.length>1)loc=loc.filter(x=>!x.matches('[data-x]'))||loc;
       const chon=(loc.length?loc:btn)[Math.floor(Math.random()*(loc.length||btn.length))];
-      const nut=chon?chon.textContent.replace(/s+/g,' ').trim().slice(0,60):'đóng';if(chon)chon.click();else ad.closeModal();
+      const nut=chon?chon.textContent.replace(/s+/g,' ').trim().slice(0,60):'đóng';cuoiHop.push((id||tit)+'['+nut.slice(0,40)+']');if(cuoiHop.length>6)cuoiHop.shift();if(chon)chon.click();else ad.closeModal();
       {const st=G.S();const hh=st&&st.people.find(p=>p.id===gochead);if(hh){if(jobCu==null)jobCu=hh.job;if(hh.job!==jobCu){doiNghe.push(Math.floor((st.t-hh.born)/12)+'t '+jobCu+'→'+hh.job+' sau ['+(id||tit)+'] bấm "'+nut+'"');jobCu=hh.job}}}}
     {const st=G.S();if(st)(st.log||[]).forEach(e=>{const s=String(e.m||e.x||e.s||e.msg||JSON.stringify(e)).replace(/<[^>]+>/g,'');if(/, hưởng [0-9]+ tuổi/.test(s))chetLog.add(s.slice(0,110))})}
     {const st=G.S();const hh=st&&st.people.find(p=>p.id===gochead);if(hh&&jobCu!=null&&hh.job!==jobCu){doiNghe.push(Math.floor((st.t-hh.born)/12)+'t '+jobCu+'→'+hh.job+' trong lượt tháng (hộp gần nhất: '+vuaBam+')');jobCu=hh.job}else if(hh&&jobCu==null)jobCu=hh.job}
@@ -79,6 +79,7 @@ for(let i=a;i<=b&&i<KB.length;i++){const k=KB[i];const loi={},co={},lap={},loiJS
   const lines=['## '+i+' '+k.n,'  chạy '+Math.floor(thang/12)+' năm, '+hop+' hộp, '+Object.keys(lap).length+' loại | còn sống '+so.length+' (nghề: '+[...new Set(so.map(p=>p.job))].join(',')+') | người đầu '+(hh?(hh.dead!=null?'mất lúc '+Math.floor((hh.dead-hh.born)/12):'sống '+Math.floor((S.t-hh.born)/12))+' tuổi, '+hh.job+' bậc '+hh.lv:'?')+(roiDuong?' | '+roiDuong:'')+(S.over||!G.S()?' | HẾT VÁN':'')];
   {const tre=S.people.filter(p=>(p.parents||[]).includes(gochead)),sinh=S.people.filter(p=>p.born>12);const ch=S.people.filter(p=>p.dead!=null).map(p=>Math.floor((p.dead-p.born)/12));const di={};S.people.filter(p=>p.left&&p.dead==null).forEach(p=>di[p.left]=(di[p.left]||0)+1);lines.push('  người trong sổ '+S.people.length+' | con người đầu '+tre.length+' | sinh trong ván '+sinh.length+' | chết '+ch.length+' (tuổi '+ch.sort((x,y)=>x-y).join(',')+') | rời nhà '+JSON.stringify(di))}
   {const ds=[...chetLog].slice(0,14);if(ds.length)lines.push('  cái chết: '+ds.join(' ; '))}
+  if(S.over||!G.S())lines.push('  lý do hết ván: hộp cuối '+cuoiHop.join(' > ')+' | nhật ký: '+(S.log||[]).slice(0,3).map(e=>String(e.m).slice(0,140)).join(' / '));
   doiNghe.slice(0,6).forEach(x=>lines.push('  đổi nghề: '+x));
   if(hh&&hh.dead!=null){const L=(S.log||[]).filter(e=>String(e.m||e.t||e.x||e).includes(hh.given)).slice(-3).map(e=>String(e.m||e.x||e.s||JSON.stringify(e)).replace(/<[^>]+>/g,''));const cd=((S.led&&(S.led.l||S.led))||[]);let lyDo='';try{const z=(Array.isArray(cd)?cd:Object.values(cd)).filter(e=>e&&e.k==='chet'&&(e.who||e.p||[]).includes(hh.id))[0];if(z)lyDo=JSON.stringify(z.d||z.data||z).slice(0,120)}catch(e){}lines.push('  lúc mất: '+(lyDo||'')+' | '+L.join(' / ').slice(0,300))}
   [...new Set(loiJS)].slice(0,5).forEach(e=>lines.push('  LỖI CHẠY: '+e.slice(0,300)));

@@ -30,13 +30,14 @@ function tamNen(c){const s=S();const comfort=[-3,-1,1,4,7,9,10,11][Math.min(7,c.
 /* sức khỏe: quân y và thời gian giữa các trận */
 const hpThem=c=>linh(c)?(S().war?0.6:1.8)+((c.flags.nghiTran||0)>S().t?2.5:0):0;
 /* ---------- chuyện nào được tới tay người ở doanh trại ---------- */
-const QD_ID=/^(qn|cp_|lq_|cx_|qs_|ct_|dt_|ill_|xc_|dl_|tinh_thu|v641_vo|qh_|np_qua_doi|tlb_chan|th_vothan|pm_n|kiet_ly|benh_dich|dau_mua|ho_lao|cho_dai|v63_k_uon|v63_k_vet)/;
+const QD_ID=/^(qn|cp_|dt4_(?!con)|lq_|cx_|qs_|ct_|dt_|ill_|xc_|dl_|tinh_thu|v641_vo|qh_|np_qua_doi|tlb_chan|th_vothan|pm_n|kiet_ly|benh_dich|dau_mua|ho_lao|cho_dai|v63_k_uon|v63_k_vet)/;
 const QD_K=/Quân|Chiến|Binh|Danh hiệu|Thư nhà|Đi đường|Đột phá/;
 function laQuan(e){if(!e)return true;const j=[].concat(e.job||[]);return j.includes('quan_ngu')||QD_ID.test(e.id)||QD_K.test(String(e.k||''))||!!e.ct}
 /* trả về 'qua' nếu được hiện, 'bo' nếu bỏ, 'chuyen' nếu đã chuyển cho người ở nhà */
 /* d.1.5.67 (lỗi chủ dự án gặp 29/11: chọn về ở hẳn mà vẫn gặp cảnh trại, tướng địch xin hàng lúc yên giặc): người lính đang ở nhà thì không gặp chuyện quân ngũ */
 const oNhaChan=(c,e)=>!!(c&&e&&c.job==='quan_ngu'&&c.flags&&c.flags.oNha&&!c.away&&(([].concat(e.job||[]).includes('quan_ngu'))||QD_ID.test(e.id)||QD_K.test(String(e.k||''))));
 function chan(c,e,it){if(oNhaChan(c,e))return 'bo';if(!linh(c)||!e)return 'qua';
+  if(e.id==='dt4_con_dong_doi')return 'qua'; /* d.1.5.74: con đồng đội cũ tìm tới tận doanh */
   if((c.flags.nghiTran||0)>S().t&&/^(qn_tran|qn_giao|qn_tran_lon|cp_|qn631_tien|qn631_gac_ai|cx_tran)/.test(e.id))return 'bo';
   if(laQuan(e))return 'qua';
   if(e.arc){const L=nguoiLonONha(c);if(!L.length)return 'qua'}
