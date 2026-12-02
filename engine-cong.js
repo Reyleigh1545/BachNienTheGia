@@ -95,7 +95,7 @@ function nhaKinhPopup(c){if(c.dead!=null||!inClan(c)||c.flags.nhaKinh){setTimeou
   const don=()=>{if(chu){S().nhaKinhP={p:kinh,cap};E.nhaKinhHop()}
     else{const id=E.newBranch(c,cap,0);const h=E.HH(id);if(kinh!==S().loc.p){h.far=1;h.p=kinh}const sp=E.spouseOf(c);[c,sp].concat(E.kidsOf(c).filter(k=>inClan(k)&&k.dead==null&&age(k)<16)).filter(Boolean).forEach(q=>q.hh=id)}};
   const veNha=cc=>{if(cc.job!=='quan_ngu')return;cc.flags.oNha=1;if(cc.away&&cc.away.type==='army'&&!chienSu())cc.away=null;alive().forEach(q=>{if(q.away&&q.away.type==='follow'&&q.away.of===cc.id)q.away=null})};
-  const mota=`Triều đình ban cho ${esc(nameOf(c))} một ${ten} ở ${esc(PV()[kinh].n)}. ${chu?'Nhà đứng tên gia tộc, ở đâu về cũng có chỗ.':'Người ấy lập một chi riêng ở kinh, đem theo vợ con.'}`;
+  const mota=`Triều đình ban cho ${esc(nameOf(c))} một ${ten} ở ${esc(PV()[kinh].n)}. ${chu?'Nhà đứng tên gia tộc, ở đâu về cũng có chỗ.':(c.spouse&&P(c.spouse)&&P(c.spouse).dead==null||G().kidsOf(c).some(k=>k.dead==null)?'Người ấy lập một chi riêng ở kinh, đem theo gia quyến.':'Người ấy lập một chi riêng ở kinh.') /* d.1.5.74 */}`;
   C().choicePopup(c,'Ân điển','Được ban nhà ở kinh đô',mota,[{l:'Bái tạ, nhận nhà',f:cc=>{don();if(cc.job==='quan_ngu'&&!chienSu())enqueue('hetchien',cc.id,{nha:1});return 'Chìa khóa trao tay, biển nhà treo lên cổng.'+fx(cc,{tam:8,fame:10})}}])}
 /* ---------- sau chiến sự, hoặc vừa được ban nhà lúc yên giặc: ở lại quân, về nhà, hay giải ngũ ---------- */
 function hetChienPopup(c,it){const s=S();if(c.dead!=null||!inClan(c)||c.job!=='quan_ngu'||c.flags.oNha&&!c.away){setTimeout(C().nextPopup,0);return}

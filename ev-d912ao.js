@@ -13,7 +13,7 @@ const gone=()=>[{l:'Thôi',f:()=>''}];
 const side=(c,k)=>c.focus===k&&!c.away;
 return [
 {id:'su_van_tu_nguc',t:'Văn tự ngục',job:['su','biz:truong'],st:3,fame:200,w:0.6,k:'Nghề nghiệp',tags:{},
- x:(c,d)=>{const n=G.tie.ensure(c,{key:'ke_thu_van_tu_nguc',g:'nam',vai:['doi_thu'],nghe:'kẻ thù cũ, từng bị mình chê văn dở, nay đem một bài thơ cũ của mình lên quan, nói có ý châm biếm triều đình',age:R(40,60),main:'muu',tier:2,rel:-30,why:'tố cáo văn tự ngục'});d.npc=n.id;return `${nm(n)}, ${esc(n.nghe)}. Bài thơ cũ của ${N(c)} bị đem lên quan.`},
+ x:(c,d)=>{const n=G.tie.ensure(c,{key:'ke_thu_van_tu_nguc',g:'nam',vai:['doi_thu'],nghe:'kẻ thù cũ từng bị mình chê văn dở',age:R(40,60),main:'muu',tier:2,rel:-30,why:'tố cáo văn tự ngục'});d.npc=n.id;return `${nm(n)}, ${esc(n.nghe)}, đem một bài thơ cũ của ${N(c)} lên quan, nói bài ấy có ý châm biếm triều đình.`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
   {l:'Lên công đường biện bạch, trích từng câu giải nghĩa',r:[{tri:1,eq:0.8,fame:0.3},78],y:c=>{G.tie.rel(n,-24,'tố cáo bị bác');G.tie.oan(n,8);return `Biện luận sắc bén, được tha bổng. ${nm(n)} hậm hực, có thể còn tìm dịp khác.`+fx(c,{fame:15,tam:-4,qh:[n.n,-24]})},n:c=>{G.tie.rel(n,10,'tố cáo thành công');return `Bị đánh trượng, giam ba tháng. ${nm(n)} cười thỏa mãn.`+fx(c,{suc:-R(20,30),hpMax:-R(2,5),fame:-15,tam:-15,qh:[n.n,10]})}},
   {l:'Nhờ học trò làm quan nói giúp',c:()=>G.fame()>=300,f:c=>{G.tie.rel(n,-12,'tố cáo bị học trò làm quan dẹp');return `Được bỏ qua, nhưng nợ một ân tình với học trò. ${nm(n)} chưa nguôi.`+fx(c,{fame:-3,tam:-5,qh:[n.n,-12]})}},

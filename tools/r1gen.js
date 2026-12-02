@@ -24,7 +24,7 @@ const src=[
 " const esc=function(s){return String(s).replace(/<[^>]*>/g,'')};",
 " E.forEach(function(e){if(!R1.has(e.id)||e.__r1)return;e.__r1=1;",
 "  var x0=e.x;e.x=function(c,d){var t=typeof x0==='function'?x0.call(this,c,d):x0;d=d||{};",
-"   try{if(!d.npc&&typeof t==='string'){var pl=esc(t).match(PH);var nghe=pl?pl[0].replace(/^Một /,'').replace(/^một /,'').trim():'người lạ trong chuyện';var n=G.tie.ensure(c,{key:'r1_'+e.id+'_'+(d.oid||c.id),vai:['quen'],nghe:nghe.charAt(0).toLowerCase()+nghe.slice(1),tier:Math.max(0,Math.min(6,G.tierIdx()+(Math.random()<0.5?-1:0))),rel:0,why:e.t||e.id});d.npc=n.id;d.r1=n.id}}catch(er){}",
+"   try{if(!d.npc&&typeof t==='string'){var pl=esc(t).match(PH);var nghe=pl?pl[0].replace(/^Một /,'').replace(/^một /,'').trim():'người từng gặp qua';var n=G.tie.ensure(c,{key:'r1_'+e.id+'_'+(d.oid||c.id),vai:['quen'],nghe:nghe.charAt(0).toLowerCase()+nghe.slice(1),tier:Math.max(0,Math.min(6,G.tierIdx()+(Math.random()<0.5?-1:0))),rel:0,why:e.t||e.id});d.npc=n.id;d.r1=n.id}}catch(er){}",
 "   return t};",
 "  var o0=e.o;",
 "  var wrapOpt=function(op,d){if(!op||typeof op!=='object')return op;var dl=delta(op.l);var nw=Object.assign({},op);",

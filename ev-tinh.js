@@ -131,13 +131,13 @@ A({id:'lnh_c',t:'Lạc gia phục hồi',k:'Lạc Nhạn',
 
 /* ================= XUẤT GIÁ, Ở RỂ VÀO NHÀ MẠNH HƠN ================= */
 {id:'xg_cau_hon',t:'Nhà quyền quý cầu thân',k:'Hôn sự',age:[16,24],g:'nữ',c:c=>single(c)&&!G.isHead(c)&&!c.inLaw&&c.mi>=40,w:0.9,
- x:c=>{const t=G.tierIdx();return `Một nhà ${t>=4?'thế gia vọng tộc':t>=2?'hào phú trong phủ':'hương thân khá giả'} cho người mang lễ đến hỏi ${N(c)} về làm ${chance(0.6)?'vợ cả':'vợ lẽ'} cho con trai họ. Sính lễ rất hậu. Xuất giá thì ${N(c)} sẽ thành người nhà bên ấy.`},
- o:[{l:'Gả đi',s:'Nhận sính lễ, kết thông gia',f:c=>{c.left='xuatgia';c.leftT=S().t;G.log(`${G.nameOf(c)} xuất giá.`,'gd');return 'Kiệu hoa rước đi trong tiếng pháo.'+fx(c,{money:m(R(15,40)),cfame:R(8,15),hung:4})}},
-    {l:'Hỏi ý con trước',r:[{eq:1},45],y:c=>{c.left='xuatgia';c.leftT=S().t;return 'Con gật đầu, xuất giá vui vẻ.'+fx(c,{money:m(R(15,40)),cfame:10,hung:4})},n:c=>'Con khóc lóc không chịu. Nhà kia phật ý bỏ về.'+fx(c,{tam:-5})},
+ x:c=>{const t=G.tierIdx();return `Một nhà ${t>=4?'thế gia vọng tộc':t>=2?'hào phú trong phủ':'hương thân khá giả'} cho người mang lễ đến hỏi ${N(c)} về làm dâu cho con trai họ. Sính lễ rất hậu. Xuất giá thì ${N(c)} sẽ thành người nhà bên ấy.`},
+ o:[{l:'Gả đi',s:'Nhận sính lễ, kết thông gia',f:c=>{G.goOut(c);G.log(`${G.nameOf(c)} xuất giá.`,'gd');return 'Kiệu hoa rước đi trong tiếng pháo.'+fx(c,{money:m(R(15,40)),cfame:R(8,15),hung:4})}},
+    {l:'Hỏi ý con trước',r:[{eq:1},45],y:c=>{G.goOut(c);return 'Con gật đầu, xuất giá vui vẻ.'+fx(c,{money:m(R(15,40)),cfame:10,hung:4})},n:c=>'Con khóc lóc không chịu. Nhà kia phật ý bỏ về.'+fx(c,{tam:-5})},
     {l:'Từ chối, giữ con ở nhà',f:c=>fx(c,{tam:3})}]},
 {id:'xg_o_re',t:'Kén rể',k:'Hôn sự',age:[17,28],g:'nam',c:c=>single(c)&&!G.isHead(c)&&!c.inLaw&&alive().filter(p=>p.g==='nam'&&!p.inLaw&&age(p)>=16).length>=2,w:0.6,
  x:c=>`Một nhà ${pick(['viên ngoại','phú thương','võ quan'])} chỉ có con gái, muốn kén ${N(c)} về ở rể nối dõi. Nhà họ giàu hơn nhà mình nhiều.`,
- o:[{l:'Cho đi ở rể',s:'Mất một người con trai, được nhà thông gia mạnh',f:c=>{c.left='xuatgia';c.leftT=S().t;G.log(`${G.nameOf(c)} đi ở rể.`,'gd');return 'Từ nay con thành người nhà bên ấy.'+fx(c,{money:m(R(20,50)),cfame:5,hung:3})}},
+ o:[{l:'Cho đi ở rể',s:'Mất một người con trai, được nhà thông gia mạnh',f:c=>{G.goOut(c);G.log(`${G.nameOf(c)} đi ở rể.`,'gd');return 'Từ nay con thành người nhà bên ấy.'+fx(c,{money:m(R(20,50)),cfame:5,hung:3})}},
     {l:'Từ chối',f:c=>'Con trai nhà này không đi ở rể.'+fx(c,{fame:2})}]},
 
 /* ================= CON NUÔI ================= */
@@ -161,7 +161,10 @@ A({id:'lnh_c',t:'Lạc gia phục hồi',k:'Lạc Nhạn',
 
 /* ================= CHUYỆN TRONG NHÀ ================= */
 {id:'gd_anh_em_cai',t:'Anh em xích mích',k:'Gia đình',age:[10,60],pair:(o,c)=>sib(o,c)&&age(o)>=10,pcd:36,
- x:(c,d)=>`${N(c)} và ${esc(O(d).given)} cãi nhau to vì ${pick(['chuyện chia phần ruộng','một món đồ cha mẹ để lại','lời qua tiếng lại của vợ con','chuyện ai phải chăm cha mẹ'])}.`,
+ x:(c,d)=>{ /* d.1.5.75: lý do cãi phải hợp cảnh nhà: có đất mới chia đất, có vợ con mới vì vợ con, cha mẹ còn mới tranh việc chăm */
+  const b=O(d);const A=G.S().people;const co=p=>!!p.spouse||A.some(k=>(k.parents||[]).includes(p.id)&&k.dead==null);const cm=(c.parents||[]).some(i=>{const q=G.P(i);return q&&q.dead==null&&!q.left});
+  const L=['chuyện ai làm nhiều ai làm ít trong nhà'];if((G.S().farm&&G.S().farm.own)>0)L.push('chuyện chia phần đất');if((c.parents||[]).length)L.push('một món đồ cha mẹ để lại');if(co(c)||co(b))L.push('lời qua tiếng lại của vợ con');if(cm)L.push('chuyện ai phải chăm cha mẹ');
+  return `${N(c)} và ${esc(b.given)} cãi nhau to vì ${pick(L)}.`},
  o:[{l:'Nhường nhịn',f:(c,d)=>{G.addStat(O(d),'tam',5);return 'Anh em làm lành.'+fx(c,{eq:1,tam:-3,on:2})}},
     {l:'Nói phải trái cho ra lẽ',r:[{eq:1,tri:0.5},55],y:(c,d)=>'Người kia nhận sai.'+fx(c,{eq:1}),n:(c,d)=>{G.addStat(O(d),'tam',-8);return 'Càng nói càng to chuyện.'+fx(c,{tam:-6,on:-4})}},
     {l:'Không nhìn mặt nhau',f:(c,d)=>{G.addStat(O(d),'tam',-6);return 'Cả nhà khó xử.'+fx(c,{tam:-4,on:-6})}}]},
