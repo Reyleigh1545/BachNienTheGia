@@ -56,7 +56,10 @@ function chon(c,a,S,giau){const r=rieng(c);if(r)return [r,a>=60&&CO[r].includes(
   return [k,kieu(c,k,a,giau)]}
 /* d.1.5.67: hai khuôn nét mềm trông như con gái, đàn ông từ 30 tuổi không dùng (ảnh 29/11: trấn thủ 56 tuổi mang mặt bé gái) */
 const MEM=['nam_5','nam_8'];
-const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}return k}
+/* d.1.5.77: đàn bà trưởng thành không mang mặt trẻ con (nu_4, nu_6), người dưới 48 tuổi không mang mặt bà cụ (nu_9) */
+const NU_TRE=['nu_4','nu_6'],NU_GIA=['nu_9'];
+const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}
+  if(c.g==='nữ'&&((a>=28&&NU_TRE.includes(k))||(a<48&&a>=18&&NU_GIA.includes(k)))){const L=BO.nu.filter(x=>!NU_TRE.includes(x)&&!NU_GIA.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}return k}
 function svg(c,size,a,S,giau){if(TAT)return null;const z=chon(c,a,S,giau);if(!z)return null;const k=z[0],v=z[1];const s=size||40;const id='anh'+(++so);const mat=c.dead!=null||c.left;
   return `<svg class="ava anh" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" data-av="${k}/${v}"${mat?' style="filter:grayscale(1);opacity:.75"':''}><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath><circle cx="32" cy="32" r="32" fill="#f4efdf"/><image href="av/${k}/${v}.webp" x="0" y="0" width="64" height="64" clip-path="url(#${id})"/><circle cx="32" cy="32" r="31" fill="none" stroke="${mat?'#b5b8b0':c.g==='nữ'?'#d99aa4':'#7fa8cf'}" stroke-width="2"/></svg>`}
 window.BN_ANH={svg,khuon,kieu,chon,trangPhuc,trangPhucNgoai,BO};
