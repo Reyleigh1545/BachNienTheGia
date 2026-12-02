@@ -115,7 +115,7 @@ X.yearly.push(function(){const s=X.S;if(!s||s.over||!head())return;const G=X.EC.
     if(!s.war&&(c.lv||0)>=5&&(c.merit||0)>=500&&(f.nghiYen||0)<=s.t&&(f.nghiHoi||0)<=s.t&&nghi>=45&&chance(0.03+(nghi-45)/500)){f.nghiHoi=s.t+96;goi(c,'dt4_cong_cao',{});return}
     if(!s.war&&f.oNha&&!c.away&&f.nhaKinh&&(f.okHoi||0)<=s.t&&chance(0.25)){f.okHoi=s.t+48;goi(c,'dt3_o_kinh',{})}});
   /* làng: xóm giềng đỡ khi nhà gặp khó */
-  if(s.loc&&s.loc.t===0&&(s.noiXom||0)<=s.t){const om=song.some(p=>p.ill&&p.hh===X.EC.mainHH());const tung=s.money<X.mm(4);
+  if(s.loc&&s.loc.t===0&&(s.noiXom||0)<=s.t&&X.EC.tierIdx()<=2){ /* d.1.5.78: xóm đỡ nhà chưa khá giả */const om=song.some(p=>p.ill&&p.hh===X.EC.mainHH());const tung=s.money<X.mm(4);
     if((om||tung)&&chance(0.2)){s.noiXom=s.t+60;const h=head();goi(h,'noi_xom_gop',{vi:om?'om':'tui'})}}
 });
 });

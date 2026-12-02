@@ -16,7 +16,7 @@ const tra_tien=(l,v,x)=>Object.assign({l:`${l} (${FM(m(v))})`,c:()=>G.money()>=m
 /* ---------- (1) chuyện của tám nước ---------- */
 const ra=[];
 /* mỗi chuyện: nước, id, tên, tả người, tuổi, lời kể, ba cách xử. giup: cách xử khiến người ấy nhớ ơn rồi quay lại */
-function nuocEv(o){ra.push({id:o.id,t:o.t,k:'Tiểu quốc',age:o.age||[18,62],w:o.w||0.7,pcd:360,cd:96,tags:{},
+function nuocEv(o){ra.push({id:o.id,t:o.t,k:'Tiểu quốc',age:o.age||[18,62],w:o.w||0.7,pcd:360,cd:96,tags:{},tier:o.gt||[0,6], /* d.1.5.78 (chủ dự án 2/12: "chuyện gì cũng phải hợp luật gia thế"): chuyện đầu tư lớn khóa theo bậc */
   c:c=>natNha()===o.nat&&!c.away&&c.dead==null,
   x:(c,d)=>{const n=G.tie.ensure(c,{key:o.id+'_'+c.id,g:o.g||'nam',vai:['quen'],nghe:o.nghe,age:R(o.tuoi[0],o.tuoi[1]),main:o.main||'eq',tier:o.tier==null?1:o.tier,rel:R(0,8),why:o.t.toLowerCase()});d.npc=n.id;return o.x(c,n)},
   o:(c,d)=>{const n=T(d);if(!n)return [{l:'Cho qua',f:()=>''}];return o.o(c,n,d,(thang)=>{if(n&&chance(thang||0.7))G.later(c,'vqn_nho_on',R(24,60),{npc:n.id,qua:o.on,nat:o.nat})})}})}
@@ -32,7 +32,7 @@ nuocEv({id:'vqn_bac_tuyet',nat:'lang_bo',t:'Bão tuyết trắng đồng',nghe:'
   {l:'Cùng người ấy đội tuyết đi tìm bầy lạc',r:[{suc:1,vo:0.5},56],y:cc=>{nho(0.8);return 'Lùa được cả bầy về trước khi trời tối.'+KQ(cc,n,24,{vo:1,fame:3,tam:5})},n:cc=>'Về tay không, người tê cóng.'+KQ(cc,n,10,{suc:-16,tam:-4})},
   {l:'Nhà mình cũng đang thiếu, đành từ chối',ax:{rong:-3},f:cc=>'Người đàn bà lặng lẽ quay vào màn tuyết.'+KQ(cc,n,-18,{tam:-6})}]});
 /* Đông: đảo, biển */
-nuocEv({id:'vqn_dong_dong_thuyen',nat:'van_dao',t:'Thợ đóng thuyền cầu vốn',nghe:'thợ cả xưởng đóng thuyền',tuoi:[40,62],main:'tri',on:'thuyen',
+nuocEv({id:'vqn_dong_dong_thuyen',gt:[2,6],nat:'van_dao',t:'Thợ đóng thuyền cầu vốn',nghe:'thợ cả xưởng đóng thuyền',tuoi:[40,62],main:'tri',on:'thuyen',
  x:(c,n)=>`${nm(n)}, ${esc(n.nghe)}, trải bản vẽ một kiểu thuyền đáy nhọn đi được gió ngược, xin ${N(c)} góp vốn đóng chiếc đầu tiên.`,
  o:(c,n,d,nho)=>[tra_tien('Góp vốn, ăn chia theo chuyến',30,{r:[{tri:0.9,duyen:0.5},56],y:cc=>{nho(0.8);return 'Thuyền hạ thủy đi nhanh hơn mọi thuyền trong vịnh, khách đặt kín.'+KQ(cc,n,24,{money:m(62)-m(30),fame:6})},n:cc=>'Thuyền thử nghiêng giữa vịnh, phải đóng lại, vốn chìm một nửa.'+KQ(cc,n,8,{money:-m(18),tam:-6})}),
   {l:'Xem kỹ bản vẽ, góp ý chỗ chưa ổn',r:[{tri:1},62],y:cc=>{nho(0.5);return 'Người thợ giật mình: chỗ ấy đúng là sẽ nứt.'+KQ(cc,n,18,{tri:2,fame:2})},n:cc=>'Góp ý trật, người thợ cười cho qua.'+KQ(cc,n,-4,{tam:-2})},
@@ -54,12 +54,12 @@ nuocEv({id:'vqn_nam_voi',nat:'lam_quoc',t:'Voi rừng về phá làng',nghe:'qu�
   tra_tien('Góp tiền cho dân thuê thợ săn đuổi voi',14,{ax:{rong:2},f:cc=>'Voi bị đuổi đi, nhưng vài tháng lại quay về.'+KQ(cc,n,4,{money:-m(14),fame:3})}),
   {l:'Chỉ lo giữ kho nhà mình',f:cc=>chance(0.5)?'Nhà mình vô sự.'+KQ(cc,n,-6,{}):'Đàn voi ghé đúng kho nhà.'+KQ(cc,n,-6,{money:-m(18),tam:-6})}]});
 /* Tây: sa mạc */
-nuocEv({id:'vqn_tay_nguon_nuoc',nat:'sa_quoc',t:'Tranh nguồn nước ốc đảo',nghe:'người trông mương nước',tuoi:[36,60],on:'nuoc',
+nuocEv({id:'vqn_tay_nguon_nuoc',gt:[2,6],nat:'sa_quoc',t:'Tranh nguồn nước ốc đảo',nghe:'người trông mương nước',tuoi:[36,60],on:'nuoc',
  x:(c,n)=>`Suối cạn dần, hai xóm trong ốc đảo cầm cuốc ra đầu mương. ${nm(n)}, ${esc(n.nghe)}, xin ${N(c)} đứng giữa trước khi có người đổ máu.`,
  o:(c,n,d,nho)=>[{l:'Đo lại dòng chảy, chia nước theo giờ cho từng xóm',r:[{tri:0.9,eq:0.7},58],y:cc=>{nho(0.8);return 'Lịch chia nước được khắc lên đá đầu mương, hai xóm cùng theo.'+KQ(cc,n,24,{fame:9,tri:1,eq:1})},n:cc=>'Tính lệch, cả hai xóm cùng kêu thiệt.'+KQ(cc,n,-4,{fame:-5,tam:-5})},
   tra_tien('Bỏ tiền đào thêm một giếng ngầm',28,{ax:{rong:4},f:cc=>{nho(0.9);return 'Giếng ra nước, từ đó hết cớ cãi nhau.'+KQ(cc,n,34,{money:-m(28),fame:10,cfame:4})}}),
   {l:'Không xen vào việc của người bản xứ',f:cc=>'Đêm ấy đầu mương có người bị đánh trọng thương.'+KQ(cc,n,-12,{tam:-4})}]});
-nuocEv({id:'vqn_tay_lac_da',nat:'sa_quoc',t:'Đoàn lạc đà thiếu một vai',nghe:'trưởng đoàn lạc đà',tuoi:[34,56],main:'khau',tier:2,on:'hang',
+nuocEv({id:'vqn_tay_lac_da',gt:[2,6],nat:'sa_quoc',t:'Đoàn lạc đà thiếu một vai',nghe:'trưởng đoàn lạc đà',tuoi:[34,56],main:'khau',tier:2,on:'hang',
  x:(c,n)=>`${nm(n)}, ${esc(n.nghe)}, sắp vượt sa mạc đổi hàng nhưng một người góp vốn bỏ giữa chừng. Ông ngỏ ý mời ${N(c)} thế vào.`,
  o:(c,n,d,nho)=>[tra_tien('Góp vốn, ở nhà chờ đoàn về',24,{r:[{duyen:1},58],y:cc=>{nho(0.6);return 'Ba tháng sau đoàn về đủ, hàng lãi gần gấp đôi.'+KQ(cc,n,18,{money:m(44)-m(24),tam:5})},n:cc=>'Bão cát vùi nửa số hàng.'+KQ(cc,n,6,{money:-m(18),tam:-6})}),
   {l:'Tự mình theo đoàn đi một chuyến',r:[{suc:0.9,tri:0.4,muu:0.5},56],y:cc=>{nho(0.7);return 'Vượt cát về tới, vừa có lãi vừa biết đường.'+KQ(cc,n,26,{money:m(22),vo:1,eq:2,fame:4})},n:cc=>'Lạc đoàn hai ngày giữa cát, được cứu khi đã kiệt sức.'+KQ(cc,n,10,{suc:-24,tam:-6})},
@@ -70,7 +70,7 @@ nuocEv({id:'vqn_lieu_sam',nat:'lieu_quoc',t:'Củ sâm trong rừng tuyết',ngh
  o:(c,n,d,nho)=>[{l:'Cõng ông về, sưởi ấm, không hỏi tới cái bọc',ax:{rong:3},f:cc=>{nho(0.9);return 'Ông tỉnh dậy, nhìn cái bọc còn nguyên rồi nhìn người cứu mình rất lâu.'+KQ(cc,n,32,{tam:6,cfame:2,duyen:2})}},
   tra_tien('Cứu ông rồi ngỏ ý mua củ sâm',18,{r:[{eq:0.9,khau:0.6},55],y:cc=>'Ông bằng lòng bán. Sâm đem về bồi bổ cả nhà.'+KQ(cc,n,10,{money:-m(18),suc:14,tam:4}),n:cc=>'Ông cho là thừa lúc người ta ngặt, ôm bọc bỏ đi.'+KQ(cc,n,-14,{tam:-3})}),
   {l:'Báo người trong vùng tới đưa ông đi',f:cc=>'Có người đến đưa ông về.'+KQ(cc,n,6,{})}]});
-nuocEv({id:'vqn_lieu_cang_bang',nat:'lieu_quoc',t:'Thuyền kẹt trong băng',nghe:'chủ thuyền buôn lông thú',tuoi:[30,55],main:'khau',tier:2,on:'long',
+nuocEv({id:'vqn_lieu_cang_bang',gt:[1,6],nat:'lieu_quoc',t:'Thuyền kẹt trong băng',nghe:'chủ thuyền buôn lông thú',tuoi:[30,55],main:'khau',tier:2,on:'long',
  x:(c,n)=>`Vịnh đóng băng sớm, thuyền của ${nm(n)}, ${esc(n.nghe)}, kẹt ngoài cửa vịnh. Băng khép thêm ít ngày nữa là vỡ vỏ.`,
  o:(c,n,d,nho)=>[{l:'Cùng dân chài ra đục băng mở lối',r:[{suc:1,eq:0.4},55],y:cc=>{nho(0.8);return 'Thuyền lách được vào bến trước đêm băng cứng.'+KQ(cc,n,24,{fame:5,suc:-4,tam:5})},n:cc=>'Băng nứt, người sụt xuống nước lạnh.'+KQ(cc,n,12,{suc:-20,tam:-5})},
   tra_tien('Mua lại cả khoang lông với giá ép',12,{ax:{rong:-4,tv:2},f:cc=>'Lông đem bán lại được giá, nhưng người ta nhớ mặt kẻ ép mình.'+KQ(cc,n,-22,{money:m(22)-m(12),liem:-3,fame:-3})}),
@@ -85,7 +85,7 @@ nuocEv({id:'vqn_tuyet_bo',nat:'tuyet_vuc',t:'Đàn bò lông dài đổ bệnh',
  o:(c,n,d,nho)=>[{l:'Cùng thức mấy đêm, cách ly con bệnh',r:[{tri:0.8,suc:0.6},55],y:cc=>{nho(0.9);return 'Giữ được quá nửa đàn.'+KQ(cc,n,28,{tri:1,fame:4,suc:-4})},n:cc=>'Bệnh lan nhanh hơn tay người.'+KQ(cc,n,12,{suc:-10,tam:-5})},
   tra_tien('Cho vay mua lại bê giống',15,{ax:{rong:3},f:cc=>{nho(0.8);return 'Người ấy ghi nợ lên mảnh da, buộc vào cột nhà mình.'+KQ(cc,n,30,{money:-m(15),cfame:2})}}),
   {l:'Khuyên mổ bán sớm kẻo mất trắng',f:cc=>'Người ấy làm theo, mắt đỏ hoe.'+KQ(cc,n,-4,{eq:1,tam:-3})}]});
-nuocEv({id:'vqn_huong_lai_buon',nat:'huong_dao',t:'Mùa quế và người lái buôn ngoại quốc',nghe:'người trồng quế bị ép giá',tuoi:[35,60],on:'que',
+nuocEv({id:'vqn_huong_lai_buon',gt:[1,6],nat:'huong_dao',t:'Mùa quế và người lái buôn ngoại quốc',nghe:'người trồng quế bị ép giá',tuoi:[35,60],on:'que',
  x:(c,n)=>`Lái buôn tóc đỏ từ phương Tây ghé bến, mua quế bằng thứ cân lạ. ${nm(n)}, ${esc(n.nghe)}, ngờ cân gian mà không biết cãi sao.`,
  o:(c,n,d,nho)=>[{l:'Đem quả cân nhà mình ra đối với cân của họ',r:[{tri:1,khau:0.7},55],y:cc=>{nho(0.8);return 'Cân họ nhẹ mất hai phần mười. Cả bến được tính lại.'+KQ(cc,n,26,{fame:9,tri:1})},n:cc=>'Họ cười, nhổ neo sang bến khác. Mùa ấy quế ế.'+KQ(cc,n,-6,{fame:-3,tam:-4})},
   tra_tien('Mua hết quế theo giá phải chăng, tự tìm mối',20,{r:[{khau:0.8,duyen:0.7},58],y:cc=>{nho(0.7);return 'Tìm được mối từ đất liền, lãi khá.'+KQ(cc,n,22,{money:m(36)-m(20),fame:3})},n:cc=>'Quế để lâu bay hương.'+KQ(cc,n,14,{money:-m(10),tam:-5})}),
@@ -128,6 +128,26 @@ pmGoc('vqpm_loi_noi','Vương gia nhờ lời',(c,d,z)=>{const n=noiQuan(c,d);re
 pmGoc('vqpm_phong_ham','Hàm phong cho phò mã',(c,d,z)=>{const n=noiQuan(c,d);return `${nm(n)}, ${esc(n.nghe)}, mang chỉ của ${esc(z.v.ten)} vương: phong cho ${N(c)} hàm Phò mã đô úy, kèm bổng lễ.`},
  (c,d)=>{const n=T(d);return [{l:'Bái nhận',f:cc=>{cc.flags.phoMaDoUy=1;return `Từ nay ra vào vương phủ không phải trình thiếp.`+KQ(cc,n,12,{fame:30,cfame:14,money:m(40),tam:10})}},
   {l:'Xin chuyển ân điển cho con cháu được vào học trong phủ',ax:{rong:2},c:()=>G.alive().some(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<=18),f:cc=>{const L=G.alive().filter(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<=18);L.forEach(p=>{G.addStat(p,'tri',R(3,5));G.addStat(p,'eq',2)});return `${L.map(p=>esc(p.given)).join(', ')} được theo thầy trong vương phủ.`+tra('Trí tuệ của '+L.map(p=>esc(p.given)).join(', '),4)+KQ(cc,n,10,{cfame:10,tam:6})}}]});
+/* ---------- thế gia tiểu quốc: nhà mình bị kéo vào giữa ---------- */
+const giaNuoc=()=>{const v=S().vq&&S().vq[natNha()];return v&&v.gia?v.gia:[]};
+const chuGia=(c,g,vai)=>G.tie.ensure(c,{key:'gia_'+natNha()+'_'+g.sur+'_'+g.chu.n,name:g.chu.n,g:g.chu.g||'nam',age:g.chu.age,vai:['quen'],nghe:'gia chủ '+g.sur+' Gia',tier:5,main:'khau',rel:R(0,10),why:vai,noHouse:1});
+const theG=(g,v)=>{g.the=Math.max(5,Math.min(100,(g.the||50)+v))};
+const gaoNuoc=['vqg_tranh_dat','vqg_ket_than'];
+ra.push({id:'vqg_tranh_dat',t:'Hai thế gia tranh nhau',k:'Tiểu quốc',fixed:1,tags:{},
+ x:(c,d)=>{const L=giaNuoc();if(L.length<2)return 'Chuyện hai nhà đã dàn xếp.';const a=pick(L);const b=L.find(z=>z!==a)||L[0];d.a=a.sur;d.b=b.sur;const na=chuGia(c,a,'tranh chấp với '+b.sur+' Gia'),nb=chuGia(c,b,'tranh chấp với '+a.sur+' Gia');d.npc=[na.id,nb.id];d.na=na.id;d.nb=nb.id;
+  return `${esc(a.sur)} Gia và ${esc(b.sur)} Gia tranh nhau một bến sông dẫn vào ${esc(nuocTen())}, bên nào cũng nhờ ${N(c)} nói một lời. ${nm(na)} và ${nm(nb)} đều đã cho người mang thiếp tới. Nhà mình nay đủ lớn để lời nói có trọng lượng, cũng đủ lớn để bị cả hai nhớ.`},
+ o:(c,d)=>{const L=giaNuoc();const a=L.find(z=>z.sur===d.a),b=L.find(z=>z.sur===d.b),na=G.tie.get(d.na),nb=G.tie.get(d.nb);if(!a||!b||!na||!nb)return [{l:'Cho qua',f:()=>''}];const r=(n,v)=>{G.tie.rel(n,v,'chuyện tranh bến sông');return {qh:[n.n,v]}};return [
+  {l:'Mời cả hai ngồi một bàn, đề nghị chia bến theo mùa nước',r:[{eq:1,khau:0.8,tri:0.5},52],y:cc=>{theG(a,3);theG(b,3);G.tie.rel(nb,16,'chia bến');return `Hai nhà ký giấy chia bến, nhà mình giữ làm người làm chứng.`+fx(cc,Object.assign({fame:12,cfame:5,eq:1},r(na,16)))+fx(cc,{qh:[nb.n,16]})},n:cc=>{G.tie.rel(nb,-8,'phân xử hỏng');return 'Nói xong mới biết lệch: cả hai cùng cho là mình bị thiệt.'+fx(cc,Object.assign({fame:-6,tam:-5},r(na,-8)))+fx(cc,{qh:[nb.n,-8]})}},
+  {l:`Đứng về ${a.sur} Gia`,ax:{tv:1},f:cc=>{theG(a,8);theG(b,-6);G.tie.rel(nb,-22,'đứng về bên kia');return `${nm(na)} ghi ơn, ${nm(nb)} ghi oán.`+fx(cc,Object.assign({money:m(R(10,24)),fame:3},r(na,24)))+fx(cc,{qh:[nb.n,-22]})}},
+  {l:`Đứng về ${b.sur} Gia`,ax:{tv:1},f:cc=>{theG(b,8);theG(a,-6);G.tie.rel(na,-22,'đứng về bên kia');return `${nm(nb)} ghi ơn, ${nm(na)} ghi oán.`+fx(cc,Object.assign({money:m(R(10,24)),fame:3},r(nb,24)))+fx(cc,{qh:[na.n,-22]})}},
+  tra_tien('Gửi lễ cân bằng cho cả hai, xin được đứng ngoài',16,{f:cc=>{G.tie.rel(na,3,'lễ cân bằng');G.tie.rel(nb,3,'lễ cân bằng');return 'Hai nhà nhận lễ, hiểu ý. Chuyện bến sông để họ tự giải quyết.'+fx(cc,{money:-m(16),eq:1})}})]}});
+ra.push({id:'vqg_ket_than',t:'Thế gia ngỏ ý kết thông gia',k:'Hôn sự',fixed:1,tags:{},
+ x:(c,d)=>{const L=giaNuoc();const co=G.alive().find(p=>G.inClan(p)&&G.inMain(p)&&!p.away&&!p.spouse&&G.age(p)>=17&&G.age(p)<=32);if(!L.length||!co)return 'Chuyện kết thân đã khép.';const g=pick(L);d.sur=g.sur;d.who=co.id;const n=chuGia(c,g,'ngỏ ý kết thông gia');d.npc=n.id;
+  return `${nm(n)}, gia chủ ${esc(g.sur)} Gia, cho người sang nói: nhà họ có người xứng tuổi với ${esc(co.given)}, mong hai nhà kết thân. ${esc(g.sur)} Gia thế lớn ở ${esc(nuocTen())}, vinh thì cùng hưởng, họa thì cùng chịu.`},
+ o:(c,d)=>{const L=giaNuoc();const g=L.find(z=>z.sur===d.sur),n=G.tie.get(d.npc),co=G.P(d.who);if(!g||!n||!co||co.dead!=null||co.spouse)return [{l:'Cho qua',f:()=>''}];const v=m(24);return [
+  {l:`Nhận lời, lo lễ nạp trọng (${FM(v)})`,c:()=>G.money()>=v,ax:{tv:1},f:cc=>{const p=G.mkMatch(co,{age:G.age(co)+R(-3,3),up:3});p.surname=g.sur;p.g=co.g==='nam'?'nữ':'nam';p.famName=g.sur+' Gia';S().money-=v;const sp=G.mkSpouse(co,true,p);theG(g,4);G.tie.rel(n,26,'kết thông gia');return `${esc(co.given)} và ${esc(sp?sp.given:'người ấy')} thành thân. Từ nay họ ${esc(S().surname)} là thông gia của ${esc(g.sur)} Gia.`+fx(cc,{fame:20,cfame:9,tam:6,qh:[n.n,26]})}},
+  {l:'Xin hoãn, nói người trẻ còn muốn lập thân trước',r:[{eq:1,khau:0.7},60],y:cc=>{G.tie.rel(n,6,'khéo từ chối');return 'Hai bên giữ lễ, cửa vẫn mở.'+fx(cc,{eq:1,qh:[n.n,6]})},n:cc=>{G.tie.rel(n,-12,'từ chối hôn sự');return 'Bị coi là chê nhà họ.'+fx(cc,{fame:-6,cfame:-3,qh:[n.n,-12]})}},
+  {l:'Nhà mình không với tới nhà họ, xin từ',ax:{tin:1},f:cc=>{G.tie.rel(n,-2,'từ chối hôn sự');return 'Lời thật thà, người ta không giận.'+fx(cc,{tam:-1,qh:[n.n,-2]})}}]}});
 /* ---------- (3) gia nhập sơn trại, hội giáo, danh môn ---------- */
 const fzOf=d=>{const f=d&&d.fz&&window.BN_TL?window.BN_TL.lay(d.fz):null;return f&&!f.chet?f:null};
 const chuTrai=(c,d,f)=>{const n=G.tie.ensure(c,{key:'fzc_'+f.id+'_'+f.chu.n,name:f.chu.n,g:f.chu.g,age:f.chu.age,vai:['quen'],nghe:window.BN_TL.goi(f,0).toLowerCase()+' '+f.n,tier:3,main:'vo',st:f.chu.st,rel:Math.max(0,Math.round(f.rel/2)),why:'đứng đầu '+f.n,noHouse:1});d.npc=n.id;return n};
@@ -140,7 +160,7 @@ const tlEv=(id,t,x,o)=>ra.push({id,t,k:'Thế lực',fixed:1,tags:{},x,o});
 tlEv('tln_moi','Lời mời gia nhập',(c,d)=>{const f=fzOf(d);if(!f)return 'Người đưa thiếp đã đi mất.';const n=chuTrai(c,d,f);
   return `${nm(n)}, ${esc(n.nghe)}, ngỏ ý nhận ${N(c)} vào ${esc(f.n)}. ${f.loai==='sontac'?'Có phần chia, có người che đường, nhưng đã vào trại thì trên sổ quan là giặc.':f.loai==='hoigiao'?'Trong hội đỡ đần nhau lúc đau ốm, đổi lại năm nào cũng dâng hương hỏa. Triều đình không ưa những hội thế này.':'Được học võ trong trang, đổi lại năm nào cũng nộp lệ và phải ra mặt khi trang có việc.'}`},
  (c,d)=>{const f=fzOf(d),n=T(d);if(!f)return [{l:'Cho qua',f:()=>''}];return [
-  {l:`Gia nhập ${f.n}`,ax:f.loai==='sontac'?{gan:3,thanh:-3}:{gan:1},f:cc=>{cc.flags.tln={fz:f.id,bac:0,t:S().t,cong:0};if(n)G.tie.rel(n,18,'nhận vào '+f.n);G.log(`${G.nameOf(cc)} gia nhập ${f.n}.`,'gd');return `Uống chén rượu thề, từ nay là ${LOAI_NHAP[f.loai].bac[0]} của ${esc(f.n)}.`+qhf(f,18)+fx(cc,{tam:4,liem:f.loai==='sontac'?-8:0})}},
+  {l:`Gia nhập ${f.n}`,ax:f.loai==='sontac'?{gan:3,thanh:-3}:{gan:1},f:cc=>{(S().cotDa=S().cotDa||{}).tln=1;cc.flags.tln={fz:f.id,bac:0,t:S().t,cong:0};if(n)G.tie.rel(n,18,'nhận vào '+f.n);G.log(`${G.nameOf(cc)} gia nhập ${f.n}.`,'gd');return `Uống chén rượu thề, từ nay là ${LOAI_NHAP[f.loai].bac[0]} của ${esc(f.n)}.`+qhf(f,18)+fx(cc,{tam:4,liem:f.loai==='sontac'?-8:0})}},
   {l:'Xin làm bạn bên ngoài, không ghi tên',r:[{khau:0.8,eq:0.6},52],y:cc=>{cc.flags.tlnNghi=S().t+120;return 'Người ta không ép, tình nghĩa còn nguyên.'+qhf(f,3)+fx(cc,{eq:1})},n:cc=>{cc.flags.tlnNghi=S().t+120;return 'Bị coi là khinh nhau.'+qhf(f,-12)+fx(cc,{tam:-3})}},
   {l:'Từ chối thẳng',f:cc=>{cc.flags.tlnNghi=S().t+180;return 'Thiếp gửi trả.'+qhf(f,-18)+fx(cc,{liem:2})}}]});
 tlEv('tln_viec','Việc trong nhóm',(c,d)=>{const z=trong(c);if(!z)return 'Đã không còn trong nhóm.';d.fz=z.f.id;const n=chuTrai(c,d,z.f);
@@ -184,7 +204,10 @@ X.yearly.push(function(){const s=X.S;if(!s||s.over||!head())return;
   alive().forEach(c=>{if(!inClan(c))return;const f=c.flags;const a=age(c);
     /* phò mã tiểu quốc: ba chuyện theo thứ tự, cách nhau vài năm */
     if(f.phoMaVq&&!c.away){const z=f.phoMaVq;const sp=c.spouse?P(c.spouse):null;if(sp&&sp.dead==null){const y=(s.t-z.t)/12;const B=z.buoc||0;
-      const L=['vqpm_nep_nha','vqpm_loi_noi','vqpm_phong_ham'];const moc=[1,3,6];if(B<3&&y>=moc[B]&&chance(0.6)){z.buoc=B+1;goi(c,L[B],{})}}}
+      const L=['vqpm_nep_nha','vqpm_loi_noi','vqpm_phong_ham'];const moc=[1,3,6];const co=s.cotDa&&s.cotDa.phoma; /* cốt truyện: một người một lần mỗi ván */
+      if(B<3&&y>=moc[B]&&(!co||co===c.id)&&chance(0.6)){(s.cotDa=s.cotDa||{}).phoma=c.id;z.buoc=B+1;goi(c,L[B],{})}}}
+    /* thế gia tiểu quốc: nhà từ Hương thân bị kéo vào giữa */
+    if(natNha()!=='trieu'&&c.id===X.S.head&&(s.vqgT||0)<=s.t&&X.EC.tierIdx()>=3&&chance(0.08)){s.vqgT=s.t+72;goi(c,pick(['vqg_tranh_dat','vqg_ket_than']),{})}
     /* đang trong nhóm */
     if(f.tln&&TL){const g=TL.lay(f.tln.fz);if(!g||g.chet){delete f.tln;X.log(`Nhóm mà ${c.given} theo đã tan, đường ai nấy đi.`,'gd');return}
       if(a>60||c.job==='quan'||c.job==='quan_ngu'){delete f.tln;X.log(`${c.given} rời ${g.n}.`,'gd');return}
@@ -195,7 +218,7 @@ X.yearly.push(function(){const s=X.S;if(!s||s.over||!head())return;
       if(s.t-f.tln.t>=60&&(f.tln.rut||0)<=s.t&&chance(0.12)){f.tln.rut=s.t+96;goi(c,'tln_xin_rut',{});return}
       if(!c.away&&chance(0.45))goi(c,'tln_viec',{});return}
     /* được mời: sơn trại, hội giáo, danh môn ở đúng nơi đang ở, đã thân từ 30 */
-    if(TL&&!c.away&&a>=16&&a<=45&&!['quan','quan_ngu','vua','nguy'].includes(c.job)&&(f.tlnNghi||0)<=s.t&&(s.tlnT||0)<=s.t&&X.S.loc){
+    if(TL&&!(s.cotDa&&s.cotDa.tln)&&!c.away&&a>=16&&a<=45&&!['quan','quan_ngu','vua','nguy'].includes(c.job)&&(f.tlnNghi||0)<=s.t&&(s.tlnT||0)<=s.t&&X.S.loc){
       const L=TL.o(s.loc.p).filter(g=>['sontac','hoigiao','danhmon'].includes(g.loai)&&(g.rel||0)>=30);
       if(L.length&&chance(0.12)){const g=pick(L);if(g.loai!=='danhmon'||c.vo>=40){s.tlnT=s.t+60;f.tlnNghi=s.t+120;goi(c,'tln_moi',{fz:g.id})}}}})
 });
