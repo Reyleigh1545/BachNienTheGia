@@ -3154,7 +3154,7 @@ function headGopPopup(c){
 /* d.1.5.63 (chủ dự án 28/11: trao quyền cho người con đang làm quan nơi khác thì người đó về nhà mà chức ở xa vẫn còn). Luật mục 4: gia chủ nhậm chức xa thì dời cả nhà hoặc từ chối */
 const noiGhe=p=>{const w=p&&p.seat&&seatWh(p.seat);return w?w.p:null};
 function headSeatPopup(c){const to=noiGhe(c);if(!isHead(c)||c.job!=='quan'||!to||to===S.loc.p){setTimeout(nextPopup,0);return}
-  const blk=moveBlock(to)||(S.journey?'Cả nhà đang trên đường.':'');const phi=Math.round(moveCost({p:to},S.loc.t).cost*(PROV[to].nat!==PROV[S.loc.p].nat?1.5:1));const L=[];
+  const blk=moveBlock(to,true)||(S.journey?'Cả nhà đang trên đường.':'');const phi=Math.round(moveCost({p:to},S.loc.t).cost*(PROV[to].nat!==PROV[S.loc.p].nat?1.5:1));const L=[];
   if(!blk&&S.money>=phi)L.push({l:`Dời cả nhà tới ${provN(to)}, giữ chức (${money(phi)})`,f:cc=>startMove(to,S.loc.t,false)||`Cả nhà theo gia chủ lên đường đi ${esc(provN(to))}.`});
   L.push({l:'Từ quan, ở lại giữ việc nhà',f:cc=>{const gh=seatName(cc.seat);quitOffice(cc);return `${esc(cc.given)} trả ấn chức ${esc(gh)}, ở lại lo việc gia tộc.`}});
   choicePopup(c,'Gia chủ và chức quan','Gia chủ không thể ở một nơi, ghế ở một nơi',`${esc(c.given)} nay là gia chủ, mà chức ${esc(seatName(c.seat))} ở ${esc(provN(to))}.${blk?' Cả nhà chưa dời được: '+esc(blk):!blk&&S.money<phi?` Dời cả nhà cần ${money(phi)}, quỹ chưa đủ.`:''}`,L)}
@@ -4009,7 +4009,7 @@ function rivalTick(){if(!head()||S.over)return;const ti=tierIdx();S.rv=S.rv||{h:
 function fixMonth(){
   usMonth();
   /* v6.4.1.7: hoàng đế, danh hiệu cấp Thần, thiên mệnh, chiến tranh tại nơi ở */
-  moveTick();kingMonth();chMonth();arcMonth();projMonth();if(month()===3){wpYear();thanYear();tmYear();hhSweep();projYear();ledYear();hhSpouseSync();ruleYear();npYear()}if(month()===6)purgeYear();if(month()===9){officeChurn();if(window.BN_VQ)window.BN_VQ.year();if(window.BN_TL)window.BN_TL.year();if(window.BN_CD)window.BN_CD.year()}if(month()===10&&ENGX.fn.taxCollect)ENGX.fn.taxCollect();if(month()===9)rivalTick();
+  moveTick();quanXa();kingMonth();chMonth();arcMonth();projMonth();if(month()===3){wpYear();thanYear();tmYear();hhSweep();projYear();ledYear();hhSpouseSync();ruleYear();npYear()}if(month()===6)purgeYear();if(month()===9){officeChurn();if(window.BN_VQ)window.BN_VQ.year();if(window.BN_TL)window.BN_TL.year();if(window.BN_CD)window.BN_CD.year()}if(month()===10&&ENGX.fn.taxCollect)ENGX.fn.taxCollect();if(month()===9)rivalTick();
   alive().forEach(p=>{if(!p.tmChk&&inClan(p)&&S.t-p.born<=1&&!p.inLaw)tmBirth(p)});
   /* v6.4.1.6: chi xa hết nhiệm kỳ thì hỏi về hay ở; mỗi năm gửi quỹ về; lính về phép */
   for(const id in S.hh){const H=S.hh[id];if(!H.far||!H.off||H.asked)continue;const o=P(H.off);if(!o||o.dead!=null||!inClan(o)||!o.pst){H.asked=1;const L=branchLeader(id);enqueue('brEnd',(L&&inClan(L)?L:head()).id,{hh:id})}}
@@ -4927,11 +4927,15 @@ function moveCost(to,tier){
   const mo=to.p===S.loc.p?1:w_mo(S.loc.p,to.p);const n=alive().filter(p=>inClan(p)).length;const tm=[1,1.5,2.5][tier||0]||1;
   return {mo,cost:Math.round((mm(3+mo*2)+n*mm(0.3)*mo+(HOMES[HH(mainHH()).home].cost*0.25)*(to.p===S.loc.p?0.5:1))*tm)}}
 /* d.1.5.63 (chủ dự án 28/11): chỉ người nhà chính đang sống cùng nhà mà ghế không ở nơi đến mới vướng; người làm quan ở xa, ở chi riêng, hoặc ghế ngay nơi đến thì không */
-function moveBlock(to){const hd=head();if(hd&&hd.away&&!['trade','follow'].includes(hd.away.type))return `${hd.given} đang ${hd.away.type==='army'?'ở doanh trại':'ở xa nhà'}, phải về nhà mới dời nhà được.`;const q=alive().find(p=>{if(p.job!=='quan'||!p.post||!inClan(p)||p.away||p.hh!==mainHH())return false;const g=noiGhe(p);if(g!==S.loc.p)return false;return g!==to});if(q)return `${q.given} đang giữ chức quan ở đây, phải từ quan trước khi dời nhà.`;return ''}
+function moveBlock(to,boQuan){const hd=head();if(hd&&hd.away&&!['trade','follow'].includes(hd.away.type))return `${hd.given} đang ${hd.away.type==='army'?'ở doanh trại':'ở xa nhà'}, phải về nhà mới dời nhà được.`;if(boQuan)return '';/* d.1.5.83: gia chủ đi nhậm chức thì người nhà làm quan khác ở lại nơi làm việc, không bị chặn */const q=alive().find(p=>{if(p.job!=='quan'||!p.post||!inClan(p)||p.away||p.hh!==mainHH())return false;const g=noiGhe(p);if(g!==S.loc.p)return false;return g!==to});if(q)return `${q.given} đang giữ chức quan ở đây, phải từ quan trước khi dời nhà.`;return ''}
 /* d.1.5.49: dời nhà đi theo đường, kéo dài theo khoảng cách; sang nước khác phải có giấy thông hành */
 /* d.1.5.67 (chủ dự án 29/11: "ở xa nhà vẫn có thể nâng nhà ở quê") */
 function homeWhy(){if(S.journey)return 'Cả nhà đang trên đường';const co=alive().some(p=>inClan(p)&&inMain(p)&&!p.away&&age(p)>=16);return co?'':'Không có người lớn nào đang ở nhà để trông việc dựng sửa'}
 /* d.1.5.67: sống ở kinh thì ở ngôi nhà được ban; đi nơi khác thì trở lại hạng nhà mình tự dựng, nhà ở kinh vẫn còn đó */
+/* d.1.5.83 (chủ dự án 3/12: làm quan mà không sống trong thành, lại ở ngoài làng): gia chủ đang giữ ghế ngay nơi ở thì ở quan xá đúng cấp nha môn: huyện, ải, cảng ở trấn; phủ, châu, tỉnh, trung ương ở thành. Thôi chức hoặc ghế ở nơi khác thì trở lại nơi ở cũ */
+function quanXa(){const L=S.loc;if(!L||S.journey)return;const hd=head();const w=hd&&isOff(hd)&&hd.seat&&!hd.away&&!hd.pst?seatWh(hd.seat):null;
+  if(w&&w.p===L.p&&PROV[L.p]){const need=({H:1,A:1,G:1,F:2,C:2,P:2,K:2,B:2})[w.t]||1;const mx=({lang:1,bien:1})[PROV[L.p].k]!=null?1:2;const nd=Math.min(need,mx);if((L.t||0)<nd){if(L.tCu==null)L.tCu=L.t||0;L.t=nd;log(`${nameOf(hd)} giữ chức ${seatName(hd.seat)} nên cả nhà dọn vào quan xá ${nd>=2?'trong thành':'ở trấn'}, gần nha môn.`,'gd')}}
+  else if(L.tCu!=null){L.t=L.tCu;delete L.tCu;log('Không còn giữ chức ở đây, cả nhà trở về nơi ở cũ.','gd')}}
 function nhaKinhHop(){const k=S.nhaKinhP;if(!k)return;const h=S.hh[mainHH()];if(!h)return;
   if(S.loc.p===k.p){if(h.home<k.cap){if(h.homeNgoai==null)h.homeNgoai=h.home;h.home=k.cap}else if(h.homeNgoai!=null)k.cap=Math.max(k.cap,h.home)}
   else if(h.homeNgoai!=null){k.cap=Math.max(k.cap,h.home);h.home=h.homeNgoai;delete h.homeNgoai}}
@@ -4977,7 +4981,10 @@ function doMove(to,tier,flee,paid){
   }
   S.money-=cost;
   const v=sameProv?S.loc.v:pick(VILL63);
+  /* d.1.5.83 (chủ dự án 3/12): gia chủ dời đi thì người nhà làm quan khác, có ghế ở nơi cũ, ở lại nơi làm việc (cùng vợ con), không bị kéo theo cả nhà */
+  const lai=[];if(!DRY&&!sameProv&&!flee)alive().forEach(p=>{if(isHead(p)||!inClan(p)||!isOff(p)||!p.seat||p.hh!==mainHH()||p.away||p.pst)return;const Wp=seatWh(p.seat);if(Wp&&Wp.p===from&&Wp.p!==to)lai.push(p)});
   w_setLoc(to,tier,v);nhaKinhHop();
+  lai.forEach(p=>{const f=famOf(p);setPost(p,p.seat,(f.sp||f.kids.length)?2:0);log(`${nameOf(p)} ở lại ${provN(from)} giữ chức ${seatName(p.seat)}${(f.sp||f.kids.length)?', vợ con ở lại cùng':''}, không theo cả nhà dọn đi ${provN(to)}.`,'hi')});
   const mo=paid?0:info.mo;S.moveUntil=S.t+(paid?6:mo);
   alive().forEach(p=>{if(inClan(p)){if(age(p)>=5&&mo>0)p.busyUntil=Math.max(p.busyUntil||0,S.t+Math.min(mo,6));addStat(p,'tam',sameProv?2:-5)}});
   S.hung=clamp(S.hung-(sameProv?0:4),0,100);S.on=clamp(S.on-(sameProv?0:3),0,100);
@@ -5693,6 +5700,25 @@ G.brief=personBrief;Object.assign(G,{goOut,thiGan,rvKin,rvHo,mkMatch,landMat,lan
   getSel:()=>sel,setSel:v=>{sel=v},running:()=>running,speed:()=>speed,setRun:(r,sp)=>{running=!!r;if(sp)speed=sp;renderTop()},
   setS:st=>{S=st;sel=P(sel)?sel:S.head;O.hidden=true;M.innerHTML='';render();nextPopup()},page:()=>page,ensurePersona};
 {const X={get S(){return S},R,chance,log,alive,inClan,P,head,later,enqueue,mm,mmF,nameOf,shuf,pick,clamp,provN,qtLog,age,fx,esc,money,dateStr,openModal,closeModal,infoPopup,inKinh,BIGS,get M(){return M},get EVENTS(){return EVENTS},get EVMAP(){return EVMAP},get DRY(){return DRY},get RELTR(){return RELTR},get mapProv(){return mapProv},get mapSel(){return mapSel},get qKind(){return qKind},get qOpenB(){return qOpenB},get qOpenT(){return qOpenT},get qProv(){return qProv},EC:{gnTien,GIA_NHAN,discharge,nhaKinhHop,HOMES,homeWhy,incThem,voThiNhanh,isCtrl,retirePopup,ARMY_TRI,TUOC_PAY,tuocCheck,tuocNote,startMove,kidsOf,placeOf,matchmaker,mkGiven,nextPopup,truongO,schoolAuto,homeCost,homeUp,traders,mainHH,alive,inClan,isCtrl,esc,HH,P,RULES,chance,nextPopup,money,mm,enqueue,head,G,addRel,leaveSeat,setJob,addStat,log,nameOf,choicePopup,dOf,tuocCheck,cf,landDelta,age,WP,openModal,metaEnd,qtLog,infoPopup,gbLine,finishGame,tierNow,clamp,memSet,hdrEv,TIERS,famLine,closeModal,projOn,inheritTitle,inMain,fmt,fundAdd,spouseOf,gameOver,usU,usSteps,bar,US_N,shuf,usActors,R,clanSupport,court,US_COST,qtOf,qtSentence,qtAdd,kType,tmOf,home,homeP,PROV,US_START,usTarget,pmOpen,ARMY,thanHolder,elderOf,kin,relOf,isHead,canPunish,VWORK,vlv,ensurePersona,axv,VICES,rule,addHabit,HABITS,isVice,dropHabit,TK,tierIdx,married,KIN_N,FAME_SELF,cutVice,fx,shiftAx,VTXT,tsum,ledAdd,memAdd,yrs,qtDismiss,qtConfiscate,QT,die,LAWM,memHas,ROLES,stAge,ageEff,stfSnap,stfRemove,BIZ,stfEvent,STACC,stfHazard,BIZX,pick,wealth,giftRecent,M,save,vget,FAR_RE,BRK100,hashN,gateCap,charge,BRK_MID,SN,window,nextGate,hardCap,has,addTrait,achieve,dynEns,provN,relW,mkGiven,SURN,FACK,famProvs,inKinh,baseFollow,mkCfg,FM_CAP,projOf,projAc,wildAcres,projDef,projCost,projLed,projK,projN,projCap,HOUSE_DEF,termYears,house,hdef,relBase,houseName,clanSucc,w_news,hnear,outsiderName,w_mo,NEAR_MO,w_closed,SEATS,w_clans,I,hinfo,HOUSE_TIER,REGIONS,houseRelTxt,staffEff,skv,viceWork,offV,season,thanHas,staffTick,raiseReq,month,relJob,relNames,jobM,BM_NEED,JOBS,qlOf,QL_NEED,ownPerson,fundGet,stHealthTxt,ROLE_ST,bizOwnName,expandWhy,WPOL,bizHH,mgrWhy,jobName,MGR_QL,render,modalOpen,hirePopup,confirmBox,expandBiz,sellBiz,becomeChu,qtH,facN,CRIME_N,clanQuan,courtTick,mkStaff,wageFor,prob,popOpt,runOpt,letterAdd,letterLvEv,stt,AXKW,kidsOf,newBranch,ENGX,AUTO_K,vioOf,ruleG,obey,optOk,optTook,ruleHit,bizOf,wishOf,meets,jobFit,passion,interviewPopup,pathPopup,working,JOBMETA,growStat,gbItems,meta,U2,seatOfC,GPK,rinfo,w_genClan,LED_CAP,memP,mFind,LAB_RULES,MEM_CAP,ARC,arcSt,metaFlag,houseAlly,vilQuan,vilFighters,kPow,vAdd,KIEN,DUY,vWPick,KPOW,D_ok,vilReady,VBR,pickWho,routes,KRANK,cardInfo,avatarSVG,npGet,ID_N,ID_P,npCard,TRAITS,axLabels,setLabel,expressed,innateMap,innateGenes,catchUpYoung,capOf,viceAlert,BORDER,VILL63,w_sea,homeNat,NAT,w_rel,pairName63,DIS,disActive,clanLv,mmt,COMPOUND_SUR,HOUSE_TITLE,CTR63,cHeadFull,cname,GOODS,locP,mk,moveBlock,locName,w_label,dateStr,w_clan,giftPopup,giftNorm,cnameU,w_wealthTxt,NPCJ63,npcLv,w_kidJob,CJOB63,mkMatch,mkSpouse,marryOut,w_ensure,expenses,headBSync,w633Month,ctierC,relation,selfPerks,TUOC,ctChips,isOff,awayText,realTraits,traitChip,habChips,viceChips,axChips,statBlock,STATS,natOf,awayFromHome,whereP,keepTxt,offOf,CLANOFF,obeyWord,willTxt,thoughts,income,sideIncome,postOf,QST_N,selfEmp,pieceJob,nextReq,SCHOOL,bigAvail,BIGS,promoWhy,canOwn,canOpenAny,bizSkillWhy,OFFJ,EXAM_N,prefFocus,sideInc,FOCUS,affordFocus,focusCost,focusHold,loveNow,remarryOk,HOMES,hhCount,loveWord,wantsKid,spList,spTag,relWord,hKeep,mmn,viceOf,viceBy,SM,earnOf,mapSVG,tierName,tierScore,fameWhy,famLuck,TUOC_CONG,TIER_GATE,perksCard,thoiTheCard,famCard,usCard,wpCard,courtCard,CTRL_N,ctrlLv,uyWord,ensureEcon,EXPECT,econEst,clanKeeps,FLOWN,hhExpense,homeSVG,LIFE,GOP,clanFormed,offHolder,offOk,branches,branchLeader,vacantHomes,bookSweep,booksOf,landTotal,farmArea,clrN,projUsedAc,allocated,CROPS,landRight,landCost,toEst,TOLV,REG,projCard,priceOf,maxTrips,inPost,DX,seatWh,followers,seatTm,seatName,rankTxt,phTxt,OFFICES,RANKS,SALARY,offState,w_provPanel,w_situation,bizCalc,bizStaffInfo,clanTuoc,RULEREQ,RULEX_CONFLICT,vioAdd,RULE_HATE,dropRule,addRule,houseSur,npAge,npNew,FUNRE,CTX,protect,laborOk,ctStat,STITLE,ctRank,confer,ctEvents,CT_P,uid,rollGenes,rollTraitGenes,randomTraits,pot,innateStats,ensureNat,rollHealthTitle,NPC_TC,sphAdd,inlawLink,MS,STARTJOBS,jobOk,fitPick,setLove,usedGivens,MMID,FMID,MGIV,FGIV,standOf,miLoss,MTAL,innate,mjobFor,setNpcJob,STF_KEY,staffInit,KT_N,famEnsure,crRes,famPerson,ERA_A,ERA_B,famReign,dynSnap,later,crMonth,kingT,fundOf,kidCap},yearly:ENGX.yearly,fn:ENGX.fn};(window.ENGX||[]).forEach(f=>{try{f(X)}catch(e){console.error(e)}});Object.assign(G._adm,ENGX.fn)} /* d9.10: nạp engine-x.js */
+/* d.1.5.83 (chủ dự án 3/12: nâng admin để định đoạt ván và test sâu): bộ công cụ cho admin.js */
+G._adm.tool={
+  seatName:k=>{try{return seatName(k)}catch(e){return k}},
+  /* mọi ghế của nước đang ở (kể cả ghế chưa tạo sổ): không tạo sổ khi chỉ liệt kê */
+  seats:()=>{const out=[];for(const tid in OFFICES){let ks=[];try{ks=DX.seatKeys(tid)}catch(e){}ks.forEach(k=>{const w=seatWh(k),Tt=seatTm(k),st=S.off&&S.off[k];out.push({k,name:seatName(k),p:w?w.p:null,pn:w?provN(w.p):'',r:Tt?Tt.r:null,ar:Tt?Tt.ar:null,mil:!!(Tt&&Tt.mil),vac:!!st&&!!st.vac&&!st.holder,moi:!st,holder:st&&st.holder||null,hn:st&&st.holder?(P(st.holder)?nameOf(P(st.holder)):'?'):(st&&st.n)||''})})}return out},
+  /* đặt người vào ghế bằng mọi giá: đuổi người đang ngồi (người nhà hoặc NPC), đổi nghề cho hợp */
+  seatForce:(c,k)=>{const st=offState(k);if(!st)return 'Không có ghế này.';
+    if(st.holder&&st.holder!==c.id){const o=P(st.holder);if(o&&o.dead==null){leaveSeat(o);setJob(o,'none')}}
+    else if(!st.vac&&!st.holder){try{officerDepose({st},'admin');delete st.np}catch(e){}}
+    st.holder=null;st.vac=true;
+    const Tt=seatTm(k);if(Tt.mil){if(c.job!=='quan_ngu')setJob(c,'quan_ngu');c.lv=Tt.ar}else if(c.job!=='quan')setJob(c,'quan');c.exam=null;
+    return assignPost(c,k,true)?'':'Không đặt được.'},
+  leave:c=>{leaveSeat(c);return ''},
+  setLoc:(p,t)=>{if(!PROV[p])return 'Không có tỉnh '+p;S.journey=null;w_setLoc(p,t||0);nhaKinhHop();return ''},
+  setJob:(c,id)=>{if(!JOBS[id])return 'Không có nghề '+id;setJob(c,id);return ''},
+  kill:(c,why)=>{die(c,why||'admin cho mất');return ''},
+  head:c=>{becomeHead(c);return ''},
+  quanXa,mainHH:()=>mainHH(),whereP:c=>whereP(c),noiGhe:c=>noiGhe(c)
+};
 window.BNTG=G;
 buildEvents();
 
