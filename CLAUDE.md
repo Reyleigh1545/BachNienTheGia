@@ -34,6 +34,8 @@ Phiên bản hiện tại: **v7.0.0-d.1.5.81** (nhãn `.verlbl` trong `index.htm
 18. **Chuyện nào cũng phải hợp luật gia thế (chủ dự án, 2/12).** Tiền, lựa chọn, đối tượng gặp, nơi ở của sự kiện phải khớp bậc gia thế của nhà ấy. Sự kiện đầu tư, kết thông gia, giao du cao thì **khóa bậc** (`tier`); sự kiện cứu giúp nhà nghèo thì chỉ ra cho nhà chưa khá giả; tiền tính qua `mm` theo bậc. Viết sự kiện mới phải tự hỏi: Bần hộ gặp chuyện này có hợp lý không, Danh môn gặp chuyện này có hợp lý không.
 19. **Cốt truyện chỉ xảy ra một lần trong một ván (chủ dự án, 2/12).** Mở đầu cốt truyện phải đánh dấu `opener` (hoặc ghi `S.cotDa` khi tự kích hoạt). Sự kiện lẻ lặp lại theo hồi chiêu thì không phải cốt truyện. *Đã rà (d.1.5.79):* 27 sự kiện mở chuỗi chưa đánh dấu; đã đánh dấu mở đầu cho cốt truyện thật (người đàn bà bị truy đuổi, liên hôn với nhà quan, gửi người lên kinh, môn sinh phe, hai đường phò mã gộp làm một). Chuỗi hậu quả nhỏ (vay rồi trả nợ, hôn sự theo từng người, nghề) giữ lặp được vì không phải cốt truyện.
 
+20. **Kết quả sự kiện phải xảy ra thật (chủ dự án, 3/12; từng nhắc nhiều lần).** Mọi điều lời kể, dòng cộng trừ, nhãn giá, tỉ lệ nói ra phải khớp với thay đổi thật trong trạng thái ván: tiền nói trừ thì trừ đúng số ấy, quan hệ nói đổi thì sổ quan hệ đổi, "được ruộng" thì có ruộng, hệ số nói có thì có tác dụng. Không có lời nói suông, cũng không có hệ quả thật mà giấu. Viết sự kiện mới phải chạy `tools/kqthat.js` và không để cờ `GIA`, `QH`, `SUONG`, `CHENHTIEN` mới.
+
 ---
 
 ## 1. Game là gì
@@ -67,6 +69,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 | `ev-d1573a.js` (d.1.5.73) | Gắn đúng người thân: xưng hô chuỗi gả đi và ở rể theo quan hệ, giới tính; chuyện trẻ con chỉ nhắc cha mẹ còn sống; chịu tang do cha mẹ thật mất; thư nhà phải còn người nhà |
 | `ev-d1575a.js` (d.1.5.75) | Chuyện riêng tám tiểu quốc (`vqn_*`), sau khi làm phò mã (`vqpm_*`), gia nhập sơn trại, hội giáo, danh môn (`tln_*`, cờ `c.flags.tln`) |
 | `ev-d1574a.js` (d.1.5.74) | Sắc phong mệnh phụ, đời lính đợt 3 và 4 (`dt3_*`, `dt4_*`), xóm giềng (`noi_xom_gop`), lựa chọn theo nơi ở, cách xử của quan thạo việc |
+| `tools/kqthat.js` (d.1.5.81) | **Duyệt kết quả sự kiện có xảy ra thật không** (luật 0.20): `admin.html?b=0&n=6&m=900`, chạy từng lựa chọn và nhánh, so lời và dòng cộng trừ với trạng thái thật. Cờ: `GIA` giá nhãn khác tiền trừ, `QH` dòng quan hệ mà quan hệ không đổi, `SUONG` lời hứa hệ quả mà không đổi gì, `CHENH` và `AN` con số hiện khác hoặc thiếu so với thay đổi thật, `TRONG` nhánh không đổi gì. Gọi hàm trực tiếp nên sự kiện cần điều kiện (đất, người nhà) có thể báo nhầm: xác minh bằng hộp thật |
 | `tools/kichban.js` (d.1.5.73) | **Test theo hoàn cảnh** (luật 0.17): `admin.html?kb=0-5&nam=25`, thêm `&doc=1` để in lời các hộp ra đọc. Cờ `?` là nghi vấn, phải đọc mẫu rồi mới kết luận |
 | `engine-dt.js`, `ev-d1565a.js` (d.1.5.65) | **Đời lính** (`G.dt`): đồng đội và thượng quan là NPC thật, tâm trạng và hồi sức ở doanh trại, lọc chuyện không thuộc doanh trại (`chan`, `laQuan`; **sự kiện mới cho lính phải qua được `laQuan`**), hôn sự do người lớn trong họ, danh hiệu có hộp, bà mối nơi đóng quân; sáu cảnh `dt_*` |
 | `engine-cong.js` (d.1.5.66) | **Xét công sau chiến sự** (`G.cong`): sổ công `c.cs`, kẻ cản là NPC thật, phần bị treo `S.xcCho`, ban nhà ở kinh, chỉ hôn, **luật tước cho nữ nhân** (gắn trong `tuocCheck`) |
@@ -1235,6 +1238,20 @@ Thử ở game thật: bài thử đợt .67 40/40, bài thử đợt này 12/12
 *Đã làm (d.1.5.78):* thành luật 0.18 và 0.19. Rà các chuyện mới của đợt 2 và 3: chuyện đầu tư lớn của tiểu quốc khóa từ bậc Tiểu hộ (thuyền, lạc đà, nguồn nước) hoặc Thường dân (quế, lông thú); xóm giềng góp đỡ chỉ cho nhà từ Tiểu hộ trở xuống; chuyện thế gia chỉ từ bậc Hương thân; gia nhập sơn trại, hội giáo, danh môn và chuỗi phò mã tiểu quốc nay **một lần mỗi ván** (`S.cotDa`). *Chưa rà* các sự kiện từ đợt trước đợt 2 theo hai luật này.
 
 **Thế gia tiểu quốc (d.1.5.78).** Hai chuyện: `vqg_tranh_dat` (hai thế gia tranh bến sông, nhà mình được nhờ nói một lời; đổi thế các nhà) và `vqg_ket_than` (thế gia ngỏ ý kết thông gia). Chỉ gửi cho gia chủ nhà từ bậc Hương thân ở tiểu quốc, cách nhau 6 năm.
+
+**Duyệt kết quả sự kiện (chủ dự án, 3/12), chép nguyên văn:**
+> "duyệt lại các sự kiện, hiện tại tao thấy vẫn còn tình trạng kết quả không đúng, hoặc không xảy ra, điều này đã từng được nhắc đến trước đây và đã yêu cầu làm thành luật, mọi sự việc, sự kiện phải xảy ra đúng thực tế, các kết quả, hệ số cũng phải thực sự xảy ra, không thể chỉ là lời nói xuông cho có"
+
+*Kết quả kiểm (3/12), **chưa sửa, chờ chủ dự án bảo làm** (mục 0.13).* Công cụ mới `tools/kqthat.js` (luật 0.20): chạy từng lựa chọn, từng nhánh kết quả (f, y, n, yy, nn) của 2.100 sự kiện trên trạng thái sạch, so lời kết quả và dòng cộng trừ với trạng thái thật. Khoảng 7.200 lượt chạy.
+- **Lỗi thật, đã xác minh qua hộp thật (bấm nút trong giao diện): giá ghi bên lựa chọn khác tiền bị trừ.** `lo_04` nhãn 480 đồng, trừ 8 bạc 400; `vil_p_dot` nhãn 960, trừ 3 bạc (nhãn bỏ phần thiệt hại do cháy); `gap_lai_ban_cu` nhãn 780, trừ 234; `nong_ban_ruong_re` nhãn 6 bạc 931, trừ 2 bạc 854; `vil_l_cho` nhãn 312, trừ 156; `vil_l_dan` nhãn 300, trừ 200; `vil_bt_nguon` nhãn 1 bạc 950, trừ 780; `thu_lam_thu` nhãn 390, trừ 449. Nguyên nhân từng sự kiện: nhãn và `fx` dùng hai số khác nhau, không có lỗi chung ở `mm` hay `wrapEvMoney` (cả hai chạy cùng ngữ cảnh).
+- **Lỗi thật: dòng "Quan hệ với X ±n" hiện ra mà quan hệ thật không đổi** (truyền `qh` cho `fx` mà không gọi `G.tie.rel`): `dich_bung`, `cp_xuat_quan`, `pm_x_phien_cho`.
+- **Lời hứa hệ quả mà không đổi gì, 5 nhánh:** `ch_giac_den` (đóng cổng cố thủ), `ch_cuop_luong` (chống lại), `tt_dan_bien` (đóng cửa giữ nhà), `pm_v5` nhánh bại, `pm_v7` nhánh thắng (hai cái `pm_*` thuộc khung ẩn nên có thể đúng).
+- **Cần xác minh thêm (gọi hàm trực tiếp, chưa bấm hộp):** tiền thật khác dòng hiện ở `t_q_ky_binh` lựa chọn 3 (hiện −840, thật +1.008), `pm_rua_oan` lựa chọn 3 (hiện +480, thật +8.596), `vil_p_hon` lựa chọn 3 (hiện +468, thật +889).
+- **Hệ quả thật nhưng giấu (trái 0.12):** 757 nhánh có danh vọng cá nhân tự lan 30% sang danh vọng gia tộc mà không có dòng; cưới hỏi tự cộng tâm trạng 12 cho hai người mà không có dòng.
+- **Chỉ trạng thái không đổi, không dòng nào, 425 nhánh** ("Từ chối", "Lắc đầu, mặc hắn"…): đa số là từ chối hợp lý, chưa rà từng cái.
+- **Báo nhầm, không phải lỗi:** sự kiện đất báo "không giữ được đất, bán lại" chỉ khi gọi ép với nhà không có đất; ở nhà thật (nông, thợ, quan, tước) thì sự kiện chỉ ra khi giữ được đất. Dòng quan hệ với thân vương và phi tần là thật (ghi qua `meet`).
+- **Chưa kiểm được bằng máy:** tỉ lệ thành ghi bên lựa chọn có khớp tỉ lệ thật khi bấm nhiều lần hay không (đo tay một số cái ở các bản trước khớp); các hệ số trong lời mô tả (gia quy tăng tốc, hảo cảm giảm khó…); lời hẹn "sau này" không có việc hẹn thật (`evlint` R2: 16 chỗ, phần lớn là lời kể).
+*Đề xuất làm (chờ "làm"):* sửa từng sự kiện ở bốn nhóm đầu bằng cách cho nhãn và `fx` dùng chung một biến; gắn `G.tie.rel` cho ba sự kiện thiếu; thêm hiệu ứng thật cho năm nhánh suông; hiện dòng cho phần danh vọng lan 30% và tâm trạng khi cưới; viết bài kiểm tỉ lệ thành bằng bấm lặp; rà 425 nhánh trống.
 
 (không có ý nào đang chờ khác. Các ý 23/11 đã làm ở d9.8 và d9.9 và chuyển thành luật: giao diện hộp sự kiện và hồ sơ ở mục 7, giang hồ ở mục 6, Thiên cơ ở mục 3, việc lớn ở mục 3, gia bảo ở mục 6, hệ số kỳ ngộ ở mục 5, cưới nhân phép của lính ở mục 3.)
 
