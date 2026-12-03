@@ -32,7 +32,7 @@ V({id:'t_q_thu_nha',t:'Thư nhà',job:QN,
 V({id:'t_g_cho_vay',t:'Viên ngoại cho vay vốn',tier:ngheo,age:[18,55],
  x:c=>`Viên ngoại đầu huyện nghe tiếng ${N(c)} chịu thương chịu khó, muốn cho vay vốn làm ăn, lãi nhẹ.`,
  o:[{l:'Vay để mở hàng nhỏ',r:[{eq:0.5,tri:0.5},40],y:c=>'Làm ăn trôi chảy, trả nợ xong vẫn còn lãi.'+fx(c,{money:m(R(60,100)),m:3,fame:6}),n:c=>'Lỗ vốn, phải trả nợ dần.'+fx(c,{money:-m(15),tam:-6})},
-    {l:'Vay mua ruộng',f:c=>'Có thêm một mẫu, nợ trả dần.'+land(1)+fx(c,{money:-m(60)})},
+    {l:'Vay mua ruộng',c:()=>G.alive().some(p=>G.inClan(p)&&(p.job==='quan'||p.tuoc>0)),f:c=>'Có thêm một mẫu, nợ trả dần.'+land(1)+fx(c,{money:-m(60)})}, /* d.1.5.82: nhà không giữ được đất thì không có lựa chọn này (trước đây bán lại ngay) */
     {l:'Không dám vay',f:c=>''}]}),
 /* ================= chung, ai cũng gặp được ================= */
 V({id:'t_c_giac_mo',t:'Giấc mơ lạ',age:[10,90],w:0.4,
