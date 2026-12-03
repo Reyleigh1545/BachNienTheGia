@@ -225,7 +225,15 @@ function wrapEvMoney(){
   EVENTS.forEach(e=>{if(e._mw)return;e._mw=1;if(e.ms===undefined)e.ms=!e.ky&&!MS_NO.has(e.id)&&(MS_YES.has(e.id)||/^(ts_|rv_|wl_)/.test(e.id)||MS_RE.test(typeof e.t==='string'?e.t:''));
     const ai=a=>a&&a.id&&a.born!=null?a:null;
     const wf=f=>typeof f==='function'?function(){const p=MMCTX,w=MMWHO;MMCTX=e;MMWHO=ai(arguments[0])||w;try{return f.apply(this,arguments)}finally{MMCTX=p;MMWHO=w}}:f;
-    const wr=f=>typeof f==='function'?function(){const pt=RELTR;RELTR=[];try{let r=f.apply(this,arguments);if(typeof r==='string'&&RELTR.length&&!/Quan hệ với/.test(r)){const ag={};RELTR.forEach(([n,v])=>{ag[n]=(ag[n]||0)+v});const ls=Object.entries(ag).filter(([n,v])=>Math.round(v)).map(([n,v])=>`<span class="${v>0?'up':'down'}">Quan hệ với ${esc(n)} ${v>0?'+':''}${Math.round(v)}</span>`).join('');if(ls)r+=`<span class="fx">${ls}</span>`}return r}finally{RELTR=pt}}:f;
+    const REC_K=[['tam','Tâm trạng'],['suc','Sức khỏe'],['tri','Trí tuệ'],['vo','Võ lực'],['mi','Mị lực'],['eq','EQ'],['fame','Danh vọng']];
+    const recSnap=a=>{const c=a&&a.id&&a.born!=null?a:null;return {c,v:c?REC_K.map(([k])=>c[k]):[],cf:S.fame,hu:S.hung,on:S.on}};
+    const recLines=(sn,r)=>{if(typeof r!=='string'||!sn.c||!RECON)return r;const c=sn.c;const sh=RECON[c.id]||{},cl=RECON._clan||{};const L=[];
+      REC_K.forEach(([k,n],i)=>{const that=c[k]-sn.v[i];const d=Math.round(that-(sh[n]||0));if(Math.abs(d)>=1)L.push([n,d])});
+      [['Danh vọng gia tộc',S.fame-sn.cf],['Hưng thịnh',S.hung-sn.hu],['Ổn định',S.on-sn.on]].forEach(([n,that])=>{const d=Math.round(that-(cl[n]||0));if(Math.abs(d)>=1)L.push([n,d])});
+      if(!L.length)return r;const them=[];
+      L.forEach(([n,v])=>{const re=new RegExp('<span class="(?:up|down)">'+n+' ([+-]?[0-9]+)</span>');const m=r.match(re);if(m){const t=(+m[1])+v;r=r.replace(re,t?`<span class="${t>0?'up':'down'}">${n} ${t>0?'+':''}${t}</span>`:'')}else them.push([n,v])});
+      if(!them.length)return r;return r+`<span class="fx">${them.map(([n,v])=>`<span class="${v>0?'up':'down'}">${n} ${v>0?'+':''}${v}</span>`).join('')}</span>`};
+    const wr=f=>typeof f==='function'?function(){const pt=RELTR,pr=RECON;RELTR=[];RECON={};const sn=recSnap(arguments[0]);try{let r=f.apply(this,arguments);r=recLines(sn,r);if(typeof r==='string'&&RELTR.length&&!/Quan hệ với/.test(r)){const ag={};RELTR.forEach(([n,v])=>{ag[n]=(ag[n]||0)+v});const ls=Object.entries(ag).filter(([n,v])=>Math.round(v)).map(([n,v])=>`<span class="${v>0?'up':'down'}">Quan hệ với ${esc(n)} ${v>0?'+':''}${Math.round(v)}</span>`).join('');if(ls)r+=`<span class="fx">${ls}</span>`}return r}finally{RELTR=pt;RECON=pr}}:f;
     const wo=arr=>Array.isArray(arr)?arr.map(o=>{if(!o||typeof o!=='object')return o;const q=Object.assign({},o);['f','y','n','yy','nn','c'].forEach(k=>{if(q[k])q[k]=['f','y','n','yy','nn'].includes(k)?wr(wf(q[k])):wf(q[k])});return q}):arr;
     if(typeof e.o==='function'){const o0=e.o;e.o=function(){const p=MMCTX,w=MMWHO;MMCTX=e;MMWHO=ai(arguments[0])||w;try{return wo(o0.apply(this,arguments))}finally{MMCTX=p;MMWHO=w}}}else e.o=wo(e.o);
     if(typeof e.x==='function')e.x=wf(e.x);if(typeof e.c==='function')e.c=wf(e.c)})}
@@ -295,13 +303,14 @@ function fx(c,d){
   if(close)out.push(['Thập tử nhất sinh','-']);
   if(bongRa){const lb=isHead(c)||(age(c)<16&&inMain(c))?'Công quỹ':!inMain(c)&&S.hh[c.hh]?'Quỹ hộ':bongRa>0?'Tiền riêng':'Tiền';if(bongRa>0)gain(c,bongRa);else charge(c,-bongRa);out.push([lb,bongRa,'$'])}
   const axs=d.ax?shiftAx(c,d.ax):'';
+  if(RECON){const R0=RECON[c.id]=RECON[c.id]||{};out.forEach(([n,v,t])=>{if(typeof v==='number'&&t!=='$'&&t!=='p'){if(n==='Danh vọng gia tộc'||n==='Hưng thịnh'||n==='Ổn định')RECON._clan=RECON._clan||{},RECON._clan[n]=(RECON._clan[n]||0)+v;else R0[n]=(R0[n]||0)+v}})}
   const shown=out.filter(([,v])=>v!==0); /* v6.7.0-d1: hiện đủ mọi dòng cộng trừ, kể cả ±1 */
   if(!shown.length)return axs;
   return `<span class="fx">${shown.map(([n,v,t])=>{const num=typeof v==='number';const pos=num?v>0:!String(v).startsWith('-');
     const cls=t==='p'?'purple':pos?'up':'down';
     return `<span class="${cls}">${n}${num?' '+(v>0?'+':'')+(t==='$'?money(v):fmt(v)):(v==='+'||v==='-'?'':' '+v)}</span>`}).join('')}</span>`+axs;
 }
-function fxAll(d){alive().forEach(p=>fx(p,d));return ''}
+function fxAll(d){const pr=RECON;RECON=null;try{alive().forEach(p=>fx(p,d))}finally{RECON=pr}return ''} /* d.1.5.82: dòng của cả nhà không hiện, nên không tính là đã hiện */
 
 /* ================= kinh tế ================= */
 const atHome=c=>!c.away;
@@ -1002,7 +1011,7 @@ function eligible(e,c){
 }
 /* v6.4.1.1 (admin): giống eligible() nhưng trả về điều kiện đầu tiên bị trượt; rỗng là đủ điều kiện */
 function eligibleWhy(e,c){
-  const T=[[()=>e.arc||e.fixed,'chỉ do cốt truyện gọi, không bốc ngẫu nhiên'],[()=>c.away&&!(e.job&&jobMatch(e,c)),'người này đang đi xa'],
+  const T=[[()=>LANDGIVE.has(e.id)&&!landRight(),'nhà không có quan hoặc tước, không giữ được đất'],[()=>e.arc||e.fixed,'chỉ do cốt truyện gọi, không bốc ngẫu nhiên'],[()=>c.away&&!(e.job&&jobMatch(e,c)),'người này đang đi xa'],
    [()=>{const M=e.meta;if(!M||e.fixed||e.arc||e.ky)return false;return awayFromHome(c)&&AWAY_BLOCK.has(M.d+'/'+M.s)},'người này đang ở xa nhà, không gặp chuyện làng và mùa vụ'],[()=>{const M=e.meta;return !!M&&!e.fixed&&!e.arc&&!e.ky&&M.sit==='war'&&!(S.war||(S.w&&S.w.ph&&Object.values(S.w.ph).some(v=>v>=1)))},'chưa có chiến sự'],[()=>e.once&&c.seen[e.id],'chỉ xảy ra một lần, đã xảy ra'],[()=>!kyOk(e,c),'kỳ ngộ chưa đủ điều kiện (kyOk)'],
    [()=>(S.cool[e.id]||-1e9)>S.t,`đang hồi chung, còn ${(S.cool[e.id]||0)-S.t} tháng`],[()=>(c.seen[e.id]||-1e9)>S.t-(e.pcd||60),'người này mới gặp gần đây'],
    [()=>!jobMatch(e,c),'sai nghề: cần '+(e.job||[]).join(', ')],[()=>!ctxOk(e,c),'sai hoàn cảnh (ctx)'],
@@ -5332,6 +5341,8 @@ const hdef=id=>HOUSE_DEF.find(d=>d.id===id);
 function houseEnsure(...a){return ENGX.fn.houseEnsure(...a)}
 const house=id=>S.w&&S.w.houses?S.w.houses[id]:null;
 const houseName=id=>{const d=hdef(id),h=house(id);return `${d.sur} ${h?h.head.given:d.given}`};
+/* d.1.5.82 (luật 0.20, chủ dự án 3/12: kết quả phải xảy ra thật, không lời suông, không hệ quả giấu): sổ các dòng đã hiện cho từng người trong một lựa chọn; sau khi lựa chọn chạy xong, phần thay đổi thật chưa hiện sẽ được thêm thành dòng */
+let RECON=null;
 let RELTR=null; /* 7.0.0-d.1.5.4 (luật R3 áp tự động): mọi đổi quan hệ với họ khác trong một lựa chọn được gom và hiện thành dòng "Quan hệ với …" nếu kết quả chưa có */
 function houseRel(...a){return ENGX.fn.houseRel(...a)}
 const houseAlly=(id,n)=>{const h=house(id);return !!h&&h.rel>=(n||50)};

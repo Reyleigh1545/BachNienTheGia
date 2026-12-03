@@ -62,6 +62,14 @@ window.EVPATCH.push(function(E){
   /* án vô ý làm chết người xảy ra trong doanh trại thì không có xóm */
   const l8=by.lw_08;if(l8&&!l8.__g1573){l8.__g1573=1;const x0=l8.x;l8.x=function(c,d){const s=typeof x0==='function'?x0.call(this,c,d):x0;return c.away&&c.away.type==='army'?s.split('Cả xóm nhìn.').join('Cả doanh đổ ra xem.'):s}}
 });
+/* d.1.5.79 (chủ dự án 2/12: "các cốt truyện chỉ xảy ra 1 lần trong 1 lần chơi"): những cốt truyện mở bằng sự kiện ngẫu nhiên mà trước đây chưa đánh dấu mở đầu */
+window.EVPATCH.push(function(E){
+  const COT=['gj_03','lh_quan_cau_than','kinh_dua_nguoi','qt1_mon_sinh'];
+  E.forEach(e=>{if(COT.includes(e.id))e.opener=1});
+  /* hai đường phò mã trong cung là một cốt truyện */
+  const pm=['pc_0','pc_c0'];
+  E.forEach(e=>{if(!pm.includes(e.id)||e.__pm1579)return;e.__pm1579=1;e.opener=1;const c0=e.c;e.c=function(c,d){const n=G().S().evn||{};if(pm.some(i=>n[i]))return false;return typeof c0==='function'?c0.call(this,c,d):true}});
+});
 window.ENGX=window.ENGX||[];
 window.ENGX.push(X=>{
   X.yearly.push(function(){const s=X.S;if(!s||s.over)return;
