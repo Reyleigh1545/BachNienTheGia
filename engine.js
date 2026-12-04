@@ -547,7 +547,7 @@ function monthlyPerson(c,a){
   /* d9.9 (chủ dự án 23/11: người đi giang hồ không tự tăng chỉ số): đi giang hồ tăng võ lực, trí tuệ và EQ theo thời gian, KHÔNG tăng mị lực; võ từ 80 lên 120 mất khoảng 5 đến 10 năm tùy tư chất (gồm cả thời gian đột phá mốc 100 và 120). Dùng chung hàm grow nên theo tư chất, tâm trạng, giảm dần khi gần trần. */
   if(c.job==='hiep'&&c.away&&c.away.type==='jh'&&a>=16){for(const k in JH_G)grow(k,JH_G[k])}
   /* d9.11: nhập phái thật, có lợi (rèn võ theo bậc và sức phái, bổng) và có bổn phận (nợ nhiệm vụ lâu thì bị hạ bậc) */
-  if(c.job==='hiep'&&c.flags.gh>=1&&c.flags.ghs&&c.flags.ghs!=='none'&&a>=16){const sc=((S.wr&&S.wr.sects)||[]).find(x=>x.id===c.flags.ghs);if(sc){if(c.away&&c.away.type==='jh')grow('vo',9*c.flags.gh*((sc.pow||50)/50));if(S.t%12===0){c.purse=(c.purse||0)+mm(1.2*c.flags.gh)*(0.5+(sc.pow||50)/100)*(1+incThem(c));if((c.flags.ghDue||0)>=3){c.flags.ghDue=0;c.flags.gh=Math.max(1,c.flags.gh-1);log(`${nameOf(c)} bỏ bê nhiệm vụ phái nhiều lần, bị hạ một bậc trong ${sc.n}.`)}else if(c.flags.ghDue>0&&chance(0.4))c.flags.ghDue--}}}
+  if(c.job==='hiep'&&c.flags.gh>=1&&c.flags.ghs&&c.flags.ghs!=='none'&&a>=16){const sc=((S.wr&&S.wr.sects)||[]).find(x=>x.id===c.flags.ghs);if(sc){if(c.away&&c.away.type==='jh')grow('vo',9*c.flags.gh*((sc.pow||50)/50));if(S.t%12===0){if((c.flags.ghDue||0)>=3){c.flags.ghDue=0;c.flags.gh=Math.max(1,c.flags.gh-1);log(`${nameOf(c)} bỏ bê nhiệm vụ phái nhiều lần, bị hạ một bậc trong ${sc.n}.`)}else if(c.flags.ghDue>0&&chance(0.4))c.flags.ghDue--}}}
   if(a>=6&&a<18&&c.school!=='nha'&&!away){const lvl=a<10?1:a<14?2:3;const sc=SCHOOL[lvl][c.school];
     if(sc){const teach=(1+Math.min(0.5,home().reduce((s,p)=>s+(age(p)>=16&&!p.away?tsum(p,'teach'):0),0)))*(home().some(p=>['su'].includes(p.job)&&age(p)>=16||p.job==='chu'&&S.biz.find(b=>b.id===p.biz&&b.type==='truong'))?1.3:1)*(S.rules.includes('hieuhoc')?1.15:1)*(thanHas('thanhnhan')?1.15:1)*(inMain(c)&&offHolder('giaothu')?1.1+offV('giaothu')/200:1);
       for(const k in sc.g)grow(k,sc.g[k]*teach);for(const j in (sc.pre||{}))c.pre[j]=(c.pre[j]||0)+sc.pre[j]/12}}
@@ -578,9 +578,9 @@ function monthlyPerson(c,a){
      const hit=S.war?chance(0.18)?R(3,9):0:alert?chance(0.14)?R(2,5):0:chance(0.12)?R(1,4):0;
      if(hit){c.merit+=hit*vm*rk*(0.75+Math.min(c.tri,100)/400)*(1+tsum(c,'merit')+(rule('thuongvo')?0.2:0))*(c.lv>=3&&c.flags.qtam!=null?1+(c.flags.qtam-50)/250:1);if(S.war)c.flags.thuongDot=S.t;meritFold(c)}}}
   // giang hồ
-  if(c.job==='hiep'&&c.away){c.purse-=Math.round(LIFE[1][1]*1.5);{const ch=c.flags&&c.flags.ghc;if(ch)c.purse+=Math.round(mm({hophap:1.5,truonglao:4}[ch]||0))} /* d9.10: bổng chức trong phái */
+  if(c.job==='hiep'&&c.away){if(G.gh)G.gh.tien(c);else c.purse-=Math.round(LIFE[1][1]*1.5); /* d.1.5.84: bổng theo chức và sức phái, tiền kiếm theo võ và tiếng, chỗ ở (engine-gh.js) */
     if(chance(0.0015*(1.5-c.vo/150)*(c.flags.bk&&c.flags.bk.khinh?0.6:1))){die(c,'bỏ mạng nơi giang hồ');return}
-    if(c.purse<0&&S.t-(c.flags.tuiRong||-99)>=18&&chance(0.2)){c.flags.tuiRong=S.t;enqueue('ev',c.id,{ev:'jh_het_tien'})}} /* d.1.5.73: đo một người đi giang hồ gặp lại gần như mỗi năm */
+    if(c.purse<0&&!(G.gh&&G.gh.cao(c))&&S.t-(c.flags.tuiRong||-99)>=18&&chance(0.2)){c.flags.tuiRong=S.t;enqueue('ev',c.id,{ev:'jh_het_tien'})}} /* d.1.5.73: đo một người đi giang hồ gặp lại gần như mỗi năm */
   if(c.suc<=0){if(lone(c))c.suc=1;else die(c,'kiệt sức qua đời')}
 }
 function moodTarget(c,a){
@@ -943,7 +943,7 @@ function canPromote(c){
   if(c.job==='quan'){const b=bacOf(c);return b<17&&c.m>=Math.min(92,(b+1)*5)&&c.tri>=Math.min(92,45+b*2.8)&&tigOk(c,b)&&!((c.flags.noPromoUntil||0)>S.t)}
   if(c.job==='quan_ngu')return c.lv<ARMY.length-1&&c.merit>=ARMY[c.lv+1][2]&&c.tri>=(ARMY_TRI[c.lv+1]||0)&&c.away;
   if(c.job==='nguy'){const r=nextReq(c);return !!r&&meetsReq(c,r)&&!!nguFree(c,c.lv+1)}
-  if(c.job==='hiep'){const L=JOBS.hiep.lv[c.lv+1];return !!L&&meetsReq(c,L.req)}
+  if(c.job==='hiep')return false; /* d.1.5.84 (chủ dự án 3/12): bậc giang hồ chỉ là danh xưng, tự đổi theo võ và tiếng (engine-gh.js), không có hộp thăng */
   if(c.job==='thulai'&&c.lv>=JOBS.thulai.lv.length-1)return !c.flags.lai&&age(c)>=30&&c.m>=55&&c.tri>=50; /* làm đề lại đủ lâu thì được xét xuất thân */
   const r=nextReq(c);return !!r&&meetsReq(c,r);
 }
@@ -1078,7 +1078,7 @@ function nextPopup(){
 }
 /* v6.7.0-d9.2: giao diện mới (chỉ admin, BN_ADMIN.ui2). Thẻ chân dung bấm được; hồ sơ nhiều trang; kết quả có thanh; ô đất. */
 const U2=()=>window.UI2&&(window.BN_ADMIN?window.BN_ADMIN.ui2:window.BN_UI2!==false)?window.UI2:null; /* 7.0.0-d.1.5.4: giao diện mới vào bản chính (không kèm avatar mới); ?ui=old để dùng giao diện cũ */
-function cardInfo(p){const a=age(p);const ok=p.dead==null&&inClan(p)&&a>=16;const inc=ok?Math.round(earnOf(p,true)||0):null;
+function cardInfo(p){const a=age(p);const ok=p.dead==null&&inClan(p)&&a>=16;const inc=ok?Math.round((p.job==='hiep'&&p.away&&G.gh?G.gh.net(p):earnOf(p,true))||0):null;
   return {id:p.id,g:p.g,age:a,dead:p.dead!=null||!!p.left,name:nameOf(p),tuoc:p.tuoc?TUOC[p.tuoc]:'',sub:`${relation(p)} · ${jobName(p)}${p.away?' · '+awayText(p):''}`,job:jobName(p),rel:relation(p),purse:ok&&inMain(p)?money(p.purse||0,1):'',inc,incTxt:inc==null?'':(inc>=0?'+':'')+money(inc,1)+'/tháng',av:avatarSVG(p,76)}}
 function npCardInfo(...a){return ENGX.fn.npCardInfo(...a)}
 function headerFor(c,other){
@@ -1255,7 +1255,8 @@ function showPopup(it,c){
       try{if(!d._force&&ev.c&&!ev.c(c,d)&&!ev.arc&&!ev.fixed){skip();return}}catch(e){skip();return}
       /* v6.4.1.3: sự kiện bốc ngẫu nhiên được xét lại đủ điều kiện lúc mở hộp; không còn hợp lệ thì bỏ, không tốn thời gian hồi */
       gonNghe(); /* d.1.5.73 */
-      if(G.dt&&!d._force){const kq=G.dt.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}} /* d.1.5.65: chuyện ở quê không tới tay người ở doanh trại; có người lớn ở nhà thì chuyển cho họ */
+      if(G.dt&&!d._force){const kq=G.dt.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}}
+      if(G.gh&&!d._force){const kq=G.gh.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}} /* d.1.5.84: người đi giang hồ không gặp chuyện ở quê */ /* d.1.5.65: chuyện ở quê không tới tay người ở doanh trại; có người lớn ở nhà thì chuyển cho họ */
       if(it.rnd&&!d._force){let okE=false;try{okE=eligible(ev,c)}catch(e){}if(!okE||(c.away&&c.away.type==='army'&&!ev.job)){stt('drop');skip();return}commitEv(c,ev)}
       const txt=typeof ev.x==='function'?ev.x(c,d):ev.x;
       const opts=typeof ev.o==='function'?ev.o(c,d):ev.o;
@@ -2065,6 +2066,7 @@ function termPopup(c){
 const jobName=c=>{if(c.job==='quan'){const k=seatOfC(c);return (k&&seatTm(k)?seatName(k).replace(/ \(\d+\)$/,'')+' · ':'')+rankTxt(c)};if(c.job==='chu'){const b=bizOf(c);return b?`Chủ ${BIZ[b.type].lv[b.lv][0].toLowerCase()}`:'Chủ cơ sở'}
   if(c.job==='quan_ngu'){const k=c.seat;return k&&seatTm(k)?`${ARMY[c.lv][0]} · ${seatName(k)}`:ARMY[c.lv][0]}
   if(c.job==='nguy'&&c.seat&&seatTm(c.seat))return seatName(c.seat).replace(/ \(\d+\)$/,'')+' · '+phTxt(seatTm(c.seat));
+  if(c.job==='hiep'&&G.gh)return G.gh.ten(c);
   const J=JOBS[c.job];return J.lv[Math.min(c.lv,J.lv.length-1)].n+(['none','huu','noi','vua','hiep'].includes(c.job)||J.lv[0].n===J.n?'':` · ${J.n}`)};
 /* 7.0.0-d.1.5.10 (chủ dự án 24/11): dòng nghề trên thẻ Gia phả ngắn để hiện đủ: quan chỉ hiện phẩm vị; nghề khác chỉ hiện tên bậc hiện tại (không kèm tên nghề); lính hiện cấp bậc; chủ cơ sở hiện như jobName */
 const cardJob=c=>{if(c.job==='quan')return rankTxt(c);
@@ -2130,7 +2132,7 @@ function jhPopup(c){
   openModal(`${hdrEv(c)}<span class="eyebrow">Giang hồ</span><h2>Mang theo bao nhiêu lộ phí?</h2>
    <p class="muted">Người hành tẩu giang hồ rời nhà, sống bằng túi tiền riêng. Túi rỗng thì phải tự kiếm, có khi phải làm chuyện chẳng đặng đừng. Muốn về nhà lúc nào cũng được, túi còn bao nhiêu mang về bấy nhiêu.</p>
    <div class="choices">${amts.map((v,i)=>`<button class="btn" data-a="${i}" ${S.money<v?'disabled':''}><strong>${v?money(v):'Tay không'}</strong></button>`).join('')}<button class="btn ghost" data-x>Thôi</button></div>`);
-  M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=amts[+b.dataset.a];S.money-=v;dropTrips(c);setJob(c,'hiep');c.purse=v;c.away={type:'jh'};log(`${nameOf(c)} khoác kiếm hành tẩu giang hồ, mang theo ${money(v)}.`,'gd');closeModal()});
+  M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=amts[+b.dataset.a];S.money-=v;dropTrips(c);setJob(c,'hiep');c.purse=v;c.away={type:'jh',p:whereP(c)};log(`${nameOf(c)} khoác kiếm hành tẩu giang hồ, mang theo ${money(v)}.`,'gd');closeModal()});
   M.querySelector('[data-x]').onclick=closeModal;
 }
 function marriedMonths(c){const x=(S.led||[]).slice().reverse().find(e=>e.k==='cuoi'&&e.a&&e.a.includes(c.id));return x?S.t-x.t:999} /* d9.12: số tháng đã cưới theo sổ; không có sổ (hôn nhân lúc mở ván) coi là lâu */
@@ -3827,7 +3829,7 @@ function marKind(c,tier,cl){const d=(tier||0)-tierIdx();if(cl&&cl.rel>=70)return
 /* d.1.5.73: sự kiện gả đi, ở rể ghi đủ họ nhà bên kia như đường mai mối */
 function goOut(c){let s;do{s=pick(SURN)}while(s===c.surname||s==='Nguyễn');c.left='xuatgia';c.leftT=S.t;c.outSp={n:'con nhà họ '+s,sur:s,tier:Math.min(6,tierIdx()+2),t0:tierIdx(),kids:0,son:0};outLink(c,{surname:s,needT:Math.min(6,tierIdx()+2)});return s}
 function whereP(c){const ok=p=>p&&PROV[p]?p:null;
-  return (c.pst&&ok(c.pst.p))||(c.away&&c.away.type==='follow'&&ok(c.away.p))||(S.hh&&S.hh[c.hh]&&S.hh[c.hh].far&&ok(S.hh[c.hh].p))||(S.loc&&S.loc.p)}
+  return (c.pst&&ok(c.pst.p))||(c.away&&c.away.type==='jh'&&ok(c.away.p))||(c.away&&c.away.type==='follow'&&ok(c.away.p))||(S.hh&&S.hh[c.hh]&&S.hh[c.hh].far&&ok(S.hh[c.hh].p))||(S.loc&&S.loc.p)}
 const awayFromHome=c=>inClan(c)&&S.loc&&whereP(c)!==S.loc.p;
 function clanBySur(sur,pv){if(!S.w||!S.loc||!sur)return null;return w_clans(pv||S.loc.p).find(c=>c.sur===sur)||null}
 function inlawLink(c,p){p.bf={sur:p.surname};c.flags.wedT=S.t;p.flags.wedT=S.t;const cl=clanBySur(p.surname,whereP(c));
@@ -5566,8 +5568,11 @@ function projTile(...a){return ENGX.fn.projTile(...a)}
 function projCard(...a){return ENGX.fn.projCard(...a)}
 /* ---------- hạt giống thế giới ---------- */
 function worldInit(){const D=window.D;const pk=a=>a[Math.floor(Math.random()*a.length)];const provs=Object.keys(D.PROV);
-  const three=al=>shuf(D.SECT_POOL.filter(x=>x.al===al)).slice(0,3);
-  const sects=[].concat(three('chinh'),three('ta'),three('trung')).map((x,i)=>({id:'sc'+i,n:x.n,al:x.al,st:x.st,p:pk(provs),boss:pick(SURN)+' '+mkGiven('nam'),age:R(45,70),pow:R(30,80)}));
+  /* d.1.5.84 (chủ dự án 3/12): số phái theo hạt giống, ít nhất 6 chính phái; mỗi phái đóng ở một khu thật của Đại Nguyễn, ưu tiên núi rừng, mỗi khu tối đa hai phái */
+  const three=(al,n)=>shuf(D.SECT_POOL.filter(x=>x.al===al)).slice(0,n);
+  const dn=provs.filter(p=>D.PROV[p].nat==='trieu');const nui=p=>(D.PROV[p].dh||[]).some(h=>h==='nui'||h==='rung');const dem={};
+  const noi=()=>{const L=shuf(dn).sort((a,b)=>(dem[a]||0)-(dem[b]||0)||(nui(b)?1:0)-(nui(a)?1:0));const p=L[0]||pk(provs);dem[p]=(dem[p]||0)+1;return p};
+  const sects=[].concat(three('chinh',R(6,9)),three('ta',R(2,4)),three('trung',R(2,4))).map((x,i)=>{const pow=R(30,80);return {id:'sc'+i,n:x.n,al:x.al,st:x.st,p:noi(),boss:pick(SURN)+' '+mkGiven('nam'),age:R(45,70),pow,kho:Math.round((pow*25+R(0,600))*1000),ds:Math.round(pow*5+R(10,80))}});
   S.wr={seed:Math.floor(Math.random()*1e9),pm:{org:pk(D.PM_ORG).id,kind:pk(D.PM_KIND).id},sects,hot:shuf(provs).slice(0,3),mt:pk(D.MENH_THE).id,
     fo:{bac:pk(D.FOREIGN),tay:pk(D.FOREIGN),dong:pk(D.FOREIGN)}}}
 /* ---------- sử sách (meta, nằm ngoài save ván) ---------- */

@@ -86,3 +86,35 @@ File này lưu **mọi đoạn chat của chủ dự án**, không bỏ ý nào.
 > "làm theo đó đi, làm cả 1 và 2 cùng lúc đi, và làm cho thật kĩ vào"
 
 (1 = sửa lỗi chuyển nhà hai người làm quan; 2 = nâng cấp admin.js để test sâu; sau đó 3 giang hồ, 4 quan trường.)
+
+---
+
+## 4/12 · Tin 7
+
+> "Tiếp đi" (nhắn hai lần, trả lời đề nghị dựng lại giang hồ sau khi xong việc 1 và 2)
+
+Đã chuyển: bắt đầu bước 3 (dựng lại giang hồ), chia nhiều bản.
+
+---
+
+## 4/12 · Tin 8
+
+> "làm tiếp 2 phần còn lại đi, nhiều quá thì làm từng phần một trước"
+
+Đã chuyển: hai phần còn lại là dựng lại giang hồ và làm lại quan trường; làm từng phần, bắt đầu giang hồ.
+
+---
+
+## 4/12 · Tin 9
+
+> "làm phần giang hồ đi, rồi test lại cho thật tử tế, test theo cách chỉ 1 người là nhanh nhất"
+
+Đã chuyển: làm phần giang hồ (bản d.1.5.84 trở đi), test bằng một người đi giang hồ (tools/kichban.js hoàn cảnh giang hồ, tab Dựng của admin).
+
+---
+
+## 4/12 · Tin 10
+
+> "làm tiếp phần giang hồ rồi test thật kĩ đi"
+
+Đã chuyển: giang hồ phần 1 (bản d.1.5.84).

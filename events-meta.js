@@ -107,3 +107,5 @@ Object.assign(window.EVMETA,{"vq_phu_ma":["official","royal","random","common","
 Object.assign(window.EVMETA,{"lw_02b":["society","law","random","common","any","any"],"lw_02c":["society","law","random","common","head","any"]});
 /* d.1.5.65: cảnh doanh trại */
 Object.assign(window.EVMETA,{"dt_ruou":["military","camp","random","common","any","any"],"dt_dong_doi_xin":["military","camp","random","common","any","any"],"dt_tuong_goi":["military","camp","random","common","any","any"],"dt_thu_nha":["military","camp","random","common","any","any"],"dt_nghi_ngoi":["military","camp","random","common","any","any"],"dt_duong_thuong":["military","camp","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"gh_bau_minh_chu":["society","jianghu","random","common","any","any"],"gh_thach_minh_chu":["society","jianghu","random","common","any","any"],"gh_ke_chuong_mon":["society","jianghu","random","common","any","any"]});

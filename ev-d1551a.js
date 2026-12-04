@@ -55,7 +55,7 @@ function nguyHiem(path){let r=0;const gap=[];let che=null;for(const p of (path||
   return {them:Math.min(0.28,r)*(che?0.4:1),gap:gap.sort((a,b)=>b.pow-a.pow),che}}
 function tin(f,s){const here=S().loc&&S().loc.p;if(here&&f.p===here){G.log(`${f.n}${taiO(f)}: ${s}.`,'hi')}f.hist.unshift(`Năm ${Math.floor(S().t/12)+1}: ${s}`);if(f.hist.length>5)f.hist.pop()}
 /* đổi đời người trong thế lực */
-function doiNguoi(f){const all=[f.chu].concat(f.duoi);all.forEach(x=>x.age++);if(Math.random()<(f.chu.age<50?0.012:f.chu.age<65?0.035:0.1)){const cu=f.chu.n;const k=f.duoi.slice().sort((a,b)=>b.st.vo+b.st.tri-a.st.vo-a.st.tri)[0];
+function doiNguoi(f){const all=[f.chu].concat(f.duoi);all.forEach(x=>x.age++);if(!f.chu.pc&&Math.random()<(f.chu.age<50?0.012:f.chu.age<65?0.035:0.1)){const cu=f.chu.n;const k=f.duoi.slice().sort((a,b)=>b.st.vo+b.st.tri-a.st.vo-a.st.tri)[0];
     f.duoi=f.duoi.filter(x=>x!==k);k.bac=0;k.st=chiSo(f,0);f.chu=k;f.duoi.push(nguoi(f,2));f.pow=cl(f.pow-R(3,14),5,100);f.rel=Math.round(f.rel*0.6);tin(f,`${goi(f,0)} ${cu} không còn, ${k.n} lên thay`)}}
 function year(){if(!ensure())return;const s=S();const W=s.w;
   const thien=p=>W&&(W.dis||[]).some(d=>s.t>=d.since&&s.t<d.until&&d.provs.includes(p));const giac=p=>W&&(W.wars||[]).some(w=>w.front.includes(p));
