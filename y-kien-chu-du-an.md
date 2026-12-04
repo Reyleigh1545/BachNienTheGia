@@ -152,3 +152,13 @@ Hiểu: câu (b) giữ như hiện tại (người chơi chỉ thấy lời tả
 Hiểu: trả lời câu tao hỏi về ý 21 (làm lại quan chế võ): chọn cách (a), giữ 8 cấp quân hiện có, thêm chức danh kiểu Minh trong từng cấp (Tiểu kỳ, Tổng kỳ, Phó thiên hộ, Chỉ huy thiêm sự, đồng tri, Chỉ huy sứ, Đô chỉ huy sứ, Đô đốc…). Không thay thang cấp, không đổi chiến công, bổng.
 
 Đã chuyển: CLAUDE.md mục 10 ý 21; làm ở bản d.1.5.89.
+
+---
+
+## 4/12 · Tin 15
+
+> "làm đi"
+
+Hiểu: trả lời câu tao nói cuối bản d.1.5.89 ("chức danh hiện mới chỉ là tên, chưa có tác dụng riêng… muốn thêm thì bảo"): cho chức danh quan võ có tác dụng riêng. Bổng giữ theo cấp (luật đã chốt).
+
+Đã chuyển: CLAUDE.md mục 4 "Chức danh quan võ"; làm ở bản d.1.5.90.

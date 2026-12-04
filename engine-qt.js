@@ -108,7 +108,7 @@ function viecNam(c){if(E().isCtrl(c)){enqueue('ev',c.id,{ev:'qt_viec',data:{sup:
   const l=c.liem==null?50:c.liem;c.flags.qtE=l>=70&&chance(0.6)?1:l<35&&chance(0.5)?-1:0;if(c.flags.qtE<0){c.purse=(c.purse||0)+bong(c)*2;c.liem=clamp(l-2,0,100)}}
 /* ---------- quan võ ---------- */
 function voXet(c){const ARMY=E().ARMY;const nx=ARMY[c.lv+1];if(!nx)return;const tq=G().dt&&G().dt.thuongQuan?G().dt.thuongQuan(c):null;
-  const p=clamp(0.35+((c.merit||0)/nx[2]-1)*0.5+((c.vo||0)-50)/200+(tq?(tq.rel||0)/200:0),0.08,0.9);const ten=tq?`Thượng quan ${tq.n}`:'Thượng quan';
+  const p=clamp((dauCap(c)?0.1:0)+0.35+((c.merit||0)/nx[2]-1)*0.5+((c.vo||0)-50)/200+(tq?(tq.rel||0)/200:0),0.08,0.9);const ten=tq?`Thượng quan ${tq.n}`:'Thượng quan';
   if(!chance(p)){c.flags.noPromoUntil=S().t+R(10,18);log(`${ten} xét công ${nameOf(c)} chưa đủ để lên ${nx[0]}, gác lại.`,'hi');return}
   const jump=c.lv+2<ARMY.length&&c.merit>=ARMY[c.lv+2][2]*1.3&&c.vo>=80&&chance(0.3)?2:1;
   fx(c,{lv:jump,fame:6+c.lv*4,tam:8});if(tq&&G().tie)G().tie.rel(tq,4,'được đề bạt');log(`${ten} đề bạt ${nameOf(c)} lên ${ARMY[c.lv][0]}.`,'gd');
@@ -123,14 +123,22 @@ const VOCHUC=[['Binh sĩ','Tinh binh'],['Ngũ trưởng','Đội trưởng'],['T
 const VOTOP=[1500,2200,3000];
 function voSub(c){const A=E().ARMY;const lv=Math.max(0,Math.min(A.length-1,c.lv||0));const L=VOCHUC[lv];const m=c.merit||0;
   if(lv===A.length-1)return m>=VOTOP[2]?2:m>=VOTOP[1]?1:0;const a=A[lv][2],b=A[lv+1][2];const f=b>a?(m-a)/(b-a):0;return Math.max(0,Math.min(L.length-1,Math.floor(f*L.length)))}
+/* d.1.5.90: tác dụng của chức (bổng vẫn theo cấp): quản bao nhiêu quân, danh vọng mỗi năm, chức đứng đầu trong cấp được thượng quan ưu tiên và giữ lòng quân, góp thế lực khi mưu đại sự đường Võ quan */
+const VOQUAN=[['lẫn trong hàng quân','được chọn làm tinh binh'],['quản năm người','quản một đội'],['quản mười người','quản năm mươi người'],['tạm quản một trăm quân','quản một trăm quân','quản trăm quân, đứng đầu các bách hộ trong sở'],
+  ['phó quản một ngàn quân','quản một ngàn quân','quản ngàn quân, đứng đầu các thiên hộ trong vệ'],['phó quản một vệ','cùng quản một vệ','quản một vệ năm ngàn sáu trăm quân'],
+  ['phó quản đô ty một tỉnh','cùng quản đô ty một tỉnh','quản đô ty, mọi vệ sở trong tỉnh'],['dự bàn việc quân ở Ngũ quân đô đốc phủ','cùng coi một quân phủ','đứng đầu một quân phủ, coi quân cả một miền']];
+const hang=c=>c&&c.job==='quan_ngu'?(c.lv||0)*3+voSub(c):0;
+const dauCap=c=>c&&c.job==='quan_ngu'&&voSub(c)===VOCHUC[Math.max(0,Math.min(7,c.lv||0))].length-1;
+const quanVo=c=>c&&c.job==='quan_ngu'?VOQUAN[Math.max(0,Math.min(7,c.lv||0))][voSub(c)]:'';
 const chucVo=c=>c&&c.job==='quan_ngu'?VOCHUC[Math.max(0,Math.min(7,c.lv||0))][voSub(c)]:'';
 /* mỗi năm: chức trong cấp đổi theo chiến công thì ghi nhật ký (không có hộp, không đổi bổng) */
 function voChucNam(){for(const c of alive()){if(!inClan(c)||c.dead!=null||c.job!=='quan_ngu')continue;const k=c.lv+':'+voSub(c);const o=c.flags.voChuc;c.flags.voChuc=k;
-  if(o&&o!==k&&o.split(':')[0]===String(c.lv)&&+o.split(':')[1]<voSub(c))log(`${nameOf(c)} lập thêm công, được thăng ${chucVo(c)}.`,'gd')}}
+  if(o&&o!==k&&o.split(':')[0]===String(c.lv)&&+o.split(':')[1]<voSub(c))log(`${nameOf(c)} lập thêm công, được thăng ${chucVo(c)}, ${quanVo(c)}.`,'gd');
+  if(c.away){const dv=Math.floor(hang(c)/5);if(dv>0)E().addStat(c,'fame',dv);if(dauCap(c)&&c.lv>=3)c.flags.qtam=clamp((c.flags.qtam==null?55:c.flags.qtam)+2,0,100)}}}
 /* nói đỡ (sự kiện cũ gọi 'promo' cho quan văn): tính như một lần vượt chỉ tiêu */
 function nang(c){if(c.job!=='quan')return;qk(c).v++}
 function nam(){for(const c of alive()){if(!inClan(c)||c.dead!=null)continue;
   if(c.job==='quan'&&c.seat&&E().seatTm(c.seat)){if(c.postT!=null&&S().t-c.postT<10){viecNam(c);continue}try{khao(c)}catch(e){console.error(e)}if(c.job==='quan'&&c.seat)viecNam(c)}}}
 X.yearly.push(nam,voChucNam);
-X.EC.G.kc={chucVo,voSub,VOCHUC,khao,capTren,boXet,diem,chiTieu,deBat,dieu,giang,voXet,boVo,nang,viec,bong,ghe,nhan,qk,vuaTen,PHAM};X.fn.qtNam=nam;
+X.EC.G.kc={quanVo,hang,dauCap,chucVo,voSub,VOCHUC,khao,capTren,boXet,diem,chiTieu,deBat,dieu,giang,voXet,boVo,nang,viec,bong,ghe,nhan,qk,vuaTen,PHAM};X.fn.qtNam=nam;
 });
