@@ -118,3 +118,11 @@ File này lưu **mọi đoạn chat của chủ dự án**, không bỏ ý nào.
 > "làm tiếp phần giang hồ rồi test thật kĩ đi"
 
 Đã chuyển: giang hồ phần 1 (bản d.1.5.84).
+
+---
+
+## 4/12 · Tin 11
+
+> "việc kiếm được tiền tao đã nói trước đó, các môn phái thì nhờ vào việc làm ăn riêng và bảo hộ dân chúng dưới núi xung quanh môn phái mà kiếm tiền, võ lâm cũng tương tự như vậy, phải có cách kiếm được tiền, phải xây dưng hệ thống kinh tế cho cả thế giới, áp dụng cả một hệ thống khác lên các quốc gia, thành trì, trấn, làng, mỗi nơi mỗi mức độ, phải tạo thành một thể kinh tế, không chỉ kinh tế, dân chúng, quốc lực, môn lực, thành lực, rồi là rất nhiều thứ khác nữa, phải xây dựng nên một thế giới hoàn chỉnh tương tự như thực tế, không thể chỉ tạo nên một cái vỏ rỗng, dẫn tới việc tiền bạc từ hư không, dân chúng từ hư không, chiến tranh lại cứ liên tục xảy ra trong khi kinh tế, binh lực, dân chúng rồi rất nhiều nhiều thứ khác đáng ra phải tác động đến thế giới lại không tồn tại, từ rất lâu trước đã có thiên tai dịch ở các nơi khác nhau nhưng lại chỉ tác động lên gia tộc của người chơi chứ không tác động lên thế giới, cần nghiên cứu kĩ càng để làm vì thế giới được tạo ra cũng là để phục vụ cho trải nghiệm của người chơi."
+
+Đã chuyển: CLAUDE.md mục 10, ý 31 đến 38 (chờ chủ dự án duyệt phương án rồi bảo "làm").
