@@ -162,3 +162,13 @@ Hiểu: trả lời câu tao hỏi về ý 21 (làm lại quan chế võ): chọ
 Hiểu: trả lời câu tao nói cuối bản d.1.5.89 ("chức danh hiện mới chỉ là tên, chưa có tác dụng riêng… muốn thêm thì bảo"): cho chức danh quan võ có tác dụng riêng. Bổng giữ theo cấp (luật đã chốt).
 
 Đã chuyển: CLAUDE.md mục 4 "Chức danh quan võ"; làm ở bản d.1.5.90.
+
+---
+
+## 4/12 · Tin 16
+
+> "cái gì chưa có thì cứ thế mà làm"
+
+Hiểu: không cần hỏi lại từng phần còn thiếu, cứ làm tiếp. Trước hết là phần tao nêu cuối bản d.1.5.90 (hồ sơ hiện dòng "quản bao nhiêu quân", test lòng quân và phần góp thế lực), rồi lần lượt các mục còn thiếu ở mục 11 (quan trường, giang hồ, thế giới).
+
+Đã chuyển: CLAUDE.md mục 0 (ghi nhận cách làm), mục 11; làm từ bản d.1.5.91.
