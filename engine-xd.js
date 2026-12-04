@@ -35,7 +35,7 @@ function sheetHTML(c){const S=X.S;
   if(a>=16&&!['none','huu','noi','vua'].includes(c.job)&&X.EC.isCtrl(c))can('nghihuu','Nghỉ hưu'); /* d.1.5.67: xin nghỉ bất cứ lúc nào */
   if(!c.away){
     if(a>=16&&!['quan','vua','nguy','quan_ngu','hiep'].includes(c.job))can('job',c.job==='none'||c.job==='huu'?'Chọn nghề':'Đổi nghề',c.flags.jobRetry>S.t);
-    if(c.job==='quan'){{const w=promoWhy(c);can('office',w?`Thăng tiến <small>${esc(w)}</small>`:'Thăng tiến',!!w)};can('resign','Từ quan')}
+    if(c.job==='quan'){can('resign','Từ quan')} /* d.1.5.88: bỏ nút Thăng tiến (chủ dự án 3/12 ý 16): cấp trên quyết ở kỳ khảo công */
     Object.keys(BIZ).filter(t=>canOwn(c,t)).forEach(t=>{const L0=BIZ[t].lv[0];h+=`<button class="btn small" data-open="${t}" ${canOpenAny(c,L0[1])?'':'disabled'}>Mở ${esc(L0[0].toLowerCase())} · ${money(L0[1],1)}</button>`});
     /* d9.10: hợp nghề mà chưa đủ điều kiện thì nói rõ thiếu gì (trước đó nút biến mất, chủ dự án hỏi vì sao nghề Y không mở được hiệu thuốc) */
     if(a>=18&&c.job!=='chu')Object.keys(BIZ).filter(t=>!canOwn(c,t)&&relJob(c,t)).forEach(t=>{const why=bizSkillWhy(c,t).filter(w=>!/^không làm nghề/.test(w));if(why.length)h+=`<span class="kvline muted">${esc(BIZ[t].lv[0][0])}: chưa mở được, cần ${esc(why.join(', '))}</span>`});
