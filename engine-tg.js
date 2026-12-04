@@ -181,7 +181,7 @@ function noiLoan(tin){const s=S();const T=window.BN_TL;if(!T||!s.fz)return;const
 function monPhai(){const s=S();const KK=s.kt.k;const sects=(s.wr&&s.wr.sects)||[];
   for(const sc of sects){const x=KK[sc.p];if(!x)continue;const ds=sc.ds||100;
     /* phí bảo hộ: các làng quanh núi nộp theo dân và độ giàu; khu kề nộp một phần nếu phái đủ mạnh. Tà phái thu bằng cách ép, làm dân nghèo đi */
-    const vung=[sc.p].concat((sc.pow||0)>=60?ke(sc.p).filter(q=>natOf(q)===natOf(sc.p)):[]);
+    const vung=[sc.p].concat((sc.pow||0)>=60?ke(sc.p).filter(q=>natOf(q)===natOf(sc.p)):[]).concat((sc.pd||[]).filter(q=>KK[q])); /* d.1.5.87: phân đà của phái người chơi lập thu như khu kề */
     const phan=q=>{const L=sects.filter(z=>z.p===q);const t=L.reduce((a,z)=>a+(z.pow||40),0)||1;return (sc.pow||40)/t};
     let phi=0;vung.forEach((q,i)=>{const y=KK[q];phi+=y.dan*(sc.al==='chinh'?0.0016:0.0012)*(y.thinh/50)*(i===0?phan(q):0.25)*(0.5+0.5*y.trat/100);if(sc.al==='ta')y.thinh=cl(y.thinh-0.6,0,100)});
     /* sản nghiệp: chính phái ruộng chùa, tiêu cục, dược đường; trung lập buôn bán; tà phái buôn lậu, sòng bạc */
@@ -190,13 +190,13 @@ function monPhai(){const s=S();const KK=s.kt.k;const sects=(s.wr&&s.wr.sects)||[
     const bongPC=(G().gh&&G().gh.bongNam)?G().gh.bongNam(sc):0; /* bổng người nhà mình trong phái, bạc */
     const kho=(sc.kho||0)/1000+phi+nghiep-nuoi-bongPC;sc.thu=Math.round(phi+nghiep);sc.chi=Math.round(nuoi+bongPC);
     /* đệ tử: kho dư thì thu thêm từ dân khu, kho âm thì đệ tử bỏ đi */
-    let dsMoi=ds;if(kho>nuoi*0.5)dsMoi=Math.round(ds+Math.min(ds*0.08,x.dan*0.0001,(kho-nuoi*0.5)/8));else if(kho<0)dsMoi=Math.round(ds*0.9);
+    let dsMoi=ds;if(sc.dsMax&&ds>=sc.dsMax){}else if(kho>nuoi*0.5)dsMoi=Math.round(ds+Math.min(ds*0.08,x.dan*0.0001,(kho-nuoi*0.5)/8));else if(kho<0)dsMoi=Math.round(ds*0.9);
     /* kho dư quá ba năm nuôi thì phái xây cất, mua dược liệu, đúc binh khí (tiêu đi, sức phái nhích lên chút) */
     let kho2=kho;if(kho2>nuoi*3){kho2=nuoi*3+(kho2-nuoi*3)*0.5;sc._xay=1}
-    sc.ds=Math.max(15,dsMoi);sc.kho=Math.round(Math.max(-nuoi*0.5,kho2)*1000);
+    sc.ds=Math.max(15,sc.dsMax?Math.min(sc.dsMax,dsMoi):dsMoi);sc.kho=Math.round(Math.max(-nuoi*0.5,kho2)*1000);
     /* sức phái theo đệ tử, kho và người cầm đầu */
     const f=window.BN_TL&&s.fz&&s.fz.l.find(z=>z.sect===sc.id&&!z.chet);const vo=f&&f.chu&&f.chu.st?f.chu.st.vo||100:100;
-    const tPow=cl(Math.round(22*Math.log(sc.ds/40)+cl((vo-120)/5,-8,8)+(kho>0?3:-6)+(sc._xay?3:0)),5,100);sc._xay=0;sc.pow=Math.round((sc.pow||50)+(tPow-(sc.pow||50))*0.25);if(f)f.pow=sc.pow}}
+    const tPow=cl(Math.round(22*Math.log(sc.ds/40)+cl((vo-120)/5,-8,8)+(kho>0?3:-6)+(sc._xay?3:0)+(sc.son?(sc.son-1)*3:0)),5,100);sc._xay=0;sc.pow=Math.round((sc.pow||50)+(tPow-(sc.pow||50))*0.25);if(f)f.pow=sc.pow}}
 
 /* ---------- thiên tai (gọi từ w_dis khi tai họa ập xuống) ---------- */
 function thienTai(d){const kt=ensure();if(!kt)return;const DIS=D().DIS||{};const D0=DIS[d.k]||{};

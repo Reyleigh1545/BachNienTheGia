@@ -109,6 +109,7 @@ function card(c){const sc=sectOf(c),f=fzOf(sc),k=cho(c),i=mcInfo();const W0=S().
   if(isJh(c))h+=`<div class="kvline">Mỗi tháng: bổng ${money(bong(c),1)} · kiếm được khoảng ${money(kiem(c),1)} · chi ${money(chiTieu(c),1)}</div>`;
   h+=`<div class="kvline">Tiếng tăm <b class="num">${Math.round(c.fame||0)}</b> · võ lực <b class="num">${Math.round(c.vo)}</b></div>`;
   h+=i?`<div class="kvline muted">Võ lâm minh chủ: ${i.pc?esc(i.n):esc(i.n)+(i.sc?', chưởng môn '+esc(i.sc.n):'')}</div>`:`<div class="kvline muted">Võ lâm đang khuyết minh chủ</div>`;
+  if(G().gh.nut)h+=G().gh.nut(c); /* d.1.5.87: công phái, Tàng kinh các, khai tông lập phái (engine-gh2.js) */
   if(!isLord(c)){const n=c.lv>=2?null:c.lv===1?'Đại hiệp: võ lực 150, danh vọng 600':'Hiệp sĩ: võ lực 120, danh vọng 175';if(n)h+=`<div class="kvline muted">Được gọi là ${n}</div>`}
   return h}
 const API={bongNam,tien,net,ten,card,chan,cao,isLord,isChuong,isJh,mc,mcInfo,bau,lam,npcLam,ungVien,sectOf,sectBy,fzOf,pcChu,cho,bong,kiem,chiTieu,nam,chonDau,danhXung,viTri,CHO,B,voTxt,pN,CHUC};

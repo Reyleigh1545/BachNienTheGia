@@ -4511,6 +4511,7 @@ function bindSheet(c){
     if(k==='school')return schoolPopup(c,a<10?1:a<14?2:3);
     if(k==='big')return bigMenu(c);
     if(k==='jh')return jhPopup(c);
+    if((k==='tkc'||k==='lapphai'||k==='phaiminh')&&G.gh&&G.gh.bam)return G.gh.bam(c,k); /* d.1.5.87 */
     if(k==='mai'){if(G.dt&&G.dt.linh(c))return G.dt.moi(c);return matchmaker(c)}
     if(k==='expel')return expelPopup2(c);
     if(k==='moveout')return moveOutPopup(c);
@@ -5631,8 +5632,9 @@ const WP=[
   st:()=>{const a=wpProj('nghiathuc')&&wpProj('tangthu'),q=wpOffs('quan',4).length;return a&&q>=3&&S.fame>=3000?3:(a&&q>=1?2:(a||q>=2?1:0))}},
  {id:'T9',hold:10,n:'Trấn quốc võ gia',h:['Có tướng cầm quân giữ ải thì võ nghiệp cha truyền con nối.','Đã có tướng cao cấp cùng một người nữa theo võ; biên ải đang yên.','Mười năm giữ ải yên ổn, con cháu đời đời cầm quân.'],
   st:()=>{const hi=wpOffs('quan_ngu',ARMY.length-3).length,all=alive().filter(p=>inClan(p)&&p.job==='quan_ngu').length;return hi&&all>=2?3:(hi?2:(wpOffs('quan_ngu',3).length?1:0))}},
- {id:'T10',hold:10,n:'Võ lâm chí tôn',h:['Giang hồ có người nể phục thì có thể làm minh chủ.','Đã là đại hiệp, danh vang các môn phái; có võ quán, môn khách.','Minh chủ một phương; giữ được ngôi mười năm thì thành chí tôn.'],
-  st:()=>{const top=wpOffs('hiep',3).length,m=wpOffs('hiep',2).length;return top&&(wpProj('monkhach',5)||S.biz.some(b=>b.type==='voquan'))?3:(top||m?2:(wpOffs('hiep',1).length?1:0))}},
+ {id:'T10',hold:10,n:'Võ lâm chí tôn',h:['Giang hồ có người nể phục thì có thể làm minh chủ.','Đã là đại hiệp, hoặc đã tự lập môn phái, hoặc ngồi ngôi minh chủ.','Vừa là minh chủ vừa có môn phái mình lập đủ mạnh; giữ được mười năm thì thành chí tôn.'],
+  st:()=>{const gh=G.gh;const L=alive().filter(p=>inClan(p)&&p.job==='hiep');const lap=L.some(p=>gh&&gh.phaiMinh&&gh.phaiMinh(p));const lapM=L.some(p=>{const sc=gh&&gh.phaiMinh&&gh.phaiMinh(p);return sc&&(sc.pow||0)>=60});const lord=L.some(p=>gh&&gh.isLord(p));
+    return lord&&lapM?3:(lord||lap||L.some(p=>(p.lv||0)>=2))?2:(L.some(p=>(p.lv||0)>=1)?1:0)}}, /* d.1.5.87 (chủ dự án 3/12 ý 8): chặng 3 là minh chủ và có phái tự lập sức từ 60 */
  {id:'T11',hold:0,n:'Thế gia ngàn năm',h:['Giữ được họ qua nhiều đời đã là một thành tựu.','Nhà đã qua nhiều đời, vẫn đứng vững trong nhóm đầu thiên hạ.','Gần năm đời, một trăm năm; chỉ cần giữ thêm cho đủ.'],
   st:()=>{const g=S.people.reduce((m,p)=>Math.max(m,p.gen||1),1),y=Math.floor(S.t/12);return g>=5&&y>=100&&tierIdx()>=4?3:(g>=4&&tierIdx()>=4?2:(g>=3&&tierIdx()>=3?1:0))}}
 ];

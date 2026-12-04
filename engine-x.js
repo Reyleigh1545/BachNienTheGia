@@ -215,7 +215,7 @@ Object.assign(X.fn,{deathPopup,weddingPopup});
 function usStatus(path,p){const S=X.S;if(!p||p.dead!=null||!inClan(p)||age(p)<22)return false;
   if(path==='quyen')return p.job==='quan'&&p.lv>=8&&pmOpen();
   if(path==='vo')return p.job==='quan_ngu'&&p.lv>=ARMY.length-1;
-  if(path==='nghia'){const h=thanHolder('vothan');const T=tmOf(p);return (!!h&&h.id===p.id)||(!!T&&T.tm==='devuong'&&age(p)>=25&&p.vo>=60)}
+  if(path==='nghia'){const h=thanHolder('vothan');const T=tmOf(p);const GH=X.EC.G.gh;if(GH&&GH.isLord(p)&&age(p)>=25)return true; /* d.1.5.87 (chủ dự án 3/12 ý 11): minh chủ thu lòng người, nuôi người, lật triều đình */return (!!h&&h.id===p.id)||(!!T&&T.tm==='devuong'&&age(p)>=25&&p.vo>=60)}
   return false}
 
 function usEnq(id,a,extra){const S=X.S;const t=usTarget(a);if(t&&X.EVMAP[id])enqueue('ev',t.id,{ev:id,data:Object.assign({who:a.id},extra||{})})}
@@ -251,6 +251,7 @@ function usWin(kind){const S=X.S;const U=usU();if(!U)return 0;if(!usNeedOk(U))re
   if(d){const t=kType(d.k);p+=({hon:0.05,bao:0.06,au:0.08,thu:0,minh:-0.1}[t]||0)+(d.loan>=50?0.04:0)+(d.dt<35?0.04:0)+(d.cr?0.05:0)-(d.k.uy>=75?0.05:0)-(d.dt>=70?0.04:0)}
   const a=P(U.who);if(a){const T=tmOf(a);if(T&&T.tm==='devuong')p+=0.03}
   {const KT=X.EC.G.kt,o=KT&&S.kt?KT.N('trieu'):null;if(o){if(o.no>0)p+=0.05;const kinh=Object.keys(PROV).filter(q=>PROV[q].nat==='trieu'&&PROV[q].k==='kinh').reduce((t,q)=>t+KT.tranSo(q),0)||1;p+=Math.max(-0.06,Math.min(0.06,((U.troops||0)*100/kinh-0.5)*0.08))}} /* d.1.5.86: triều đình vỡ nợ, quân mình so với quân giữ kinh thành */
+  {const GH=X.EC.G.gh;if(GH&&U.path==='nghia'&&a&&GH.isLord(a))p+=0.04} /* d.1.5.87: minh chủ có cả võ lâm theo */
   p+=({quyen:0.1,vo:-0.06}[U.path]||0); /* d9.6 cân bằng theo đo bot (15 ván mỗi đường, nhân vật mạnh): Võ quan 67%, Khởi nghĩa 40%, Quyền thần 20%; mục tiêu người mạnh 40 đến 55% */
   return clamp(p-0.26,0.03,0.8)} /* A1 (7.0.0-d.1.5.4): hạ 10 điểm để người vừa đủ 140 còn khoảng 40 đến 55% */
 
@@ -286,6 +287,7 @@ function usMonth(){const S=X.S;if(!head()||S.over)return;
   /* d9.6 Q10: cả họ cùng đỡ, mỗi tháng thêm thế lực, danh nghĩa, tài lực và che bớt lộ theo từng loại hỗ trợ */
   {const sp=clanSupport(a);const w={vo:[0.02,0.006,0.004],quyen:[0.012,0.02,0.006],nghia:[0.012,0.01,0.006]}[U.path]||[0.01,0.01,0.005];
    U.the=clamp(U.the+sp.mil*w[0]+sp.civ*w[0]*0.5,0,100);U.danh=clamp(U.danh+sp.civ*w[1]+sp.court*0.004,0,100);U.tai=clamp(U.tai+(sp.nCiv+sp.nMil)*w[2],0,100);U.lo=clamp(U.lo-sp.court*0.012-sp.kinh*0.004,0,100)} /* d9.6: lộ theo thời gian tăng chậm (trước 0,25 mỗi tháng); lộ nhanh chỉ do lựa chọn gây lộ */
+  {const GH=X.EC.G.gh;if(GH&&GH.isLord(a)&&GH.voLam){const v=GH.voLam();U.the=clamp(U.the+Math.min(0.04,v.ds/120000),0,100);U.danh=clamp(U.danh+0.012*v.pow/60,0,100);U.tai=clamp(U.tai+Math.min(0.015,v.ds/300000),0,100)}} /* d.1.5.87: võ lâm chính phái góp sức cho minh chủ */
   /* v6.6.0: mưu đại sự tốn tiền mỗi tháng: nuôi người, mua chuộc, giữ quân. Võ quan và khởi nghĩa tốn hơn quyền thần */
   if(U.st>=1){U.troops=U.troops||0;const ct=U.troops*US_COST;if(ct>0){S.money-=ct;U.pay=(U.pay||0)+ct}if(S.money<0){U.lo=clamp(U.lo+0.4,0,100);U.the=clamp(U.the-0.5,0,100);if(chance(0.1))U.troops=Math.max(0,U.troops-1);U.broke=(U.broke||0)+1;if(U.broke>=12){U.broke=0;log('Vỡ nợ suốt một năm, quân bỏ đi hết. Mưu đại sự đành bỏ dở.','hi');usAbandon();return}}else U.broke=Math.max(0,(U.broke||0)-1)}
   if(U.pending&&S.t-(U.pt||0)>24)U.pending=false;
