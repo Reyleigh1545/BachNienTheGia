@@ -117,10 +117,20 @@ function boVo(c){if(c.job!=='quan_ngu'||c.lv<3)return;const g=ghe(c,c.lv,{mil:1}
   if(!g){c.flags.mpAt=S().t+10;return}
   if((g.T.r||0)>=4&&!chance(vuaXet(g.k,c))){c.flags.mpAt=S().t+12;log(`Binh bộ trình bổ ${nameOf(c)} làm ${E().seatName(g.k)} nhưng ${vuaTen()} chưa phê.`,'hi');return}
   const kq=E().assignPost(c,g.k);if(kq)log(`Binh bộ${bx&&bx.n?' (Chức phương ty '+bx.n+')':''} bổ ${nameOf(c)} làm ${E().seatName(g.k)}${g.xa===0?' ngay nơi đang đóng':''}.`,'gd')}
+/* ---------- chức danh trong từng cấp quân (d.1.5.89; chủ dự án 4/12 chọn cách a cho ý 21): giữ 8 cấp, thêm chức kiểu Minh theo chiến công trong cấp ---------- */
+const VOCHUC=[['Binh sĩ','Tinh binh'],['Ngũ trưởng','Đội trưởng'],['Tiểu kỳ','Tổng kỳ'],['Thí bách hộ','Bách hộ','Chánh bách hộ'],['Phó thiên hộ','Thiên hộ','Chánh thiên hộ'],
+  ['Chỉ huy thiêm sự','Chỉ huy đồng tri','Chỉ huy sứ'],['Đô chỉ huy thiêm sự','Đô chỉ huy đồng tri','Đô chỉ huy sứ'],['Đô đốc thiêm sự','Đô đốc đồng tri','Đô đốc']];
+const VOTOP=[1500,2200,3000];
+function voSub(c){const A=E().ARMY;const lv=Math.max(0,Math.min(A.length-1,c.lv||0));const L=VOCHUC[lv];const m=c.merit||0;
+  if(lv===A.length-1)return m>=VOTOP[2]?2:m>=VOTOP[1]?1:0;const a=A[lv][2],b=A[lv+1][2];const f=b>a?(m-a)/(b-a):0;return Math.max(0,Math.min(L.length-1,Math.floor(f*L.length)))}
+const chucVo=c=>c&&c.job==='quan_ngu'?VOCHUC[Math.max(0,Math.min(7,c.lv||0))][voSub(c)]:'';
+/* mỗi năm: chức trong cấp đổi theo chiến công thì ghi nhật ký (không có hộp, không đổi bổng) */
+function voChucNam(){for(const c of alive()){if(!inClan(c)||c.dead!=null||c.job!=='quan_ngu')continue;const k=c.lv+':'+voSub(c);const o=c.flags.voChuc;c.flags.voChuc=k;
+  if(o&&o!==k&&o.split(':')[0]===String(c.lv)&&+o.split(':')[1]<voSub(c))log(`${nameOf(c)} lập thêm công, được thăng ${chucVo(c)}.`,'gd')}}
 /* nói đỡ (sự kiện cũ gọi 'promo' cho quan văn): tính như một lần vượt chỉ tiêu */
 function nang(c){if(c.job!=='quan')return;qk(c).v++}
 function nam(){for(const c of alive()){if(!inClan(c)||c.dead!=null)continue;
   if(c.job==='quan'&&c.seat&&E().seatTm(c.seat)){if(c.postT!=null&&S().t-c.postT<10){viecNam(c);continue}try{khao(c)}catch(e){console.error(e)}if(c.job==='quan'&&c.seat)viecNam(c)}}}
-X.yearly.push(nam);
-X.EC.G.kc={khao,capTren,boXet,diem,chiTieu,deBat,dieu,giang,voXet,boVo,nang,viec,bong,ghe,nhan,qk,vuaTen,PHAM};X.fn.qtNam=nam;
+X.yearly.push(nam,voChucNam);
+X.EC.G.kc={chucVo,voSub,VOCHUC,khao,capTren,boXet,diem,chiTieu,deBat,dieu,giang,voXet,boVo,nang,viec,bong,ghe,nhan,qk,vuaTen,PHAM};X.fn.qtNam=nam;
 });

@@ -2072,14 +2072,14 @@ function termPopup(c){
 
 /* ================= nghề ================= */
 const jobName=c=>{if(c.job==='quan'){const k=seatOfC(c);return (k&&seatTm(k)?seatName(k).replace(/ \(\d+\)$/,'')+' · ':'')+rankTxt(c)};if(c.job==='chu'){const b=bizOf(c);return b?`Chủ ${BIZ[b.type].lv[b.lv][0].toLowerCase()}`:'Chủ cơ sở'}
-  if(c.job==='quan_ngu'){const k=c.seat;return k&&seatTm(k)?`${ARMY[c.lv][0]} · ${seatName(k)}`:ARMY[c.lv][0]}
+  if(c.job==='quan_ngu'){const k=c.seat;const vc=G.kc?G.kc.chucVo(c):'';const ten=vc&&vc!==ARMY[c.lv][0]?`${vc} (${ARMY[c.lv][0]})`:ARMY[c.lv][0];return k&&seatTm(k)?`${ten} · ${seatName(k)}`:ten} /* d.1.5.89: chức danh trong cấp */
   if(c.job==='nguy'&&c.seat&&seatTm(c.seat))return seatName(c.seat).replace(/ \(\d+\)$/,'')+' · '+phTxt(seatTm(c.seat));
   if(c.job==='hiep'&&G.gh)return G.gh.ten(c);
   const J=JOBS[c.job];return J.lv[Math.min(c.lv,J.lv.length-1)].n+(['none','huu','noi','vua','hiep'].includes(c.job)||J.lv[0].n===J.n?'':` · ${J.n}`)};
 /* 7.0.0-d.1.5.10 (chủ dự án 24/11): dòng nghề trên thẻ Gia phả ngắn để hiện đủ: quan chỉ hiện phẩm vị; nghề khác chỉ hiện tên bậc hiện tại (không kèm tên nghề); lính hiện cấp bậc; chủ cơ sở hiện như jobName */
 const cardJob=c=>{if(c.job==='quan')return rankTxt(c);
   if(c.job==='nguy'&&c.seat&&seatTm(c.seat))return phTxt(seatTm(c.seat));
-  if(c.job==='quan_ngu')return ARMY[c.lv][0];
+  if(c.job==='quan_ngu')return (G.kc&&G.kc.chucVo(c))||ARMY[c.lv][0];
   if(c.job==='chu')return jobName(c);
   const J=JOBS[c.job];return J?J.lv[Math.min(c.lv,J.lv.length-1)].n:jobName(c)};
 function relation(...a){return ENGX.fn.relation(...a)}
