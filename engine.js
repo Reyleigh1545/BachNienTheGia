@@ -99,7 +99,7 @@ const HH=id=>S.hh[id];
 const NOI_SONG=[0.85,1,1.35],NOI_NHA=[0.8,1,1.4],NOI_BENH=[1.2,1,0.9];
 const NOI_NGHE=[[['nong','tieuphu','chan','ngu','thosan'],[1.15,0.8,0.5]],[['tho','det','tho_ren','bep'],[0.85,1.1,1.2]],[['tieunhi','hangrong','nghe'],[0.75,1.1,1.35]],[['y','su'],[0.9,1,1.2]]];
 const noiT=()=>(S&&S.loc&&S.loc.t)||0;
-const noiThu=j=>{const x=NOI_NGHE.find(z=>z[0].includes(j));return x?x[1][noiT()]:1};
+const noiThu=j=>{const x=NOI_NGHE.find(z=>z[0].includes(j));const kt=window.BNTG&&window.BNTG.kt&&S&&S.kt?window.BNTG.kt.thuMul(j):1; /* d.1.5.85: thu nhập theo độ thịnh, mùa màng khu đang ở */return (x?x[1][noiT()]:1)*kt};
 /* d.1.5.68 (chủ dự án 28/11: "dựa theo cấp nhà và số người thì … chi tiêu mỗi tháng vẫn khá ít"): nhà lớn phải nuôi gia nhân, mỗi người 450 đồng một tháng */
 const GIA_NHAN=[0,0,0,4,12,30],LUONG_GN=450,gnTien=i=>(GIA_NHAN[i]||0)*LUONG_GN;
 const homeCost=i=>Math.round(HOMES[i].cost*NOI_NHA[noiT()]),homeUp=i=>Math.round(HOMES[i].upkeep*NOI_NHA[noiT()]);
@@ -1649,8 +1649,10 @@ const KT_W={minh:{dt:1.2,qk:1,loan:-1.5},thu:{dt:0,qk:0.3,loan:0},hon:{dt:-1.5,q
 function dynYear(){
   const d=dynEns();const k=d.k;
   k.age++;k.hp=clamp(k.hp+R(-6,4)-(k.age>50?(k.age-50)/3:0),0,100);k.uy=clamp(k.uy+R(-3,3)+(k.tai-50)/40+(S.war?-1:0),0,100);
-  const W0=KT_W[kType(k)];d.dt=clamp(d.dt+W0.dt+R(-3,3)+(S.war?-2:0)+(S.disaster?-2:0)+(d.qk<20?-2:0),0,100);
-  d.qk=clamp(d.qk+W0.qk+R(-3,3)+(S.war?-3:0),0,100);d.loan=clamp(d.loan+W0.loan+R(-3,3)+(d.dt<30?3:0)+(d.dt>65?-2:0),0,100);
+  const W0=KT_W[kType(k)];
+  if(window.BNTG&&window.BNTG.kt&&S.kt){d.loan=clamp(d.loan+W0.loan,0,100);window.BNTG.kt.dyn(d)} /* d.1.5.85: quốc khố, dân tình, loạn của Đại Nguyễn lấy từ kinh tế thật (engine-tg.js) */
+  else{d.dt=clamp(d.dt+W0.dt+R(-3,3)+(S.war?-2:0)+(S.disaster?-2:0)+(d.qk<20?-2:0),0,100);
+  d.qk=clamp(d.qk+W0.qk+R(-3,3)+(S.war?-3:0),0,100);d.loan=clamp(d.loan+W0.loan+R(-3,3)+(d.dt<30?3:0)+(d.dt>65?-2:0),0,100)}
   famYear(d);
   dynSnap(d);
   if(d.fixed&&S.t<d.fixed+120){
@@ -4865,7 +4867,7 @@ function w_ensure(st){ /* gọi khi tạo ván mới hoặc nạp save cũ */
 const w_nat=(p)=>PROV[p].nat;
 const homeNat=()=>PROV[S.loc.p].nat;
 function locName(){const L=S.loc,P0=PROV[L.p];return `${TIERN63[L.t]} ${L.v}, ${P0.n}`}
-function locP(p,g){const P0=PROV[p];const base=(REGIONS[P0.r].p[g]||1)*((P0.pm&&P0.pm[g])||1);const sk=(S.w&&S.w.sk[p]&&S.w.sk[p][g])||1;return base*sk}
+function locP(p,g){const P0=PROV[p];const base=(REGIONS[P0.r].p[g]||1)*((P0.pm&&P0.pm[g])||1);const sk=(S.w&&S.w.sk[p]&&S.w.sk[p][g])||1;const KT=window.BNTG&&window.BNTG.kt;const kt=KT&&S.kt?KT.giaMul(p,g):1; /* d.1.5.85: lúa ngô theo kho khu, hàng xa xỉ theo độ thịnh */return base*sk*kt}
 function w_shock(...a){return ENGX.fn.w_shock(...a)}
 const w_news=(m,rel)=>{const W=S.w;W.news.unshift({t:S.t,m,rel:!!rel});if(W.news.length>40)W.news.length=40;if(rel)log(m,'hi')};
 /* ---------- khoảng cách, tuyến buôn ---------- */

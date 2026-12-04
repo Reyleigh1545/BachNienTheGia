@@ -63,7 +63,12 @@ const CHO={minh:['phủ minh chủ trên núi',0],chuongmon:['chính điện và
 const TREN=['minh','chuongmon','truonglao','hophap','detu','monsinh'];
 function cho(c){if(!isJh(c))return null;if(isLord(c))return 'minh';const sc=sectOf(c);if(sc&&(c.flags.gh||0)>=1&&c.away.p===sc.p){const k=chucOf(c);return isLord(c)?'minh':k||(c.flags.gh>=2?'detu':'monsinh')}
   const pu=c.purse||0;return pu>=B(3)?'tro':pu>0?'nho':'co'}
-function bong(c){const sc=sectOf(c);let v=0;if(sc&&(c.flags.gh||0)>=1){const k=chucOf(c);v=k==='chuongmon'?12:k==='truonglao'?6:k==='hophap'?2.5:(c.flags.gh>=2?0.8:0.2);v*=0.5+(sc.pow||50)/100}if(isLord(c))v+=20;return B(v)}
+/* d.1.5.85: bổng rút từ kho phái (engine-tg.js). Phái túng (kho âm) thì cắt còn 30%. Bổng minh chủ do các chính phái góp quỹ võ lâm */
+function bongPhai(c){const sc=sectOf(c);let v=0;if(sc&&(c.flags.gh||0)>=1){const k=chucOf(c);v=k==='chuongmon'?12:k==='truonglao'?6:k==='hophap'?2.5:(c.flags.gh>=2?0.8:0.2);v*=0.5+(sc.pow||50)/100;if((sc.kho||0)<0)v*=0.3}return v}
+function bongMC(c){if(!isLord(c))return 0;const ch=sects().filter(x=>x.al==='chinh');const ngheo=ch.filter(x=>(x.kho||0)<0).length;return 20*(1-0.7*ngheo/Math.max(1,ch.length))}
+function bong(c){return B(bongPhai(c)+bongMC(c))}
+/* bạc mỗi năm phái phải chi cho người nhà mình (bổng trong phái và phần góp quỹ minh chủ) */
+function bongNam(sc){let v=0;const ch=sects().filter(x=>x.al==='chinh').length||1;for(const c of alive()){if(c.job!=='hiep')continue;if(sectOf(c)===sc)v+=bongPhai(c)*12;if(sc.al==='chinh'&&isLord(c))v+=bongMC(c)*12/ch}return v}
 function kiem(c){if(isLord(c)||isChuong(c))return 0;const bac=Math.max(0.3,(c.vo-70)/25)+(c.fame||0)/250;return B(Math.min(8,bac)*(trongPhai(c)?0.3:1))}
 function chiTieu(c){const k=cho(c);if(!k)return 0;let v=CHO[k][1];const t=D().PROV[c.away.p];if(k==='tro'&&t&&['kinh','phu','cang'].includes(t.k))v*=1.5;return B(v+(TREN.includes(k)?0.08:0.12))+Math.round(bong(c)*0.15)} /* áo mũ, lễ lạt, rượu thịt đãi anh em theo chức */
 const net=c=>isJh(c)?bong(c)+kiem(c)-chiTieu(c):0;
@@ -83,7 +88,7 @@ function nam(){const s=S();if(!s||!s.wr||!sects().length)return;if(window.BN_TL)
     if(f){if(f.chu.pc){const p=P(f.chu.pc);if(!p||p.dead!=null||p.job!=='hiep'||!p.away||p.flags.ghs!==sc.id||p.flags.ghc!=='chuongmon'){const k=f.duoi.slice().sort((a,b)=>b.st.vo+b.st.tri-a.st.vo-a.st.tri)[0];
           if(k){f.duoi=f.duoi.filter(x=>x!==k);k.bac=0;f.chu=k;log(`${sc.n}: ${k.n} lên làm chưởng môn.`)}}else Object.assign(f.chu,pcChu(p))}
       sc.boss=f.chu.n;sc.age=f.chu.age}
-    sc.ds=clamp(Math.round((sc.ds||(sc.pow||50)*5)+((sc.pow||50)-50)/4+R(-6,8)),15,1200);sc.kho=Math.max(0,Math.round((sc.kho||0)+B(((sc.pow||50)-30)*0.9+R(-10,10))))});
+    /* d.1.5.85: số đệ tử, kho, sức phái tính ở engine-tg.js (thu phí bảo hộ, sản nghiệp, nuôi đệ tử) */});
   const m=mc();
   if(m&&m.k==='npc'){const i=mcInfo();if(!i||!i.x)bau(`Minh chủ ${m.n} qua đời`);else if(i.x.age>=72&&chance(0.15))bau(`Minh chủ ${m.n} tuổi cao, quy ẩn`)}
   else if(m&&m.k==='pc'){const p=P(m.id);if(!p||p.dead!=null)bau('Minh chủ qua đời');else if(p.job!=='hiep'||!p.away)bau(`Minh chủ ${nameOf(p)} rời võ lâm`)}
@@ -106,6 +111,6 @@ function card(c){const sc=sectOf(c),f=fzOf(sc),k=cho(c),i=mcInfo();const W0=S().
   h+=i?`<div class="kvline muted">Võ lâm minh chủ: ${i.pc?esc(i.n):esc(i.n)+(i.sc?', chưởng môn '+esc(i.sc.n):'')}</div>`:`<div class="kvline muted">Võ lâm đang khuyết minh chủ</div>`;
   if(!isLord(c)){const n=c.lv>=2?null:c.lv===1?'Đại hiệp: võ lực 150, danh vọng 600':'Hiệp sĩ: võ lực 120, danh vọng 175';if(n)h+=`<div class="kvline muted">Được gọi là ${n}</div>`}
   return h}
-const API={tien,net,ten,card,chan,cao,isLord,isChuong,isJh,mc,mcInfo,bau,lam,npcLam,ungVien,sectOf,sectBy,fzOf,pcChu,cho,bong,kiem,chiTieu,nam,chonDau,danhXung,viTri,CHO,B,voTxt,pN,CHUC};
+const API={bongNam,tien,net,ten,card,chan,cao,isLord,isChuong,isJh,mc,mcInfo,bau,lam,npcLam,ungVien,sectOf,sectBy,fzOf,pcChu,cho,bong,kiem,chiTieu,nam,chonDau,danhXung,viTri,CHO,B,voTxt,pN,CHUC};
 G().gh=API;X.yearly.push(nam);X.fn.ghNam=nam;
 });

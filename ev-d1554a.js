@@ -42,16 +42,16 @@ function suc(n,w,muc,thu){const k=vuaCua(n);const so=khu(n).length;const goc=GOC
   v-=Math.min(12,khu(n).filter(p=>P[p].natGoc!==n).length*1.5);
   ((S().w&&S().w.cong)||[]).forEach(z=>{if(S().t<z.den){if(z.cho===n)v+=4;if(z.tu===n)v-=4}}); /* nước đang nộp cống thì yếu đi, nước nhận thì mạnh lên */
   const W=S().w;if(muc&&(W.dis||[]).some(d=>S().t>=d.since&&S().t<d.until&&d.provs.includes(muc))&&thu)v-=8;
-  if(w&&w.gop)v+=cl(w.gop[n]||0,-25,25);v+=theLucGiup(muc,thu);return v}
+  if(w&&w.gop)v+=cl(w.gop[n]||0,-25,25);v+=theLucGiup(muc,thu);if(G&&G.kt)v+=G.kt.suc(n,muc,thu); /* d.1.5.85: quân số, lương, lòng dân, thành của khu bị đánh */return v}
 /* ---------- mở chiến: phần lớn chỉ là xung đột biên giới, phần còn lại là tuyên chiến ---------- */
 function no(i){const W=S().w,b=D.BORDER[i];const tt=tienTuyen(i);if(!tt){W.ten[i]=b[2];W.ph[i]=0;return 'bo'}
-  const cs=H.w_cause(i,(S().t%12)+1);if(G.chance(cl(0.34+cs.p*0.18,0.34,0.7)*(S().t<240?0.35:1)))return 'chien'; /* d.1.5.58: hai mươi năm đầu thiên hạ còn yên, hiếm khi tuyên chiến */
+  const cs=H.w_cause(i,(S().t%12)+1);if((!G.kt||G.kt.danhDuoc(b[0])||G.kt.danhDuoc(b[1]))&&G.chance(cl(0.34+cs.p*0.18,0.34,0.7)*(S().t<240?0.35:1)))return 'chien'; /* d.1.5.85: cả hai bên cạn khố thì không tuyên chiến được */ /* d.1.5.58: hai mươi năm đầu thiên hạ còn yên, hiếm khi tuyên chiến */
   W.xung=W.xung||[];if(W.xung.some(x=>x.i===i))return 'xung';const why=(W.why||{})[i]||cs.why;const x={i,a:b[0],b:b[1],front:tt,until:S().t+R(2,5),why};W.xung.push(x);W.ph[i]=2;W.ten[i]=78;
   H.w_news(`Xung đột biên giới giữa ${tenN(b[0])} và ${tenN(b[1])} ở ${tenP(tt[0])} và ${tenP(tt[1])}, vì ${why}. Hai bên chưa tuyên chiến.`,H.w_rel(b[0],b[1]));
   for(const c of G.alive())if(G.inClan(c)&&c.job==='quan_ngu'&&c.away&&tt.includes(G.placeOf(c))&&G.chance(0.7)){G.enqueue('ev',c.id,{ev:'cx_tran_bien',data:{i,p:G.placeOf(c)}});break}
   return 'xung'}
 const dangXung=i=>!!(S().w.xung||[]).find(x=>x.i===i);
-function ketXung(x){const W=S().w;const sa=suc(x.a,x,x.front[1],false)+R(-14,14),sb=suc(x.b,x,x.front[0],false)+R(-14,14);const thang=sa>=sb?x.a:x.b,thua=thang===x.a?x.b:x.a;
+function ketXung(x){const W=S().w;if(G.kt)G.kt.xungDot(x);const sa=suc(x.a,x,x.front[1],false)+R(-14,14),sb=suc(x.b,x,x.front[0],false)+R(-14,14);const thang=sa>=sb?x.a:x.b,thua=thang===x.a?x.b:x.a;
   x.front.forEach(p=>{W.dmg[p]=cl((W.dmg[p]||0)+R(3,9),0,100)});W.ph[x.i]=0;W.ten[x.i]=D.BORDER[x.i][2]+R(14,30);
   H.w_news(`Xung đột giữa ${tenN(x.a)} và ${tenN(x.b)} lắng xuống: ${tenN(thang)} chiếm thế trên, ${tenN(thua)} phải bồi thường. Biên giới giữ nguyên.`,H.w_rel(x.a,x.b))}
 /* ---------- chiến dịch ---------- */
@@ -63,14 +63,15 @@ function ghiTran(w,s){w.tran=w.tran||[];w.tran.unshift({t:S().t,s});if(w.tran.le
 function thangTran(w,phe,p,lay){const W=S().w;w.chiem=w.chiem||{};w.diem=(w.diem||0)+(phe===w.a?1:-1);W.dmg[p]=cl((W.dmg[p]||0)+R(10,20),0,100);
   if(lay||P[p].nat===phe)delete w.chiem[p];else w.chiem[p]=phe;
   const T=window.BN_TL;if(T)T.o(p).forEach(f=>{const nh=T.LOAI[f.loai].nh;f.pow=cl(f.pow+(nh==='cuop'?R(2,9):-R(3,10)),nh==='cuop'?0:16,100)});
-  const s=lay?`${tenN(phe)} giành lại ${tenP(p)}`:`${tenN(phe)} chiếm ${tenP(p)}`;ghiTran(w,s);H.w_news(`Chiến sự: ${s}.`,H.w_rel(w.a,w.b)||p===S().loc.p)}
+  if(G.kt)G.kt.tran(p,phe,phe===w.a?w.b:w.a,lay);const s=lay?`${tenN(phe)} giành lại ${tenP(p)}`:`${tenN(phe)} chiếm ${tenP(p)}`;ghiTran(w,s);H.w_news(`Chiến sự: ${s}.`,H.w_rel(w.a,w.b)||p===S().loc.p)}
 function chienDich(w){const W=S().w;const A=w.a,B=w.b;const ma=mucTieu(w,A),mb=mucTieu(w,B);const sa=suc(A,w,ma&&ma.p,false),sb=suc(B,w,mb&&mb.p,false);
   const phe=Math.random()*(Math.max(8,sa)**2+Math.max(8,sb)**2)<Math.max(8,sa)**2?A:B;const m=phe===A?ma:mb;if(!m)return;const thu=phe===A?B:A;
   const p=cl(0.47+(suc(phe,w,m.p,false)-suc(thu,w,m.p,true)-3)/70,0.12,0.78);
-  if(Math.random()<p)thangTran(w,phe,m.p,m.lay);else{W.dmg[m.p]=cl((W.dmg[m.p]||0)+R(2,6),0,100);ghiTran(w,`${tenN(thu)} giữ được ${tenP(m.p)}`)}}
+  if(Math.random()<p)thangTran(w,phe,m.p,m.lay);else{if(G.kt)G.kt.giuDuoc(m.p,phe,thu);W.dmg[m.p]=cl((W.dmg[m.p]||0)+R(2,6),0,100);ghiTran(w,`${tenN(thu)} giữ được ${tenP(m.p)}`)}}
 /* mỗi tháng của một cuộc chiến; trả về true nếu đã ngã ngũ */
 function chien(w){if(!w.chiem){w.chiem={};w.gop={};w.next=S().t+R(2,4)}
   if(S().t>=(w.next||0)){chienDich(w);w.next=S().t+R(2,4)}
+  if(G.kt){const k=G.kt.kiet(w);if(k){H.w_endWar(w,k);return true}} /* d.1.5.85: hết lương thì phải bãi binh */
   const na=chiemCua(w,w.a).length,nb=chiemCua(w,w.b).length;
   if(Math.abs(na-nb)>=3){H.w_endWar(w,`${tenN(na>nb?w.b:w.a)} không còn sức chống đỡ`);return true}
   if(S().t>=w.until){H.w_endWar(w,G.chance(0.5)?'hai bên đều kiệt sức':'sau nhiều trận giằng co');return true}
