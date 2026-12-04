@@ -29,7 +29,7 @@ const VIEC={dan:['giữ dân yên, thu đủ thuế, xử án không để tồn
 const viec=T=>VIEC[T.tag]||VIEC.kinh;
 const chiTieu=T=>Math.round(clamp(((T.req&&T.req.tri)||40)*0.6+15+T.r*2.5+(T.sg?1:0),30,95));
 function diem(c){const T=E().seatTm(c.seat);if(!T)return 0;const w=TAGW[T.tag]||TAGW.kinh;let ab=0,ws=0;for(const k in w){ab+=(c[k]||0)*w[k];ws+=w[k]}ab/=ws;
-  let sc=ab*0.6+(c.m||0)*0.3+((c.liem==null?50:c.liem)-50)*0.1+R(-9,9)+(c.flags.qtE||0)*10;
+  let sc=ab*0.6+(c.m||0)*0.3+((c.liem==null?50:c.liem)-50)*0.1+R(-9,9)+(c.flags.qtE||0)*10+(c.flags.qtB||0); /* d.1.5.92: qtB = công khảo từ việc riêng của ghế (qtv_*) */
   const W=E().seatWh(c.seat);const k=W&&W.local&&S().kt&&S().kt.k?S().kt.k[W.p]:null;if(k)sc+=clamp(((k.long||50)-50)/6+((k.trat||50)-50)/8,-8,8);
   const sp=c.flags.qtSup&&G().tie&&G().tie.get(c.flags.qtSup);if(sp)sc+=clamp((sp.rel||0)/12,-4,4);
   if(c.suc<40)sc-=6;if(c.tam<30)sc-=4;return Math.round(clamp(sc,0,100))}
@@ -75,7 +75,7 @@ function khao(c){const T=E().seatTm(c.seat);if(!T)return;const q=qk(c);const sc=
   q.h.push({y:Math.floor(S().t/12),sc,tg,gr});if(q.h.length>6)q.h.shift();if(gr===2)q.v++;q.k=gr===0?q.k+1:0;
   const sup=capTren(c);c.flags.qtSup=sup&&sup.np?sup.np.id:null;const supT=sup?`${E().seatName(sup.key)} ${sup.n}`:'bộ Lại';
   const n=sup&&sup.np;const ghet=n&&((n.rel||0)<=-25||(n.oan||0)>0);
-  c.flags.qtE=0;
+  c.flags.qtE=0;c.flags.qtB=0;
   if(gr===2){const v=bong(c);c.purse=(c.purse||0)+v;c.cong=(c.cong||0)+5;E().addStat(c,'fame',3+T.r);log(`Khảo công năm nay: ${nameOf(c)} làm ${E().seatName(c.seat)} vượt chỉ tiêu (${sc} trên ${tg}); ${supT} khen, thưởng ${money(v)}.`,'gd');
     if(n&&G().tie)G().tie.rel(n,3,'cấp dưới làm việc giỏi')}
   else if(gr===1)log(`Khảo công năm nay: ${nameOf(c)} làm ${E().seatName(c.seat)} đạt chỉ tiêu (${sc} trên ${tg}).`,'gd');
@@ -138,7 +138,10 @@ function voChucNam(){for(const c of alive()){if(!inClan(c)||c.dead!=null||c.job!
 /* nói đỡ (sự kiện cũ gọi 'promo' cho quan văn): tính như một lần vượt chỉ tiêu */
 function nang(c){if(c.job!=='quan')return;qk(c).v++}
 function nam(){for(const c of alive()){if(!inClan(c)||c.dead!=null)continue;
-  if(c.job==='quan'&&c.seat&&E().seatTm(c.seat)){if(c.postT!=null&&S().t-c.postT<10){viecNam(c);continue}try{khao(c)}catch(e){console.error(e)}if(c.job==='quan'&&c.seat)viecNam(c)}}}
+  if(c.job==='quan'&&c.seat&&E().seatTm(c.seat)){if(c.postT!=null&&S().t-c.postT<10){viecNam(c);continue}try{khao(c)}catch(e){console.error(e)}if(c.job==='quan'&&c.seat){viecNam(c);viecGhe(c)}}}}
+/* d.1.5.92 (ý 17): việc riêng của loại ghế, hẹn vài tháng sau kỳ khảo công, chỉ cho quan người chơi điều khiển */
+const VGHE={dan:1,thue:1,an:1,hoc:1,giam:1,kinh:1};
+function viecGhe(c){if(!E().isCtrl(c))return;const T=E().seatTm(c.seat);if(!T||!VGHE[T.tag]||!chance(0.7))return;G().later(c,'qtv_'+T.tag,R(3,7),{})}
 X.yearly.push(nam,voChucNam);
 X.EC.G.kc={quanVo,hang,dauCap,chucVo,voSub,VOCHUC,khao,capTren,boXet,diem,chiTieu,deBat,dieu,giang,voXet,boVo,nang,viec,bong,ghe,nhan,qk,vuaTen,PHAM};X.fn.qtNam=nam;
 });

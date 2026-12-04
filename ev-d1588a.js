@@ -16,7 +16,7 @@ QT({id:'qt_viec',t:'Việc của chức',
   const L=[{l:v[1],f:cc=>{cc.flags.qtE=1;return 'Cả năm vất vả, việc trong nha chạy đều.'+fx(cc,{tam:-3,suc:-2,m:1})}},
    {l:'Làm đúng phận, việc nào ra việc nấy',f:cc=>{cc.flags.qtE=0;return 'Một năm bình thường, không ai khen, không ai trách.'+fx(cc,{tam:1})}},
    {l:'Buông cho nha lại, nhận lễ của kẻ cầu cạnh',f:cc=>{cc.flags.qtE=-1;return 'Lễ vào đều đặn, việc trong nha thì để thư lại lo.'+fx(cc,{purse:b*2,liem:-4})}}];
-  if(n)L.push({l:`Biếu ${esc(n.n)} (${FM(bieu)})`,c:()=>(c.purse||0)>=bieu||G.money()>=bieu,f:cc=>{cc.flags.qtE=0;const tui=(cc.purse||0)>=bieu;const r=G.tie.rel(n,10,'được biếu lễ');return `${esc(n.n)} nhận lễ, cười nói vui vẻ.`+fx(cc,Object.assign(tui?{purse:-bieu}:{money:-bieu},{liem:-2,qh:[n.n,r]}))}});
+  if(n)L.push({l:`Biếu ${esc(n.n)} (${FM(bieu)})`,c:()=>(c.purse||0)>=bieu||G.money()>=bieu,f:cc=>{cc.flags.qtE=0;const tui=(cc.purse||0)>=bieu;const r=G.tie.rel(n,10,'được biếu lễ');return `${esc(n.n)} nhận lễ, cười nói vui vẻ.`+fx(cc,Object.assign(tui?{purse:-bieu}:{money:-bieu},{liem:-2,qh:r}))}});
   return L}}),
 QT({id:'qt_debat',t:'Đề bạt',
  x:(c,d)=>{const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const Tm=G.seatTm(d.key);
@@ -25,7 +25,7 @@ QT({id:'qt_debat',t:'Đề bạt',
   if(!d.okV)return buoc+` Khảo công ty đã duyệt, nhưng ${esc(d.vua)} chưa phê. Lần vượt chỉ tiêu này coi như bỏ.`;
   return buoc+` Khảo công ty duyệt${d.vua?', '+esc(d.vua)+' phê':''}. Chiếu bổ đã tới.`},
  o:(c,d)=>{const n=T(d);if(!d.okK||!d.okV)return [{l:'Đành chờ năm sau',f:cc=>fx(cc,{tam:-4})},
-    ...(n?[{l:`Tới tạ ${esc(n.n)} đã có lòng`,f:cc=>{const r=G.tie.rel(n,5,'được cảm tạ');return 'Cấp trên gật đầu, dặn cứ làm tốt việc.'+fx(cc,{tam:-1,qh:[n.n,r]})}}]:[])];
+    ...(n?[{l:`Tới tạ ${esc(n.n)} đã có lòng`,f:cc=>{const r=G.tie.rel(n,5,'được cảm tạ');return 'Cấp trên gật đầu, dặn cứ làm tốt việc.'+fx(cc,{tam:-1,qh:r})}}]:[])];
   return [{l:'Nhận chức',f:cc=>{const ok=Q().nhan(cc,d.key,'được đề bạt lên');if(!ok)return 'Ghế vừa có người khác nhận.';if(n)G.tie.rel(n,4,'đề bạt người giỏi');return `Nhận ấn ${ten(d.key)}.`+fx(cc,{fame:6+G.seatTm(d.key).r*3,tam:8})}},
    {l:'Xin ở lại chức cũ',f:cc=>{const q=Q().qk(cc);q.v=Math.max(0,q.v-1);return 'Tờ xin ở lại được chấp. Người trong nha khen là không ham chức.'+fx(cc,{fame:4,tam:-2})}}]}}),
 QT({id:'qt_dieu',t:'Điều đi nơi khác',
@@ -33,7 +33,7 @@ QT({id:'qt_dieu',t:'Điều đi nơi khác',
   return d.why==='thu'?`${d.supG?esc(d.supG)+' '+esc(d.supN):'Cấp trên'} muốn thử sức ${N(c)}: điều sang làm ${ten(d.key)} ở ${esc(p)}, cùng bậc, nơi việc khó và xa. Làm tốt ở đó thì lần sau chỉ cần một lần vượt chỉ tiêu là được đề bạt.`
    :`${d.supG?esc(d.supG)+' '+esc(d.supN):'Cấp trên'} vốn không ưa ${N(c)}, nay dâng tờ điều sang làm ${ten(d.key)} ở ${esc(p)}, cùng bậc nhưng xa xôi, việc khó.`},
  o:(c,d)=>{const n=T(d);const L=[{l:'Nhận lệnh lên đường',f:cc=>{const ok=Q().nhan(cc,d.key,d.why==='thu'?'được điều đi thử sức ở':'bị điều đi xa, nhận');if(!ok)return 'Ghế vừa có người khác nhận, lệnh điều thôi.';if(d.why==='thu')cc.flags.qtThu=1;return 'Thu xếp ấn tín, lên đường nhận việc mới.'+fx(cc,{tam:d.why==='thu'?-2:-6})}}];
-  L.push({l:'Cáo bệnh xin ở lại',r:[{eq:0.7,mi:0.3},d.why==='thu'?50:62],y:cc=>'Tờ cáo bệnh được chấp, lệnh điều tạm gác.'+fx(cc,{tam:-1}),n:cc=>{const q=Q().qk(cc);q.v=Math.max(0,q.v-1);const r=n?G.tie.rel(n,-6,'bị cáo bệnh né lệnh'):0;return 'Cấp trên biết là cáo bệnh giả, ghi vào hồ sơ.'+fx(cc,Object.assign({fame:-4,tam:-4},n?{qh:[n.n,r]}:{}))}});
+  L.push({l:'Cáo bệnh xin ở lại',r:[{eq:0.7,mi:0.3},d.why==='thu'?50:62],y:cc=>'Tờ cáo bệnh được chấp, lệnh điều tạm gác.'+fx(cc,{tam:-1}),n:cc=>{const q=Q().qk(cc);q.v=Math.max(0,q.v-1);const r=n?G.tie.rel(n,-6,'bị cáo bệnh né lệnh'):0;return 'Cấp trên biết là cáo bệnh giả, ghi vào hồ sơ.'+fx(cc,Object.assign({fame:-4,tam:-4},n?{qh:r}:{}))}});
   L.push({l:'Dâng đơn từ quan',f:cc=>{G.enqueue('resign',cc.id);return 'Dâng đơn xin về.'}});return L}})
 ];
 });
