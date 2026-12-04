@@ -116,7 +116,8 @@ const TAXR=[0.04,0.05,0.06,0.07,0.08,0.09,0.10];const POLF={thuong:1,giam:0.5,mi
 const POLN={thuong:'thuế như mọi năm',giam:'giảm một nửa',mien:'miễn thuế',tang:'tăng thuế'};
 const taxS=()=>{const s=S();s.tax=s.tax||{pol:'thuong',until:-1,owed:0,hist:[]};return s.tax};
 function taxEx(){let e=0;alive().filter(p=>inClan(p)&&p.dead==null).forEach(p=>{if(p.job==='quan'&&p.lv>=1)e+=0.04*(p.lv+1);if(p.job==='quan_ngu'&&p.lv>=3)e+=0.03*(p.lv-1);if(p.tuoc>0)e+=0.05*p.tuoc});return Math.min(0.6,e)}
-function taxBase(){return Math.max(0,Math.round(G.totalIncome()*12*TAXR[Math.min(6,G.tierIdx())]*(1-taxEx())))}
+/* d.1.5.86: thuế nhà theo thuế suất thật của nước đang ở (engine-tg.js): nước đặt 10% là mức thường */
+function taxBase(){const kt=G.kt&&X.S&&X.S.kt?G.kt.thueMul():1;return Math.max(0,Math.round(G.totalIncome()*12*TAXR[Math.min(6,G.tierIdx())]*(1-taxEx())*kt))}
 function taxSetPol(k,months){const t=taxS();t.pol=k;t.until=S().t+(months||12)}
 function taxPolicy(){const t=taxS(),s=S();if(t.until>s.t)return;const d=s.dyn||{};let k='thuong';
   if(d.newT!=null&&s.t-d.newT<=24)k='mien';else if(((d.qk!=null&&d.qk<30)||s.war)&&chance(0.5))k='tang';else if(chance(0.05))k='mien';else if(chance(0.08))k='giam';

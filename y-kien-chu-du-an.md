@@ -134,3 +134,11 @@ File này lưu **mọi đoạn chat của chủ dự án**, không bỏ ý nào.
 > "làm thế giới trước đi, vì dù gì thì khi thế giới thay đổi và trở nên hoàn chỉnh hơn thì tất cả những thứ khác đều sẽ phải thay đổi theo mà, và tao thấy theo đề xuất của mày thì thế giới này vẫn chưa hoàn chỉnh lắm, những thứ này giống như được tạo ra ngẫu nhiên hơn là đo sự phát triển tự nhiên của thế giới, cũng chưa thực sự liên quan chặt chẽ với nhau, tác động lẫn nhau"
 
 Đã chuyển: CLAUDE.md mục 10 ý 39 đến 41; làm đợt thế giới (bản d.1.5.85).
+
+---
+
+## 4/12 · Tin 13
+
+> "tạm thời như vậy trước đi, làm nốt toàn bộ phần còn thiếu, chưa làm và đang làm dở"
+
+Hiểu: câu (b) giữ như hiện tại (người chơi chỉ thấy lời tả bằng chữ, không bảng số). Làm nốt: phần thế giới còn thiếu (mục 11), giang hồ phần 2 (mục 10 ý 6, 7, 8, 11, 12, 13, 14), rồi quan trường (ý 16 đến 21, 23, 30). Làm từng bản một, mỗi bản một nhánh.

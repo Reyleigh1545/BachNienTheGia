@@ -226,7 +226,10 @@ function usStart(path,who,force){const S=X.S;if(window.D.curNat&&window.D.curNat
 
 function usAdd(e){const S=X.S;const U=usU();if(!U||!e)return;['the','danh','tai','lo'].forEach(k=>{if(e[k])U[k]=clamp(U[k]+e[k],0,100)});if(e.money)S.money+=e.money}
 
-function usGarrison(){const S=X.S;const loan=(S.dyn&&S.dyn.loan)||10;const f=1+(100-loan)/300;const home=homeP();const hp=home&&PROV[home]?PROV[home].n.replace(/ quan$/,''):'tỉnh nhà';
+function usGarrison(){const S=X.S;const KT=X.EC.G.kt;if(KT&&S.kt){const home=homeP();const L=Object.keys(PROV).filter(p=>PROV[p].nat==='trieu');const kinh=L.filter(p=>PROV[p].k==='kinh'),bien=L.filter(p=>PROV[p].k==='bien');const sum=a=>Math.round(a.reduce((t,p)=>t+KT.tranSo(p),0)/100);
+    /* d.1.5.86: số đội thật từ quân số triều đình (engine-tg.js), mỗi đội 100 người */
+    return [['Kinh thành',sum(kinh)],['Biên ải',sum(bien)]].concat(home&&PROV[home]&&PROV[home].nat==='trieu'&&!kinh.includes(home)&&!bien.includes(home)?[['Tỉnh '+PROV[home].n,sum([home])]]:[])}
+  const loan=(S.dyn&&S.dyn.loan)||10;const f=1+(100-loan)/300;const home=homeP();const hp=home&&PROV[home]?PROV[home].n.replace(/ quan$/,''):'tỉnh nhà';
   return [['Kinh thành',Math.round(40*f)],['Biên ải',Math.round(28*f)],['Tỉnh '+hp,Math.round(10*f)]]}
 
 function usSupportInfo(U){const S=X.S;const a=P(U.who);const sp=clanSupport(a);const W=v=>v>=30?'rất mạnh':v>=15?'khá':v>=5?'có':'ít';
@@ -247,6 +250,7 @@ function usWin(kind){const S=X.S;const U=usU();if(!U)return 0;if(!usNeedOk(U))re
   const d=S.dyn&&S.dyn.k?S.dyn:null;
   if(d){const t=kType(d.k);p+=({hon:0.05,bao:0.06,au:0.08,thu:0,minh:-0.1}[t]||0)+(d.loan>=50?0.04:0)+(d.dt<35?0.04:0)+(d.cr?0.05:0)-(d.k.uy>=75?0.05:0)-(d.dt>=70?0.04:0)}
   const a=P(U.who);if(a){const T=tmOf(a);if(T&&T.tm==='devuong')p+=0.03}
+  {const KT=X.EC.G.kt,o=KT&&S.kt?KT.N('trieu'):null;if(o){if(o.no>0)p+=0.05;const kinh=Object.keys(PROV).filter(q=>PROV[q].nat==='trieu'&&PROV[q].k==='kinh').reduce((t,q)=>t+KT.tranSo(q),0)||1;p+=Math.max(-0.06,Math.min(0.06,((U.troops||0)*100/kinh-0.5)*0.08))}} /* d.1.5.86: triều đình vỡ nợ, quân mình so với quân giữ kinh thành */
   p+=({quyen:0.1,vo:-0.06}[U.path]||0); /* d9.6 cân bằng theo đo bot (15 ván mỗi đường, nhân vật mạnh): Võ quan 67%, Khởi nghĩa 40%, Quyền thần 20%; mục tiêu người mạnh 40 đến 55% */
   return clamp(p-0.26,0.03,0.8)} /* A1 (7.0.0-d.1.5.4): hạ 10 điểm để người vừa đủ 140 còn khoảng 40 đến 55% */
 

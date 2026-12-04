@@ -109,3 +109,5 @@ Object.assign(window.EVMETA,{"lw_02b":["society","law","random","common","any","
 Object.assign(window.EVMETA,{"dt_ruou":["military","camp","random","common","any","any"],"dt_dong_doi_xin":["military","camp","random","common","any","any"],"dt_tuong_goi":["military","camp","random","common","any","any"],"dt_thu_nha":["military","camp","random","common","any","any"],"dt_nghi_ngoi":["military","camp","random","common","any","any"],"dt_duong_thuong":["military","camp","random","common","any","any"]});
 /* thêm tự động bởi tools/addmeta.js */
 Object.assign(window.EVMETA,{"gh_bau_minh_chu":["society","jianghu","random","common","any","any"],"gh_thach_minh_chu":["society","jianghu","random","common","any","any"],"gh_ke_chuong_mon":["society","jianghu","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"tg_doi_kem":["life","world","random","common","any","any"],"tg_doi_ngheo":["life","world","random","common","any","any"],"tg_dap_de":["life","world","random","common","any","any"],"tg_dich_khu":["life","world","random","common","any","any"],"tg_dan_loan":["life","world","random","common","any","any"]});

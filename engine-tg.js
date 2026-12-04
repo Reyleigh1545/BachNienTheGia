@@ -158,7 +158,8 @@ function nam(){const kt=ensure();if(!kt)return;const s=S();const W=s.w;kt.nam++;
   tin.forEach(t=>{const gan=t.p?(t.p===h||ke(h).includes(t.p)):t.nat===hn;const cungNuoc=t.p?natOf(t.p)===hn:t.nat===hn;if(gan||cungNuoc)news(t.m,gan)});
   /* dịch ở nơi nhà ở */
   if(h&&KK[h].dich>0){s.epiRisk=Math.max(s.epiRisk||0,0.5);if(!s.epi&&Math.random()<0.5){s.epi=true;s.epiEnd=s.t+R(3,5)}}
-  kt.tin=tin.slice(0,12)}
+  kt.tin=tin.slice(0,12);
+  if(window.BN_TGEV)try{window.BN_TGEV(kt,tin)}catch(e){console.error(e)} /* d.1.5.86: sự kiện cho nhà ở khu đói, dịch, đê vỡ, dân loạn (ev-d1586a.js) */}
 
 function tranKhu(p){const s=S();const n=natOf(p);const o=s.kt.n[n];if(!o)return 5;const w=q=>({bien:3,kinh:2.5}[P()[q].k]||1);
   const tong=khuCua(n).reduce((a,q)=>a+w(q)*s.kt.k[q].dan,0)||1;return o.quan*w(p)/tong*1000}
@@ -171,11 +172,11 @@ function noiLoan(tin){const s=S();const T=window.BN_TL;if(!T||!s.fz)return;const
       /* ổ cướp lớn lên nơi trật tự kém, đất hiểm, dân nghèo; bị quân trấn giữ đè. Đất hiểm thì khó dẹp tận gốc */
       const hiem=has(p,['nui','rung','dam','samac','bien'])?2:0;let tieu=0;const o=s.kt.n[natOf(p)];
       if(o&&f.pow>=45&&o.bac>(o.thu||0)*0.2&&!(s.w.wars||[]).some(w=>w.a===natOf(p)||w.b===natOf(p))){tieu=R(4,12)*(o.quan/Math.max(1,o._danN||1)*1000/10);o.bac-=Math.round(o.quan*0.05)}
-      f.pow=cl(f.pow+(55-x.trat)/9+(40-x.thinh)/20+hiem-Math.max(0,tranKhu(p)-8)*0.5-tieu-Math.max(0,f.pow-45)/8,0,100);if(tieu>=8&&f.pow<20)tin.push({p,m:`Quan quân tiễu trừ ${f.n}.`})});
+      if(f._moi===s.t)return;f.pow=cl(f.pow+(55-x.trat)/9+(40-x.thinh)/20+hiem-Math.max(0,tranKhu(p)-8)*0.5-tieu-Math.max(0,f.pow-45)/8,0,100);if(tieu>=8&&f.pow<20)tin.push({p,m:`Quan quân tiễu trừ ${f.n}.`})});
     /* dân loạn nổi lên ở nơi không còn gì để mất */
     const nguy=(x.doi>0.15?1:0)+(x.long<25?1:0)+(x.trat<30?1:0);
     if(nguy>=2&&cuop.length<2&&Math.random()<0.25+0.15*nguy){const loai=x.long<20&&Math.random()<0.45?'hoigiao':has(p,['nui','rung'])?'sontac':has(p,['bien'])?'haitac':has(p,['samac'])?'macphi':'thophi';
-      const L=T.LOAI[loai];const ten=(L.ten&&L.ten[Math.floor(Math.random()*L.ten.length)]||'Toán loạn dân')+' ở '+tenP(p);try{const f=T.lap?T.lap(loai,ten,p,cl(Math.round(20+x.luu/Math.max(1,x.dan)*900),20,60)):null;if(f){s.fz.l.push(f);tin.push({p,m:`${x.doi>0.15?'Dân đói':'Dân cùng quẫn'} ở ${tenP(p)} tụ lại thành ${L.n} (${f.n}).`})}}catch(e){}
+      const L=T.LOAI[loai];const ten=(L.ten&&L.ten[Math.floor(Math.random()*L.ten.length)]||'Toán loạn dân')+' ở '+tenP(p);try{const f=T.lap?T.lap(loai,ten,p,cl(Math.round(20+x.luu/Math.max(1,x.dan)*900),20,60)):null;if(f){f._moi=s.t;s.fz.l.push(f);tin.push({p,loan:f.id,m:`${x.doi>0.15?'Dân đói':'Dân cùng quẫn'} ở ${tenP(p)} tụ lại thành ${L.n} (${f.n}).`})}}catch(e){}
       if(natOf(p)==='trieu'&&s.dyn)s.dyn.loan=cl((s.dyn.loan||0)+2,0,100)}}}
 function monPhai(){const s=S();const KK=s.kt.k;const sects=(s.wr&&s.wr.sects)||[];
   for(const sc of sects){const x=KK[sc.p];if(!x)continue;const ds=sc.ds||100;
@@ -255,9 +256,13 @@ function moTa(p){const x=K(p);if(!x)return '';const h=nha();const biet=p===h||(w
 function moTaNuoc(n){const o=N(n);if(!o)return '';const th=(o.thu||1);const kho=o.bac/th;
   return `Quốc khố ${kho>=1.5?'dồi dào':kho>=0.6?'đủ dùng':kho>=0?'eo hẹp':'cạn, nợ lương lính'} · quân ${danTxt(o.quan).replace('khoảng ','khoảng ')} · thuế ${o.thue>=0.18?'nặng':o.thue>=0.12?'vừa':'nhẹ'}`}
 
+/* thuế suất nước đang ở so với mức thường 10% */
+function thueMul(){const h=nha();const o=h&&N(natOf(h));return o?cl(o.thue/0.1,0.6,2.2):1}
+/* số lính trấn giữ thật ở một khu */
+function tranSo(p){const x=K(p);return x?Math.round(tranKhu(p)*x.dan/1000):0}
 /* ---------- tổng số để test và admin ---------- */
 function tong(){const kt=ensure();if(!kt)return null;const out={};for(const n in kt.n){const L=khuCua(n);const o=kt.n[n];out[n]={khu:L.length,dan:L.reduce((a,p)=>a+kt.k[p].dan,0),bac:Math.round(o.bac),luong:Math.round(o.luong),quan:o.quan,thue:+o.thue.toFixed(3),thu:Math.round(o.thu),chi:Math.round(o.chi),no:o.no}}return out}
 
 X.fn.ktNam=nam;X.fn.ktThang=chienThang;
-G().kt={ensure,K,N,nam,thienTai,chienThang,danhDuoc,kiet,suc,sucQ,tran,giuDuoc,xungDot,lyDo,giaMul,thuMul,dyn,moTa,moTaNuoc,tong,GIA_LUA};
+G().kt={thueMul,tranSo,ke,natOf,ensure,K,N,nam,thienTai,chienThang,danhDuoc,kiet,suc,sucQ,tran,giuDuoc,xungDot,lyDo,giaMul,thuMul,dyn,moTa,moTaNuoc,tong,GIA_LUA};
 });

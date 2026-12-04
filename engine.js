@@ -2406,7 +2406,8 @@ function tradeReturn(c0,tr,probe){
   let risk=r.risk*(c?(1.2-c.vo/200-Math.min(0.2,c.m/600)):1.1)*(S.war?1.4:1)*(season()==='dong'&&(r.sea||r.war)?1.3:1)*(S.epi?1.2:1);
   if(window.BN_BIET&&!probe)window.BN_BIET.buon(r,tr.good);
   const spoil=w_spoil(tr.good,r.mo);const val0=tr.qty*(tr.pv||priceOf(tr.good))*(1+((tr.sv||r.sell[tr.good]||1)-1)*w_damp(tr.good)*(r.fr||1))*(1-spoil)*(rule('trongthuong')?1.08:1)*(rule('trongnong')?0.95:1)*(0.92+Math.random()*0.25+sk*0.32+fameB)*(S.epi&&tr.good==='duoc'?1.4:1)*(S.war&&['lua','sat','muoi'].includes(tr.good)?1.15:1);
-  let val=val0+Math.max(0,val0-tr.cost)*0.5; /* 24/11 chủ dự án trả lời câu 1: lãi chuyến buôn tăng thêm 50% nữa (phần lãi gộp trên vốn nhân 1,5; không đụng phần lỗ) */
+  let val=val0+Math.max(0,val0-tr.cost)*0.5;
+  {const KT=window.BNTG&&window.BNTG.kt;const kx=KT&&S.kt&&r.prov?S.kt.k[r.prov]:null;if(kx)val*=Math.max(0.88,Math.min(1.08,0.85+kx.thinh/400))} /* d.1.5.86: chợ nơi đến giàu thì bán được nhiều, nghèo thì ế (engine-tg.js) */ /* 24/11 chủ dự án trả lời câu 1: lãi chuyến buôn tăng thêm 50% nữa (phần lãi gộp trên vốn nhân 1,5; không đụng phần lỗ) */
   const tlP=(window.BN_TL&&r.prov)?((window.D.route(S.loc.p,r.prov,month())||{}).di||[]):[S.loc.p];const tlN=window.BN_TL?window.BN_TL.nguyHiem(tlP):{them:0,gap:[]};risk=Math.min(0.9,risk+tlN.them); /* d.1.5.51: thế lực trên đường */
   let helpLine=''; /* d.1.5.44: người quen, họ thân làm nghề buôn giúp chuyến hàng; kẻ thù ép giá */
   if(!probe&&window.BN_BIET&&tlN.gap&&tlN.gap[0])window.BN_BIET.hocTl(tlN.gap[0]);
