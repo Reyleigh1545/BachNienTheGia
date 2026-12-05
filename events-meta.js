@@ -117,3 +117,5 @@ Object.assign(window.EVMETA,{"gh_nv":["society","jianghu","random","common","any
 Object.assign(window.EVMETA,{"qt_viec":["government","career","random","common","any","any"],"qt_debat":["government","career","random","common","any","any"],"qt_dieu":["government","career","random","common","any","any"]});
 /* thêm tự động bởi tools/addmeta.js */
 Object.assign(window.EVMETA,{"qtv_dan":["government","career","random","common","any","any"],"qtv_thue":["government","career","random","common","any","any"],"qtv_an":["government","career","random","common","any","any"],"qtv_hoc":["government","career","random","common","any","any"],"qtv_giam":["government","career","random","common","any","any"],"qtv_kinh":["government","career","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"wq_vay_thanh":["world","war","random","common","any","any"],"wq_trung_thu":["world","war","random","common","any","any"],"wq_giac_qua":["world","war","random","common","any","any"],"wq_sua_thanh":["world","war","random","common","any","any"]});

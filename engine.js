@@ -5072,14 +5072,15 @@ const NPCJ63={nong:'nong',buon:'tieunhi',tho:'tho',hoc:'su',vo:'tieu',quan:'thul
 function w_kidProfile(...a){return ENGX.fn.w_kidProfile(...a)}
 const w_kidJob=k=>{const J=JOBS[k.jb];return (J.lv[k.jl]||J.lv[0]).n.toLowerCase()};
 function w_wed(...a){return ENGX.fn.w_wed(...a)}
-function movePopup(to){
+function movePopup(to,stId){
   const hd=head();if(!hd)return;const same=to===S.loc.p;const P0=PROV[to];
+  /* d.1.5.94: chọn đúng một nơi ở trên bản đồ thế giới mới (world-map.js) */const WD0=window.D.WORLD;const stW=stId&&WD0?WD0.stById[stId]:null;const tW=stW?(stW.t>=2?2:stW.t):null;
   const blk=moveBlock(to)||(S.journey?'Cả nhà đang trên đường.':'')||(!same&&w_closed(to)?`Đường vào ${P0.n} đang có giặc, không thể đến.`:'')||(!same?crossWhy(to):'');
   const maxT=({lang:1,bien:1})[P0.k]!=null?({lang:1,bien:1})[P0.k]:2;
-  const tiers=[0,1,2].filter(t=>t<=maxT&&(!same||t!==S.loc.t));
-  const opts=tiers.map(t=>{const info=moveCost({p:to},t);const rt=same?null:moveRoute(to);const cr=!same&&PROV[to].nat!==PROV[S.loc.p].nat;return {l:`${same?'Dọn lên':'Đến ở'} ${TIERN63[t]}`,s:`${rt?rt.dam+' dặm, '+Math.max(1,Math.ceil(rt.thang))+' tháng đường · ':''}Tốn khoảng ${money(Math.round(info.cost*(cr?1.5:1)))}${cr?' · giấy thông hành '+money(permitFee()):''}`,c:()=>S.money>=info.cost&&!blk,f:x=>{const kq=startMove(to,t,false);return kq||`Cả nhà dọn về ${esc(locName())}.`}}});
+  const tiers=stW?(tW<=maxT||stW.t>=1?[tW]:[]):[0,1,2].filter(t=>t<=maxT&&(!same||t!==S.loc.t));
+  const opts=tiers.map(t=>{const info=moveCost({p:to},t);const rt=same?null:moveRoute(to);const cr=!same&&PROV[to].nat!==PROV[S.loc.p].nat;return {l:`${same?'Dọn lên':'Đến ở'} ${TIERN63[t]}`,s:`${rt?rt.dam+' dặm, '+Math.max(1,Math.ceil(rt.thang))+' tháng đường · ':''}Tốn khoảng ${money(Math.round(info.cost*(cr?1.5:1)))}${cr?' · giấy thông hành '+money(permitFee()):''}`,c:()=>S.money>=info.cost&&!blk,f:x=>{S.mvV=stW?{p:to,t,v:stW.n}:null;const kq=startMove(to,t,false);return kq||`Cả nhà dọn về ${esc(locName())}.`}}});
   opts.push({l:'Thôi, ở lại',f:()=>''});
-  choicePopup(hd,'Dời nhà',same?`Đổi nơi ở trong ${P0.n}`:`Dời nhà tới ${P0.n}`,same?`Dọn sang chỗ khác trong tỉnh. Quan hệ cũ vẫn còn, ruộng đất và cơ sở làm ăn giữ nguyên.`:
+  choicePopup(hd,'Dời nhà',stW?`Dời nhà tới ${stW.n}`:same?`Đổi nơi ở trong ${P0.n}`:`Dời nhà tới ${P0.n}`,same?`Dọn sang chỗ khác trong tỉnh. Quan hệ cũ vẫn còn, ruộng đất và cơ sở làm ăn giữ nguyên.`:
     `Dời cả nhà tới ${esc(P0.n)}, thuộc ${esc(NAT[P0.nat].n)}. Phải bán ruộng ở nơi cũ; cơ sở làm ăn được dời theo, chịu thêm một khoản phí di chuyển, mất bớt quan hệ và danh vọng cũ, ngoài ra đường xa còn có thể gặp chuyện. ${NAT[P0.nat].n===NAT[homeNat()].n?'':`Nơi đó thuộc ${esc(NAT[P0.nat].n)}.`}${blk?' <b class="down">'+esc(blk)+'</b>':''}`,opts)}
 /* ---------- chạy nạn ---------- */
 function fleeTargets(){const W=S.w,here=S.loc.p;const dis=p=>W.dis.some(d=>d.provs.includes(p)&&S.t>=d.since-1&&S.t<d.until);const fr=w_front();
@@ -5093,6 +5094,7 @@ function fleePopup(why){
   opts.push({l:'Thôi, ở lại',f:()=>''});
   choicePopup(hd,'Chạy nạn','Chạy nạn tới đâu',`${why||'Không thể ở lại.'} Bỏ ruộng, bỏ cơ sở làm ăn lại, mất phần lớn tài sản mang theo được, nhưng giữ được mạng người. Những nơi dưới đây tạm yên ổn.`,opts)}
 function w_bind(app){
+  if(window.BN_WMAP)window.BN_WMAP.bind(app,p=>{mapProv=p;render()},{doi:(p,id)=>movePopup(p,id),front:()=>w_front(),dis:()=>{const W=S.w;return W.dis.filter(d=>S.t>=d.since-1&&S.t<d.until).map(d=>({provs:d.provs,sev:d.sev,n:(DIS[d.k]||{}).n||'thiên tai',sap:S.t<d.since}))},chi:()=>Object.keys(S.hh).filter(id=>id!==mainHH()&&S.hh[id]&&alive().some(x=>x.hh===id&&inClan(x))).map(id=>({id,p:S.hh[id].p,n:S.hh[id].n||S.hh[id].name||'Chi họ',so:alive().filter(x=>x.hh===id&&inClan(x)).length})),thang:()=>month()}); /* d.1.5.94: bản đồ thế giới mới (world-map.js) */
   app.querySelectorAll('[data-prov]').forEach(b=>{const go=()=>{mapProv=b.dataset.prov;render()};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
   app.querySelectorAll('[data-w633]').forEach(b=>b.onclick=()=>{const t=b.dataset.w633;const k=t.slice(0,t.indexOf(':')),v=t.slice(t.indexOf(':')+1);if(k==='gift')h_gift(v);else if(k==='letter')h_letter(v)});
   app.querySelectorAll('[data-w63]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.w63.split(':');

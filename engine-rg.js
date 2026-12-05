@@ -14,6 +14,8 @@ const NG={ban_than:'bạn từ thuở nhỏ',an_nhan:'người từng nhận ơn
 function ensure(c,o){o=o||{};const s=root();
   /* d9.12.66: sự kiện nhắc "quan huyện/tri huyện/tri phủ" thì lấy chính người đang ngồi ghế thật ở tỉnh nhà, không tạo bản sao vô danh */
   if(!/^off:/.test(o.key||'')){const nn=String(o.nghe||'');const sid=/tri huyện|quan huyện/i.test(nn)?'trihuyen':/tri phủ|quan phủ/i.test(nn)?'triphu':null;if(sid&&G.localOfficer){const lo=G.localOfficer(sid);if(lo&&lo.np)return adopt(lo.np,{vai:o.vai||['quan'],nghe:nn,tier:4,rel:o.rel,liem:lo.st.liem,key:'off:'+lo.key,why:o.why})}}
+  /* d.1.5.94: lời kể nhắc lý trưởng, trưởng làng, xã trưởng thì lấy đúng người đứng đầu nơi nhà ở (world-so.js), không tạo người vô danh */
+  if(!o.key&&window.BN_WSO&&window.BN_WSO.dauNp&&/lý trưởng|trưởng làng|xã trưởng/i.test(String(o.nghe||''))&&!/bên|trên|dưới|khác|láng giềng|xa|cũ|trước/i.test(String(o.nghe||''))){const d=window.BN_WSO.dauNp();if(d){if(o.vai)[].concat(o.vai).forEach(v=>{if(!d.vai.includes(v))d.vai.push(v)});return d}}
   if(o.key){const ex=Object.values(s.np.l).find(n=>n.key===o.key&&n.ok!==0);if(ex){if(o.vai&&!ex.vai.includes(o.vai)){ex.vai.push(o.vai);ex.vaiTxt=ex.vai.map(v=>VAI[v]||v).join(', ')}return ex}}
   /* d9.12: suy giới tính từ lời mô tả để tên không lệch với lời kể ("ông già" mà tên nữ) */
   const gInfer=t=>{t=' '+String(t||'').toLowerCase()+' ';if(/ (bà|cô gái|nàng|đàn bà|phụ nữ|sư tỷ|bà mối|phi tần|công chúa|vương phi|hoàng hậu|nữ )/.test(t))return 'nữ';if(/ (ông|lão|chàng|thầy|sư huynh|sư phụ|sư trụ trì|kiếm khách|kiếm sĩ|võ quan|hoạn quan|thái giám|nội thị|đạo sĩ|ngư phủ|thợ rèn|lý trưởng|chủ tướng|thân vương|quốc công|hoàng tử|người con trai|ông già|cậu )/.test(t))return 'nam';return null};

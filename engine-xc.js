@@ -4,7 +4,7 @@ window.ENGX.push(X=>{
 const {BORDER,CJOB63,COMPOUND_SUR,CTR63,DIS,GOODS,HOUSE_TITLE,NAT,NPCJ63,PROV,R,REGIONS,SEATS,VILL63,age,alive,cHeadFull,cf,chance,choicePopup,clamp,clanLv,clanSucc,cname,cnameU,ctierC,dateStr,disActive,enqueue,esc,expenses,fx,giftNorm,giftPopup,head,headBSync,homeNat,inClan,infoPopup,locName,locP,log,marryOut,mk,mkMatch,mkSpouse,mm,mmt,money,moveBlock,npcLv,outsiderName,pairName63,pick,relBase,routes,termYears,tierIdx,w633Month,w_clan,w_ensure,w_kidJob,w_label,w_news,w_rel,w_sea,w_wealthTxt}=X.EC;
 function w_new(){const W={ten:{},ph:{},wars:[],dis:[],sk:{},dmg:{},clans:{},news:[],prep:null,wid:1,did:1,cid:1};BORDER.forEach((b,i)=>{W.ten[i]=clamp(b[2]+R(-6,8),0,100);W.ph[i]=0});return W}
 function w_startProv(reg){const L=Object.keys(PROV).filter(id=>PROV[id].r===reg&&PROV[id].k==='lang'&&PROV[id].nat!=='hai_minh');return pick(L.length?L:Object.keys(PROV).filter(id=>PROV[id].r===reg))}
-function w_setLoc(p,t,v){const S=X.S;const P0=PROV[p];S.loc={p,t:t||0,v:v||pick(VILL63)};S.region=P0.r;(REGIONS[S.region].unlock||[]).forEach(k=>{if(!S.farm.unlock.includes(k))S.farm.unlock.push(k)})}
+function w_setLoc(p,t,v){const S=X.S;if(S.mvV){if(S.mvV.p===p&&S.mvV.t===(t||0))v=S.mvV.v;S.mvV=null}const P0=PROV[p];const WD=window.D.WORLD;const st=WD?WD.stFor(p,t||0,v||('x'+R(1,9999))):null;S.loc={p,t:t||0,v:st?st.n:(v||pick(VILL63))}; /* d.1.5.94: nơi ở là một làng, trấn, thành thật trên bản đồ mới */S.region=P0.r;(REGIONS[S.region].unlock||[]).forEach(k=>{if(!S.farm.unlock.includes(k))S.farm.unlock.push(k)})}
 function w_shock(p,g,f,cap){const S=X.S;const W=S.w;W.sk[p]=W.sk[p]||{};W.sk[p][g]=clamp((W.sk[p][g]||1)*f,0.6,cap||2.6)}
 function w_mo(a,b){const r=window.D.route(a,b,X.S&&X.S.t!=null?(X.S.t%12)+1:null);return r?Math.max(1,Math.round(r.thang)):9} /* d.1.5.49: số tháng theo đường đi thật trên bản đồ */
 function w_front(){const S=X.S;const W=S.w;const o={};W.wars.forEach(w=>{o[w.front[0]]=1;o[w.front[1]]=1});return o}
@@ -207,7 +207,7 @@ function w_wed(id){const S=X.S;
 function w63Month(mo){const EVMAP=X.EVMAP;const S=X.S;
   if(!S.w)w_ensure(S);
   if(window.BNTG&&window.BNTG.kt){window.BNTG.kt.chienThang();if(mo===10)window.BNTG.kt.nam()} /* d.1.5.85: kinh tế thế giới (engine-tg.js) */
-  w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();
+  w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month(); /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
   if(S.t%12===0)w_clansYear();
   if(S.war&&mo%3===0){const lv=Math.round(expenses().total*0.1);if(lv>0){S.money-=lv;if(mo===3)log(`Thuế binh năm nay: ${money(lv*4)}.`)}}
   if(S.war&&S.war.near===0){const hd=head();if(hd&&chance(0.05))enqueue('ev',hd.id,{ev:pick(['w63_giac_tran','w63_giac_tran','w63_chay_loan','w63_thue_luong'])})}
