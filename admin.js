@@ -157,6 +157,8 @@ function body(){const g=G(),S=g&&g.S();
     <h4>Gọi sự kiện cho người đang chọn</h4><input class="adq" type="search" placeholder="Tìm theo id hoặc tên sự kiện" value="${esc(q)}">
     <div class="adlist">${findEv().map(e=>`<div><span><b>${esc(e.t||e.id)}</b> <small>${esc(e.id)}${e.ky?' · kỳ ngộ':''}${e.arc||e.fixed?' · cốt truyện':''}</small></span><button data-ev="${esc(e.id)}">Gọi</button><button data-why="${esc(e.id)}">Vì sao?</button></div>`).join('')}</div>`}
   if(tab==='kho')return kfBody();
+  if(tab==='dung')return dungBody();
+  if(tab==='soi')return soiBody();
   if(tab==='arc'){if(!S)return '<p class="admut">Chưa có ván.</p>';const j=o=>esc(JSON.stringify(o,null,1));const arcs=Object.entries(S.arcs||{});
     return `<h4>Cốt truyện đang chạy / đã kết (ẩn với người chơi)</h4>${arcs.length?arcs.map(([k,v])=>`<pre style="white-space:pre-wrap;font-size:11px"><b>${esc(k)}</b> ${j(Object.assign({},v,{hist:undefined}))}</pre>`).join(''):'<p class="admut">Chưa có cốt truyện nào bắt đầu.</p>'}<h4>Hạt giống thế giới</h4><pre style="white-space:pre-wrap;font-size:11px">${j(S.wr||{})}</pre>`}
   if(tab==='tk'){if(!S)return '<p class="admut">Chưa có ván.</p>';const L=S.stat||[];const fm=g.fmtMoney||(v=>v);
@@ -174,10 +176,102 @@ function body(){const g=G(),S=g&&g.S();
     <h4>Save</h4><div class="adrow"><button class="btn small" data-exp>Xuất JSON</button><label class="btn small">Nhập JSON<input type="file" accept=".json,application/json" data-imp hidden></label></div>
     ${sl.length?`<div class="adrow">Chép save bản thường: ${sl.map(n=>`<button class="btn small" data-norm="${n}">Ô ${n}</button>`).join('')}</div>`:''}
     <h4>Kiểm tra</h4><button class="btn small" data-audit>Kiểm tra bất biến</button>`}
+/* ---------- d.1.5.83: Dựng hoàn cảnh và Soi lỗi ---------- */
+const DZ={seatQ:'',loc:'',locT:'0',job:'',gh:'',sect:'',hunt:'',huntY:'30',path:'people.0',val:''};
+const TL=()=>AD().tool;
+const selP=()=>{const g=G();return g.P(AD().getSel())||g.P(g.S().head)};
+const jobsOpt=()=>Object.keys((window.D&&window.D.JOBS)||{}).map(k=>`<option value="${k}" ${DZ.job===k?'selected':''}>${esc(((window.D.JOBS[k]||{}).n)||k)} (${k})</option>`).join('');
+const provOpt=()=>Object.keys(window.D.PROV||{}).map(k=>`<option value="${k}" ${DZ.loc===k?'selected':''}>${esc(window.D.PROV[k].n)} (${k})</option>`).join('');
+function seatList(){const s=DZ.seatQ.trim().toLowerCase();let L=TL().seats();if(s)L=L.filter(x=>(x.name+' '+x.pn+' '+x.k).toLowerCase().includes(s));return L.slice(0,40)}
+function dungBody(){const g=G(),S=g.S();if(!S)return '<p class="admut">Chưa có ván.</p>';const c=selP();
+  const sects=((S.wr||{}).sects||[]).map(x=>`<option value="${esc(x.id)}" ${DZ.sect===x.id?'selected':''}>${esc(x.n)} (${esc(x.id)})</option>`).join('');
+  return `<h4>Người đang chọn: ${c?esc(g.nameOf(c))+' · '+g.age(c)+' tuổi · '+esc(g.jobName(c)):'chưa chọn'}</h4>
+  <p class="admut">Nơi ở nhà: ${esc(window.D.PROV[S.loc.p].n)} · ${['làng','trấn','thành'][S.loc.t||0]}${S.journey?' · đang đi':''}</p>
+  <h4>Nơi ở của cả nhà (không tốn phí)</h4>
+  <div class="adrow"><select class="adsel" data-dz="loc"><option value="">Chọn tỉnh</option>${provOpt()}</select><select class="adsel" data-dz="locT"><option value="0" ${DZ.locT==='0'?'selected':''}>Làng</option><option value="1" ${DZ.locT==='1'?'selected':''}>Trấn</option><option value="2" ${DZ.locT==='2'?'selected':''}>Thành</option></select><button class="btn small" data-dzdo="loc">Dời</button></div>
+  <h4>Ghế quan (đặt người chọn vào, đuổi người đang ngồi)</h4>
+  <input class="adq" data-dzq type="search" placeholder="Tìm ghế theo tên, tỉnh" value="${esc(DZ.seatQ)}">
+  <div class="adlist">${seatList().map(x=>`<div><span><b>${esc(x.name)}</b> <small>${esc(x.pn)} · ${x.mil?'võ':'văn'} ${x.mil?x.ar:x.r}${x.vac?' · trống':' · '+esc(x.hn)}</small></span><button data-dzseat="${esc(x.k)}">Đặt</button></div>`).join('')}</div>
+  <div class="adrow"><button class="btn small" data-dzdo="leave">Cho người chọn thôi chức</button><button class="btn small" data-dzdo="spouse">Thêm vợ/chồng</button><button class="btn small" data-dzdo="head">Làm gia chủ</button><button class="btn small" data-dzdo="kill">Cho mất</button></div>
+  <h4>Nghề</h4><div class="adrow"><select class="adsel" data-dz="job"><option value="">Chọn nghề</option>${jobsOpt()}</select><button class="btn small" data-dzdo="job">Đổi nghề</button></div>
+  <h4>Giang hồ</h4><div class="adrow"><select class="adsel" data-dz="gh"><option value="">Bậc phái</option>${['0','1','2','3','4'].map(v=>`<option value="${v}" ${DZ.gh===v?'selected':''}>Bậc ${v}</option>`).join('')}</select><select class="adsel" data-dz="sect"><option value="">Phái</option>${sects}</select><button class="btn small" data-dzdo="gh">Đặt</button></div>
+  <p class="admut">Đặt bậc phái và phái cho người chọn (và nghề Hiệp khách nếu bậc từ 1). Chỉ để dựng hoàn cảnh thử.</p>
+  <h4>Tua tới khi gặp sự kiện</h4><div class="adrow"><input class="adq" data-dz="hunt" style="flex:1" type="text" placeholder="id sự kiện, ví dụ gh_dai_hoi" value="${esc(DZ.hunt)}"><input type="number" data-dz="huntY" value="${esc(DZ.huntY)}" style="width:4.5em"> năm <button class="btn small" data-dzdo="hunt">Tua</button></div>
+  <p class="admut">Máy tự chọn theo mục "Tự chọn" (nếu đang Tắt thì ngẫu nhiên), dừng ngay khi hộp sự kiện đó hiện.</p>`}
+const EVL=S=>S.evl||[];
+function repeatReport(S,g){const by={};EVL(S).forEach(e=>{if(!Array.isArray(e)||e[2]!=='ev')return;const k=e[3];(by[k]=by[k]||{n:0,per:{}}).n++;by[k].per[e[1]]=(by[k].per[e[1]]||0)+1});
+  const L=Object.entries(by).map(([k,v])=>({k,n:v.n,pm:Math.max(...Object.values(v.per)),t:((AD().EVMAP()[k]||{}).t)||''})).sort((a,b)=>b.n-a.n);return L}
+function soiAudit(g,S){const out=[];const A=AD(),T=TL();const isOff=p=>p.job==='quan'||(p.job==='quan_ngu'&&!!p.seat);
+  const hd=g.P(S.head);const L=S.loc;
+  g.alive().filter(p=>g.inClan(p)).forEach(p=>{const n=g.nameOf(p),f=p.flags||{};
+    if(isOff(p)&&p.seat){const w=A.seatWh(p.seat);const st=S.off&&S.off[p.seat];
+      if(!st)out.push(`${n}: ghế ${p.seat} không có trong sổ ghế`);else if(st.holder!==p.id)out.push(`${n}: ghế ${T.seatName(p.seat)} ghi người khác (${st.holder}) đang ngồi`);
+            if(w&&p.id!==S.head&&!p.away&&!p.pst&&p.hh===T.mainHH()&&w.p!==L.p&&!S.journey)out.push(`${n}: cùng nhà chính ở ${window.D.PROV[L.p].n} mà ghế ${T.seatName(p.seat)} ở ${window.D.PROV[w.p].n} (bị kéo theo nhà?)`)}
+    if(p.id===S.head&&isOff(p)&&p.seat&&!S.journey){const w=A.seatWh(p.seat);if(w&&w.p!==L.p)out.push(`Gia chủ ${n}: ghế ${T.seatName(p.seat)} ở ${window.D.PROV[w.p].n}, nhà ở ${window.D.PROV[L.p].n}`);
+      else if(w){const need=({H:1,A:1,G:1,F:2,C:2,P:2,K:2,B:2})[w.t]||1;if((L.t||0)<Math.min(need,({lang:1,bien:1})[window.D.PROV[L.p].k]!=null?1:2))out.push(`Gia chủ ${n}: giữ ghế cấp ${w.t} mà nhà ở ${['làng','trấn','thành'][L.t||0]}`)}}
+    if(p.away&&p.away.type==='follow'){const o=g.P(p.away.of);if(!o||o.dead!=null)out.push(`${n}: đi theo người đã mất hoặc không còn`)}
+    if(f.gh>=1&&p.job!=='hiep'&&!p.away)out.push(`${n}: bậc phái ${f.gh} mà nghề là ${g.jobName(p)}`);
+    if((f.gh||0)>3)out.push(`${n}: bậc phái ${f.gh} (d.1.5.84 tối đa 3, minh chủ là ngôi riêng)`);
+    if(p.job==='hiep'&&p.lv>=3&&!(g.gh&&g.gh.isLord(p)))out.push(`${n}: danh xưng Võ lâm minh chủ mà không giữ ngôi thật`);
+    if(g.gh&&g.gh.isJh(p)){const w=A.whereP(p);if(p.away.p&&w!==p.away.p)out.push(`${n}: đi giang hồ ở ${p.away.p} mà whereP ra ${w}`);const sc=g.gh.sectOf(p);if(sc&&(f.gh||0)>=1&&p.away.p!==sc.p)out.push(`${n}: trong ${sc.n} mà không ở núi của phái`);if(f.ghc==='chuongmon'){const F=g.gh.fzOf(sc);if(!F||F.chu.pc!==p.id)out.push(`${n}: chức chưởng môn mà sổ thế lực không ghi`)}if((p.purse||0)<0&&g.gh.cao(p))out.push(`${n}: minh chủ hoặc chưởng môn mà túi âm ${p.purse}`)}
+    if(f.gh&&f.ghs&&f.ghs!=='none'&&!((S.wr||{}).sects||[]).some(x=>x.id===f.ghs))out.push(`${n}: thuộc phái không có trong thế giới (${f.ghs})`)});
+  if(g.gh){const m=g.gh.mc(),i=g.gh.mcInfo();if(!m)out.push('Võ lâm không có minh chủ');else if(m.k==='npc'&&(!i||!i.x))out.push(`Minh chủ NPC ${m.n} không còn là chưởng môn ${m.sect}`);const ch=(S.wr&&S.wr.sects||[]).filter(x=>x.al==='chinh').length;if(ch<6)out.push(`Chỉ có ${ch} chính phái (luật ít nhất 6)`);(S.wr&&S.wr.sects||[]).forEach(x=>{if(!g.gh.fzOf(x))out.push(`Phái ${x.n} không có trong sổ thế lực`);else if(x.boss!==g.gh.fzOf(x).chu.n&&S.t>14)out.push(`Phái ${x.n}: chưởng môn ghi ${x.boss}, sổ thế lực ${g.gh.fzOf(x).chu.n}`)})}
+  /* d.1.5.85: thế giới có kinh tế thật: số âm, NaN, khu chết dân, nước vỡ nợ lâu */
+  if(g.kt&&S.kt){for(const p in S.kt.k){const x=S.kt.k[p];const nm=(window.D.PROV[p]||{}).n||p;['dan','kho','thinh','trat','long','dat'].forEach(k=>{if(!isFinite(x[k]))out.push(`Khu ${nm}: ${k} không phải số (${x[k]})`)});if(x.dan<20000)out.push(`Khu ${nm} chỉ còn ${x.dan} dân`);if(x.kho<0)out.push(`Khu ${nm}: kho âm`)}
+    for(const n in S.kt.n){const o=S.kt.n[n];if(!isFinite(o.bac)||!isFinite(o.quan))out.push(`Nước ${n}: quốc khố hoặc quân không phải số`);if(o.no>=4)out.push(`Nước ${n} vỡ nợ ${o.no} năm liền`)}}
+  if(S.gh&&S.gh.lord){const o=g.P(S.gh.lord);if(!o||o.dead!=null)out.push('Minh chủ ghi trong sổ đã mất mà ngôi vẫn còn');else if(o.job!=='hiep')out.push(`Minh chủ ${g.nameOf(o)} không còn nghề Hiệp khách`)}
+  return out}
+function peopleTable(g,S){const A=AD();return `<div style="overflow:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><thead><tr><th>Tên</th><th>Tuổi</th><th>Nghề</th><th>Bậc</th><th>Ghế</th><th>Hộ</th><th>Ở</th><th>Away</th></tr></thead><tbody>${g.alive().filter(p=>g.inClan(p)).map(p=>{const w=A.whereP(p);return `<tr><td><button class="adlink" data-dzpick="${p.id}">${esc(g.nameOf(p))}</button></td><td>${g.age(p)}</td><td>${esc(g.jobName(p))}</td><td>${p.lv==null?'':p.lv}</td><td>${p.seat?esc(TL().seatName(p.seat)):''}</td><td>${esc(p.hh||'')}</td><td>${w?esc(window.D.PROV[w]?window.D.PROV[w].n:w):''}</td><td>${p.away?esc(p.away.type):''}</td></tr>`}).join('')}</tbody></table></div>`}
+/* d.1.5.85: bảng kinh tế thế giới (người chơi không thấy số này) */
+function worldTable(g,S){const T=g.kt.tong();const f=v=>v>=1e6?(v/1e6).toFixed(2)+' tr':v>=1e3?Math.round(v/1e3)+' k':Math.round(v);const KK=S.kt.k,PV=window.D.PROV;
+  const rows=Object.keys(T).map(n=>{const t=T[n];return `<tr><td>${esc((window.D.NAT[n]||{}).n||n)}</td><td>${t.khu}</td><td>${f(t.dan)}</td><td>${f(t.bac)}</td><td>${f(t.luong)}</td><td>${f(t.quan)}</td><td>${t.thue}</td><td>${f(t.thu)}</td><td>${f(t.chi)}</td><td>${t.no||''}</td></tr>`}).join('');
+  const khu=Object.keys(KK).filter(p=>PV[p].nat===PV[S.loc.p].nat).map(p=>{const x=KK[p];return `<tr><td>${esc(PV[p].n)}</td><td>${f(x.dan)}</td><td>${(x.kho/Math.max(1,x.can||1)).toFixed(2)}</td><td>${x.mua!=null?x.mua.toFixed(2):''}</td><td>${Math.round(x.doi*100)}</td><td>${x.thinh}</td><td>${x.trat}</td><td>${x.long}</td><td>${Math.round(x.thuy)}</td><td>${Math.round(x.thanh)}</td><td>${x.dich?'dịch':''}</td></tr>`}).join('');
+  return `<h4>Thế giới (engine-tg.js)</h4><div style="overflow:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><thead><tr><th>Nước</th><th>Khu</th><th>Dân</th><th>Khố (bạc)</th><th>Lương</th><th>Quân</th><th>Thuế</th><th>Thu</th><th>Chi</th><th>Vỡ nợ</th></tr></thead><tbody>${rows}</tbody></table>
+  <table style="width:100%;font-size:11px;border-collapse:collapse;margin-top:6px"><thead><tr><th>Khu (nước nhà)</th><th>Dân</th><th>Kho/năm ăn</th><th>Mùa</th><th>Đói %</th><th>Thịnh</th><th>Trật tự</th><th>Lòng dân</th><th>Thủy lợi</th><th>Thành</th><th></th></tr></thead><tbody>${khu}</tbody></table>
+  <p class="admut">Phái: ${(S.wr&&S.wr.sects||[]).map(sc=>`${esc(sc.n)} ${sc.ds} đệ tử, kho ${Math.round((sc.kho||0)/1000)} bạc, thu ${sc.thu||0} chi ${sc.chi||0}, sức ${sc.pow}`).join(' · ')}</p></div>`}
+function pathGet(S,path){return path.split('.').filter(Boolean).reduce((o,k)=>o==null?o:o[k],S)}
+function soiBody(){const g=G(),S=g.S();if(!S)return '<p class="admut">Chưa có ván.</p>';const c=selP();
+  const base=audit().concat(soiAudit(g,S));const rep=repeatReport(S,g).slice(0,18);
+  const mine=c?EVL(S).filter(e=>Array.isArray(e)&&e[1]===c.id&&e[2]==='ev').slice(-25).reverse():[];
+  let jv='';try{const v=pathGet(S,DZ.path);jv=v===undefined?'(không có)':JSON.stringify(v,(k,x)=>typeof x==='function'?'[hàm]':x,1)}catch(e){jv='Lỗi: '+e.message}
+  return `<h4>Lỗi và điều bất thường (${base.length})</h4>${base.length?`<div class="adlist">${base.slice(0,40).map(x=>`<div><span>${esc(x)}</span></div>`).join('')}</div>`:'<p class="admut">Không thấy.</p>'}
+  <h4>Sự kiện lặp nhiều (tổng số lần, một người gặp nhiều nhất)</h4><div class="adlist">${rep.map(r=>`<div><span><b>${esc(r.t||r.k)}</b> <small>${esc(r.k)} · ${r.n} lần · một người ${r.pm} lần</small></span><button data-ev="${esc(r.k)}">Gọi</button></div>`).join('')||'<div><span>Chưa có nhật ký popup.</span></div>'}</div>
+  <h4>Sự kiện gần đây của ${c?esc(g.nameOf(c)):'người chọn'}</h4><div class="adlist">${mine.map(e=>`<div><span><small>tháng ${e[0]} · ${esc(e[3])}${e[4]?' · '+esc(String(e[4]).slice(0,40)):''}</small></span></div>`).join('')||'<div><span>Không có.</span></div>'}</div>
+  <h4>Gia tộc</h4>${peopleTable(g,S)}
+  ${g.kt&&S.kt?worldTable(g,S):''}
+  <h4>Xem và sửa trạng thái ván</h4><div class="adrow"><input class="adq" data-dz="path" style="flex:1" type="text" placeholder="people.0.flags hoặc gh hoặc wr.sects.0" value="${esc(DZ.path)}"><button class="btn small" data-dzdo="view">Xem</button></div>
+  <pre style="white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto">${esc(jv.slice(0,4000))}</pre>
+  <div class="adrow"><input class="adq" data-dz="val" style="flex:1" type="text" placeholder='Giá trị mới dạng JSON, ví dụ 150 hoặc "hophap" hoặc null' value="${esc(DZ.val)}"><button class="btn small" data-dzdo="set">Gán vào đường dẫn</button></div>
+  <p class="admut">Đường dẫn bắt đầu từ trạng thái ván (S). Gán chỉ đổi giá trị cuối; mọi sai sót thuộc về người sửa.</p>`}
+let huntT=null;
+function huntEv(id,years){const g=G(),S=g.S();if(!S)return msg('Chưa có ván.');if(!AD().EVMAP()[id])return msg('Không có sự kiện '+id);
+  const from=EVL(S).length,end=S.t+years*12;stopPlay();clearInterval(huntT);if(A.auto==='off'){A.auto='rand'}
+  A.play=true;AD().setRun(false);clearInterval(loop);target=end;
+  loop=setInterval(()=>{const s=G().S();if(!s||s.over){stopPlay('Ván kết thúc.');return}
+    const hit=EVL(s).slice(from).some(e=>Array.isArray(e)&&e[3]===id);
+    if(hit||(AD().modalOpen()&&(Mo().innerHTML||'').length&&0)){stopPlay(`Đã gặp "${id}" ở tháng ${s.t}.`);return}
+    playTick();if(!A.play&&!hit)return},40);
+  msg(`Đang tua tìm "${id}" tối đa ${years} năm.`);draw()}
+function dzDo(what,el){const g=G(),S=g.S();if(!S)return;const c=selP();const T=TL();let r='';
+  try{switch(what){
+    case 'loc':if(!DZ.loc)return msg('Chọn tỉnh.');r=T.setLoc(DZ.loc,+DZ.locT)||`Đã dời cả nhà tới ${window.D.PROV[DZ.loc].n}.`;break;
+    case 'leave':if(!c)return;r=T.leave(c)||`${g.nameOf(c)} thôi chức.`;break;
+    case 'spouse':if(!c)return;g.mkSpouse(c,false);r='Đã thêm vợ/chồng.';break;
+    case 'head':if(!c)return;r=T.head(c)||'Đã đổi gia chủ.';break;
+    case 'kill':if(!c)return;r=T.kill(c)||'Đã cho mất.';break;
+    case 'job':if(!c||!DZ.job)return msg('Chọn người và nghề.');r=T.setJob(c,DZ.job)||`Đã đổi nghề thành ${DZ.job}.`;break;
+    case 'gh':if(!c)return;c.flags=c.flags||{};const v=+DZ.gh;if(DZ.gh===''||!Number.isFinite(v))return msg('Chọn bậc.');c.flags.gh=v;if(DZ.sect)c.flags.ghs=DZ.sect;if(v>=1&&c.job!=='hiep'){T.setJob(c,'hiep')}r=`Đã đặt bậc phái ${v}${DZ.sect?', phái '+DZ.sect:''}.`;break;
+    case 'hunt':huntEv(DZ.hunt.trim(),Math.max(1,+DZ.huntY||30));return;
+    case 'view':draw();return;
+    case 'set':{const parts=DZ.path.split('.').filter(Boolean);if(!parts.length)return msg('Nhập đường dẫn.');let v;try{v=JSON.parse(DZ.val)}catch(e){return msg('Giá trị không phải JSON hợp lệ.')}
+      const last=parts.pop();const o=parts.reduce((a,k)=>a==null?a:a[k],S);if(o==null)return msg('Đường dẫn không tồn tại.');o[last]=v;r=`Đã gán ${DZ.path} = ${DZ.val}.`;break}
+  }}catch(e){r='Lỗi: '+e.message}
+  AD().render();msg(r);draw()}
+
 function draw(){let el=document.getElementById('adm');
   if(!el){el=document.createElement('div');el.id='adm';document.body.appendChild(el)}
   el.innerHTML=`<button class="adtog" data-tog>${open?'✕ Đóng':'⚙ Admin'}${A.play?' · đang chạy':A.auto!=='off'?' · tự chọn':''}${A.force!=='none'?' · ép':''}</button>
-   ${open?`<div class="adpanel"><nav>${[['chon','Tự chọn'],['chinh','Chỉnh'],['choi','Tự chơi'],['tk','Thống kê'],['kho','Kho'],['arc','Cốt truyện']].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav>
+   ${open?`<div class="adpanel"><nav>${[['chon','Tự chọn'],['chinh','Chỉnh'],['choi','Tự chơi'],['tk','Thống kê'],['kho','Kho'],['arc','Cốt truyện'],['dung','Dựng'],['soi','Soi']].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav>
    <div class="adbody">${body()}</div><p class="adnote">${esc(note)}</p></div>`:''}`;
   const $=s=>el.querySelector(s),$$=s=>el.querySelectorAll(s);
   $('[data-tog]').onclick=()=>{open=!open;draw()};
@@ -202,6 +296,11 @@ function draw(){let el=document.getElementById('adm');
   const ex=$('[data-exp]');if(ex)ex.onclick=exportSave;
   const im=$('[data-imp]');if(im)im.onchange=()=>{if(im.files[0])importSave(im.files[0])};
   $$('[data-norm]').forEach(b=>b.onclick=()=>loadNormal(+b.dataset.norm));
+  $$('[data-dz]').forEach(i=>{const k=i.dataset.dz;const h=()=>{DZ[k]=i.value};i.oninput=h;i.onchange=()=>{h();if(i.tagName==='SELECT')draw()}});
+  const dq=$('[data-dzq]');if(dq)dq.oninput=()=>{DZ.seatQ=dq.value;const pos=dq.selectionStart;draw();const n=el.querySelector('[data-dzq]');n.focus();n.setSelectionRange(pos,pos)};
+  $$('[data-dzdo]').forEach(b=>b.onclick=()=>dzDo(b.dataset.dzdo,el));
+  $$('[data-dzseat]').forEach(b=>b.onclick=()=>{const c=selP();if(!c)return msg('Chọn một người trước.');const r=TL().seatForce(c,b.dataset.dzseat);AD().render();msg(r||`Đã đặt ${G().nameOf(c)} vào ${TL().seatName(b.dataset.dzseat)}.`);draw()});
+  $$('[data-dzpick]').forEach(b=>b.onclick=()=>{AD().setSel(b.dataset.dzpick);AD().render();draw()});
   const au=$('[data-audit]');if(au)au.onclick=()=>{const r=audit();msg(r.length?`${r.length} lỗi: `+r.slice(0,12).join(' · '):'Không thấy lỗi bất biến.')};
 }
 /* cập nhật nhãn "đang chạy" và tháng khi tự chơi */

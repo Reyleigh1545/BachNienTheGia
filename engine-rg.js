@@ -14,6 +14,8 @@ const NG={ban_than:'bạn từ thuở nhỏ',an_nhan:'người từng nhận ơn
 function ensure(c,o){o=o||{};const s=root();
   /* d9.12.66: sự kiện nhắc "quan huyện/tri huyện/tri phủ" thì lấy chính người đang ngồi ghế thật ở tỉnh nhà, không tạo bản sao vô danh */
   if(!/^off:/.test(o.key||'')){const nn=String(o.nghe||'');const sid=/tri huyện|quan huyện/i.test(nn)?'trihuyen':/tri phủ|quan phủ/i.test(nn)?'triphu':null;if(sid&&G.localOfficer){const lo=G.localOfficer(sid);if(lo&&lo.np)return adopt(lo.np,{vai:o.vai||['quan'],nghe:nn,tier:4,rel:o.rel,liem:lo.st.liem,key:'off:'+lo.key,why:o.why})}}
+  /* d.1.5.94: lời kể nhắc lý trưởng, trưởng làng, xã trưởng thì lấy đúng người đứng đầu nơi nhà ở (world-so.js), không tạo người vô danh */
+  if(!o.key&&window.BN_WSO&&window.BN_WSO.dauNp&&/lý trưởng|trưởng làng|xã trưởng/i.test(String(o.nghe||''))&&!/bên|trên|dưới|khác|láng giềng|xa|cũ|trước/i.test(String(o.nghe||''))){const d=window.BN_WSO.dauNp();if(d){if(o.vai)[].concat(o.vai).forEach(v=>{if(!d.vai.includes(v))d.vai.push(v)});return d}}
   if(o.key){const ex=Object.values(s.np.l).find(n=>n.key===o.key&&n.ok!==0);if(ex){if(o.vai&&!ex.vai.includes(o.vai)){ex.vai.push(o.vai);ex.vaiTxt=ex.vai.map(v=>VAI[v]||v).join(', ')}return ex}}
   /* d9.12: suy giới tính từ lời mô tả để tên không lệch với lời kể ("ông già" mà tên nữ) */
   const gInfer=t=>{t=' '+String(t||'').toLowerCase()+' ';if(/ (bà|cô gái|nàng|đàn bà|phụ nữ|sư tỷ|bà mối|phi tần|công chúa|vương phi|hoàng hậu|nữ )/.test(t))return 'nữ';if(/ (ông|lão|chàng|thầy|sư huynh|sư phụ|sư trụ trì|kiếm khách|kiếm sĩ|võ quan|hoạn quan|thái giám|nội thị|đạo sĩ|ngư phủ|thợ rèn|lý trưởng|chủ tướng|thân vương|quốc công|hoàng tử|người con trai|ông già|cậu )/.test(t))return 'nam';return null};
@@ -116,7 +118,8 @@ const TAXR=[0.04,0.05,0.06,0.07,0.08,0.09,0.10];const POLF={thuong:1,giam:0.5,mi
 const POLN={thuong:'thuế như mọi năm',giam:'giảm một nửa',mien:'miễn thuế',tang:'tăng thuế'};
 const taxS=()=>{const s=S();s.tax=s.tax||{pol:'thuong',until:-1,owed:0,hist:[]};return s.tax};
 function taxEx(){let e=0;alive().filter(p=>inClan(p)&&p.dead==null).forEach(p=>{if(p.job==='quan'&&p.lv>=1)e+=0.04*(p.lv+1);if(p.job==='quan_ngu'&&p.lv>=3)e+=0.03*(p.lv-1);if(p.tuoc>0)e+=0.05*p.tuoc});return Math.min(0.6,e)}
-function taxBase(){return Math.max(0,Math.round(G.totalIncome()*12*TAXR[Math.min(6,G.tierIdx())]*(1-taxEx())))}
+/* d.1.5.86: thuế nhà theo thuế suất thật của nước đang ở (engine-tg.js): nước đặt 10% là mức thường */
+function taxBase(){const kt=G.kt&&X.S&&X.S.kt?G.kt.thueMul():1;return Math.max(0,Math.round(G.totalIncome()*12*TAXR[Math.min(6,G.tierIdx())]*(1-taxEx())*kt))}
 function taxSetPol(k,months){const t=taxS();t.pol=k;t.until=S().t+(months||12)}
 function taxPolicy(){const t=taxS(),s=S();if(t.until>s.t)return;const d=s.dyn||{};let k='thuong';
   if(d.newT!=null&&s.t-d.newT<=24)k='mien';else if(((d.qk!=null&&d.qk<30)||s.war)&&chance(0.5))k='tang';else if(chance(0.05))k='mien';else if(chance(0.08))k='giam';
@@ -127,7 +130,8 @@ function taxCollect(){const t=taxS(),s=S();if(!X.S||!s.money&&s.money!==0)return
   log('Thuế mùa thu, '+POLN[t.pol]+': nộp '+X.money(pay)+(t.owed>0?', còn nợ '+X.money(t.owed)+', năm sau tính thêm 20%':'')+(taxEx()>0.01?'; nhà có phẩm tước được miễn giảm '+Math.round(taxEx()*100)+'%':'')+'.','gd');
   if(t.owed>0)X.fn&&0}
 function taxYear(){taxPolicy();const s=S();/* quan huyện lạm thu: người làm quan thật ở sổ (vai quan_huyen) có tham thì đặt thuế phụ */
-  if(!s.biz&&!G.tierIdx())return;const lo=G.localOfficer?G.localOfficer('trihuyen'):null;/* d9.12.65: chỉ khi quan huyện thật đang ngồi ghế ở tỉnh nhà và không thanh liêm (liêm dưới 50) */if(lo&&lo.st.liem<50&&chance(0.07+(50-lo.st.liem)/400+(s.war?0.05:0))&&X.EVMAP.thu_lam_thu&&G.tierIdx()>=1){const h=alive().find(p=>p.id===s.head);if(h)enqueue('ev',h.id,{ev:'thu_lam_thu',data:{}})}}
+  if(!s.biz&&!G.tierIdx())return;const lo=G.localOfficer?G.localOfficer('trihuyen'):null;/* d9.12.65: chỉ khi quan huyện thật đang ngồi ghế ở tỉnh nhà và không thanh liêm (liêm dưới 50) */if(lo&&lo.st.liem<50&&chance(0.07+(50-lo.st.liem)/400+(s.war?0.05:0))&&X.EVMAP.thu_lam_thu&&(G.tierIdx()>=2||s.biz)){ /* d.1.5.88 (ý 24): khoản thuế phụ đánh vào nhà có của; người nhận là chủ cơ sở ở nhà, không thì gia chủ ở nhà; không giao cho người làm thuê */
+    const ok=p=>p&&p.dead==null&&!p.away&&X.age(p)>=20;const chu=alive().find(p=>p.job==='chu'&&inClan(p)&&ok(p));const h=chu||alive().find(p=>p.id===s.head&&ok(p));if(h)enqueue('ev',h.id,{ev:'thu_lam_thu',data:{}})}}
 G.tax={base:taxBase,ex:taxEx,state:taxS,pol:taxSetPol,POLN};
 /* thu nhập của chức võ sư dân binh và chủ võ đường (v641_vo_do) */
 function statusYear(){alive().filter(p=>inClan(p)&&p.dead==null&&p.flags).forEach(p=>{if(p.flags.vosinh){p.purse=(p.purse||0)+mm(1.5)*3}if(p.flags.vodduong){p.purse=(p.purse||0)+mm(4);if(chance(0.1))G.addStat(p,'vo',1)}})}

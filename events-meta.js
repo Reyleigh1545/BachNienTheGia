@@ -107,3 +107,15 @@ Object.assign(window.EVMETA,{"vq_phu_ma":["official","royal","random","common","
 Object.assign(window.EVMETA,{"lw_02b":["society","law","random","common","any","any"],"lw_02c":["society","law","random","common","head","any"]});
 /* d.1.5.65: cảnh doanh trại */
 Object.assign(window.EVMETA,{"dt_ruou":["military","camp","random","common","any","any"],"dt_dong_doi_xin":["military","camp","random","common","any","any"],"dt_tuong_goi":["military","camp","random","common","any","any"],"dt_thu_nha":["military","camp","random","common","any","any"],"dt_nghi_ngoi":["military","camp","random","common","any","any"],"dt_duong_thuong":["military","camp","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"gh_bau_minh_chu":["society","jianghu","random","common","any","any"],"gh_thach_minh_chu":["society","jianghu","random","common","any","any"],"gh_ke_chuong_mon":["society","jianghu","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"tg_doi_kem":["life","world","random","common","any","any"],"tg_doi_ngheo":["life","world","random","common","any","any"],"tg_dap_de":["life","world","random","common","any","any"],"tg_dich_khu":["life","world","random","common","any","any"],"tg_dan_loan":["life","world","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"gh_nv":["society","jianghu","random","common","any","any"],"lp_khai_son":["jianghu","sect","random","common","any","any"],"lp_thu_thach":["jianghu","sect","random","common","any","any"],"lp_nhan_tai":["jianghu","sect","random","common","any","any"],"ghd_gap":["jianghu","romance","random","common","any","any"],"ghd_dong_hanh":["jianghu","romance","random","common","any","any"],"ghd_thanh_than":["jianghu","romance","random","common","any","any"],"ghc_tro":["jianghu","life","random","common","any","any"],"ghc_nho":["jianghu","life","random","common","any","any"],"ghc_co":["jianghu","life","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"qt_viec":["government","career","random","common","any","any"],"qt_debat":["government","career","random","common","any","any"],"qt_dieu":["government","career","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"qtv_dan":["government","career","random","common","any","any"],"qtv_thue":["government","career","random","common","any","any"],"qtv_an":["government","career","random","common","any","any"],"qtv_hoc":["government","career","random","common","any","any"],"qtv_giam":["government","career","random","common","any","any"],"qtv_kinh":["government","career","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"wq_vay_thanh":["world","war","random","common","any","any"],"wq_trung_thu":["world","war","random","common","any","any"],"wq_giac_qua":["world","war","random","common","any","any"],"wq_sua_thanh":["world","war","random","common","any","any"]});

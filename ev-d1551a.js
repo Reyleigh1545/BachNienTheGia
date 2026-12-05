@@ -55,12 +55,12 @@ function nguyHiem(path){let r=0;const gap=[];let che=null;for(const p of (path||
   return {them:Math.min(0.28,r)*(che?0.4:1),gap:gap.sort((a,b)=>b.pow-a.pow),che}}
 function tin(f,s){const here=S().loc&&S().loc.p;if(here&&f.p===here){G.log(`${f.n}${taiO(f)}: ${s}.`,'hi')}f.hist.unshift(`Năm ${Math.floor(S().t/12)+1}: ${s}`);if(f.hist.length>5)f.hist.pop()}
 /* đổi đời người trong thế lực */
-function doiNguoi(f){const all=[f.chu].concat(f.duoi);all.forEach(x=>x.age++);if(Math.random()<(f.chu.age<50?0.012:f.chu.age<65?0.035:0.1)){const cu=f.chu.n;const k=f.duoi.slice().sort((a,b)=>b.st.vo+b.st.tri-a.st.vo-a.st.tri)[0];
+function doiNguoi(f){const all=[f.chu].concat(f.duoi);all.forEach(x=>x.age++);if(!f.chu.pc&&Math.random()<(f.chu.age<50?0.012:f.chu.age<65?0.035:0.1)){const cu=f.chu.n;const k=f.duoi.slice().sort((a,b)=>b.st.vo+b.st.tri-a.st.vo-a.st.tri)[0];
     f.duoi=f.duoi.filter(x=>x!==k);k.bac=0;k.st=chiSo(f,0);f.chu=k;f.duoi.push(nguoi(f,2));f.pow=cl(f.pow-R(3,14),5,100);f.rel=Math.round(f.rel*0.6);tin(f,`${goi(f,0)} ${cu} không còn, ${k.n} lên thay`)}}
 function year(){if(!ensure())return;const s=S();const W=s.w;
   const thien=p=>W&&(W.dis||[]).some(d=>s.t>=d.since&&s.t<d.until&&d.provs.includes(p));const giac=p=>W&&(W.wars||[]).some(w=>w.front.includes(p));
-  for(const f of song()){const nh=LOAI[f.loai].nh;let d=R(-4,4);
-    if(thien(f.p))d+=nh==='cuop'||nh==='giao'?8:-3;if(giac(f.p))d+=nh==='cuop'?6:-4;if(f.pow>80)d-=3;if(f.pow<38)d+=nh==='cuop'||nh==='giao'?4:2;
+  for(const f of song()){const nh=LOAI[f.loai].nh;const kt=!!(G&&G.kt)&&(nh==='cuop'||nh==='giao'||f.sect!=null); /* d.1.5.85: ổ cướp, hội giáo, môn phái lớn nhỏ theo kinh tế khu (engine-tg.js), không tự nhích */let d=kt?(f.sect!=null?0:R(-2,2)):R(-4,4);
+    if(!kt){if(thien(f.p))d+=nh==='cuop'||nh==='giao'?8:-3;if(giac(f.p))d+=nh==='cuop'?6:-4;if(f.pow>80)d-=3;if(f.pow<38)d+=nh==='cuop'||nh==='giao'?4:2}
     /* sức môn phái do hệ giang hồ đổi thì lấy theo đó */
     const sc=f.sect&&(s.wr.sects||[]).find(x=>x.id===f.sect);if(sc)f.pow=Math.round(sc.pow);
     f.pow=cl(f.pow+d,nh==='vo'||nh==='quy'?16:0,100);if(sc)sc.pow=f.pow;doiNguoi(f)}
@@ -72,7 +72,7 @@ function year(){if(!ensure())return;const s=S();const W=s.w;
   if(Math.random()<0.3){const L=song();const a=pk(L);const b=L.find(x=>x!==a&&ke(a.p,x.p)&&!a.thu.includes(x.id)&&!a.ban.includes(x.id)&&x.thu.some(i=>a.thu.includes(i)));if(a&&b){a.ban.push(b.id);b.ban.push(a.id);tin(a,`kết minh với ${b.n}`)}}
   /* tan rã và kẻ mới nổi lên */
   for(const f of song())if(f.pow<=4&&f.sect==null){f.chet=s.t;tin(f,'tan rã');s.fz.l.forEach(x=>{x.thu=x.thu.filter(i=>i!==f.id);x.ban=x.ban.filter(i=>i!==f.id)})}
-  for(let lan=0;lan<2;lan++){const cuopSong=song().filter(f=>LOAI[f.loai].nh==='cuop').length;if(cuopSong<32&&Math.random()<0.7){const loai=pk(['sontac','thophi','haitac','macphi','banghoi','hoigiao']);const khu=Object.keys(P()).filter(p=>LOAI[loai].o(p)&&o(p).length<2);if(khu.length){const p=pk(khu);const n=pk(LOAI[loai].ten)+' mới ở '+P()[p].n;const f=lap(loai,n,p,R(24,50));s.fz.l.push(f);tin(f,'mới tụ tập')}}}
+  for(let lan=0;lan<2;lan++){const cuopSong=song().filter(f=>LOAI[f.loai].nh==='cuop').length;if(cuopSong<32&&!(G&&G.kt)&&Math.random()<0.7){ /* d.1.5.85: có engine-tg thì ổ cướp chỉ nổi lên từ dân đói, dân cùng quẫn */const loai=pk(['sontac','thophi','haitac','macphi','banghoi','hoigiao']);const khu=Object.keys(P()).filter(p=>LOAI[loai].o(p)&&o(p).length<2);if(khu.length){const p=pk(khu);const n=pk(LOAI[loai].ten)+' mới ở '+P()[p].n;const f=lap(loai,n,p,R(24,50));s.fz.l.push(f);tin(f,'mới tụ tập')}}}
   goiNha()}
 /* thế lực ở khu nhà đang sống tìm tới nhà */
 function goiNha(){const s=S();const here=s.loc&&s.loc.p;if(!here||s.journey||(s.fzT||-1e9)>s.t-18)return;const h=G.head();if(!h||h.away)return;const noi=G.noiO?G.noiO():'lang';
@@ -100,7 +100,7 @@ function dau(){if(!ensure())return '';const parts=[];const by={};song().filter(b
   for(const p in by){const A=P()[p];const L=by[p];const cuop=L.some(f=>LOAI[f.loai].nh==='cuop'&&f.pow>=40),vo=L.some(f=>LOAI[f.loai].nh!=='cuop');
     if(cuop)parts.push(`<path d="M${A.x-15} ${A.y-3} l5 -9 l5 9 z" fill="#a62b1f" pointer-events="none"/>`);if(vo)parts.push(`<rect x="${A.x+8}" y="${A.y-4}" width="6" height="6" fill="#3b2f6b" pointer-events="none"/>`)}
   return parts.join('')}
-window.BN_TL={bind(g){G=g},ensure,year,o,lay,song,nguyHiem,trenDuong,panel,dau,goi,LOAI,ke,chiSo};
+window.BN_TL={bind(g){G=g},lap,ensure,year,o,lay,song,nguyHiem,trenDuong,panel,dau,goi,LOAI,ke,chiSo};
 /* ================= sự kiện ================= */
 window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);const FM=v=>g.fmtMoney(v);const N=c=>esc(c.given);
  const F=d=>{const f=d&&lay(d.fz);return f&&!f.chet?f:null};

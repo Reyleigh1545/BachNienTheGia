@@ -4,7 +4,7 @@ window.ENGX.push(X=>{
 const {BORDER,CJOB63,COMPOUND_SUR,CTR63,DIS,GOODS,HOUSE_TITLE,NAT,NPCJ63,PROV,R,REGIONS,SEATS,VILL63,age,alive,cHeadFull,cf,chance,choicePopup,clamp,clanLv,clanSucc,cname,cnameU,ctierC,dateStr,disActive,enqueue,esc,expenses,fx,giftNorm,giftPopup,head,headBSync,homeNat,inClan,infoPopup,locName,locP,log,marryOut,mk,mkMatch,mkSpouse,mm,mmt,money,moveBlock,npcLv,outsiderName,pairName63,pick,relBase,routes,termYears,tierIdx,w633Month,w_clan,w_ensure,w_kidJob,w_label,w_news,w_rel,w_sea,w_wealthTxt}=X.EC;
 function w_new(){const W={ten:{},ph:{},wars:[],dis:[],sk:{},dmg:{},clans:{},news:[],prep:null,wid:1,did:1,cid:1};BORDER.forEach((b,i)=>{W.ten[i]=clamp(b[2]+R(-6,8),0,100);W.ph[i]=0});return W}
 function w_startProv(reg){const L=Object.keys(PROV).filter(id=>PROV[id].r===reg&&PROV[id].k==='lang'&&PROV[id].nat!=='hai_minh');return pick(L.length?L:Object.keys(PROV).filter(id=>PROV[id].r===reg))}
-function w_setLoc(p,t,v){const S=X.S;const P0=PROV[p];S.loc={p,t:t||0,v:v||pick(VILL63)};S.region=P0.r;(REGIONS[S.region].unlock||[]).forEach(k=>{if(!S.farm.unlock.includes(k))S.farm.unlock.push(k)})}
+function w_setLoc(p,t,v){const S=X.S;if(S.mvV){if(S.mvV.p===p&&S.mvV.t===(t||0))v=S.mvV.v;S.mvV=null}const P0=PROV[p];const WD=window.D.WORLD;const st=WD?WD.stFor(p,t||0,v||('x'+R(1,9999))):null;S.loc={p,t:t||0,v:st?st.n:(v||pick(VILL63))}; /* d.1.5.94: nơi ở là một làng, trấn, thành thật trên bản đồ mới */S.region=P0.r;(REGIONS[S.region].unlock||[]).forEach(k=>{if(!S.farm.unlock.includes(k))S.farm.unlock.push(k)})}
 function w_shock(p,g,f,cap){const S=X.S;const W=S.w;W.sk[p]=W.sk[p]||{};W.sk[p][g]=clamp((W.sk[p][g]||1)*f,0.6,cap||2.6)}
 function w_mo(a,b){const r=window.D.route(a,b,X.S&&X.S.t!=null?(X.S.t%12)+1:null);return r?Math.max(1,Math.round(r.thang)):9} /* d.1.5.49: số tháng theo đường đi thật trên bản đồ */
 function w_front(){const S=X.S;const W=S.w;const o={};W.wars.forEach(w=>{o[w.front[0]]=1;o[w.front[1]]=1});return o}
@@ -25,6 +25,7 @@ function w_endWar(w,why){const S=X.S;
 function w_cause(i,mo){const S=X.S,W=S.w,b=BORDER[i];const L=[];let p=0;const pair=[b[0],b[1]];
   const d=(W.dis||[]).find(x=>disActive(x)&&x.provs.some(q=>q===b[4]||q===b[5]||pair.includes(PROV[q].nat)&&PROV[q].r===PROV[b[4]].r));
   if(d){p+=0.9;L.push(`${DIS[d.k].n.toLowerCase()} làm vùng biên khốn đốn, người đói tràn qua cướp`)}
+  {const KT=window.BNTG&&window.BNTG.kt;const ly=KT&&KT.lyDo(b[0],b[1],[b[4],b[5]]);if(ly){p+=ly.p;L.push(...ly.L)}} /* d.1.5.85: đói ở biên, láng giềng yếu mà mình giàu; hai bên cùng cạn khố thì ngại đánh */
   if(pair.some(n=>n==='lang_bo'||n==='hac_ma')&&mo>=8&&mo<=11){p+=0.5;L.push('mùa thu ngựa béo, kỵ binh thảo nguyên xuống cướp phá')}
   const dy=S.dyn;if(dy&&pair.includes('trieu')){if((dy.loan||0)>=45){p+=0.8;L.push('trong nước rối ren, bên kia thừa cơ dò biên phòng')}else if(dy.k&&(dy.k.tai<40||dy.k.uy<40)){p+=0.6;L.push('vua yếu thế, bên kia coi thường biên phòng')}}
   const last=(W.last||{})[i];const nam=last==null?null:(S.t-last)/12;if(nam!=null&&nam>=8&&nam<=25){p+=0.5;L.push('mối thù từ cuộc chiến trước chưa nguôi')}
@@ -65,7 +66,7 @@ function w_dis(mo){const S=X.S;
   W.dis.slice().forEach(d=>{
     if(S.t>=d.until){W.dis=W.dis.filter(x=>x!==d);if(DIS[d.k].epi&&d.provs.includes(S.loc.p))S.epiRisk=Math.max(S.epiRisk,DIS[d.k].epi*0.6);w_news(`${DIS[d.k].n} ở ${REGIONS[d.r].n} đã qua.`,d.r===S.region&&d.provs.includes(S.loc.p))}
     else if(!d.warned&&S.t===d.since-1){d.warned=1;if(d.r===S.region)w_news(`Báo động: ${DIS[d.k].n.toLowerCase()} sắp ập tới ${d.provs.map(p=>PROV[p].n).join(', ')}.`,d.provs.includes(S.loc.p))}
-    else if(S.t===d.since){const R0=REGIONS[d.r];w_news(`${DIS[d.k].n} ở ${R0.n}: ${d.provs.map(p=>PROV[p].n).join(', ')}, mức ${['','nhẹ','vừa','nặng'][d.sev]}.`,d.provs.includes(S.loc.p));
+    else if(S.t===d.since){const R0=REGIONS[d.r];if(window.BNTG&&window.BNTG.kt)window.BNTG.kt.thienTai(d);w_news(`${DIS[d.k].n} ở ${R0.n}: ${d.provs.map(p=>PROV[p].n).join(', ')}, mức ${['','nhẹ','vừa','nặng'][d.sev]}.`,d.provs.includes(S.loc.p));
       d.provs.forEach(p=>DIS[d.k].g.forEach(g=>w_shock(p,g,1+0.15*d.sev+0.1,2.6)))}});
   for(const k in DIS){const D0=DIS[k];if(!D0.mo.includes(mo))continue;
     for(const r in D0.w){if(W.dis.some(x=>x.k===k&&x.r===r))continue;
@@ -148,6 +149,7 @@ function w_provPanel(p){const S=X.S;
    <p class="kvline"><span class="chip" style="background:${N0.col};color:#fff">${esc(N0.n)}</span><span class="chip">${{kinh:'Kinh đô',phu:'Phủ lớn',cang:'Cảng',bien:'Ải biên giới',lang:'Vùng nông thôn'}[P0.k]}</span><span class="chip">${esc(REGIONS[P0.r].n)}</span>${tags.join(' ')}</p>
    <p class="kvline">${esc(P0.d)}</p>
    ${war?`<p class="kvline down">Đang có chiến sự: ${esc(w_warName(war))}.</p>`:''}
+   ${window.BNTG&&window.BNTG.kt?window.BNTG.kt.moTa(p):''}
    ${w_priceTable(p,h)}
    ${p!==h&&RT&&RT.war?'<p class="kvline down">Đường tới đây đang đóng vì chiến sự.</p>':''}
    <div class="acts" style="margin-top:10px">
@@ -204,7 +206,8 @@ function w_wed(id){const S=X.S;
   opts.push({l:'Thôi',f:()=>''});choicePopup(hd,'Thông gia',`Hỏi thông gia ${cname(c)}`,`Nhà có tiếng thì cưới gả cũng thành chuyện đáng bàn.`,opts)}
 function w63Month(mo){const EVMAP=X.EVMAP;const S=X.S;
   if(!S.w)w_ensure(S);
-  w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();
+  if(window.BNTG&&window.BNTG.kt){window.BNTG.kt.chienThang();if(mo===10)window.BNTG.kt.nam()} /* d.1.5.85: kinh tế thế giới (engine-tg.js) */
+  w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month(); /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
   if(S.t%12===0)w_clansYear();
   if(S.war&&mo%3===0){const lv=Math.round(expenses().total*0.1);if(lv>0){S.money-=lv;if(mo===3)log(`Thuế binh năm nay: ${money(lv*4)}.`)}}
   if(S.war&&S.war.near===0){const hd=head();if(hd&&chance(0.05))enqueue('ev',hd.id,{ev:pick(['w63_giac_tran','w63_giac_tran','w63_chay_loan','w63_thue_luong'])})}
