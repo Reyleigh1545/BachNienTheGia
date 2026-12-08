@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.100` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.100` (dọn quy trình, Tin 45). Nhánh đã push gần nhất: `v7.0.0-d.1.5.99` (chứa .95 đến .99). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.101` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.101` (sửa lỗi cũ check-all tìm ra). Nhánh đã push gần nhất: `v7.0.0-d.1.5.100` (dọn quy trình, Tin 45). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -284,3 +284,4 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 14. **Ảnh vẽ:** lời nhắc chỉ tả thứ cần có, tả kiểu cắt, tránh chữ đa nghĩa; ảnh tham khảo chỉ là ví dụ; soi lại cả khuôn khi có đợt vẽ mới; ảnh phải khớp nghề kể cả khi thiếu ảnh.
 15. **Làm việc với chủ dự án:** hiểu đúng con số ("mỗi ghế" là từng loại); ghi phần chưa xong thật thà; danh sách chờ duyệt phải đối chiếu lời đã trả lời; kỳ ngộ có mất mát và lựa chọn thật; "nhờ người nhà" là người khác, có giá, có rủi ro; lựa chọn nói chuyện không dễ hơn đánh với người giỏi võ.
 16. **Người thật mà nhiều thì tính chỗ lưu:** sổ mới tăng theo thế giới phải đo `JSON.stringify` lúc mở ván và sau 15 năm; chỉ lưu chi tiết người nổi bật.
+17. **Cờ đặt ra phải có chỗ đọc** (d.1.5.101): lời kể hứa hậu quả thì làm hậu quả thật; cờ chỉ ghi chép thì thêm vào `GHI_CHEP` của `tools/check-all.js` kèm lý do.

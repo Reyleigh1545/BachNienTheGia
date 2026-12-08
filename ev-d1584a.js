@@ -53,7 +53,7 @@ window.EVPATCH.push(function(E,G){
      if(op){d.op=op.z.n;d.opf=op.f.id;the(d,op.f,op.z)}
      return `Võ lâm mở đại hội anh hùng ở ${esc(i&&i.sc?H().pN(i.sc.p):'một đỉnh núi lớn')}. Minh chủ ${esc(i?i.n:'')} chủ trì; ${L.length?'ngồi ghế giám khảo là các chưởng môn '+L.map(x=>esc(x.n)+' ('+esc(x.s.n)+')').join(', '):'các chưởng môn ngồi ghế giám khảo'}. ${N(c)} được nhiều người nhắc tên.${op?` Người được đoán sẽ vào trận cuối là ${esc(op.z.n)}, trưởng lão ${esc(op.f.n)}, ${H().voTxt(op.z.st.vo)}.`:''}`},
    o:(c,d)=>{const f=d.opf&&window.BN_TL?window.BN_TL.lay(d.opf):null;const z=f&&[f.chu].concat(f.duoi).find(x=>x.n===d.op);const ov=z?z.st.vo:140;
-     return [{l:'Lên đài so tài',r:[{_p:1},Math.round(cl(45+(c.vo-ov)*1.2,8,90))],y:c=>{const sc=H().sectOf(c);if(sc){sc.pow=cl((sc.pow||50)+3,5,100);c.flags.gh=Math.max(c.flags.gh||0,3)}c.flags.dhNhat=G.S().t;return `${N(c)} thắng tới trận cuối${z?', hạ '+esc(z.n):''}. Các chưởng môn đồng lòng cho ${N(c)} đứng đầu đại hội.`+fx(c,{fame:40,vo:3,tam:12,suc:-R(3,8)})},
+     return [{l:'Lên đài so tài',r:[{_p:1},Math.round(cl(45+(c.vo-ov)*1.2,8,90))],y:c=>{const sc=H().sectOf(c);if(sc){sc.pow=cl((sc.pow||50)+3,5,100);c.flags.gh=Math.max(c.flags.gh||0,3)}return `${N(c)} thắng tới trận cuối${z?', hạ '+esc(z.n):''}. Các chưởng môn đồng lòng cho ${N(c)} đứng đầu đại hội.`+fx(c,{fame:40,vo:3,tam:12,suc:-R(3,8)})},
        n:c=>`Dừng ở trận cuối${z?' trước '+esc(z.n):''}, nhưng tên tuổi đã lan khắp các phái.`+fx(c,{fame:8,suc:-8,tam:-4})},
       {l:'Chỉ đến xem, kết thân các phái',f:c=>'Không lên đài, nhưng quen thêm nhiều người trong võ lâm.'+fx(c,{fame:5,eq:1,tam:3})},
       {l:'Không dự',f:c=>'Đại hội diễn ra mà không có tên mình.'+fx(c,{tam:-3})}]}},

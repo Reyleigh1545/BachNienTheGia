@@ -66,3 +66,4 @@ Công cụ kiểm trong game: `G.led.audit()` (sổ và ký ức), `G.led.check(
 Kho hiện tại (d9.10, đếm bằng `_adm.EVENTS()`): **1.823 sự kiện, trong đó 315 kỳ ngộ** (có 43 sự kiện `cv_*`). Phân theo mức `lv`: 419 vặt (0), 352 thường (1), 673 quan trọng (2), 379 lớn (3) (xem mục 7). Mục tiêu dài hạn 5.000 sự kiện và 500 kỳ ngộ, nhưng **nội dung mới làm sau khi gameplay xong** (mục 0.2).
 
 | `tools/check-all.js`, `tools/check-all-goc.json` (d.1.5.100, Tin 45) | **Kiểm trước mỗi commit** (hook `.git/hooks/pre-commit` cài bằng `node tools/check-all.js --cai-hook`): `node --check` mọi tệp, id sự kiện trùng, cờ `flags.X` chỉ đặt không đọc, evlint R27a, R27b, R28a, R28b, và `kqthat` cho sự kiện mới hay đã sửa so với HEAD (`--nhanh` bỏ bước này). So với gốc `check-all-goc.json`: chỉ chặn cái mới. `--ghi-goc` ghi lại gốc (chỉ khi đã duyệt cái cũ) |
+| `tools/test-cosuong.js` (d.1.5.101) | Thử ba hậu quả mới của cờ suông: bao che lộ, theo hội giáo bị tra, vào Thái y viện |

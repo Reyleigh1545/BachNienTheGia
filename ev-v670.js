@@ -18,7 +18,7 @@ const kidsOf=c=>G.kidsOf(c).filter(k=>k.dead==null&&G.inClan(k));
 const farmOk=()=>S().farm&&(S().farm.own>0||S().farm.fief>0);
 return [
 /* ===================== LUẬT ===================== */
-LAW({id:'lw_01',t:'Đấu ẩu ngoài chợ',head:1,age:[25,70],tier:[1,6],ms:1,
+LAW({id:'lw_01',t:'Đấu ẩu ngoài chợ',head:1,age:[25,70],tier:[1,6],ms:1,c:()=>G.alive().some(p=>G.inClan(p)&&!p.away&&G.age(p)>=8&&G.age(p)<=17),
  x:c=>`Bọn trẻ nhà ${N(c)} đánh nhau với mấy đứa ở chợ làng. Một đứa bên kia gãy tay, cha nó kéo cả họ đến cửa đòi người.`,
  o:c=>[pay('Bồi thường thuốc thang',10,{f:c=>'Nhà kia nhận tiền, nguôi giận, nhưng còn nói ra nói vào.'+fx(c,{money:-m(10),tam:-1})}),
   {l:'Cãi lý: bên kia gây sự trước',r:[{khau:0.7,eq:0.5},50],y:c=>'Người làng làm chứng bên mình không sai. Nhà kia cụt hứng bỏ về.'+fx(c,{fame:3}),n:c=>'Không ai làm chứng, quan huyện bắt nộp phạt cả hai.'+fx(c,{money:-m(25),fame:-3})},
@@ -189,7 +189,7 @@ TG({id:'tg_26',t:'Tiền giả lưu hành',job:['tieunhi','tieuphu','hangrong','
 CD({id:'cd_31',ms:1,t:'Xin tập ấm cho con',job:['quan'],c:c=>c.lv>=5&&kidsOf(c).some(k=>G.age(k)>=8&&G.age(k)<=22),age:[30,75],
  x:c=>{const k=kidsOf(c).find(k=>G.age(k)>=8&&G.age(k)<=22);return `Lệ triều cho con quan từ Tứ phẩm được tập ấm, vào Giám sinh hoặc nhận chức nhỏ không qua thi. ${N(c)} đang nhìn ${k?esc(k.given):'đứa con'} và nghĩ ngợi.`},
  o:c=>{const k=kidsOf(c).find(k=>G.age(k)>=8&&G.age(k)<=22);return [
-  pay('Xin tập ấm cho con',50,{f:c=>{if(k)k.flags.am=1;return 'Con được vào Giám sinh. Thanh lưu hơi nhìn nghiêng, nhưng đường đi nhẹ nhàng hơn.'+fx(c,{money:-m(50),fame:-2,cfame:2})+(k?fx(k,{tam:3}):'')}}),
+  pay('Xin tập ấm cho con',50,{f:c=>{return 'Con được vào Giám sinh, học cùng con nhà quan khắp nước. Thanh lưu hơi nhìn nghiêng, nhưng đường đi nhẹ nhàng hơn.'+fx(c,{money:-m(50),fame:-2,cfame:2})+(k?fx(k,{tam:3,tri:4}):'')}}),
   {l:'Để con tự thi',f:c=>'Con phải học nhiều năm. Thanh lưu nể mình.'+fx(c,{fame:3,liem:3})+(k?fx(k,{tri:1}):'')}]}}),
 ];
 });

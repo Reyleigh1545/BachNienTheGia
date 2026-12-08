@@ -77,7 +77,7 @@ E({id:'dt4_con_dong_doi',t:'Con của đồng đội cũ',k:'Người quen',
 E({id:'dt3_o_kinh',t:'Đời võ tướng ở kinh',k:'Đời thường', /* người đã về ở nhà không nhận chuyện nhãn quân ngũ */
  x:(c,d)=>{const n=G.tie.ensure(c,{key:'dong_lieu_vo_o_kinh_'+c.id,vai:['quen'],g:'nam',nghe:'võ quan cùng ở kinh',age:R(30,55),main:'vo',tier:4,rel:R(4,16),why:'cùng ở kinh lúc yên giặc'});d.npc=n.id;return `Biên cương yên, ${N(c)} ở nhà được ban tại kinh. Ngày dài hơn ngày ở trại. ${nm(n)}, ${esc(n.nghe)}, sang chơi, hỏi định tiêu quãng ngày rảnh này ra sao.`},
  o:(c,d)=>{const n=NPC(d);const L=[
-  pay('Cùng dự các tiệc võ quan, giữ đường dây',20,{f:cc=>{if(n)G.tie.rel(n,16,'thường dự tiệc cùng nhau');cc.flags.vanQuen=S().t+60;return 'Rượu qua rượu lại, tên mình được nhắc ở những nơi cần nhắc.'+fx(cc,{money:-m(20),fame:6,eq:1,tam:3,qh:[n?n.n:'đồng liêu',16]})}}),
+  pay('Cùng dự các tiệc võ quan, giữ đường dây',20,{f:cc=>{if(n)G.tie.rel(n,16,'thường dự tiệc cùng nhau');return 'Rượu qua rượu lại, tên mình được nhắc ở những nơi cần nhắc.'+fx(cc,{money:-m(20),fame:6,eq:1,tam:3,qh:[n?n.n:'đồng liêu',16]})}}),
   {l:'Mở sân tập, dạy con cháu trong nhà',c:()=>G.alive().some(p=>G.inClan(p)&&p.id!==c.id&&G.age(p)>=7&&G.age(p)<=18),f:cc=>{const L2=G.alive().filter(p=>G.inClan(p)&&p.id!==cc.id&&G.age(p)>=7&&G.age(p)<=18);L2.forEach(p=>{G.addStat(p,'vo',R(2,4));G.addStat(p,'tam',3)});return `Sáng sáng trong sân có tiếng hô. ${L2.map(p=>esc(p.given)).join(', ')} học được thế đứng, đường đao.`+tra('Võ lực của '+L2.map(p=>esc(p.given)).join(', '),3)+fx(cc,{tam:8,eq:1})}},
   {l:'Đọc binh thư, ghi lại chuyện trận mạc',f:cc=>'Những trận đã qua đem ra ngẫm lại, thấy nhiều chỗ ngày ấy chưa nghĩ tới.'+fx(cc,{tri:R(2,3),tam:2})},
   {l:'Đóng cửa dưỡng thân',f:cc=>'Ăn ngủ đúng giờ, vết thương cũ dịu hẳn.'+fx(cc,{suc:R(6,10),tam:5})}];return L}}),
@@ -86,7 +86,7 @@ E({id:'noi_xom_gop',t:'Xóm giềng đỡ một tay',k:'Hàng xóm',
  x:(c,d)=>{const n=G.tie.ensure(c,{key:'xom_dau_ngo_'+c.id,vai:['lang_gieng'],nghe:'người hàng xóm sát vách',age:R(35,65),main:'eq',tier:1,rel:R(12,30),why:'ở sát vách'});d.npc=n.id;return `Thấy nhà ${N(c)} dạo này ${d.vi==='om'?'có người ốm, trong ngoài bề bộn':'túng thiếu'}, ${nm(n)}, ${esc(n.nghe)}, bàn với mấy nhà trong làng góp gạo, góp công đỡ cho một tay.`},
  o:(c,d)=>{const n=NPC(d);const qh=v=>{if(n)G.tie.rel(n,v,'xóm giềng đỡ nhau');return n?{qh:[n.n,v]}:{}};return [
   {l:'Nhận, ghi nhớ ơn này',f:cc=>(d.vi==='om'?(()=>{const om=G.alive().find(p=>G.inClan(p)&&p.ill);if(om){G.addStat(om,'suc',8);return `Người thì sắc thuốc, người thì trông trẻ. ${N(om)} đỡ hẳn.`+tra('Sức khỏe của '+N(om),8)}return 'Người thì sắc thuốc, người thì trông trẻ.'})()+fx(cc,Object.assign({tam:8},qh(10))):'Gạo, củi, mớ rau, mỗi nhà một ít mà đủ qua cơn ngặt.'+fx(cc,Object.assign({money:m(6),tam:8},qh(10))))},
-  {l:'Nhận, và hẹn lúc khá sẽ đáp lại',f:cc=>{cc.flags.noXom=S().t+60;return 'Lời hẹn khiến hai bên càng thân.'+fx(cc,Object.assign({money:d.vi==='om'?0:m(4),tam:6,cfame:1},qh(16)))}},
+  {l:'Nhận, và hẹn lúc khá sẽ đáp lại',f:cc=>{return 'Lời hẹn khiến hai bên càng thân.'+fx(cc,Object.assign({money:d.vi==='om'?0:m(4),tam:6,cfame:1},qh(n?Math.max(16,40-(n.rel||0)):16)))}},
   {l:'Cảm ơn, xin tự lo lấy',ax:{dl:2},f:cc=>'Người ta không nài, chỉ dặn có gì cứ gọi.'+fx(cc,Object.assign({fame:1,tam:-1},qh(-3)))}]}})
 ];
 });

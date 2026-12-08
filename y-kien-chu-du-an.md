@@ -1274,3 +1274,14 @@ còn gì nữa
 *Liệt kê việc còn lại theo docs/VIEC-DANG-LAM.md, hỏi bằng hộp chọn việc làm tiếp và có commit d.1.5.100 không.*
 
 *Trả lời qua hộp (9/12, sau Tin 47):* commit và push d.1.5.100; việc tiếp theo: sửa lỗi cũ check-all tìm ra (38 cờ chỉ đặt không đọc, 38 sự kiện R27/R28), nhánh riêng.
+
+*Kết quả (9/12, nhánh v7.0.0-d.1.5.101, chưa commit):* sửa lỗi cũ check-all tìm ra. Cờ chỉ đặt không đọc: 38 → 0 (5 báo nhầm, có `giauTat` tao báo sai ở tin trước; 9 cờ hứa hậu quả nay có hậu quả thật; 14 cờ thừa bỏ; 10 cờ ghi chép để danh sách riêng). evlint R28: 6 sự kiện thật sửa điều kiện, 35 báo nhầm. Chi tiết ở docs/VIEC-DANG-LAM.md.
+
+
+## Tin 48 (9/12)
+
+còn gì chưa làm không
+
+*Liệt kê việc còn lại, hỏi bằng hộp chọn.*
+
+*Trả lời qua hộp (9/12, sau Tin 48):* commit và push d.1.5.101; việc tiếp: 48 việc hẹn truyền con cháu (nhánh d.1.5.102).

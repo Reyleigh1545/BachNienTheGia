@@ -4168,7 +4168,7 @@ function vioPopup(h,it){const c=P(it.who);const k=it.k;if(!h||!c||!inClan(c)||!R
       if(chance(mid?0.15:0.3)){const v=mm(40);S.money-=v;cf(-10,'Tư hình bị quan phủ tra hỏi');addStat(h,'suc',-15);t=` Quan phủ nghe tin, đòi gia chủ lên hầu tra vì tội tự tiện xử người. Phải nộp ${money(v)} mới yên.`}
       return `Cửa từ đường đóng lại. Cả họ quỳ lặng trước bàn thờ tổ.${t}`}},
     {l:'Trục xuất thay vì xử tử',s:'Người ấy còn sống ở ngoài',f:()=>{doExpel([c],true);uyAdd(3);return `${esc(c.given)} bị đuổi khỏi họ trong đêm. Từ nay tội của người ấy không còn dính đến gia tộc.`}},
-    {l:'Bao che, giấu chuyện',s:'Uy gia pháp sụp, mầm họa còn đó',f:()=>{uyAdd(-25);S.on=clamp(S.on-8,0,100);c.flags.cover=k;return 'Gia chủ ra lệnh không ai được hé răng. Nhưng lửa giấu trong giấy, chẳng biết đến bao giờ.'}});
+    {l:'Bao che, giấu chuyện',s:'Uy gia pháp sụp, mầm họa còn đó',f:()=>{uyAdd(-25);S.on=clamp(S.on-8,0,100);c.flags.cover={k,t:S.t};return 'Gia chủ ra lệnh không ai được hé răng. Nhưng lửa giấu trong giấy, chẳng biết đến bao giờ.'}});
   const GT={phat:'Điều này thuộc nhóm phạt tiền, đòn roi.',truc:n>=3&&ruleG(k)==='phat'?'Đã tái phạm nhiều lần, theo gia quy phải trục xuất.':'Điều này thuộc nhóm trục xuất.',tu:'Đây là điều tối quan trọng: phạm thì xử tử tại gia.'};
   choicePopup(h,'Gia pháp',`${c.given} phạm gia quy`,`${esc(nameOf(c))} phạm điều <b>${esc(RULES[k].n)}</b>${n>1?`, lần thứ ${n}`:''}. ${GT[g]} Uy gia pháp hiện: ${uyWord().toLowerCase()}.`,opts)}
 /* mỗi năm: dò các vi phạm không đến từ lựa chọn (tật xấu kéo dài, quan tham, chi phái làm quan, quá số người làm quan) */
@@ -4177,7 +4177,9 @@ function nuoiYear(){ /* v6.5.4: con nhỏ lớn lên dưới gia pháp nghiêm t
   alive().forEach(p=>{if(age(p)<16&&!isHead(p)&&d)p.flags.nuoi=clamp((p.flags.nuoi||0)+d,-12,12)})}
 function nhaChat(){const h=mainHH();const cap=HOMES[HH(h).home].cap;
   if(head()&&hhCount(h)>=cap&&HH(h).home<HOMES.length-1&&S.t-(S.nhaChatT??-99)>=36&&alive().some(p=>inClan(p)&&inMain(p)&&!p.inLaw&&age(p)>=25&&p.parents.some(x=>x===S.head||x===head().spouse))){S.nhaChatT=S.t;enqueue('ev',S.head,{ev:'gt_nha_chat',data:{}})}}
-function vioTick(){nuoiYear();nhaChat();if(!head()||!S.rules.length)return;const mh=mainHH();
+function vioTick(){nuoiYear();nhaChat();
+  /* d.1.5.101: chuyện gia chủ bao che có thể lộ (lời kể đã hứa "lửa giấu trong giấy") */
+  alive().forEach(p=>{const cv=p.flags.cover;if(!cv)return;if(!inClan(p)){delete p.flags.cover;return}if(chance(0.08)){delete p.flags.cover;const nm=RULES[cv.k]?RULES[cv.k].n:'gia quy';cf(-6,'Chuyện bao che trong họ lộ ra');uyAdd(-5);log(`Chuyện ${nameOf(p)} phạm điều ${nm} mà được bao che đã lộ ra ngoài. Họ ${S.surname} mang tiếng, uy gia pháp giảm thêm.`,'hi')}});if(!head()||!S.rules.length)return;const mh=mainHH();
   const L=alive().filter(p=>inClan(p)&&!isHead(p)&&age(p)>=12);const once=(p,k)=>!(p.vio&&p.vio[k]);
   L.forEach(p=>{
     if(rule('cambac')&&p.habits.some(x=>['bac','ruou','donhau'].includes(x)&&vlv(p,x)>=40)&&chance(0.5))vioAdd(p,'cambac');

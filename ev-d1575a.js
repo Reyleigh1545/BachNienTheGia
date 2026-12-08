@@ -122,11 +122,11 @@ pmGoc('vqpm_nep_nha','Nếp nhà vương phủ',(c,d,z)=>{const n=noiQuan(c,d);c
   {l:'Cùng vợ bàn, giữ lễ lớn, bỏ lệ vặt',r:[{eq:1,khau:0.6},56],y:cc=>'Vợ chồng đồng lòng, quản sự không có cớ bắt bẻ.'+KQ(cc,n,6,{eq:2,tam:6})+thanVo(cc,12),n:cc=>'Quản sự về tâu rằng phò mã coi thường lệ phủ.'+KQ(cc,n,-14,{fame:-8,tam:-5})},
   {l:'Nhà mình giữ nếp nhà mình',ax:{gan:3},f:cc=>'Câu ấy đến tai vương gia.'+KQ(cc,n,-18,{fame:-6,tam:3})+thanVo(cc,-8)}]});
 pmGoc('vqpm_loi_noi','Vương gia nhờ lời',(c,d,z)=>{const n=noiQuan(c,d);return `${nm(n)}, ${esc(n.nghe)}, chuyển lời: trong triều đang bàn cắt bổng vương tộc, vương gia mong phò mã đứng ra nói giúp một tiếng giữa các nhà quyền quý.`},
- (c,d,z)=>{const n=T(d);return [{l:'Nhận lời, đi từng nhà vận động',r:[{khau:0.9,eq:0.7,fame:0.4},58],y:cc=>{cc.flags.vqPhong=1;return 'Việc cắt bổng gác lại. Vương gia ghi công.'+KQ(cc,n,22,{fame:15,cfame:8,money:m(20)})},n:cc=>'Lệnh vẫn ban ra, mình bị coi là phe cánh vương tộc.'+KQ(cc,n,-4,{fame:-12,tam:-6})},
+ (c,d,z)=>{const n=T(d);return [{l:'Nhận lời, đi từng nhà vận động',r:[{khau:0.9,eq:0.7,fame:0.4},58],y:cc=>{return 'Việc cắt bổng gác lại. Vương gia ghi công.'+KQ(cc,n,22,{fame:15,cfame:8,money:m(20)})},n:cc=>'Lệnh vẫn ban ra, mình bị coi là phe cánh vương tộc.'+KQ(cc,n,-4,{fame:-12,tam:-6})},
   tra_tien('Không ra mặt, gửi lễ bù phần bổng bị cắt',35,{f:cc=>'Vương gia nhận lễ, không nói được mà cũng không trách.'+KQ(cc,n,8,{money:-m(35),tam:-2})}),
   {l:'Thưa rằng phò mã không được dự việc triều chính',ax:{tin:2},f:cc=>'Đúng lệ, nhưng vương gia lạnh mặt.'+KQ(cc,n,-16,{liem:3,fame:2,tam:-3})}]});
 pmGoc('vqpm_phong_ham','Hàm phong cho phò mã',(c,d,z)=>{const n=noiQuan(c,d);return `${nm(n)}, ${esc(n.nghe)}, mang chỉ của ${esc(z.v.ten)} vương: phong cho ${N(c)} hàm Phò mã đô úy, kèm bổng lễ.`},
- (c,d)=>{const n=T(d);return [{l:'Bái nhận',f:cc=>{cc.flags.phoMaDoUy=1;return `Từ nay ra vào vương phủ không phải trình thiếp.`+KQ(cc,n,12,{fame:30,cfame:14,money:m(40),tam:10})}},
+ (c,d)=>{const n=T(d);return [{l:'Bái nhận',f:cc=>{return `Từ nay ra vào vương phủ không phải trình thiếp.`+KQ(cc,n,12,{fame:30,cfame:14,money:m(40),tam:10})}},
   {l:'Xin chuyển ân điển cho con cháu được vào học trong phủ',ax:{rong:2},c:()=>G.alive().some(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<=18),f:cc=>{const L=G.alive().filter(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<=18);L.forEach(p=>{G.addStat(p,'tri',R(3,5));G.addStat(p,'eq',2)});return `${L.map(p=>esc(p.given)).join(', ')} được theo thầy trong vương phủ.`+tra('Trí tuệ của '+L.map(p=>esc(p.given)).join(', '),4)+KQ(cc,n,10,{cfame:10,tam:6})}}]});
 /* ---------- thế gia tiểu quốc: nhà mình bị kéo vào giữa ---------- */
 const giaNuoc=()=>{const v=S().vq&&S().vq[natNha()];return v&&v.gia?v.gia:[]};

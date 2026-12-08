@@ -204,8 +204,11 @@ Nhánh làm việc: `v7.0.0-d.1.5.99` (9/12, Tin 42 mục 4: đệ tử môn ph�
 
 ---
 
-## Lỗi cũ do `tools/check-all.js` tìm ra (9/12, d.1.5.100), chưa sửa, chờ chủ dự án bảo
+## Lỗi cũ do `tools/check-all.js` tìm ra (9/12): đã sửa ở d.1.5.101
 
-- **38 cờ chỉ đặt không đọc** (có trong `tools/check-all-goc.json`): `am badXG baotro ccvFrom cheCuop chose chungcu cover ctF_eq danhHo dhNhat gho giauTat hdKeep lostKid maiLo nghiYen ngoaiLo noXom okXG parentDied phoMaDoUy say soKho taiY tatNang termGrade theoHoi thiVe thuongDot tieuthu tlnNghi tuyetHoc vanQuen vqPhong vqTrung vuongId yDuong`. Một số là lời hứa không có hậu quả thật, ví dụ `giauTat` (ev-d1574a.js): luật mục 4 nói giấu thương tật thì tái phát sau 14 đến 30 tháng, nhưng không chỗ nào đọc cờ nên không bao giờ tái phát. Cần rà từng cái: cái nào là hậu quả đã hứa thì làm, cái nào là cờ thừa thì bỏ.
-- **evlint R27b 1, R28a 36, R28b 1** (lời kể nhắc người mà không kiểm): danh sách trong `tools/check-all-goc.json`.
-- Đã sửa ở d.1.5.100: hai bản cũ của `jh_het_tien` (ev-quan.js) và `gh_dai_hoi` (ev-v670j.js) đã xóa. Trước đó `EVMAP` lấy bản mới nhưng danh sách bốc sự kiện vẫn giữ cả bản cũ, nên bản cũ (tự phong minh chủ khi thắng đại hội, trái luật d.1.5.84) vẫn có thể ra.
+- **Cờ chỉ đặt không đọc:** bộ quét d.1.5.100 báo 38, trong đó 5 cờ là báo nhầm (đọc qua biến tắt `const f=c.flags; f.x`), gồm `giauTat`: giấu thương tật **có** tái phát, tin trước tao báo sai. Bộ quét đã sửa. 33 cờ còn lại đã xử hết, nay còn 0:
+  - Lời kể hứa hậu quả, nay có hậu quả thật: bao che vi phạm gia quy (`cover`) mỗi năm 8% lộ ra, họ mất tiếng, uy gia pháp giảm; theo hội giáo (`theoHoi`) mỗi năm 4% cộng sức hội phần nghìn bị quan phủ tra tội Theo tà giáo; ém chứng cứ quyền thần (`chungcu`) thì 2 đến 5 năm sau thời cơ trở lại; cất hải đồ cho đời sau (`hdKeep`) thì 5 đến 15 năm sau người giữ hay con cháu mở lại; vào Thái y viện (`taiY`) thì vào ghế Ngự y thật, không còn ghế thì lựa chọn không hiện; thân hào đỡ đầu việc học (`baotro`) là NPC quý nhân thật; hẹn đáp lại xóm giềng (`noXom`) thì quan hệ lên ít nhất 40; xin thẻ qua lại với toán chặn đường (`maiLo`) mở chuyện tiếp như nhánh nộp tiền; tập ấm (`am`) cho con trí +4.
+  - Cờ thừa, tác dụng đã xảy ra ngay, đã bỏ: `yDuong vqPhong vqTrung phoMaDoUy vanQuen danhHo dhNhat thiVe soKho cheCuop tieuthu badXG okXG chose`.
+  - 10 cờ ghi chép nội bộ (không hứa gì) để trong danh sách `GHI_CHEP` của `check-all.js`, kèm lý do.
+- **evlint R27, R28:** 38 cái, 6 cái thật đã sửa điều kiện (`lw_12` cần con gái chưa chồng và nêu tên, `lw_47` cần con trai trong họ và nêu tên, `lw_39` cần hai con, `lw_01` cần trẻ trong nhà, `tg_11` lựa chọn cho con cháu xem cần có trẻ, `v6_tu_cai` chỉ nhắc con nhỏ khi có). 35 còn lại là báo nhầm (câu nói về con hay vợ của NPC, hoặc chuỗi đã kiểm ở bước trước) hoặc thuộc chuỗi `vil_*` đã tắt, nằm trong gốc.
+- `kqthat` nay in lỗi chạy (dòng `LOI`), `check-all` chặn lỗi này.
