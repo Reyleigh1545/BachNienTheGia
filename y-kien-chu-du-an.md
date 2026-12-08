@@ -1285,3 +1285,19 @@ còn gì chưa làm không
 *Liệt kê việc còn lại, hỏi bằng hộp chọn.*
 
 *Trả lời qua hộp (9/12, sau Tin 48):* commit và push d.1.5.101; việc tiếp: 48 việc hẹn truyền con cháu (nhánh d.1.5.102).
+
+*Kết quả (9/12, nhánh v7.0.0-d.1.5.102, chưa commit):* mọi việc hẹn từ 13 tháng trở lên mang dấu dai lúc hẹn; người giữ mất thì truyền cho con cháu như chuỗi dài (cùng hàm passLong, cùng thứ tự người nhận, có dòng nhật ký "gánh tiếp"). Phủ cả 48 việc evlint R24 và việc viết sau này. evlint R24 thành thông tin.
+
+
+## Tin 49 (9/12)
+
+làm tiếp những cái trên, bên cạnh đó tao có một số ý tưởng sau: 
+
+Lựa chọn không có đáp án hiển nhiên. Mày từng chê "chọn cái tốt nhất, ít rủi ro nhất là đi hết game". Mỗi lựa chọn nên tốn loại tài nguyên khác nhau (tiền, danh vọng, người, quan hệ, sức khỏe, thời gian), không chỉ khác số tiền. Có thể viết một công cụ quét lựa chọn "lợi hơn mọi mặt" như đã làm với kqthat.
+Đối thủ cạnh tranh cùng mục tiêu. Hiện thế giới có họ khác, danh gia, ân oán họ Phạm, nhưng chủ yếu như bối cảnh. Cần vài nhà đối thủ thật sự tranh cùng ghế, đất, hôn sự, ngôi với mình. Họ thắng thì mình mất cơ hội, và người chơi cảm thấy áp lực.
+Các giai đoạn khác nhau trong một ván. Đầu ván là sinh tồn và tích lũy, giữa ván là dựng thế, cuối ván là tranh thiên hạ. Mỗi giai đoạn nên có cơ chế riêng và nhịp căng khác nhau. Hiện nhiều hệ thống hoạt động giống nhau suốt ván, nên giữa và cuối dễ nhàm.
+Phản hồi và thông tin. Mày chọn giấu tiến độ cốt truyện, nên người chơi khó biết vì sao mình thắng hay thua. Gợi ý: biến thông tin thành tài nguyên trong thế giới: nuôi mưu sĩ, quân sư, người đưa tin cho lời khuyên và dự báo. Giấu vẫn giữ được, nhưng có đường để tìm hiểu.
+
+Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 hộp mỗi tháng ở năm 40 đến 45, theo save họ Hàn năm 47). Nên có ủy quyền theo chính sách. Người chơi đặt nguyên tắc cho cả nhà, việc vặt tự chạy, chỉ việc lớn mới hỏi. Game đã có phần "tự quyết theo tính cách" làm nền cho việc này.
+
+*Kiểm (9/12):* "làm tiếp" hiểu là commit, push d.1.5.102 rồi làm tiếp danh sách việc còn lại. Năm ý mới: ghi ở VIEC-DANG-LAM, hỏi thứ tự qua hộp chọn trước khi làm (quy tắc 4, 8).

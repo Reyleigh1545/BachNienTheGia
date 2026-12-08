@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.101` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.101` (sửa lỗi cũ check-all tìm ra). Nhánh đã push gần nhất: `v7.0.0-d.1.5.100` (dọn quy trình, Tin 45). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.102` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.102` (hẹn dài truyền con cháu). Nhánh đã push gần nhất: `v7.0.0-d.1.5.101` (sửa lỗi cũ check-all tìm ra). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -178,7 +178,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Người quen chỉ xin giúp khi quan hệ từ 40, quen 12 tháng và đang sa sút thật; giúp theo loại khó và nghề nhà, trả ơn đúng loại sau 2–6 năm. Thường dân trở xuống không bị họ khác cầu cạnh. Tranh chấp với họ khác chỉ giao cho người nhà làm buôn.
 - **Hảo cảm có tác dụng:** người quen, họ khác từ 40 (từ 70 gấp đôi), đang ổn, cùng nơi, giúp ngay trong việc đang làm (buôn, cơ sở, khoa cử, thăng quan, công đường, bệnh, mai mối, túng thiếu, tranh chấp); kẻ từ −30 cản; mỗi lần giúp quan hệ −3, 12 tháng mới nhờ lại.
 - Dòng "Quan hệ với …" tự thêm khi đổi quan hệ họ khác mà sự kiện chưa ghi.
-- Việc dài truyền lại khi người giữ mất (con lớn → cháu → vợ chồng → con nhỏ khi đủ 18); kỳ vật hiện bậc x/9, hụt thì cộng tâm huyết. Việc hẹn kiểm lại `job` khi tới hạn. Xưng hô tự chỉnh theo giới, tuổi NPC. Tình địch cùng giới người chơi.
+- Việc dài truyền lại khi người giữ mất (con lớn → cháu → vợ chồng → con nhỏ khi đủ 18); **mọi việc hẹn từ 13 tháng trở lên đều tính là việc dài** (dấu `dai` lúc hẹn, d.1.5.102), hẹn ngắn hơn thì mất theo người; kỳ vật hiện bậc x/9, hụt thì cộng tâm huyết. Việc hẹn kiểm lại `job` khi tới hạn. Xưng hô tự chỉnh theo giới, tuổi NPC. Tình địch cùng giới người chơi.
 - Chống lặp: kỳ ngộ và sự kiện mở chuỗi mỗi nhà một lần; chủ đề cùng việc cách 30 tháng trên cùng người (`events-theme.js`); `FIXCD` cho việc cố định hay lặp; NPC quá 90 lưu trữ dần.
 
 **Làng, trấn, thành và nơi chốn**

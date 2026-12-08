@@ -407,7 +407,8 @@ function log(m,c){if(DRY)return;S.log.unshift({t:dateStr(S.t),m:strip(m),c:c||''
 function enqueue(kind,cid,data,front){const it=Object.assign({kind,cid},data||{});front?S.queue.unshift(it):S.queue.push(it)}
 /* d9.12.67: việc hẹn có NPC (data.npc) chưa đủ tuổi thì lùi tới khi đủ tuổi; mọi đường hẹn (G.later, G.tie.later, later trong gói sự kiện) đều qua đây. Chuỗi trẻ np_tre_* được ra khi còn nhỏ; mc_2 cần 13 tuổi, còn lại 18 */
 const KIDMIN={mc_2:13};
-function later(c,ev,months,data){if(data&&data.npc&&S.np&&S.np.l&&S.np.l[data.npc]&&!/^np_tre_/.test(ev)){const nn=S.np.l[data.npc];if(nn.born!=null){const a=Math.floor((S.t-nn.born)/12),need=KIDMIN[ev]||18;if(a<need)months=Math.max(months,(need-a)*12+R(0,12))}}S.sched.push({t:S.t+Math.max(1,months),cid:c.id,ev,data:data||{}});if(c.flags&&EVMAP&&EVMAP[ev]&&EVMAP[ev].arc===1)c.flags.chainUntil=Math.max(c.flags.chainUntil||0,S.t+Math.max(1,months)+6)}
+/* d.1.5.102: hẹn từ 13 tháng trở lên (theo ý người viết, trước khi lùi vì tuổi NPC) mang dấu dai, người giữ mất thì truyền cho con cháu như chuỗi dài */
+function later(c,ev,months,data){const dai=months>=13;if(data&&data.npc&&S.np&&S.np.l&&S.np.l[data.npc]&&!/^np_tre_/.test(ev)){const nn=S.np.l[data.npc];if(nn.born!=null){const a=Math.floor((S.t-nn.born)/12),need=KIDMIN[ev]||18;if(a<need)months=Math.max(months,(need-a)*12+R(0,12))}}S.sched.push(Object.assign({t:S.t+Math.max(1,months),cid:c.id,ev,data:data||{}},dai?{dai:1}:{}));if(c.flags&&EVMAP&&EVMAP[ev]&&EVMAP[ev].arc===1)c.flags.chainUntil=Math.max(c.flags.chainUntil||0,S.t+Math.max(1,months)+6)}
 /* ================= khởi tạo ================= */
 function newGame(o){
   S={t:0,money:0,fame:0,hung:25,on:60,royal:0,people:[],head:null,queue:[],sched:[],cool:{},log:[],won:{},over:false,lastNet:null,
@@ -683,9 +684,10 @@ function longHeir(c){const kids=kidsOf(c).filter(k=>inClan(k)&&!k.inLaw).sort((a
   const gk=[];kids.forEach(k=>kidsOf(k).forEach(g=>{if(inClan(g)&&age(g)>=18)gk.push(g)}));if(gk.length)return gk.sort((a,b)=>a.born-b.born)[0];
   const sp=spouseOf(c);if(sp&&inClan(sp))return sp;return kids.filter(k=>age(k)>=8)[0]||null}
 const DEBTRE=/(^|_)tra_no/; /* khoản vay của gia tộc (công quỹ) đang hẹn trả: truyền cho gia chủ hiện tại (7.0.0-d.1.5.4 phần A2) */
-function hasLong(c){return ((c.flags.ccv||0)>0&&!c.flags.ccv_x)||S.sched.some(x=>x.cid===c.id&&EVMAP[x.ev]&&(EVMAP[x.ev].arc||LONGRE.test(x.ev)))}
+const isLongX=x=>!!(x.dai||EVMAP[x.ev]&&(EVMAP[x.ev].arc||LONGRE.test(x.ev)));
+function hasLong(c){return ((c.flags.ccv||0)>0&&!c.flags.ccv_x)||S.sched.some(x=>x.cid===c.id&&isLongX(x))}
 function passLong(c){const debts=S.sched.filter(x=>x.cid===c.id&&DEBTRE.test(x.ev));if(debts.length){const dh=head();const nd=dh&&dh.id!==c.id&&inClan(dh)?dh:longHeir(c);if(nd)debts.forEach(x=>{x.cid=nd.id});else S.sched=S.sched.filter(x=>!debts.includes(x))}
-  const arcs=S.sched.filter(x=>x.cid===c.id&&EVMAP[x.ev]&&(EVMAP[x.ev].arc||LONGRE.test(x.ev)));const kv=(c.flags.ccv||0)>0&&!c.flags.ccv_x;if(!arcs.length&&!kv)return;
+  const arcs=S.sched.filter(x=>x.cid===c.id&&EVMAP[x.ev]&&isLongX(x));const kv=(c.flags.ccv||0)>0&&!c.flags.ccv_x;if(!arcs.length&&!kv)return;
   const wl=c.will&&c.will.long?P(c.will.long):null;const heir=wl&&inClan(wl)&&wl.dead==null?wl:longHeir(c); /* người được dặn trong di chúc ưu tiên */
   if(!heir){if(kv){c.flags.ccv_x=1;c.flags.ccv=0;log(`Không còn ai trong nhà nối nghiệp, kỳ vật của ${nameOf(c)} thất lạc.`,'gd')}arcs.forEach(x=>{x.t=-1});S.sched=S.sched.filter(x=>x.t!==-1);return}
   const wait=Math.max(0,18-age(heir))*12;arcs.forEach(x=>{x.cid=heir.id;x.t=Math.max(x.t,S.t+R(6,24)+wait)});

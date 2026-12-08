@@ -30,7 +30,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 **Chủ dự án đã chọn qua hộp (9/12, sau Tin 43), chưa làm, mỗi việc một nhánh:**
 1. Chiến tranh giữa các phái **cách C (nặng)**: nổ ra vì kinh tế phái (tranh vùng thu phí bảo hộ, phái cạn kho lấn phái giàu, tà phái ép dân); thắng lấy vùng thu phí, thua mất đệ tử và kho, có thể tan phái; minh chủ có việc riêng (xử tranh chấp, triệu tập võ lâm, thu lễ các phái, đánh tà phái); người nhà trong phái gặp hộp; đệ tử hai phái thành đoàn đi trên bản đồ, đụng trận như đạo quân.
 2. Mộ dân khai hoang **cách B**: quan giỏi, triều đình có tiền tự mộ dân, ruộng khu tăng dần; thêm việc ghế cho người nhà làm quan địa phương (lấy kho khu mộ dân, được lòng dân và trật tự, rủi ro lưu dân làm loạn).
-3. 48 việc hẹn quá 12 tháng (evlint R24): **tất cả truyền lại** cho con cháu như chuỗi dài.
+3. ~~48 việc hẹn quá 12 tháng (evlint R24): **tất cả truyền lại** cho con cháu như chuỗi dài.~~ Xong ở d.1.5.102: hẹn từ 13 tháng mang dấu `dai`, `passLong` truyền như chuỗi dài; test `tools/test-hendai.js`. Chưa chơi tay.
 4. Thế gia **chen cả ghế trống lẫn ghế người cũ cáo lão nhường lại** khi đề bạt.
 5. Ơn oán việc ghế: **viết hộp riêng** nhắc đúng việc cũ khi NPC quay lại.
 6. Giao diện: giữ giao diện cũ (xong, không làm gì).
