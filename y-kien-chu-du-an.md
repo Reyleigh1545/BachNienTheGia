@@ -1301,3 +1301,9 @@ Phản hồi và thông tin. Mày chọn giấu tiến độ cốt truyện, nê
 Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 hộp mỗi tháng ở năm 40 đến 45, theo save họ Hàn năm 47). Nên có ủy quyền theo chính sách. Người chơi đặt nguyên tắc cho cả nhà, việc vặt tự chạy, chỉ việc lớn mới hỏi. Game đã có phần "tự quyết theo tính cách" làm nền cho việc này.
 
 *Kiểm (9/12):* "làm tiếp" hiểu là commit, push d.1.5.102 rồi làm tiếp danh sách việc còn lại. Năm ý mới: ghi ở VIEC-DANG-LAM, hỏi thứ tự qua hộp chọn trước khi làm (quy tắc 4, 8).
+
+*Trả lời qua hộp (9/12, sau Tin 49):* ý mới trước việc cũ; ý đầu tiên: công cụ quét lựa chọn trội (nhánh d.1.5.103).
+
+*Kết quả (9/12, nhánh v7.0.0-d.1.5.103, chưa commit):* viết tools/troi.js quét lựa chọn trội theo 9 mặt, gắn làm bước 6 của check-all (sự kiện mới có lựa chọn trội thì chặn). Quét kho: 320 sự kiện có lựa chọn trội, 348 có đáp án hiển nhiên mềm trên 1.628 sự kiện so được. Chưa sửa kho cũ, hỏi cách sửa.
+
+*Trả lời qua hộp (9/12, sau d.1.5.103):* commit và push d.1.5.103; sửa kho theo lô khoảng 40 sự kiện mỗi nhánh, sự kiện hay gặp trước, cách sửa: lựa chọn trội thêm cái giá khác loại, lựa chọn thua thêm cái lợi riêng.

@@ -212,3 +212,9 @@ Nhánh làm việc: `v7.0.0-d.1.5.99` (9/12, Tin 42 mục 4: đệ tử môn ph�
   - 10 cờ ghi chép nội bộ (không hứa gì) để trong danh sách `GHI_CHEP` của `check-all.js`, kèm lý do.
 - **evlint R27, R28:** 38 cái, 6 cái thật đã sửa điều kiện (`lw_12` cần con gái chưa chồng và nêu tên, `lw_47` cần con trai trong họ và nêu tên, `lw_39` cần hai con, `lw_01` cần trẻ trong nhà, `tg_11` lựa chọn cho con cháu xem cần có trẻ, `v6_tu_cai` chỉ nhắc con nhỏ khi có). 35 còn lại là báo nhầm (câu nói về con hay vợ của NPC, hoặc chuỗi đã kiểm ở bước trước) hoặc thuộc chuỗi `vil_*` đã tắt, nằm trong gốc.
 - `kqthat` nay in lỗi chạy (dòng `LOI`), `check-all` chặn lỗi này.
+
+## Lựa chọn trội (Tin 49, quét ngày 9/12 bằng tools/troi.js ở d.1.5.103)
+
+- Trên 1.628 sự kiện so được: **320 có lựa chọn trội** (20%), **348 có đáp án hiển nhiên mềm** (21%). Nhiều nhất: việc ghế `qtv_*`, Đại Minh luật `lw_*`, kỳ ngộ `kn_*`, họ Phạm `pm_*`, đời thường `dh_*`. Chạy lại: `node tools/run.js "file:///D:/BachNienTheGia/git-repo/admin.html?b=0&n=3&m=3000" tools/troi.js` (b=0,1,2).
+- Giới hạn: khung thử chạy trên một gia chủ dựng sẵn, cốt truyện chưa mở thì nhánh tiến cốt truyện có thể trông như không đổi gì; danh sách là để duyệt, không tự sửa.
+- Chưa sửa kho cũ; sự kiện mới đã bị chặn.

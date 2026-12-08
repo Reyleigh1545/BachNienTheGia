@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.102` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.102` (hẹn dài truyền con cháu). Nhánh đã push gần nhất: `v7.0.0-d.1.5.101` (sửa lỗi cũ check-all tìm ra). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.103` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.103` (công cụ quét lựa chọn trội). Nhánh đã push gần nhất: `v7.0.0-d.1.5.102` (hẹn dài truyền con cháu). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -22,14 +22,14 @@
 6. Không tự đổi luật đã chốt, không "cải tiến" con số hay cơ chế ngoài phạm vi; thấy vấn đề thì nêu và hỏi. Không làm lại thứ ở mục 9.
 7. **Một chủ đề, một nhánh, một lần gộp** (Tin 45). Nhánh tên theo số bản. Không push, không merge khi chưa được bảo. **Nhánh chưa chơi tay thì không gộp `main`.**
 8. Việc chủ dự án phải chọn thì hỏi bằng **hộp chọn** (AskUserQuestion), mỗi câu tự đủ ý, cách đề nghị đứng đầu; không rải trong tin dài.
-9. **Trước mỗi commit chạy `node tools/check-all.js`** (node --check, id trùng, cờ chỉ đặt không đọc, evlint, kqthat cho sự kiện mới); có lỗi mới thì không commit.
+9. **Trước mỗi commit chạy `node tools/check-all.js`** (node --check, id trùng, cờ chỉ đặt không đọc, evlint, kqthat và troi cho sự kiện mới); có lỗi mới thì không commit.
 10. Test mặc định: `node --check` và một lần khởi động; đợt lớn thêm test riêng qua `tools/run.js` (xóa `prof*` sau khi chạy). Luôn nói rõ đã test gì và **chưa chơi tay** phần nào.
 11. Test sâu bằng admin (`admin.js`, tab Dựng và Soi) chứ không bằng thao tác thô; đợt lớn chạy `tools/kichban.js` theo hoàn cảnh (một người từng đường văn, võ, giang hồ; vợ chồng ít, nhiều con; gia tộc một đường tới nhiều nghề).
 12. Chủ dự án nhắc ảnh, save, test thì mở file mới nhất trong `Test result/` trước khi trả lời (`tools/evreport.js` lập báo cáo từ save). Soi save phải tự tìm lỗi trước, theo bài học 12.
 13. Sửa `index.html` thì chạy `node tools/make-admin.js`. Viết sự kiện mới thì chạy `node tools/addmeta.js` (tiền tố mới thêm vào `BASE`), `tools/evlint.js` (không thêm R27, R28 thật) và `tools/kqthat.js` (không thêm `GIA`, `QH`, `SUONG`, `CHENHTIEN`).
 14. Không viết file báo cáo mới. Cuối phiên cập nhật file này và `docs/VIEC-DANG-LAM.md`, tóm tắt vào commit message.
 15. Không giữ tương thích save cũ cho tới khi chủ dự án bảo.
-16. Lựa chọn không kèm dòng chú thích; chỉ ghi giá khi trả tiền ngay. Bản thường không hiện phần trăm tỉ lệ thành. Hiện đủ mọi dòng cộng trừ kể cả ±1.
+16. **Lựa chọn không có đáp án hiển nhiên** (Tin 49): mỗi lựa chọn tốn một loại tài nguyên khác nhau (tiền, danh vọng, người, quan hệ, sức khỏe, thời gian); `tools/troi.js` bắt lựa chọn trội, sự kiện mới có lựa chọn trội bị chặn. Lựa chọn không kèm dòng chú thích; chỉ ghi giá khi trả tiền ngay. Bản thường không hiện phần trăm tỉ lệ thành. Hiện đủ mọi dòng cộng trừ kể cả ±1.
 17. Không đặt lời giải thích trong ngoặc đơn ở bất cứ chữ nào người chơi thấy.
 18. Mọi sự kiện gắn người cụ thể có thật (người nhà hay NPC có thẻ); lời kể nhắc ai thì điều kiện phải kiểm người ấy tồn tại; không có thì sự kiện không ra.
 19. Mọi chuyện hợp luật gia thế: tiền qua `mm` theo bậc, việc giao du cao khóa `tier`, việc cứu nghèo chỉ cho nhà nghèo.

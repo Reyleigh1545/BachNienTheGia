@@ -4,6 +4,7 @@
 //  3. cờ chỉ đặt không đọc: c.flags.X (và S.flags.X…) được gán ở đâu đó mà không chỗ nào đọc.
 //  4. evlint: các luật R27a, R27b, R28a, R28b (lời kể nhắc người mà không kiểm).
 //  5. kqthat cho sự kiện trong các tệp ev-*.js đã đổi so với HEAD (bỏ qua bằng --nhanh): cờ GIA, QH, SUONG, CHENH tiền.
+//  6. troi (lựa chọn trội, Tin 49) cho cùng các sự kiện ấy: sự kiện MỚI có lựa chọn trội thì chặn; sự kiện cũ đã sửa thì nhắc.
 // Mục 2 đến 4 so với gốc đã biết (tools/check-all-goc.json): chỉ báo LỖI khi có cái MỚI; cái cũ in thành nhắc.
 // --ghi-goc: ghi lại gốc bằng tình trạng hiện tại (chỉ dùng khi đã duyệt từng cái cũ). --cai-hook: cài .git/hooks/pre-commit gọi tệp này.
 // Thoát mã 1 khi có lỗi mới.
@@ -49,20 +50,27 @@ const evF=fs.readdirSync(D).filter(f=>/^ev-.*\.js$/.test(f));
   if(!/khối quét/.test(o))loi.push('evlint không chạy được');
   console.log(`4. evlint R27, R28: ${tong} (mới ${tm})`)}
 // 5
-if(NHANH)console.log('5. kqthat: bỏ qua (--nhanh)');
+if(NHANH)console.log('5. kqthat, 6. troi: bỏ qua (--nhanh)');
 else{let doi=[];try{doi=cp.execSync('git diff --name-only HEAD && git ls-files --others --exclude-standard',{cwd:D,encoding:'utf8',stdio:['ignore','pipe','ignore']}).split('\n').map(s=>s.trim()).filter(f=>/^ev-.*\.js$/.test(f)&&fs.existsSync(path.join(D,f)))}catch(e){}
-  doi=[...new Set(doi)];const ids=new Set();
+  doi=[...new Set(doi)];const ids=new Set(),idMoi=new Set();
   for(const f of doi){const s=fs.readFileSync(path.join(D,f),'utf8').replace(/\r\n/g,'\n');const DEF=/\{\s*id\s*:\s*['"]([A-Za-z0-9_]+)['"]\s*,\s*t\s*:/g;let m;
     let truoc='';try{truoc=cp.execSync('git show HEAD:'+f,{cwd:D,encoding:'utf8',stdio:['ignore','pipe','ignore'],maxBuffer:64<<20}).replace(/\r\n/g,'\n')}catch(e){}
-    while((m=DEF.exec(s))){const id=m[1];const re=new RegExp("\\{\\s*id\\s*:\\s*['\"]"+id+"['\"][\\s\\S]*?(?=\\{\\s*id\\s*:|$)");const a=(s.slice(m.index).match(re)||[''])[0],b=(truoc.match(re)||[''])[0];if(a!==b)ids.add(id)}}
-  if(!ids.size)console.log('5. kqthat: không có sự kiện mới hay đã sửa');
+    while((m=DEF.exec(s))){const id=m[1];const re=new RegExp("\\{\\s*id\\s*:\\s*['\"]"+id+"['\"][\\s\\S]*?(?=\\{\\s*id\\s*:|$)");const a=(s.slice(m.index).match(re)||[''])[0],b=(truoc.match(re)||[''])[0];if(a!==b){ids.add(id);if(!b)idMoi.add(id)}}}
+  if(!ids.size)console.log('5. kqthat, 6. troi: không có sự kiện mới hay đã sửa');
   else{const re='^('+[...ids].join('|')+')$';const url='file:///'+D.replace(/\\/g,'/')+'/admin.html?b=0&n=1&m=900&re='+encodeURIComponent(re);let o='';
     try{o=cp.execFileSync(process.execPath,[path.join(__dirname,'run.js'),url,path.join(__dirname,'kqthat.js')],{encoding:'utf8',maxBuffer:64<<20,timeout:900000,cwd:D})}catch(e){o=String(e.stdout||'')+String(e.message)}
     for(let t=0;t<10;t++){const L=fs.readdirSync(D).filter(f=>/^prof/.test(f));if(!L.length)break;L.forEach(f=>{try{fs.rmSync(path.join(D,f),{recursive:true,force:true})}catch(e){}});cp.execFileSync(process.execPath,['-e','setTimeout(()=>{},1000)'])}
     const kq=(o.match(/KQ::(\{.*?\})/)||[])[1];if(!kq)loi.push('kqthat không chạy được: '+o.slice(-300));
     const co=o.split('\n').filter(l=>/^(LOI|GIA|QH|SUONG|CHENH:[^|]*(Tiền|quỹ|Quỹ|Công quỹ))/.test(l));co.forEach(l=>loi.push('kqthat: '+l.slice(0,220)));
     o.split('\n').filter(l=>/^(TRONG|AN|CHENH)/.test(l)&&!co.includes(l)).slice(0,15).forEach(l=>nhac.push('kqthat (xem lại): '+l.slice(0,200)));
-    console.log(`5. kqthat: ${ids.size} sự kiện ở ${doi.length} tệp; cờ chặn ${co.length}${kq?' · '+kq:''}`)}}
+    console.log(`5. kqthat: ${ids.size} sự kiện ở ${doi.length} tệp; cờ chặn ${co.length}${kq?' · '+kq:''}`);
+    /* 6. lựa chọn trội */
+    let o2='';try{o2=cp.execFileSync(process.execPath,[path.join(__dirname,'run.js'),url,path.join(__dirname,'troi.js')],{encoding:'utf8',maxBuffer:64<<20,timeout:900000,cwd:D})}catch(e){o2=String(e.stdout||'')+String(e.message)}
+    for(let t=0;t<10;t++){const L=fs.readdirSync(D).filter(f=>/^prof/.test(f));if(!L.length)break;L.forEach(f=>{try{fs.rmSync(path.join(D,f),{recursive:true,force:true})}catch(e){}});cp.execFileSync(process.execPath,['-e','setTimeout(()=>{},1000)'])}
+    const kq2=(o2.match(/KQ::(\{.*?\})/)||[])[1];if(!kq2)loi.push('troi không chạy được: '+o2.slice(-300));
+    const tr=o2.split('\n').filter(l=>/^(TROI|KHONGGIA) \| /.test(l));let chan=0;
+    tr.forEach(l=>{const id=l.split(' | ')[1].trim();if(idMoi.has(id)&&/^TROI/.test(l)){chan++;loi.push('troi (sự kiện mới có lựa chọn trội, cho mỗi lựa chọn một cái giá khác loại): '+l.slice(0,260))}else nhac.push('troi (xem lại): '+l.slice(0,220))});
+    console.log(`6. troi: ${ids.size} sự kiện, mới ${idMoi.size}; chặn ${chan}, nhắc ${tr.length-chan}`)}}
 if(GHI){fs.writeFileSync(GOCF,JSON.stringify({ghi:new Date().toISOString().slice(0,10),trung:moi.trung||[],coSuong:moi.coSuong||[],evlint:moi.evlint||{}},null,1));console.log('đã ghi gốc '+path.relative(D,GOCF))}
 if(nhac.length)console.log('\nNhắc (cái cũ, đã có trong gốc):\n- '+nhac.slice(0,12).join('\n- ')+(nhac.length>12?`\n… và ${nhac.length-12} dòng nữa`:''));
 if(loi.length){console.log('\nLỖI MỚI ('+loi.length+'):\n- '+loi.join('\n- '));if(!GHI)process.exit(1)}else console.log('\nKhông có lỗi mới.');
