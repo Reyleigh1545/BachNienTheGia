@@ -58,6 +58,8 @@ function tin(f,s){const here=S().loc&&S().loc.p;if(here&&f.p===here){G.log(`${f.
 function doiNguoi(f){const all=[f.chu].concat(f.duoi);all.forEach(x=>x.age++);if(!f.chu.pc&&Math.random()<(f.chu.age<50?0.012:f.chu.age<65?0.035:0.1)){const cu=f.chu.n;const k=f.duoi.slice().sort((a,b)=>b.st.vo+b.st.tri-a.st.vo-a.st.tri)[0];
     f.duoi=f.duoi.filter(x=>x!==k);k.bac=0;k.st=chiSo(f,0);f.chu=k;f.duoi.push(nguoi(f,2));f.pow=cl(f.pow-R(3,14),5,100);f.rel=Math.round(f.rel*0.6);tin(f,`${goi(f,0)} ${cu} không còn, ${k.n} lên thay`)}}
 function year(){if(!ensure())return;const s=S();const W=s.w;
+  /* d.1.5.101: người nhà đã nhập hội giáo (cờ theoHoi) thì quan phủ có thể tra, lời kể lúc nhập hội đã hứa "quan phủ mà tra thì khó chối" */
+  G.alive().forEach(p=>{const id=p.flags&&p.flags.theoHoi;if(id==null)return;const f=lay(id);if(!f||f.chet){delete p.flags.theoHoi;return}if(Math.random()<0.04+f.pow/1000){delete p.flags.theoHoi;G.law.case(p,'ta_giao',{ctx:`${p.given} theo ${f.n}, quan phủ tra ra`})}});
   const thien=p=>W&&(W.dis||[]).some(d=>s.t>=d.since&&s.t<d.until&&d.provs.includes(p));const giac=p=>W&&(W.wars||[]).some(w=>w.front.includes(p));
   for(const f of song()){const nh=LOAI[f.loai].nh;const kt=!!(G&&G.kt)&&(nh==='cuop'||nh==='giao'||f.sect!=null); /* d.1.5.85: ổ cướp, hội giáo, môn phái lớn nhỏ theo kinh tế khu (engine-tg.js), không tự nhích */let d=kt?(f.sect!=null?0:R(-2,2)):R(-4,4);
     if(!kt){if(thien(f.p))d+=nh==='cuop'||nh==='giao'?8:-3;if(giac(f.p))d+=nh==='cuop'?6:-4;if(f.pow>80)d-=3;if(f.pow<38)d+=nh==='cuop'||nh==='giao'?4:2}

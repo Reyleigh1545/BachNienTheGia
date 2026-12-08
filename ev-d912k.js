@@ -116,11 +116,11 @@ E({id:'ky_hd_1',t:'Ngư phủ để lại tấm da cũ',k:'Kỳ ngộ',ky:1,good
   {l:'Nhận tấm da, thề sẽ ghi nhớ',f:c=>{G.tie.rel(n,20,'nhận di vật');later(c,'ky_hd_2',6,18,{npc:n.id});return `Ông gật đầu rồi nhắm mắt thanh thản. Tấm da vẽ nét mực đã phai, mấy chữ cổ loang lổ.`+fx(c,{eq:2,tri:1,tam:4,qh:[n.n,20]})}},
   {l:'Từ chối, không muốn dính vào chuyện lạ',f:c=>{G.tie.rel(n,-5,'từ chối di vật');return `Ông lặng lẽ cất tấm da, cảm ơn rồi quay đi.`+fx(c,{tam:-1})}}]}}),
 FX({id:'ky_hd_2',t:'Tấm da hé lộ',k:'Kỳ ngộ',ky:1,good:1,
- x:(c,d)=>{const n=T(d);return `Nhiều tháng trôi qua, ${N(c)} nhờ một thầy đồ già đọc lại mấy chữ cổ trên tấm da. Hóa ra đó là hải đồ chỉ một hòn đảo nhỏ, cách bờ ba ngày thuyền, nơi người xưa giấu thứ gì đó. ${nm(n)} từng nhắc: "đừng cho ai biết quá sớm".`},
+ x:(c,d)=>{const n=T(d);return `${d.cu?'Năm xưa tấm da được cất vào hòm sách. Nay nhà đã khá hơn,':'Nhiều tháng trôi qua,'} ${N(c)} nhờ một thầy đồ già đọc lại mấy chữ cổ trên tấm da. Hóa ra đó là hải đồ chỉ một hòn đảo nhỏ, cách bờ ba ngày thuyền, nơi người xưa giấu thứ gì đó. ${nm(n)} từng nhắc: "đừng cho ai biết quá sớm".`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
   pay('Thuê thuyền và vài tay chèo giỏi, bí mật ra đảo',20,{r:[{tri:0.6,vo:0.4,gan:0.4},62],y:c=>{later(c,'ky_hd_3',1,2,{npc:n.id,ok:1});return `Thuyền ra khơi, giữ kín mục đích. Ba ngày sau thấy bóng đảo xanh thẫm.`+fx(c,{money:-m(20),tri:1,vo:1,tam:3})},n:c=>{later(c,'ky_hd_3',1,2,{npc:n.id,ok:0});return `Gió đổi hướng, thuyền phải chạy vòng. Tốn thêm tiền nhưng vẫn tới nơi.`+fx(c,{money:-m(28),tam:-2})}}),
   {l:'Rủ một người bạn tin cẩn cùng đi, chia đôi phần',c:c=>G.tie.act&&G.tie.act('ban_than').length>0,f:c=>{const b=G.tie.act('ban_than')[0];G.tie.rel(b,10,'cùng ra đảo');later(c,'ky_hd_3',1,2,{npc:n.id,ok:1,mate:b.id});return `${nm(b)} cùng ${N(c)} lên thuyền. Có người đồng hành, đường biển bớt cô quạnh.`+fx(c,{money:-m(12),eq:1,tam:4,qh:[b.n,10]})}},
-  {l:'Cất hải đồ đi, để dành cho đời sau',f:c=>{c.flags.hdKeep=1;return `Tấm da được cất vào hòm sách. Có thể con cháu sẽ dùng khi nhà đủ sức.`+fx(c,{tri:1,tam:1})}}]}}),
+  {l:'Cất hải đồ đi, để dành cho đời sau',f:c=>{later(c,'ky_hd_2',60,180,{npc:n.id,cu:1});return `Tấm da được cất vào hòm sách. Có thể con cháu sẽ dùng khi nhà đủ sức.`+fx(c,{tri:1,tam:1})}}]}}),
 FX({id:'ky_hd_3',t:'Hòn đảo của người xưa',k:'Kỳ ngộ',ky:1,good:1,
  x:(c,d)=>{const mate=d.mate?G.tie.get(d.mate):null;return `Đảo nhỏ, có một hang đá ven biển. Trong hang là chiếc rương mục, bên trên khắc tên người ngư phủ già. ${mate?nm(mate)+' đứng cạnh, ánh mắt chờ đợi.':''}`},
  o:(c,d)=>{const mate=d.mate?G.tie.get(d.mate):null;return [

@@ -1,0 +1,52 @@
+{
+ "ghi": "2026-12-08",
+ "trung": [],
+ "coSuong": [],
+ "evlint": {
+  "R27a": [],
+  "R27b": [
+   "vil_b_giapha"
+  ],
+  "R28a": [
+   "tre_danh_nhau",
+   "np_tra_on",
+   "qtv_an4",
+   "qtv_kinh12",
+   "y_nguoi_ngheo",
+   "n633_y_ngheo",
+   "n633_y_oan",
+   "kn_92",
+   "v64_ho_hang_len_nho",
+   "n633_su_sach",
+   "rn_hoc_tro",
+   "kt_b",
+   "kt_c",
+   "bg_2",
+   "bg_3",
+   "xg_o_re",
+   "v62_xg_ly_hon_ve",
+   "c631_lao_ke_chuyen",
+   "vil_b_tieusinh",
+   "vil_e_fade",
+   "n633_hr_gui",
+   "f633_gioong",
+   "rg_hoc_chung",
+   "hn_sinh_le_cao",
+   "lw_01",
+   "dh_18",
+   "tg_11",
+   "lw_12",
+   "lw_39",
+   "lw_41",
+   "lw_42",
+   "lw_47",
+   "lw_73",
+   "gj_03c",
+   "v6_danh_nhau",
+   "v6_tu_cai"
+  ],
+  "R28b": [
+   "vqn_dong_chuoc"
+  ]
+ }
+}

@@ -30,7 +30,7 @@ return [
  x:(c,d)=>{const p=P(d.xg);return `${esc(p.given)} gả về nhà họ ${esc(surOf(p))} đã ${Math.floor((S().t-(p.leftT||S().t))/12)||'gần một'} năm, nay theo chồng về thăm nhà mẹ đẻ, mang theo quà cáp.`},
  o:(c,d)=>{const p=P(d.xg);return [
   {l:'Mở tiệc nhỏ đón con',f:c=>{alive().filter(x=>p.parents.includes(x.id)).forEach(x=>{G.addStat(x,'tam',8);G.addRel(x,p,6)});G.cf(1,'Thông gia hòa thuận');return 'Cả nhà quây quần. Nhà thông gia thấy được đón tiếp chu đáo, về khen mãi.'+fx(c,{money:-m(1),tam:4})}},
-  {l:'Hỏi han chuyện nhà chồng',r:[{eq:0.7,khau:0.3},45],y:c=>{p.flags.okXG=1;return `${esc(p.given)} kể nhà chồng tử tế, đang lo việc buôn bán. Hai nhà hẹn qua lại làm ăn.`+fx(c,{money:m(R(2,5)),eq:1})},n:c=>`${esc(p.given)} cứ cười trừ, không nói gì. Linh cảm có chuyện không ổn.`+fx(c,{tam:-3})},
+  {l:'Hỏi han chuyện nhà chồng',r:[{eq:0.7,khau:0.3},45],y:c=>{return `${esc(p.given)} kể nhà chồng tử tế, đang lo việc buôn bán. Hai nhà hẹn qua lại làm ăn.`+fx(c,{money:m(R(2,5)),eq:1})},n:c=>`${esc(p.given)} cứ cười trừ, không nói gì. Linh cảm có chuyện không ổn.`+fx(c,{tam:-3})},
   {l:'Gửi con mang quà về biếu nhà thông gia',f:c=>`Lễ vật mang về, nhà thông gia nể nang thêm.`+fx(c,{money:-m(2),fame:2})}]}},
 {id:'v62_xg_bi_bat_nat',fixed:1,t:'Con gái bị nhà chồng hắt hủi',k:'Thông gia',
  x:(c,d)=>{const p=P(d.xg);return `Có người từ làng bên mang tin: ${esc(p.given)} ở nhà họ ${esc(surOf(p))} bị mẹ chồng hành hạ, làm lụng quần quật mà vẫn bị chửi mắng. ${prot()>=2?'Nhà họ chưa biết nhà mình bây giờ có người làm quan.':''}`},
@@ -42,9 +42,9 @@ return [
 {id:'v62_xg_thong_gia_nho',fixed:1,t:'Thông gia nhờ vả',k:'Thông gia',
  x:(c,d)=>{const p=P(d.xg);return `Ông thông gia họ ${esc(surOf(p))} đến chơi, rào đón mãi rồi mới nói: nhà bên ấy đang kẹt ${pick(['một món nợ đến hạn','vụ kiện đất với hàng xóm','tiền lo cho con trai đi thi'])}, muốn nhờ nhà mình giúp.`},
  o:(c,d)=>{const p=P(d.xg);return [
-  {l:`Giúp một khoản (${G.fmtMoney(m(6))})`,c:()=>G.money()>=m(6),f:c=>{p.flags.okXG=1;return `Nhà thông gia cảm kích, ${esc(p.given)} ở bên ấy được nể trọng hẳn.`+fx(c,{money:-m(6),fame:3})}},
-  {l:'Nhờ người quen nói giúp một tiếng',c:()=>prot()>=1,f:c=>{p.flags.okXG=1;return `Chỉ một lời của ${esc(G.protName())}, chuyện bên ấy êm xuôi.`+fx(c,{fame:2})}},
-  {l:'Từ chối khéo',r:[{khau:0.6,eq:0.4},50],y:c=>'Thông gia hiểu, không giận.'+fx(c,{}),n:c=>{p.flags.badXG=1;return `Thông gia phật ý ra về. Mấy tháng sau nghe nói ${esc(p.given)} bị nhà chồng nói nặng nói nhẹ.`+fx(c,{tam:-3})}}]}},
+  {l:`Giúp một khoản (${G.fmtMoney(m(6))})`,c:()=>G.money()>=m(6),f:c=>{return `Nhà thông gia cảm kích, ${esc(p.given)} ở bên ấy được nể trọng hẳn.`+fx(c,{money:-m(6),fame:3})}},
+  {l:'Nhờ người quen nói giúp một tiếng',c:()=>prot()>=1,f:c=>{return `Chỉ một lời của ${esc(G.protName())}, chuyện bên ấy êm xuôi.`+fx(c,{fame:2})}},
+  {l:'Từ chối khéo',r:[{khau:0.6,eq:0.4},50],y:c=>'Thông gia hiểu, không giận.'+fx(c,{}),n:c=>{return `Thông gia phật ý ra về. Mấy tháng sau nghe nói ${esc(p.given)} bị nhà chồng nói nặng nói nhẹ.`+fx(c,{tam:-3})}}]}},
 {id:'v62_xg_ly_hon_ve',fixed:1,t:'Bị nhà chồng trả về',k:'Thông gia',
  x:(c,d)=>{const p=P(d.xg);return `${esc(p.given)} ôm tay nải đứng trước cổng. Nhà họ ${esc(surOf(p))} viết hưu thư, nói ${pick(['lấy nhau mấy năm không có con trai','không hợp ý mẹ chồng','nhà mình nay sa sút, không môn đăng hộ đối'])}.`},
  o:(c,d)=>{const p=P(d.xg);return [

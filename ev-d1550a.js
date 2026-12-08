@@ -108,7 +108,7 @@ const goc=[];window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);
   (c,d)=>{const v=D(d),t=tu(d,d.tu);if(!v||!t)return [{l:'Thôi',f:()=>''}];return [
    {l:'Nhận lời, đứng về phía vương tử',ax:{tv:2},f:cc=>{S().vqPhe={nat:d.nat,pid:cc.id,tu:t.n};t.muu=cl(t.muu+3,0,100);const f=v.phe.find(x=>x.tu===t.n);if(f)f.the=cl(f.the+6,0,100);return `Từ hôm nay ${N(cc)} là người của phủ ${esc(t.n)}. Thắng thua chỉ rõ khi ngôi đổi chủ.`+fx(cc,{cong:8,fame:3,tam:-3})}},
    {l:'Nhận lễ mà không hứa gì',r:[{_g:1,muu:0.7,khau:0.4},52],y:cc=>'Đi một vòng hoa mỹ, hai bên đều giữ được thể diện.'+fx(cc,{money:m(6),eq:2}),n:cc=>{cc.flags.noPromoUntil=S().t+18;return 'Vương tử hiểu ý, và nhớ kỹ.'+fx(cc,{fame:-5,tam:-6})}},
-   {l:'Khước từ, chỉ phụng sự người đang ngồi ngôi',ax:{thanh:2},f:cc=>{cc.flags.vqTrung=S().t;return `${N(cc)} đóng cửa tạ khách.`+fx(cc,{liem:5,fame:2,tam:-2})}},
+   {l:'Khước từ, chỉ phụng sự người đang ngồi ngôi',ax:{thanh:2},f:cc=>{return `${N(cc)} đóng cửa tạ khách.`+fx(cc,{liem:5,fame:2,tam:-2})}},
    {l:'Tâu việc này lên vua',ax:{tiet:-1},r:[{_g:1,tri:0.5,gan:0.6},45],y:cc=>{t.tv=cl(t.tv-25,0,100);v.vua.nghi=cl(v.vua.nghi+12,0,95);return `Vua ${v.ten} nghe, giam lỏng ${esc(t.n)} mấy tháng. Cả triều biết ai đã tâu.`+fx(cc,{cong:16,fame:6})},n:cc=>{cc.flags.noPromoUntil=S().t+36;return 'Vua cho là kẻ ly gián cha con.'+fx(cc,{fame:-12,tam:-10,cong:-8})}}]}),
  ev('vq_thuong_cong','Công theo hầu',(c,d)=>(D(d)&&the(d,D(d).vua,'quốc vương '+D(d).ten,6),`${esc(d.moi)} đã ngồi lên ngôi ${D(d)?D(d).ten:''}. Những người theo từ thuở còn ở phủ nay được gọi tên, trong đó có ${N(c)}.`),
   (c,d)=>[{l:'Nhận chức tước ban cho',f:cc=>'Vua mới nhớ công.'+fx(cc,{cong:40,fame:18,cfame:8,tam:10})},

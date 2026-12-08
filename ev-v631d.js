@@ -32,7 +32,7 @@ V({id:'d631_kiem_khach_ghe_lang',t:'Kiếm khách dừng chân',age:[12,22],c:c=
     {l:'Lặng lẽ tập tiếp, không dám làm phiền',f:c=>''}]}),
 V({id:'d631_nguoi_bao_tro_hoc',t:'Nhà hảo tâm đỡ đầu việc học',age:[10,18],c:c=>c.tri>=55,tier:[0,1],
  x:c=>`Thầy đồ trong vùng khen ${N(c)} với một thân hào giàu có, từng đỗ đạt thuở trước. Ông ta gọi hai bên gặp mặt, hỏi han bài vở, rồi ngỏ ý đỡ đầu.`,
- o:c=>[{l:'Nhận đỡ đầu, đến học nhà ông',s:'Được học đàng hoàng, có điều phải nhớ ơn',f:c=>{c.flags=c.flags||{};c.flags.baotro=1;return 'Học trong thư phòng nhà ông. Sách quý, thầy giỏi, bạn học đàng hoàng. Cả nhà biết ơn.'+fx(c,{tri:R(6,10),eq:R(1,3),fame:R(2,4),cfame:1,over:1})}},
+ o:c=>[{l:'Nhận đỡ đầu, đến học nhà ông',s:'Được học đàng hoàng, có điều phải nhớ ơn',f:c=>{const n=G.tie.ensure(c,{key:'bao_tro_hoc_'+c.id,vai:['quy_nhan'],g:'nam',nghe:'thân hào đỡ đầu việc học',age:G.age(c)+35+Math.floor(Math.random()*15),main:'tri',tier:3,rel:40,why:'đỡ đầu việc học'});return 'Học trong thư phòng nhà ông. Sách quý, thầy giỏi, bạn học đàng hoàng. Cả nhà biết ơn.'+fx(c,{tri:R(6,10),eq:R(1,3),fame:R(2,4),cfame:1,over:1})}},
     {l:'Xin ông cấp sách, tự học ở nhà',f:c=>'Ông gửi sách quý. Học thiếu thầy nhưng ngày đêm cố gắng.'+fx(c,{tri:R(2,5),tam:2})},
     {l:'Cảm ơn nhưng cha mẹ không muốn nợ ân',f:c=>fx(c,{tam:-1})}]}),
 V({id:'d631_quan_xe_sa_lay',t:'Xe quan sa bùn',age:[16,28],c:c=>c.tri>=45&&civil(c)&&!['thulai','nhadich','chu'].includes(c.job)&&['lang','phu'].includes(kind()),sea:['ha','thu','xuan'],

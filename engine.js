@@ -407,7 +407,8 @@ function log(m,c){if(DRY)return;S.log.unshift({t:dateStr(S.t),m:strip(m),c:c||''
 function enqueue(kind,cid,data,front){const it=Object.assign({kind,cid},data||{});front?S.queue.unshift(it):S.queue.push(it)}
 /* d9.12.67: việc hẹn có NPC (data.npc) chưa đủ tuổi thì lùi tới khi đủ tuổi; mọi đường hẹn (G.later, G.tie.later, later trong gói sự kiện) đều qua đây. Chuỗi trẻ np_tre_* được ra khi còn nhỏ; mc_2 cần 13 tuổi, còn lại 18 */
 const KIDMIN={mc_2:13};
-function later(c,ev,months,data){if(data&&data.npc&&S.np&&S.np.l&&S.np.l[data.npc]&&!/^np_tre_/.test(ev)){const nn=S.np.l[data.npc];if(nn.born!=null){const a=Math.floor((S.t-nn.born)/12),need=KIDMIN[ev]||18;if(a<need)months=Math.max(months,(need-a)*12+R(0,12))}}S.sched.push({t:S.t+Math.max(1,months),cid:c.id,ev,data:data||{}});if(c.flags&&EVMAP&&EVMAP[ev]&&EVMAP[ev].arc===1)c.flags.chainUntil=Math.max(c.flags.chainUntil||0,S.t+Math.max(1,months)+6)}
+/* d.1.5.102: hẹn từ 13 tháng trở lên (theo ý người viết, trước khi lùi vì tuổi NPC) mang dấu dai, người giữ mất thì truyền cho con cháu như chuỗi dài */
+function later(c,ev,months,data){const dai=months>=13;if(data&&data.npc&&S.np&&S.np.l&&S.np.l[data.npc]&&!/^np_tre_/.test(ev)){const nn=S.np.l[data.npc];if(nn.born!=null){const a=Math.floor((S.t-nn.born)/12),need=KIDMIN[ev]||18;if(a<need)months=Math.max(months,(need-a)*12+R(0,12))}}S.sched.push(Object.assign({t:S.t+Math.max(1,months),cid:c.id,ev,data:data||{}},dai?{dai:1}:{}));if(c.flags&&EVMAP&&EVMAP[ev]&&EVMAP[ev].arc===1)c.flags.chainUntil=Math.max(c.flags.chainUntil||0,S.t+Math.max(1,months)+6)}
 /* ================= khởi tạo ================= */
 function newGame(o){
   S={t:0,money:0,fame:0,hung:25,on:60,royal:0,people:[],head:null,queue:[],sched:[],cool:{},log:[],won:{},over:false,lastNet:null,
@@ -683,9 +684,10 @@ function longHeir(c){const kids=kidsOf(c).filter(k=>inClan(k)&&!k.inLaw).sort((a
   const gk=[];kids.forEach(k=>kidsOf(k).forEach(g=>{if(inClan(g)&&age(g)>=18)gk.push(g)}));if(gk.length)return gk.sort((a,b)=>a.born-b.born)[0];
   const sp=spouseOf(c);if(sp&&inClan(sp))return sp;return kids.filter(k=>age(k)>=8)[0]||null}
 const DEBTRE=/(^|_)tra_no/; /* khoản vay của gia tộc (công quỹ) đang hẹn trả: truyền cho gia chủ hiện tại (7.0.0-d.1.5.4 phần A2) */
-function hasLong(c){return ((c.flags.ccv||0)>0&&!c.flags.ccv_x)||S.sched.some(x=>x.cid===c.id&&EVMAP[x.ev]&&(EVMAP[x.ev].arc||LONGRE.test(x.ev)))}
+const isLongX=x=>!!(x.dai||EVMAP[x.ev]&&(EVMAP[x.ev].arc||LONGRE.test(x.ev)));
+function hasLong(c){return ((c.flags.ccv||0)>0&&!c.flags.ccv_x)||S.sched.some(x=>x.cid===c.id&&isLongX(x))}
 function passLong(c){const debts=S.sched.filter(x=>x.cid===c.id&&DEBTRE.test(x.ev));if(debts.length){const dh=head();const nd=dh&&dh.id!==c.id&&inClan(dh)?dh:longHeir(c);if(nd)debts.forEach(x=>{x.cid=nd.id});else S.sched=S.sched.filter(x=>!debts.includes(x))}
-  const arcs=S.sched.filter(x=>x.cid===c.id&&EVMAP[x.ev]&&(EVMAP[x.ev].arc||LONGRE.test(x.ev)));const kv=(c.flags.ccv||0)>0&&!c.flags.ccv_x;if(!arcs.length&&!kv)return;
+  const arcs=S.sched.filter(x=>x.cid===c.id&&EVMAP[x.ev]&&isLongX(x));const kv=(c.flags.ccv||0)>0&&!c.flags.ccv_x;if(!arcs.length&&!kv)return;
   const wl=c.will&&c.will.long?P(c.will.long):null;const heir=wl&&inClan(wl)&&wl.dead==null?wl:longHeir(c); /* người được dặn trong di chúc ưu tiên */
   if(!heir){if(kv){c.flags.ccv_x=1;c.flags.ccv=0;log(`Không còn ai trong nhà nối nghiệp, kỳ vật của ${nameOf(c)} thất lạc.`,'gd')}arcs.forEach(x=>{x.t=-1});S.sched=S.sched.filter(x=>x.t!==-1);return}
   const wait=Math.max(0,18-age(heir))*12;arcs.forEach(x=>{x.cid=heir.id;x.t=Math.max(x.t,S.t+R(6,24)+wait)});
@@ -4168,7 +4170,7 @@ function vioPopup(h,it){const c=P(it.who);const k=it.k;if(!h||!c||!inClan(c)||!R
       if(chance(mid?0.15:0.3)){const v=mm(40);S.money-=v;cf(-10,'Tư hình bị quan phủ tra hỏi');addStat(h,'suc',-15);t=` Quan phủ nghe tin, đòi gia chủ lên hầu tra vì tội tự tiện xử người. Phải nộp ${money(v)} mới yên.`}
       return `Cửa từ đường đóng lại. Cả họ quỳ lặng trước bàn thờ tổ.${t}`}},
     {l:'Trục xuất thay vì xử tử',s:'Người ấy còn sống ở ngoài',f:()=>{doExpel([c],true);uyAdd(3);return `${esc(c.given)} bị đuổi khỏi họ trong đêm. Từ nay tội của người ấy không còn dính đến gia tộc.`}},
-    {l:'Bao che, giấu chuyện',s:'Uy gia pháp sụp, mầm họa còn đó',f:()=>{uyAdd(-25);S.on=clamp(S.on-8,0,100);c.flags.cover=k;return 'Gia chủ ra lệnh không ai được hé răng. Nhưng lửa giấu trong giấy, chẳng biết đến bao giờ.'}});
+    {l:'Bao che, giấu chuyện',s:'Uy gia pháp sụp, mầm họa còn đó',f:()=>{uyAdd(-25);S.on=clamp(S.on-8,0,100);c.flags.cover={k,t:S.t};return 'Gia chủ ra lệnh không ai được hé răng. Nhưng lửa giấu trong giấy, chẳng biết đến bao giờ.'}});
   const GT={phat:'Điều này thuộc nhóm phạt tiền, đòn roi.',truc:n>=3&&ruleG(k)==='phat'?'Đã tái phạm nhiều lần, theo gia quy phải trục xuất.':'Điều này thuộc nhóm trục xuất.',tu:'Đây là điều tối quan trọng: phạm thì xử tử tại gia.'};
   choicePopup(h,'Gia pháp',`${c.given} phạm gia quy`,`${esc(nameOf(c))} phạm điều <b>${esc(RULES[k].n)}</b>${n>1?`, lần thứ ${n}`:''}. ${GT[g]} Uy gia pháp hiện: ${uyWord().toLowerCase()}.`,opts)}
 /* mỗi năm: dò các vi phạm không đến từ lựa chọn (tật xấu kéo dài, quan tham, chi phái làm quan, quá số người làm quan) */
@@ -4177,7 +4179,9 @@ function nuoiYear(){ /* v6.5.4: con nhỏ lớn lên dưới gia pháp nghiêm t
   alive().forEach(p=>{if(age(p)<16&&!isHead(p)&&d)p.flags.nuoi=clamp((p.flags.nuoi||0)+d,-12,12)})}
 function nhaChat(){const h=mainHH();const cap=HOMES[HH(h).home].cap;
   if(head()&&hhCount(h)>=cap&&HH(h).home<HOMES.length-1&&S.t-(S.nhaChatT??-99)>=36&&alive().some(p=>inClan(p)&&inMain(p)&&!p.inLaw&&age(p)>=25&&p.parents.some(x=>x===S.head||x===head().spouse))){S.nhaChatT=S.t;enqueue('ev',S.head,{ev:'gt_nha_chat',data:{}})}}
-function vioTick(){nuoiYear();nhaChat();if(!head()||!S.rules.length)return;const mh=mainHH();
+function vioTick(){nuoiYear();nhaChat();
+  /* d.1.5.101: chuyện gia chủ bao che có thể lộ (lời kể đã hứa "lửa giấu trong giấy") */
+  alive().forEach(p=>{const cv=p.flags.cover;if(!cv)return;if(!inClan(p)){delete p.flags.cover;return}if(chance(0.08)){delete p.flags.cover;const nm=RULES[cv.k]?RULES[cv.k].n:'gia quy';cf(-6,'Chuyện bao che trong họ lộ ra');uyAdd(-5);log(`Chuyện ${nameOf(p)} phạm điều ${nm} mà được bao che đã lộ ra ngoài. Họ ${S.surname} mang tiếng, uy gia pháp giảm thêm.`,'hi')}});if(!head()||!S.rules.length)return;const mh=mainHH();
   const L=alive().filter(p=>inClan(p)&&!isHead(p)&&age(p)>=12);const once=(p,k)=>!(p.vio&&p.vio[k]);
   L.forEach(p=>{
     if(rule('cambac')&&p.habits.some(x=>['bac','ruou','donhau'].includes(x)&&vlv(p,x)>=40)&&chance(0.5))vioAdd(p,'cambac');

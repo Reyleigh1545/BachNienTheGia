@@ -21,7 +21,7 @@ for(const e of mine){if(Date.now()-t0>520000)break;
    let d={},o,opt,kq;try{if(typeof e.x==='function')e.x(h,d);o=typeof e.o==='function'?e.o(h,d):e.o}catch(x){break}
    if(!Array.isArray(o)||oi>=o.length){thieu=true;break}opt=o[oi];if(!opt||!opt[br]||typeof opt[br]!=='function')continue;if(opt.go)continue;
    const a=snap();let money0=S.money;chay++;
-   try{kq=opt[br](h,d)}catch(x){loi++;continue}
+   try{kq=opt[br](h,d)}catch(x){loi++;out.push('LOI | '+e.id+'#'+(oi+1)+br+' | '+String(opt.l||'').replace(/<[^>]+>/g,'').slice(0,50)+' | '+String(x&&x.message||x).slice(0,160));continue}
    ad.closeModal();const b=snap();const txt=strip(kq);const dd=doi(a,b);const moneyD=b.money-a.money;
    const lines=[...String(kq).matchAll(/class="(?:up|down)">([^<]+)</g)].map(m=>m[1]);
    const rot=dd.filter(k=>!['q','sc','ev','cool'].includes(k));const hen=(b.q!==a.q||b.sc!==a.sc);
