@@ -220,4 +220,6 @@ Nhánh làm việc: `v7.0.0-d.1.5.99` (9/12, Tin 42 mục 4: đệ tử môn ph�
 - Sự kiện mới đã bị chặn.
 - **d.1.5.104:** troi chạy mỗi nhánh 3 lần (`&lap=`), tính tác dụng tính cách `ax` là hậu ẩn, tách hưng thịnh và ổn định thành hai mặt, sự kiện mà gia chủ thử không thỏa điều kiện vẫn quét nhưng ghi chú. Quét lại cả kho (b=0..4, n=5): **156 trội** (34 có ghi chú điều kiện), 407 mềm.
 - **Lô 1 đã sửa** (40 sự kiện hay gặp nhất, d.1.5.104): còn 0 trội thật; `lw_22` báo nhầm (gia chủ thử không có đất). Lô sau: quét lại, xếp theo tần suất, lấy 40 sự kiện kế tiếp.
-- Còn khoảng 116 sự kiện trội, chia lô 2, 3, 4.
+- **Lô 2 đã sửa** (d.1.5.105): 32 sự kiện. Báo nhầm, không sửa: 8 sự kiện họ Phạm `pm_*` (khung thử chưa mở cốt truyện nên biến ẩn chứng cứ, cảnh giác, Duy không đo được; troi giờ ghi chú "cốt truyện chưa mở" cho sự kiện có `arc`), `nong_ep_to` (thử khi không thuê ruộng), `v64_vo_chong_buon` (thử khi không có vợ), `lw_14` (thử khi không có con, nhánh kiện ẩn). Lựa chọn có may rủi phải quét `&lap=20` mới chắc.
+- Còn khoảng 76 sự kiện trội, chia lô 3, 4.
+- Thấy thêm, chưa sửa: các sự kiện nông `nong631_*` có điều kiện `F().own<8` nên nhà không có đất cũng gặp; đất được chia bị bán ngay lấy nửa giá, thành tiền không công.

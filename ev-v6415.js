@@ -159,7 +159,7 @@ ev({id:'rg_song_con',t:'Một sống một còn',rgcd:120,rg:{b:['songcon']},
 /* ===================== Con gái đã gả đi ===================== */
 {id:'xg_qua_tet',t:'Quà Tết từ nhà con gái',fixed:1,k:'Thông gia',
  x:(c,d)=>{const p=xgOf(d);return p?`${N(p)} gửi quà Tết từ nhà họ ${esc(surOf(p))} về, kèm thư hỏi thăm cha mẹ.`:''},
- o:(c,d)=>[{l:'Gửi quà đáp lại',f:c=>'Quà qua quà lại, tình thông gia thêm thân.'+fx(c,{tam:3})},{l:'Nhắn con giữ gìn sức khỏe',f:c=>'Thư được gửi đi.'+fx(c,{tam:2})}]},
+ o:(c,d)=>[{l:'Gửi quà đáp lại',f:c=>'Quà qua quà lại, tình thông gia thêm thân.'+fx(c,{tam:3,money:-m(1)})},{l:'Nhắn con giữ gìn sức khỏe',f:c=>'Thư được gửi đi.'+fx(c,{tam:2})}]},
 {id:'xg_chu_mau',t:'Con gái làm chủ mẫu nhà chồng',fixed:1,k:'Thông gia',
  x:(c,d)=>{const p=xgOf(d);return p?`Tin vui: ${N(p)} nay đã là chủ mẫu nhà họ ${esc(surOf(p))}, nắm việc trong ngoài, cả họ bên ấy kính nể.`:''},
  o:(c,d)=>{const p=xgOf(d);const cl=p&&p.outSp&&p.outSp.cid?RL.bySur(p.outSp.sur):null;return [{l:'Mở tiệc mừng',f:c=>{if(cl)cl.rel=Math.min(100,cl.rel+12);return 'Cả họ mừng lây.'+fx(c,{cfame:4,tam:5})}},{l:'Gửi thư dặn con giữ nếp nhà',f:c=>{if(cl)cl.rel=Math.min(100,cl.rel+6);return 'Thư dặn dò, lời lẽ tự hào.'+fx(c,{cfame:2})}}]}},

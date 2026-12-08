@@ -55,7 +55,7 @@ for(const e of mine){if(Date.now()-t0>540000){out.push('HẾT GIỜ ở '+e.id);
    try{kq=opt[br](h,d)}catch(x){loi++;continue}
    ad.closeModal();const b=vec();ro.nh.push(hieu(a,b));ro.ad.add(anDoi(aa,an())+(opt.ax?'|ax='+JSON.stringify(opt.ax):''));if(b._q!==a._q||b._sc!==a._sc)ro.hau=true}
   if(thieu)break;if(ro.l)KQ.push(ro)}
- if(boQua)tk.khongdk++;const dk=boQua?' (gia chủ thử không thỏa điều kiện sự kiện)':'';
+ if(boQua)tk.khongdk++;const arcTat=!!(e.arc&&!(G.S().arcs&&G.S().arcs[e.arc]));if(arcTat)tk.arcTat=(tk.arcTat||0)+1;const dk=(boQua?' (gia chủ thử không thỏa điều kiện sự kiện)':'')+(arcTat?' (cốt truyện chưa mở: biến ẩn của cốt truyện không đo được, phải đọc mã)':'');
  const so=KQ.filter(r=>!r.an&&r.nh.length);if(so.length<2)continue;
  if(so.some(r=>r.hau))tk.COHAU++;
  const cmp=so.filter(r=>!r.hau);if(cmp.length<2)continue;tk.SOSANH++;

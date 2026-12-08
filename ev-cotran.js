@@ -244,6 +244,6 @@ K({id:'cv_hy_sinh',t:'Người đi thay cả họ',u:'clan',cyc:[18,35],head:1,a
 K({id:'cv_hoi_han',t:'Nhìn lại khi tuổi già',age:[55,90],w:0.5,c:c=>G.inClan(c),
  x:c=>`Tuổi đã cao, ${N(c)} hay ngồi ngoài hiên nhìn lại cả đời. Có một người xưa từng thân thiết mà vì một chuyện nhỏ đã không nói chuyện với nhau mấy chục năm. Chuyện nhỏ ấy giờ đã chẳng ai nhớ rõ.`,
  o:c=>[{l:'Viết thư xin gặp, nói hết lòng mình',r:[{eq:1.2,mi:0.4},60],y:c=>'Người ấy đến, hai ông bà già ngồi uống trà cả buổi, không nhắc chuyện cũ. Lòng nhẹ hẳn.'+fx(c,{tam:12,eq:1}),n:c=>'Thư không hồi âm. Hóa ra người ấy đã mất từ lâu mà mình không biết.'+fx(c,{tam:-6})},
-  {l:'Nhờ con cháu đi thăm thay',f:c=>{return 'Con cháu đến thăm, mang theo lời hỏi han. Người ấy xúc động, gửi lại một món quà nhỏ.'+fx(c,{tam:4})}},
-  {l:'Để như thế, đời nào mà chẳng có tiếc nuối',f:c=>{return 'Đêm đó mất ngủ, nghĩ nhiều về những điều không nói.'+fx(c,{tam:-3})}}]})
+  {l:'Nhờ con cháu đi thăm thay',f:c=>{return 'Con cháu lên đường, tốn ít lộ phí, mang theo lời hỏi han. Người ấy xúc động, gửi lại một món quà nhỏ.'+fx(c,{tam:4,money:-m(2)})}},
+  {l:'Để như thế, đời nào mà chẳng có tiếc nuối',f:c=>{return 'Đêm đó mất ngủ, nghĩ nhiều về những điều không nói. Sáng ra thấy mình hiểu đời hơn.'+fx(c,{tam:-3,eq:1})}}]})
 ]});

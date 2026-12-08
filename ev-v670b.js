@@ -210,7 +210,7 @@ TG({id:'tg_32',ms:1,t:'Châu chấu về',head:1,age:[28,80],c:c=>farmOk(),w:0.4
  x:c=>`Chiều nay mây đen kéo từ phía tây, nhưng không phải mây, mà là hàng triệu con châu chấu. Dân làng đổ ra đồng gõ mõ, đốt lửa.`,
  o:c=>[{l:'Huy động cả nhà ra đồng',r:[{suc:0.5,muu:0.3},50],y:c=>'Giữ được hơn nửa ruộng. Cả nhà mệt lử.'+fx(c,{suc:-2,tam:2,cfame:1}),n:c=>'Châu chấu quá đông. Mất gần hết vụ.'+fx(c,{money:-m(30),tam:-3})},
   pay('Thuê thêm người xua đuổi',20,{f:c=>'Giữ được phần lớn ruộng nhờ thêm người.'+fx(c,{money:-m(20),tam:1})}),
-  {l:'Cầu trời',f:c=>'Hôm sau gió đổi hướng, đàn châu chấu bay đi, bỏ lại ruộng tan hoang.'+fx(c,{money:-m(40),tam:-2})}]}),
+  {l:'Cầu trời',f:c=>chance(0.35)?'Đêm ấy gió đổi hướng, đàn châu chấu bay qua, ruộng nhà còn nguyên.'+fx(c,{tam:3}):'Hôm sau gió đổi hướng, đàn châu chấu bay đi, bỏ lại ruộng tan hoang.'+fx(c,{money:-m(40),tam:-2})}]}),
 TG({id:'tg_39',t:'Nạn đói lan',head:1,age:[28,80],tier:[1,6],ms:1,w:0.4,
  x:c=>`Nạn đói từ miền xa lan tới vùng này. Giá gạo gấp ba, người nghèo ăn cả vỏ cây. Quan địa phương hô hào các nhà khá giả giúp dân.`,
  o:c=>[pay('Quyên gạo cứu dân',60,{f:c=>'Hàng trăm người nhờ gạo nhà mà qua cơn đói. Tiếng nhân đức đi xa.'+fx(c,{money:-m(60),cfame:8,fame:4})}),
