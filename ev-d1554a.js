@@ -46,12 +46,12 @@ function suc(n,w,muc,thu){const k=vuaCua(n);const so=khu(n).length;const goc=GOC
 /* ---------- mở chiến: phần lớn chỉ là xung đột biên giới, phần còn lại là tuyên chiến ---------- */
 function no(i){const W=S().w,b=D.BORDER[i];const tt=tienTuyen(i);if(!tt){W.ten[i]=b[2];W.ph[i]=0;return 'bo'}
   const cs=H.w_cause(i,(S().t%12)+1);if((!G.kt||G.kt.danhDuoc(b[0])||G.kt.danhDuoc(b[1]))&&G.chance(cl(0.34+cs.p*0.18,0.34,0.7)*(S().t<240?0.35:1)))return 'chien'; /* d.1.5.85: cả hai bên cạn khố thì không tuyên chiến được */ /* d.1.5.58: hai mươi năm đầu thiên hạ còn yên, hiếm khi tuyên chiến */
-  W.xung=W.xung||[];if(W.xung.some(x=>x.i===i))return 'xung';const why=(W.why||{})[i]||cs.why;const x={i,a:b[0],b:b[1],front:tt,until:S().t+R(2,5),why};W.xung.push(x);W.ph[i]=2;W.ten[i]=78;
+  W.xung=W.xung||[];if(W.xung.some(x=>x.i===i))return 'xung';const why=(W.why||{})[i]||cs.why;const x={i,a:b[0],b:b[1],front:tt,until:S().t+R(2,5),why};W.xung.push(x);W.ph[i]=2;W.ten[i]=78;if(window.BN_WQ&&window.BN_WQ.xungQuan)try{window.BN_WQ.xungQuan(x)}catch(e){console.error(e)} /* d.1.5.97: xung đột có đạo quân nhỏ */
   H.w_news(`Xung đột biên giới giữa ${tenN(b[0])} và ${tenN(b[1])} ở ${tenP(tt[0])} và ${tenP(tt[1])}, vì ${why}. Hai bên chưa tuyên chiến.`,H.w_rel(b[0],b[1]));
   for(const c of G.alive())if(G.inClan(c)&&c.job==='quan_ngu'&&c.away&&tt.includes(G.placeOf(c))&&G.chance(0.7)){G.enqueue('ev',c.id,{ev:'cx_tran_bien',data:{i,p:G.placeOf(c)}});break}
   return 'xung'}
 const dangXung=i=>!!(S().w.xung||[]).find(x=>x.i===i);
-function ketXung(x){const W=S().w;if(G.kt)G.kt.xungDot(x);const sa=suc(x.a,x,x.front[1],false)+R(-14,14),sb=suc(x.b,x,x.front[0],false)+R(-14,14);const thang=sa>=sb?x.a:x.b,thua=thang===x.a?x.b:x.a;
+function ketXung(x){const W=S().w;if(G.kt)G.kt.xungDot(x);const sa=suc(x.a,x,x.front[1],false)+R(-14,14)+((x.loi||{})[x.a]||0),sb=suc(x.b,x,x.front[0],false)+R(-14,14)+((x.loi||{})[x.b]||0);const thang=sa>=sb?x.a:x.b,thua=thang===x.a?x.b:x.a;
   x.front.forEach(p=>{W.dmg[p]=cl((W.dmg[p]||0)+R(3,9),0,100)});W.ph[x.i]=0;W.ten[x.i]=D.BORDER[x.i][2]+R(14,30);
   H.w_news(`Xung đột giữa ${tenN(x.a)} và ${tenN(x.b)} lắng xuống: ${tenN(thang)} chiếm thế trên, ${tenN(thua)} phải bồi thường. Biên giới giữ nguyên.`,H.w_rel(x.a,x.b))}
 /* ---------- chiến dịch ---------- */
@@ -117,7 +117,7 @@ function chuyenNha(){const s=S(),W=s.w;if(s.journey||(W.cxT||-1e9)>s.t)return;co
   const dich=w.a===nat?w.b:w.a;const here=s.loc.p;const sat=giu(w,here)===dich||giap(here).some(q=>giu(w,q)===dich&&(P[q].nat===nat||(w.chiem||{})[q]))||(w.front||[]).includes(here);
   const L=[];if(sat)L.push(['cx_giac_den',hd,0.16]);
   const quan=G.alive().find(c=>G.inClan(c)&&c.job==='quan'&&c.seat&&!c.away&&(()=>{const T=H.seatTm(c.seat);return T&&(T.tag==='dan'||T.tag==='thue')&&(T.r||0)>=2})());if(quan)L.push(['cx_van_luong',quan,0.12]);
-  const vo=G.alive().find(c=>G.inClan(c)&&c.job==='quan_ngu'&&(c.lv||0)>=2);if(vo)L.push(['cx_ra_tran',vo,0.16]);
+  const vo=G.alive().find(c=>G.inClan(c)&&c.job==='quan_ngu'&&(c.lv||0)>=2);if(vo&&!window.BN_WQ)L.push(['cx_ra_tran',vo,0.16]); /* d.1.5.97: có đạo quân trên bản đồ thì người nhà quan võ theo đạo quân thật (world-quan.js theoQuan), không còn đánh là chiếm ngay */
   if(G.tierIdx()>=2)L.push(['cx_quyen_gop',hd,0.05]);
   const buon=G.traders?G.traders()[0]:G.alive().find(c=>G.inClan(c)&&!c.away&&['tieunhi','hangrong','chu'].includes(c.job));if(buon)L.push(['cx_ban_quan_luong',buon,0.07]);
   for(const [id,c,p] of L.sort(()=>Math.random()-0.5))if(G.chance(p)){W.cxT=s.t+9;G.enqueue('ev',c.id,{ev:id,data:{wid:w.id,nat}});break}}

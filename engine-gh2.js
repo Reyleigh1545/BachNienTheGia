@@ -87,6 +87,7 @@ function phaiPopup(c){const sc=phaiMinh(c);if(!sc)return;const x=KX(sc.p);const 
   X.openModal(`<span class="eyebrow">Môn phái của mình</span><h2>${esc(sc.n)}</h2>
    <p>Ở ${esc(pN(sc.p))}${(sc.pd||[]).length?', phân đà ở '+sc.pd.map(q=>esc(pN(q))).join(', '):''} · ${sc.al==='chinh'?'chính đạo':'trung lập'} · sơn môn cấp ${sc.son||1}: ${SONN[sc.son||1]}.</p>
    <p>Đệ tử <b>${sc.ds||0}</b> (sơn môn chứa tối đa ${sc.dsMax||60}) · sức <b>${sc.pow||0}</b> · kho phái <b>${money(kho,1)}</b> · năm rồi thu ${sc.thu||0} bạc, chi ${sc.chi||0} bạc.</p>
+   ${window.BN_WPHAI?`<p>${window.BN_WPHAI.html(sc,esc)}</p>`:''}
    ${f?`<p>Người theo từ đầu: ${f.duoi.map(z=>esc(z.n)+' ('+H().voTxt(z.st.vo)+')').join('; ')||'chưa có'}.</p>`:''}
    <p class="muted">Kho đủ thì phái tự thu thêm đệ tử từ dân quanh núi; kho âm thì đệ tử bỏ đi. Sức từ 60 thì thu phí bảo hộ cả khu kề.</p>
    <div class="choices">${nut.join('')}<button class="btn ghost" data-px>Đóng</button></div>`);

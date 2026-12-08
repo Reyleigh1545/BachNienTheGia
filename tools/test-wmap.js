@@ -28,7 +28,7 @@ if(vp){const r=vp.getBoundingClientRect();out.push('khung '+Math.round(r.width)+
   /* bấm thật lên một ký hiệu kinh đang hiện */
   const el=vp.querySelector('.st.kinh[data-wm]');if(el){const rr=el.getBoundingClientRect();const x=rr.left+rr.width/2,y=rr.top+rr.height/2;
     vp.dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y,bubbles:true,pointerId:1}));vp.dispatchEvent(new PointerEvent('pointerup',{clientX:x,clientY:y,bubbles:true,pointerId:1}));await sl(80);
-    const tip=vp.querySelector('.wm-tip');out.push('bấm kinh: tip '+(tip.hidden?'ẩn':'hiện')+' · '+tip.textContent.slice(0,60))}
+    const tip=document.querySelector('#wmside .wm-cur');out.push('bấm kinh: cột trái '+(tip?'hiện':'ẩn')+' · '+(tip?tip.textContent.slice(0,60):''))}
   /* sơ đồ thành */
   const t1=performance.now();window.BN_WTHANH.mo(th.id);await sl(100);const md=document.getElementById('wthanh');ok(md&&md.querySelector('svg'),'không mở được sơ đồ');
   out.push('sơ đồ '+th.n+' '+Math.round(performance.now()-t1)+'ms, svg '+(md?md.innerHTML.length:0)+' ký tự');
@@ -55,7 +55,7 @@ s.w.dis.push({id:999,k:'lu',r:s.region||'trung',provs:[s.loc.p],since:s.t,until:
 document.querySelector('[data-page="bando"]').click();await sl(200);const v2=document.getElementById('wmap');
 out.push('thiên tai '+v2.querySelectorAll('.thientai').length+' · căng thẳng '+v2.querySelectorAll('.cangthang').length+' · khu chọn '+v2.querySelectorAll('.khuchon').length);
 /* bấm nút dời nhà mở hộp */
-BN_WMAP.chon({k:'st',id:st.id});document.querySelector('[data-page="bando"]').click();await sl(200);const b=document.querySelector('#wmap [data-wmgo^="doi:"]');if(b){b.click();await sl(150);out.push('hộp dời: '+((document.querySelector('#modal')||{}).innerText||'').replace(/\s+/g,' ').slice(0,120))}else loi.push('không thấy nút dời trên ô');
+BN_WMAP.chon({k:'st',id:st.id});document.querySelector('[data-page="bando"]').click();await sl(200);const b=document.querySelector('#wmside [data-wmgo^="doi:"]');if(b){b.click();await sl(150);out.push('hộp dời: '+((document.querySelector('#modal')||{}).innerText||'').replace(/\s+/g,' ').slice(0,120))}else loi.push('không thấy nút dời trên ô');
 out.push('LỖI 2: '+(loi.length?loi.join(' | '):'không'));window.__p2r=out.join(String.fromCharCode(10));return ''})().catch(e=>{window.__p2r='CRASH2 '+e.stack});
 // phần 3 (đợt 2): doanh trại, đạo quân hành quân, vây thành, sự kiện wq_*, lớp bản đồ
 (async()=>{const G=BNTG,ad=G._adm,sl=ms=>new Promise(r=>setTimeout(r,ms));while(!window.__p2r)await sl(200);const out=[],loi=[];const W=window.D.WORLD;const P=window.D.PROV;const s=G.S();

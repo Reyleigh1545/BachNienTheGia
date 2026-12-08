@@ -92,7 +92,9 @@ function nam(){const kt=ensure();if(!kt)return;const s=S();const W=s.w;kt.nam++;
       const kinh=P()[p].k==='kinh';const muon=kinh?1:v.duc>=65?0.8:v.duc>=45?0.5:v.duc>=30?0.25:0;const du=Math.max(0,o.luong-o.quan*1.5);
       let cap=Math.round(Math.min(thieu*muon,du));if(cap>0){o.luong-=cap;x.kho+=cap}
       const con=Math.round(thieu*muon-cap);if(con>0&&o.bac>(o.thu||0)*0.3){const mua=Math.min(con,Math.round((o.bac-(o.thu||0)*0.3)/(GIA_LUA*1.3)));if(mua>0){o.bac-=Math.round(mua*GIA_LUA*1.3);x.kho+=mua;cap+=mua}}
-      if(cap>0&&!kinh){o.cuuT+=cap;x.cuu=cap}}}
+      if(cap>0&&!kinh){o.cuuT+=cap;x.cuu=cap}}
+    /* d.1.5.96 (Tin 33: "kinh thành Thiên Kinh đáng lí ra phải là nơi giàu có trù phú nhất nhưng kho lại ít"): tào vận, mỗi năm lương thuế chở về kinh cho đủ một năm rưỡi ăn, lấy phần dư của quốc khố lương */
+    for(const p of L){if(P()[p].k!=='kinh')continue;const x=KK[p];const muon=Math.round(x.can*1.5-x.kho);const du=Math.max(0,o.luong-o.quan*1.5);const tv=Math.round(Math.min(Math.max(0,muon),du*0.6));x.taoVan=tv;if(tv>0){o.luong-=tv;let di=false;try{di=!!(window.BN_WLO&&window.BN_WLO.taoVan(P()[p].nat,p,tv))}catch(e){console.error(e)}if(!di)x.kho+=tv}}} /* d.1.5.97 (Tin 39, Tin 33 còn thiếu): có sổ đoàn người thì tào vận là đoàn thuyền xe đi trên đường thật, tới nơi mới vào kho kinh, dọc đường có thể bị cướp */
   /* 4. đói, sinh tử, lưu dân, dịch */
   const dichMoi=[];
   for(const p in KK){const x=KK[p];const A=P()[p];x.kho-=x.can; /* dân ăn cả năm */

@@ -45,7 +45,11 @@ function viTri(p){const k=p+'|'+P()[p].nat;if(TRAI_C[k])return TRAI_C[k];const W
   if(ng.length){const c=ng.map(q=>W.khu[q]).filter(Boolean);if(c.length){dx=c.reduce((a,z)=>a+z[0],0)/c.length-th.x;dy=c.reduce((a,z)=>a+z[1],0)/c.length-th.y}}
   else{const h=W.hash(p);dx=Math.cos(h%360*Math.PI/180);dy=Math.sin(h%360*Math.PI/180)}
   const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;let xy=[th.x+dx*14,th.y+dy*14];
-  for(const r of [34,28,22,16]){const x=th.x+dx*r,y=th.y+dy*r;if(W.ownerAt(x,y)===p&&bio(x,y)!=='bien'&&bio(x,y)!=='ho'){xy=[x,y];break}}
+  /* d.1.5.95 (Tin 34): trại đặt xa thành hơn và tránh nơi ở, cửa ải khác để ký hiệu không đè lên nhau */
+  const gan=(x,y)=>(W.stOf[p]||[]).some(s=>s.t>=1&&Math.hypot(s.x-x,s.y-y)<26)||(W.poiOf&&(W.poiOf[p]||[]).some(q=>q.k==='ai'&&Math.hypot(q.x-x,q.y-y)<26));
+  const ok=(x,y)=>W.ownerAt(x,y)===p&&bio(x,y)!=='bien'&&bio(x,y)!=='ho';let tim=null;
+  for(const r of [60,52,44,36]){for(const da of [0,0.35,-0.35,0.7,-0.7]){const c=Math.cos(da),s2=Math.sin(da);const ux=dx*c-dy*s2,uy=dx*s2+dy*c;const x=th.x+ux*r,y=th.y+uy*r;if(ok(x,y)&&!gan(x,y)){tim=[x,y];break}}if(tim)break}
+  if(!tim)for(const r of [34,28,22,16]){const x=th.x+dx*r,y=th.y+dy*r;if(ok(x,y)){tim=[x,y];break}}if(tim)xy=tim;
   return TRAI_C[k]=xy}
 function coTrai(p){return !!P()[p]&&(P()[p].k==='kinh'||laBien(p))}
 function quanTrai(p){const kinh=P()[p].k==='kinh';const goc=Math.round(tranSo(p)*(kinh?0.3:0.45));const ra=(so().dao||[]).filter(a=>a.tu===p&&a.nat===P()[p].nat).reduce((s,a)=>s+a.q0,0);return Math.max(0,goc-ra)}
@@ -66,49 +70,93 @@ function khuTai(a){const [x,y]=diem(a,a.di);return WD().ownerAt(x,y)}
 function xuat(w,phe,thu,m,p0){const s=so();if(!s||!m)return false;
   if(s.dao.some(a=>a.w===w.id&&a.nat===phe))return true;
   const giu=q=>(w.chiem&&w.chiem[q])||P()[q].nat;
-  const cand=Object.keys(P()).filter(q=>giu(q)===phe&&(coTrai(q)||ke(m.p).includes(q)));
+  const cand=Object.keys(P()).filter(q=>q!==m.p&&giu(q)===phe&&(coTrai(q)||ke(m.p).includes(q))); /* d.1.5.98: không xuất quân từ chính khu đích */
   let best=null;for(const q of cand){const r=window.D.route(q,m.p,thang());if(!r)continue;const v=r.thang+(coTrai(q)?0:0.8);if(!best||v<best.v)best={q,v}}
   if(!best)return false;const tu=best.q;const dg=duong(tu,m.p);if(!dg||!dg.pts.length)return false;
   const goc=coTrai(tu)&&P()[tu].nat===phe?quanTrai(tu):Math.round(tranSo(tu)*0.4);const thuNoi=window.BN_WSO&&WD().thanhOf(m.p)?(window.BN_WSO.noi(WD().thanhOf(m.p).id)||{}).binh||0:0;const q0=Math.max(2000,Math.round(Math.max(goc*0.6,thuNoi*1.6)/100)*100); /* đủ gấp rưỡi quân giữ thành đích */
   const h=WD().hash(String(s.n)+tu);const a={id:'d'+(s.n++),w:w.id,nat:phe,thu,tu,muc:m.p,lay:!!m.lay,st:(WD().thanhOf(m.p)||{}).id,q0,quan:q0,luong:8+(h%4),
     tuong:TUONG_HO[(h>>>0)%TUONG_HO.length]+' '+TUONG_TEN[(h>>>4)%TUONG_TEN.length],t0:S().t,dg,di:0,pha:'di',vay:0,p0,dc:[],thuMod:0,bao:{}};
-  s.dao.push(a);
+  {const tt=tuongThat(tu,phe);if(tt){a.tkey=tt.k;if(tt.c){a.tcid=tt.c.id;a.tuong=X.nameOf(tt.c)}else if(tt.np){a.tnp=tt.np.id;a.tuong=tt.np.n;const st=tt.np.st||{};a.ttai=Math.round((st.vo||60)*0.6+(st.tri||60)*0.4)}}}
+  s.dao.push(a);theoQuan(a);
   if(X.EC.w_news)X.EC.w_news(`${tenN(phe)} xuất ${a.q0.toLocaleString('vi-VN')} quân từ ${tenP(tu)}, nhắm ${tenP(m.p)}.`,nhaGan(m.p)||nhaGan(tu));
   return true}
+/* d.1.5.97 (Tin 39, đợt 2 còn thiếu): chủ tướng là người thật đang ngồi ghế võ cao nhất ở khu xuất quân (Đô chỉ huy sứ, Chỉ huy sứ…); người nhà ngồi ghế ấy thì người nhà làm chủ tướng */
+function tuongThat(tu,nat){const O=window.D.OFFICES;let best=null;for(const tid in O){const T=O[tid];if(!T.mil||(T.ar||0)<4)continue;for(const k of (window.D.seatKeys(tid,nat)||[])){const w=window.D.seatWhere(k);if(!w||w.p!==tu)continue;if(!best||T.ar>best.T.ar)best={k,T}}}
+  if(!best||!X.EC.offState)return null;const st=X.EC.offState(best.k);if(!st||st.vac)return null;const c=st.holder&&X.P(st.holder);if(c&&X.inClan(c)&&c.dead==null)return {k:best.k,c};
+  try{return {k:best.k,np:X.EC.holderNp(st)}}catch(e){return null}}
+/* người nhà làm quan võ (từ Thập trưởng) của nước xuất quân, đang ở doanh trại, đóng ở khu xuất quân, khu trên đường, hay từ Phó tướng thì theo đạo quân (tối đa hai người) */
+const VAI_TXT={tuong:'chủ tướng',tien:'tiên phong',hau:'hậu quân',luong:'lo lương'};
+function theoQuan(a){if(a.loai==='xung')return;a.nha=[];const tren=new Set([a.tu].concat(a.dg.di||[]));
+  const L=X.alive().filter(c=>X.inClan(c)&&c.dead==null&&c.job==='quan_ngu'&&(c.lv||0)>=2&&c.away&&!(c.flags&&c.flags.wqDao&&daoCua(c.flags.wqDao))).filter(c=>{let p=null;try{p=X.EC.placeOf(c)}catch(e){}return p&&P()[p]&&P()[p].nat===a.nat&&(tren.has(p)||(c.lv||0)>=5||c.id===a.tcid)});
+  L.sort((x,y)=>(y.id===a.tcid)-(x.id===a.tcid)||(y.lv||0)-(x.lv||0));for(const c of L.slice(0,2)){a.nha.push({id:c.id,vai:c.id===a.tcid?'tuong':null});c.flags.wqDao=a.id}
+  if(a.nha.length)X.enqueue('ev',a.nha[0].id,{ev:'wq_xuat_quan',data:{dao:a.id}})}
+/* kết quả trận cho người nhà theo quân: chiến công, danh vọng, thương tích theo vai */
+/* d.1.5.98 (Tin 41, phần .97 còn thiếu): chủ tướng NPC thật cũng chịu kết quả trận: thắng dã chiến thêm võ, hạ thành có thể lên bậc; thua có thể bị thương, hiếm khi tử trận (ghế võ bỏ trống qua npc.die) */
+function tuongKq(a,loai,thang){if(!a.tnp)return;const g=G();const n=g&&g.np&&g.np.get&&g.np.get(a.tnp);if(!n||n.dead!=null||n.ok===0)return;n.st=n.st||{};
+  const ghi=x=>{n.past=n.past||[];n.past.push({t:S().t,x:String(x).slice(0,90)})};const noi=tenP(a.muc);
+  if(loai==='ha'){n.st.vo=Math.min(150,(n.st.vo||60)+2);if((n.tier||3)<6&&Math.random()<0.5)n.tier=(n.tier||3)+1;ghi('Hạ thành '+noi);return}
+  if(loai==='dc'&&thang){n.st.vo=Math.min(150,(n.st.vo||60)+1);ghi('Thắng trận dã chiến ở '+noi);return}
+  const r=Math.random();if(loai==='dc'&&r<0.06){ghi('Tử trận ở '+noi);try{g.npc.die(n)}catch(e){n.dead=S().t;n.ok=0}const ten=a.tuong;delete a.tnp;a.ttai=null;if(X.EC.w_news)X.EC.w_news(`Chủ tướng ${ten} tử trận ở ${noi}.`,nhaGan(a.muc));return}
+  if(r<0.3){n.hp=Math.max(5,(n.hp||80)-(8+Math.floor(Math.random()*13)));ghi((loai==='lui'?'Lui quân, ':'Thua trận, ')+'bị thương')}}
+function nhaKq(a,loai,thang){try{tuongKq(a,loai,thang)}catch(e){console.error(e)}if(!a.nha||!a.nha.length)return;for(const o of a.nha){const c=X.P(o.id);if(!c||c.dead!=null||!X.inClan(c))continue;const v=o.vai||'thuong';let m=0,ex={};
+  if(loai==='dc'){m=thang?{tuong:40,tien:30,hau:8,luong:6,thuong:12}[v]:{tuong:-8,tien:6,hau:2,luong:1,thuong:3}[v];if(!thang&&(v==='tien'||v==='thuong')&&Math.random()<0.5)ex={suc:-(10+Math.floor(Math.random()*20))};if(!thang&&v==='tien'&&Math.random()<0.2)ex.hpMax=-2}
+  else if(loai==='ha'){m={tuong:90,tien:50,hau:25,luong:20,thuong:30}[v];ex={fame:v==='tuong'?20:8}}
+  else if(loai==='lui'){m=v==='tuong'?-10:0;if(v==='tuong')ex={fame:-6}}
+  if(!m&&!Object.keys(ex).length)continue;let r='';try{r=X.fx(c,Object.assign({merit:m},ex))}catch(e){}
+  const tt=loai==='dc'?(thang?'thắng trận dã chiến':'thua trận dã chiến'):loai==='ha'?'hạ thành '+((WD().stById[a.st]||{}).n||tenP(a.muc)):'lui quân';
+  X.log(`${X.nameOf(c)} (${VAI_TXT[v]||'theo quân'}, đạo quân ${tenN(a.nat)} đánh ${tenP(a.muc)}): ${tt}.`+String(r).replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),thang||loai==='ha'?'gd':'hi')}
+  if(loai==='ha'||loai==='lui')a.nha.forEach(o=>{const c=X.P(o.id);if(c&&c.flags&&c.flags.wqDao===a.id)delete c.flags.wqDao})}
 const nhaGan=p=>{const s=S();return !!(s&&s.loc&&(s.loc.p===p||ke(s.loc.p).includes(p)))};
-function lui(a,ly){const w=(S().w.wars||[]).find(z=>z.id===a.w);if(w&&window.BN_CT&&window.BN_CT.giu)window.BN_CT.giu(w,a.muc,a.nat,a.thu,ly);bo(a)}
+function lui(a,ly){nhaKq(a,'lui',false);const w=(S().w.wars||[]).find(z=>z.id===a.w);if(w&&window.BN_CT&&window.BN_CT.giu)window.BN_CT.giu(w,a.muc,a.nat,a.thu,ly);bo(a)}
 function bo(a){const s=so();s.dao=s.dao.filter(z=>z!==a)}
 function hao(a,n){n=Math.min(a.quan,Math.round(n));a.quan-=n;const o=NO(a.nat);if(o)o.quan=Math.max(0,o.quan-n);return n}
 /* trận dã chiến khi đi vào khu của bên kia có doanh trại */
 function daChien(a,p){const tr=traiCua(p);if(!tr||tr.nat!==a.thu||tr.quan<500||a.dc.includes(p))return null;a.dc.push(p);const [x,y]=diem(a,a.di);
-  const D0=tr.quan*0.7*thuDia(x,y),A0=a.quan*(a.luong>0?1:0.7);const thang=Math.random()<A0/(A0+D0*1.1);
+  const D0=tr.quan*0.7*thuDia(x,y),A0=a.quan*(a.luong>0?1:0.7)*taiMod(a)*(1+(a.dcMod||0));const thang=Math.random()<A0/(A0+D0*1.1);
   const lossA=a.quan*(thang?0.05+Math.random()*0.05:0.15+Math.random()*0.1),lossD=tr.quan*(thang?0.15+Math.random()*0.1:0.05+Math.random()*0.05);hao(a,lossA);const od=NO(a.thu);if(od)od.quan=Math.max(0,od.quan-Math.round(lossD));
   const w=(S().w.wars||[]).find(z=>z.id===a.w);const txt=thang?`${tenN(a.nat)} phá trại ${tenP(p)} giữa vùng ${DIA_TXT(x,y)}`:`${tenN(a.thu)} chặn được quân ${tenN(a.nat)} ở ${tenP(p)} nhờ thế ${DIA_TXT(x,y)}`;
   if(w){w.tran=w.tran||[];w.tran.unshift({t:S().t,s:txt});if(w.tran.length>10)w.tran.pop()}
-  if(X.EC.w_news)X.EC.w_news('Chiến sự: '+txt+'.',nhaGan(p));return thang}
+  if(X.EC.w_news)X.EC.w_news('Chiến sự: '+txt+'.',nhaGan(p));nhaKq(a,'dc',thang);if(a.loai==='xung'){a.loi=(a.loi||0)+(thang?6:-6)}return thang}
+/* tài chủ tướng: người thật thì theo võ, trí của người ấy */
+function taiMod(a){let t=a.ttai;if(a.tcid){const c=X.P(a.tcid);if(c&&c.dead==null)t=Math.round((c.vo||60)*0.6+(c.tri||60)*0.4)}return t?cl(0.85+t/400,0.85,1.25):1}
 /* một tháng vây thành */
 function vayThang(a){const st=WD().stById[a.st];if(!st){lui(a);return}const N=window.BN_WSO&&window.BN_WSO.noi(st.id);if(!N){lui(a);return}const x=KK(a.muc);a.vay++;
-  const Dp=Math.max(300,N.binh)*(1+N.tuong/100)*(0.6+N.cong/250)*(0.7+N.si/170)*thuThanh(st)*(1+a.thuMod);const A0=a.quan*(a.luong>0?1:0.6);
+  const Dp=Math.max(300,N.binh)*(1+N.tuong/100)*(0.6+N.cong/250)*(0.7+N.si/170)*thuThanh(st)*(1+a.thuMod);const A0=a.quan*(a.luong>0?1:0.6)*taiMod(a);
   const congH=Math.round((5+Math.random()*7)*Math.min(2,A0/Math.max(1,Dp)/2+0.4)),tuongH=Math.round(1+Math.random()*3);if(window.BN_WSO)window.BN_WSO.hong(st.id,tuongH,congH);
   const anKho=x?Math.round(Math.max(x.kho*0.06,N.binh*0.3)):0;if(x)x.kho=Math.max(0,x.kho-anKho);const doi=x&&x.kho<N.binh*1.5;
   hao(a,a.quan*(0.02+0.03*Dp/(A0+Dp)));const od=NO(a.thu);if(od)od.quan=Math.max(0,od.quan-Math.round(N.binh*(0.02+Math.random()*0.03)));
   a.luong--;const mo=thang();if((mo>=11||mo<=2)&&st.y<700)hao(a,a.quan*0.02);
   let pb=(A0/(A0+Dp*2.5))*(1.2-N.cong/100)*0.7+((a.p0||0.47)-0.47)*0.3+(doi?0.15:0);pb=cl(pb,0.02,0.6);
-  if(Math.random()<pb){const w=(S().w.wars||[]).find(z=>z.id===a.w);if(w&&window.BN_CT&&window.BN_CT.thangTran)window.BN_CT.thangTran(w,a.nat,a.muc,a.lay);bo(a);return}
+  if(Math.random()<pb){const w=(S().w.wars||[]).find(z=>z.id===a.w);if(w&&window.BN_CT&&window.BN_CT.thangTran)window.BN_CT.thangTran(w,a.nat,a.muc,a.lay);nhaKq(a,'ha',true);bo(a);return}
   if(a.luong<=0)return lui(a,'quân '+tenN(a.nat)+' hết lương phải lui');if(a.quan<a.q0*0.45)return lui(a,'quân '+tenN(a.nat)+' hao quá nửa phải lui');if(a.vay>8)return lui(a,'vây lâu không hạ được');
   /* nhà mình ở trong thành bị vây */
   const s=S();const h=s.loc&&WD().stFor?WD().stFor(s.loc.p,s.loc.t,s.loc.v):null;if(h&&h.id===st.id&&!s.journey&&!a.bao.vay){a.bao.vay=1;X.enqueue('ev',s.head,{ev:'wq_vay_thanh',data:{dao:a.id}})}}
+/* d.1.5.97 (đợt 2 còn thiếu): xung đột biên giới có đạo quân nhỏ. Một bên (bên nóng hơn) xuất quân từ khu tiền tuyến của mình đánh phá khu tiền tuyến bên kia:
+   gặp trại thì đánh dã chiến, tới nơi thì cướp kho lương, đốt phá rồi rút; thắng thua cộng vào thế của bên ấy khi xung đột lắng (BN_CT.ketXung đọc x.loi) */
+function xungQuan(x){const s=so();if(!s||!x||!x.front)return;const phe=Math.random()<0.5?x.a:x.b;const thu=phe===x.a?x.b:x.a;const tu=phe===x.a?x.front[0]:x.front[1],muc=phe===x.a?x.front[1]:x.front[0];
+  if(!P()[tu]||!P()[muc]||P()[tu].nat!==phe)return;const dg=duong(tu,muc);if(!dg||!dg.pts.length)return;const goc=coTrai(tu)?quanTrai(tu):Math.round(tranSo(tu)*0.3);const q0=Math.max(800,Math.round(goc*0.3/100)*100);
+  const h=WD().hash(String(s.n)+tu+'x');const a={id:'d'+(s.n++),loai:'xung',xi:x.i,w:null,nat:phe,thu,tu,muc,st:(WD().thanhOf(muc)||{}).id,q0,quan:q0,luong:4,tuong:TUONG_HO[(h>>>0)%TUONG_HO.length]+' '+TUONG_TEN[(h>>>4)%TUONG_TEN.length],t0:S().t,dg,di:0,pha:'di',vay:0,dc:[],thuMod:0,bao:{},hist:[]};
+  const tt=tuongThat(tu,phe);if(tt&&tt.np){a.tnp=tt.np.id;a.tuong=tt.np.n;const st=tt.np.st||{};a.ttai=Math.round((st.vo||60)*0.6+(st.tri||60)*0.4)}else if(tt&&tt.c){a.tcid=tt.c.id;a.tuong=X.nameOf(tt.c)}
+  s.dao.push(a);x.dao=a.id;if(X.EC.w_news)X.EC.w_news(`${tenN(phe)} đem ${q0.toLocaleString('vi-VN')} quân từ ${tenP(tu)} sang quấy phá ${tenP(muc)}.`,nhaGan(muc)||nhaGan(tu))}
+function xungToi(a){const x=KK(a.muc);const lay=x?Math.round(x.kho*(0.04+Math.random()*0.05)):0;if(x)x.kho=Math.max(0,x.kho-lay);const W=S().w;W.dmg=W.dmg||{};W.dmg[a.muc]=cl((W.dmg[a.muc]||0)+3+Math.floor(Math.random()*5),0,100);
+  const xx=(W.xung||[]).find(z=>z.i===a.xi);if(xx){xx.loi=xx.loi||{};xx.loi[a.nat]=(xx.loi[a.nat]||0)+6+(a.loi||0)}
+  if(X.EC.w_news)X.EC.w_news(`Quân ${tenN(a.nat)} cướp phá ${tenP(a.muc)}, lấy đi khoảng ${lay.toLocaleString('vi-VN')} thạch lương rồi rút về.`,nhaGan(a.muc));
+  const s=S();if(s.loc&&s.loc.p===a.muc&&!s.journey&&!a.bao.cuop){a.bao.cuop=1;X.enqueue('ev',s.head,{ev:'wq_cuop_bien',data:{dao:a.id,lay}})}a.pha='ve';a.veT=S().t}
+/* tin trễ: ghi vị trí mỗi tháng để bản đồ hiện đúng bản tin đã tới tay */
+function ghiHist(a){a.hist=a.hist||[];a.hist.push({t:S().t,di:a.di,pha:a.pha,quan:a.quan,vay:a.vay,luong:a.luong});while(a.hist.length>14)a.hist.shift()}
 /* mỗi tháng (engine-xc.js gọi sau BN_WTIN.month) */
 function month(){const s=so();if(!s)return;const W=S().w;
   for(const a of s.dao.slice()){
-    if(!(W.wars||[]).some(w=>w.id===a.w)){bo(a);continue}
-    if(a.pha==='vay'){vayThang(a);continue}
-    const [x,y]=diem(a,a.di);const buoc=a.dg.len/Math.max(1,a.dg.thang*1.3)*tocDo(x,y);const p0=khuTai(a);a.di=Math.min(a.dg.len,a.di+buoc);const p1=khuTai(a);
+    if(a.loai==='xung'){if((a.pha==='ve'&&S().t-a.veT>=2)||!(W.xung||[]).some(z=>z.i===a.xi)){bo(a);continue}if(a.pha==='ve')continue}
+    else if(!(W.wars||[]).some(w=>w.id===a.w)){bo(a);continue}
+    if(a.pha==='vay'){vayThang(a);if(s.dao.includes(a))ghiHist(a);continue}
+    const [x,y]=diem(a,a.di);const buoc=a.dg.len/Math.max(1,a.dg.thang*1.3)*tocDo(x,y)*(a.nhanh||1);if(a.nhanh>1)hao(a,a.quan*0.01);const p0=khuTai(a);a.di=Math.min(a.dg.len,a.di+buoc);const p1=khuTai(a);
     if(CAT.has(bio(x,y)))hao(a,a.quan*0.015);if(thang()>=11||thang()<=2){if(y<700)hao(a,a.quan*0.01)}
     a.luong-=0.5;
     for(const p of [p0,p1])if(p&&p!==a.muc&&P()[p]&&P()[p].nat===a.thu){const kq=daChien(a,p);if(kq===false){lui(a,null);break}}
     if(!s.dao.includes(a))continue;
-    nhaQua(a,p1);
+    nhaQua(a,p1);ghiHist(a);
+    if(a.loai==='xung'&&a.di>=a.dg.len-0.5){xungToi(a);continue}
     if(a.di>=a.dg.len-0.5){a.pha='vay';if(X.EC.w_news)X.EC.w_news(`Quân ${tenN(a.nat)} vây ${(WD().stById[a.st]||{}).n||tenP(a.muc)}.`,nhaGan(a.muc))}}}
 /* đạo quân đi ngang khu nhà mình */
 function nhaQua(a,p){const s=S();if(!p||!s.loc||s.loc.p!==p||s.journey||a.muc===p||a.bao['q'+p])return;a.bao['q'+p]=1;
@@ -119,10 +167,12 @@ function nam(){const s=S();const q=so();if(!s||!q||!s.loc||s.journey||s.loc.t<2)
   q.sua=s.t;X.enqueue('ev',s.head,{ev:'wq_sua_thanh',data:{st:h.id}})}
 const daoCua=id=>(so()&&so().dao||[]).find(a=>a.id===id);
 /* cho bản đồ: vị trí hiện tại, đoạn đường còn lại */
-function dao(){const s=so();if(!s)return [];return s.dao.map(a=>{const [x,y]=diem(a,a.di);const con=[];const {pts,cum}=a.dg;con.push([x,y]);for(let i=0;i<pts.length;i++)if(cum[i]>a.di)con.push(pts[i]);
-  return {id:a.id,nat:a.nat,thu:a.thu,muc:a.muc,st:a.st,x,y,con,quan:a.quan,q0:a.q0,tuong:a.tuong,pha:a.pha,vay:a.vay,luong:Math.max(0,Math.round(a.luong)),tu:a.tu,dia:DIA_TXT(x,y),p:WD().ownerAt(x,y)}})}
+/* d.1.5.97 (Tin 39, đợt 2 còn thiếu: "tin trễ chưa áp cho đạo quân"): bản đồ hiện đạo quân theo bản tin đã tới tay (BN_WTIN.tre theo khu đạo quân đang ở); có người nhà theo quân thì biết ngay; tin chưa tới thì không hiện */
+function tinDao(a){if(a.nha&&a.nha.length)return {b:a,cu:0};const T=window.BN_WTIN;const p=khuTai(a);const d=T&&p?T.tre(p):0;if(!d)return {b:a,cu:0};const L=a.hist||[];let b=null;for(const h of L)if(h.t<=S().t-d)b=h;if(!b)return null;return {b,cu:S().t-b.t}}
+function dao(){const s=so();if(!s)return [];return s.dao.map(a0=>{const tn=tinDao(a0);if(!tn)return null;const a=Object.assign({},a0,tn.b===a0?{}:{di:tn.b.di,pha:tn.b.pha,quan:tn.b.quan,vay:tn.b.vay,luong:tn.b.luong});const [x,y]=diem(a,a.di);const con=[];const {pts,cum}=a.dg;con.push([x,y]);for(let i=0;i<pts.length;i++)if(cum[i]>a.di)con.push(pts[i]);
+  return {id:a.id,nat:a.nat,thu:a.thu,muc:a.muc,st:a.st,x,y,con,quan:a.quan,q0:a.q0,tuong:a.tuong,pha:a.pha,vay:a.vay,luong:Math.max(0,Math.round(a.luong)),tu:a.tu,dia:DIA_TXT(x,y),p:WD().ownerAt(x,y),cu:tn.cu,loai:a.loai||'chien',nha:(a.nha||[]).map(o=>o.id),tnp:a.tnp||null}}).filter(Boolean)}
 
-window.BN_WQ={trai,dao,xuat,month,nam,tocDo,thuDia,thuThanh,daoCua,get X(){return X}};
+window.BN_WQ={trai,dao,xuat,xungQuan,month,nam,tocDo,thuDia,thuThanh,daoCua,tuongThat,tuongKq,VAI_TXT,get X(){return X}};
 window.ENGX=window.ENGX||[];window.ENGX.push(x=>{X=x;x.yearly.push(()=>{try{nam()}catch(e){console.error(e)}});if(x.EC.G)x.EC.G.wq=window.BN_WQ});
 
 /* ---------- sự kiện ---------- */

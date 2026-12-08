@@ -259,6 +259,10 @@ function pageQuan(){const S=X.S;const qKind=X.qKind;const qOpenB=X.qOpenB;const 
 function pageBando(){const S=X.S;const mapProv=X.mapProv;
   if(!S.w)w_ensure(S);
   const p=mapProv&&PROV[mapProv]?mapProv:S.loc.p;
+  const khuP=`<section class="card">${w_provPanel(p)}</section>${window.BN_TL?window.BN_TL.panel(p):''}${window.BN_TK?window.BN_TK.panel(p):''}${window.BN_VQ?window.BN_VQ.panel(p):''}`;
+  const diNote=S.journey?`<p class="note"><b>Cả nhà đang trên đường tới ${esc(PROV[S.journey.to].n)}</b>, còn khoảng ${S.journey.left} tháng.</p>`:'';
+  /* d.1.5.95 (Tin 34): bản đồ mới có cột thông tin dài bên trái, thông tin khu nằm trong cột ấy */
+  if(window.BN_WMAP)return `<div class="grid1">${diNote}${window.BN_WMAP.html(p,khuP)}</div>`;
   return `<div class="grid2"><section class="card mapcard48">${window.BN_WMAP?window.BN_WMAP.html(p):`<div class="mapwrap mapwrap48">${mapSVG(p)}</div>`}${S.journey?`<p class="note"><b>Cả nhà đang trên đường tới ${esc(PROV[S.journey.to].n)}</b>, còn khoảng ${S.journey.left} tháng.</p>`:''}
    ${window.BN_WMAP?'':`<p class="note" style="margin-top:6px">Màu đất và màu chấm là nước đang cai quản. Vòng nét đứt là khu đang bị chiếm. Vòng đỏ: tiền tuyến. Đường đỏ, cam: căng thẳng đang leo thang. Vòng vàng: thiên tai. Đường nét đứt là đường biển. Đường đỏ đậm là lộ trình tới nơi đang chọn. Tam giác đỏ là ổ cướp mạnh, ô vuông tím là võ lâm, danh gia, bộ tộc.</p>`}</section>
    <section class="card">${w_provPanel(p)}</section>${window.BN_TL?window.BN_TL.panel(p):''}${window.BN_TK?window.BN_TK.panel(p):''}

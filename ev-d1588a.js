@@ -8,15 +8,18 @@ const T=d=>d&&d.npc?G.tie.get(d.npc):null;
 const QT=o=>Object.assign({tags:{},k:'Quan trường',job:['quan'],fixed:1},o);
 const ghe=c=>c.seat&&G.seatTm&&G.seatTm(c.seat);
 const ten=k=>esc(G.seatName?G.seatName(k):k);
+const tra=(t,v)=>`<span class="fx"><span class="${v>=0?'up':'down'}">${t} ${v>=0?'+':'−'}${Math.abs(v)}</span></span>`;
+/* d.1.5.96: cách làm của quan đổi thật lòng dân, trật tự khu ghế đóng */
+const vung=(c,dl,dt)=>{try{const W=G.seatWh&&G.seatWh(c.seat);if(!W||!W.local)return '';const kt=G.kt&&G.kt.ensure?G.kt.ensure():S().kt;const k=kt&&kt.k&&kt.k[W.p];if(!k)return '';k.long=Math.max(0,Math.min(100,(k.long||50)+dl));k.trat=Math.max(0,Math.min(100,(k.trat||50)+dt));return tra('Lòng dân trong vùng',dl)+tra('Trật tự trong vùng',dt)}catch(e){return ''}};
 return [
 QT({id:'qt_viec',t:'Việc của chức',
  x:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q())return `${N(c)} lo việc quan như mọi năm.`;const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const v=Q().viec(Tm);const q=Q().qk(c);const h=q.h[q.h.length-1];
-  return `Năm mới, ${N(c)} giữ chức ${ten(c.seat)}. Việc của chức là ${v[0]}. Cuối năm ${n?esc(n.n)+', cấp trên trực tiếp,':'cấp trên'} sẽ xét công; chỉ tiêu năm nay là ${Q().chiTieu(Tm)} điểm.${h?` Năm rồi được ${h.sc} điểm, ${['không đạt','đạt','vượt'][h.gr]} chỉ tiêu.`:''}${q.v?` Ở ghế này đã ${q.v} lần vượt chỉ tiêu.`:''}`},
+  return `${c.flags.qtVS===c.seat&&c.flags.qtCach!=null?'Đã ba năm ở chức, ':'Mới nhận chức, '}${N(c)} giữ chức ${ten(c.seat)}. Việc của chức là ${v[0]}. Cuối năm ${n?esc(n.n)+', cấp trên trực tiếp,':'cấp trên'} sẽ xét công; chỉ tiêu năm nay là ${Q().chiTieu(Tm)} điểm.${h?` Năm rồi được ${h.sc} điểm, ${['không đạt','đạt','vượt'][h.gr]} chỉ tiêu.`:''}${q.v?` Ở ghế này đã ${q.v} lần vượt chỉ tiêu.`:''} Cách làm chọn hôm nay giữ cho tới khi đổi ghế hoặc ba năm sau.`},
  o:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q())return [{l:'Thôi',f:()=>''}];const v=Q().viec(Tm);const n=T(d);const b=Q().bong(c);const bieu=b*3;
-  const L=[{l:v[1],f:cc=>{cc.flags.qtE=1;return 'Cả năm vất vả, việc trong nha chạy đều.'+fx(cc,{tam:-3,suc:-2,m:1})}},
-   {l:'Làm đúng phận, việc nào ra việc nấy',f:cc=>{cc.flags.qtE=0;return 'Một năm bình thường, không ai khen, không ai trách.'+fx(cc,{tam:1})}},
-   {l:'Buông cho nha lại, nhận lễ của kẻ cầu cạnh',f:cc=>{cc.flags.qtE=-1;return 'Lễ vào đều đặn, việc trong nha thì để thư lại lo.'+fx(cc,{purse:b*2,liem:-4})}}];
-  if(n)L.push({l:`Biếu ${esc(n.n)} (${FM(bieu)})`,c:()=>(c.purse||0)>=bieu||G.money()>=bieu,f:cc=>{cc.flags.qtE=0;const tui=(cc.purse||0)>=bieu;const r=G.tie.rel(n,10,'được biếu lễ');return `${esc(n.n)} nhận lễ, cười nói vui vẻ.`+fx(cc,Object.assign(tui?{purse:-bieu}:{money:-bieu},{liem:-2,qh:r}))}});
+  const L=[{l:v[1],f:cc=>{cc.flags.qtE=cc.flags.qtCach=1;return 'Việc trong nha chạy đều, người trong vùng thấy quan tận tụy. Mỗi năm vất vả, công khảo cao.'+vung(cc,3,2)+fx(cc,{tam:-3,suc:-2,m:1})}},
+   {l:'Làm đúng phận, việc nào ra việc nấy',f:cc=>{cc.flags.qtE=cc.flags.qtCach=0;return 'Không ai khen, không ai trách.'+fx(cc,{tam:1})}},
+   {l:'Buông cho nha lại, nhận lễ của kẻ cầu cạnh',f:cc=>{cc.flags.qtE=cc.flags.qtCach=-1;return 'Lễ vào đều đặn mỗi năm, việc trong nha thì để thư lại lo. Dân trong vùng bị nha lại hạch sách.'+vung(cc,-3,-2)+fx(cc,{purse:b*2,liem:-4})}}];
+  if(n)L.push({l:`Biếu ${esc(n.n)} (${FM(bieu)})`,c:()=>(c.purse||0)>=bieu||G.money()>=bieu,f:cc=>{cc.flags.qtE=cc.flags.qtCach=0;const tui=(cc.purse||0)>=bieu;const r=G.tie.rel(n,10,'được biếu lễ');return `${esc(n.n)} nhận lễ, cười nói vui vẻ.`+fx(cc,Object.assign(tui?{purse:-bieu}:{money:-bieu},{liem:-2,qh:r}))}});
   return L}}),
 QT({id:'qt_debat',t:'Đề bạt',
  x:(c,d)=>{const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const Tm=G.seatTm(d.key);

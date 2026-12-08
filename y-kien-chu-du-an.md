@@ -307,3 +307,103 @@ Hiểu: sơ đồ thành vẽ theo ảnh tham khảo mới; mỗi thành khác n
 "push lên git đi"
 
 *Đã commit và push nhánh v7.0.0-d.1.5.94.*
+
+
+## Tin 31 (5/12)
+
+"không zoom ra nhìn toàn map được à"
+
+*Kiểm: đúng. Mức thu nhỏ nhất (`gioi` trong world-map.js) lấy cỡ lấp kín khung, không phải cỡ vừa cả bản đồ; khung rộng dẹt hơn bản đồ nên mất khoảng 15 đến 20% phía trên và dưới. Chờ chủ dự án bảo làm.*
+
+
+## Tin 32 (6/12)
+
+đọc file save mới đi, nói cho tao nghe ý kiến của mày
+
+*Đã đọc save họ Cố năm 36; ý kiến trả lời trong chat (gia tộc chỉ còn 2 người, cưới muộn không con; vài câu chữ lỗi; qtv_dan lặp sai ghế).*
+
+
+## Tin 33 (6/12)
+
+"đầu tiên thì ý kiến của tao là về việc của ghế quan, việc thì ít mà lặp lại thì nhiều, giá trị không có, việc các ghế quan thực tế chẳng khác gì nhau, tao không biết rằng làm quan còn phải đóng thuế hay không nhưng việc quan cấp tri huyện liên tục đòi thuế giả để tham ô với đủ loại cấp quan thì khá khó hiểu, thêm nữa, kinh thành Thiên Kinh đáng lí ra phải là nơi giàu có trù phú nhất nhưng kho lại ít, bạc cũng ít hơn một lượng lớn thành khác, việc tuyệt tự từ nay về sau không cần quan tâm đến nữa, đó cũng chỉ là vì tao cố tình mà thôi. Hiện tại cần để tâm hơn vào các vấn đề khác, tập trung nhiều nhất là phải về thế giới, sau đó là từng công việc, mày đọc lại một lần nữa theo ý kiến này xem bản thân mày đã tìm đúng là đủ hết các vấn đề chưa hay còn nhiều thiếu sót khác"
+
+*Đã ghi vào CLAUDE.md mục 10 ý 43 kèm kết quả kiểm; chờ "làm".*
+
+
+## Tin 34 (6/12)
+
+"tao mới thêm một ảnh liên quan đến bản đồ, cái bảng hiện ra không hết, rất khó nhìn hết thông tin một nơi, trên bản đồ cũng rất khó click vào một điểm để xem, xem thành trì lại cứ có thông tin về lý trưởng, trấn cũng vậy, có những nơi bấm vào có nút xem khu nhưng lại không thể bấm xem được, nói chung trên bản đồ có rất nhiều điểm lỗi, mày test lại toàn bộ về bản đồ cho tao, tao đề xuất bảng thông tin của khu vực nên đổi sang thành một bảng dài ở bên trái chứa đủ thông tin nhưng phải đảm bảo trên bản đồ vẫn cho biết người chơi đang click vào đâu, thêm nữa là việc zoom out để nhìn thấy toàn bản đồ mà tao đã nhắc mày trước đó."
+
+*Đã test bằng tools/test-wmap2.js; kết quả ở CLAUDE.md mục 10 ý 43; chờ "làm".*
+
+
+## Tin 35 (6/12)
+
+"sửa hết đi"
+
+*Hiểu là sửa hết các lỗi bản đồ trong báo cáo Tin 34 cùng việc thu nhỏ thấy cả bản đồ (Tin 31). Đã làm ở d.1.5.95; ghi ở CLAUDE.md mục 6 và mục 10 ý 43. Tin 33 chưa làm.*
+
+
+## Tin 36 (7/12)
+
+Còn gì chưa làm không
+
+*Trả lời bằng danh sách việc còn lại (Tin 33, phần sót bản đồ, commit, đợt 3 thế giới); không sửa gì.*
+
+
+## Tin 37 (7/12)
+
+làm đi
+
+*Hiểu là làm Tin 33 (việc ghế quan, thuế giả, kinh tế Thiên Kinh) như tao vừa đề nghị.*
+
+## Tin 38 (7/12)
+
+sao chỉ có 12, ít vậy, mỗi ghế 12 nghe còn được
+
+*Hiểu là mỗi loại ghế (coi dân, thuế, án, học, giám sát, giấy tờ) phải có 12 việc riêng, tổng 72; trước đó tao mới làm 3 mỗi loại (18).*
+
+## Tin 39 (7/12)
+
+làm tiếp đợt tiếp theo và phần việc còn thiếu
+
+*Hiểu là: làm đợt 3 của thế giới mới (NPC và đoàn người có lộ trình gặp nhà mình ở giao điểm) và các phần còn thiếu đã ghi ở mục 11: đợt 2 (tướng đạo quân là người thật, tin trễ cho đạo quân, xung đột biên giới có đạo quân, người nhà quan võ đi theo đạo quân), bản đồ (dấu Nhà mình che nơi ở, hai ải Ngọc Môn trùng), sau Tin 33 (quan ở xa tự làm việc ghế, hậu sự của việc ghế, tào vận trên bản đồ và bị cướp).*
+
+
+## Tin 40 (9/12)
+
+còn gì không
+
+*Hỏi còn việc gì chưa làm. Trả lời bằng danh sách ở mục 11, không code.*
+
+
+## Tin 41 (9/12)
+
+làm những gì chưa cần tao duyệt trước đi, xong rồi thì đẩy danh sách những gì cần duyệt ra
+
+*Hiểu là: làm các việc còn thiếu không phải chờ chủ dự án chọn (sót của d.1.5.97, việc riêng cho ghế Thái y và ghế võ, thế gia tranh đề bạt, chuyện giang hồ còn thiếu), sau đó liệt kê các việc cần duyệt.*
+
+*Đã làm ở d.1.5.98 (CLAUDE.md mục 10 Tin 41); danh sách cần duyệt ở mục 11 phần A và trong câu trả lời.*
+
+
+## Tin 42 (9/12)
+
+1. Chưa cần vội, làm hết đi đã; 2. Làm hết đi; 3. Làm hết đi; 4. Làm người thật; 5. Đọc kinh tế phái, đề xuất cho tao các cách làm mà mày nghĩ tới; 6. Giải thích kĩ hơn về cái này; 7. Là luật gì; 8. Hiện đang hiện số hộp theo kiểu gì mà cần phải giảm; 9. Ổn, duyệt; 10, 11. tao sẽ test sau; 12. Tao chưa hiểu ý muốn diễn đạt của mày lắm
+
+*Trả lời danh sách 12 mục cần duyệt ở cuối Tin 41. (1) chưa commit, push. (2) làm hết đề xuất thế giới đợt tiếp ở mục 11. (3) làm hết 208 sự kiện cũ theo làng, trấn, thành: hiểu là viết lời kể và lựa chọn riêng cho từng nơi (cách nặng hơn trong hai cách đã nêu). (4) đệ tử phái thành người thật. (5) chiến tranh phái đọc kinh tế phái; tao phải đề xuất cách làm, chưa code. (6) (7) (8) (12) giải thích. (9) duyệt; chưa rõ "duyệt" là bật giao diện ui2 làm mặc định ở bản chính, phải hỏi. (10) (11) chủ dự án tự test sau.*
+
+
+## Tin 43 (9/12)
+
+tao không tìm thấy mấy cái tao cần phải chọn ở đâu cả, mày nên đổi cách thể hiện ra cho tao dễ tìm đi
+
+*Các lựa chọn cần chủ dự án quyết bị rải ở hai tin dài (phương án ở tin trước, câu hỏi ở tin sau). Đổi cách: dùng hộp hỏi có nút chọn, mỗi câu tự đủ ý.*
+
+*Trả lời qua hộp chọn (9/12, sau Tin 43):* chiến tranh phái: **C. Nặng**; mộ dân khai hoang: **B. Có việc ghế**; 48 việc hẹn dài: **Tất cả truyền lại**; giao diện: **Giữ giao diện cũ**; thế gia đề bạt: **Cho chen cả hai** (ghế trống và ghế người cũ cáo lão nhường); ơn oán việc ghế: **Viết hộp riêng**.
+
+
+## Tin 44 (9/12)
+
+trước tiên mày push bản mới lên trước, tao có một số đề xuất mới
+
+*Commit và push nhánh v7.0.0-d.1.5.99 (gồm .95 đến .99, trước đó chưa commit), rồi chờ đề xuất mới.*
