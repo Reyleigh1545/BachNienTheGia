@@ -245,12 +245,6 @@ A({id:'md_c',t:'Đêm trước khởi sự',
     {l:'Chiêu hàng',r:[{eq:1,tri:0.5},62],y:c=>'Thổ phỉ quy hàng, khỏi đổ máu.'+fx(c,{merit:R(12,22),fame:8}),n:c=>'Sứ giả bị giết.'+fx(c,{tam:-5})}]},
 
 /* ================= GIANG HỒ ================= */
-{id:'jh_het_tien',t:'Túi rỗng',fixed:1,k:'Giang hồ',
- x:c=>`Lộ phí đã cạn. ${N(c)} ngồi trong quán trọ, bụng đói meo, chủ quán nhìn chằm chằm.`,
- o:[{l:'Làm bảo tiêu cho thương đoàn',r:[{vo:1},55],y:c=>'Kiếm được ít bạc.'+fx(c,{purse:m(R(4,10)),vo:1}),n:c=>'Gặp cướp, thương đoàn tan, không được đồng nào.'+fx(c,{suc:-15})},
-    {l:'Cướp của nhà giàu bất nhân',r:[{vo:1,tri:0.4},60],y:c=>'Một đêm thành nghĩa tặc.'+fx(c,{purse:m(R(10,25)),fame:R(5,10)}),n:c=>'Bị quan binh truy nã.'+fx(c,{fame:-20,suc:-15})},
-    {l:'Viết thư về nhà xin tiền',f:c=>{const v=Math.min(Math.max(0,G.money()),m(10));S().money-=v;c.purse+=v;return v?`Nhà gửi lên ${G.fmtMoney(v)}.`:'Nhà cũng chẳng còn gì.'+fx(c,{tam:-8})}},
-    {l:'Về nhà',f:c=>{c.away=null;c.job='none';c.lv=0;c.purse=0;G.enqueue('job',c.id);return 'Phủi áo về quê.'+fx(c,{tam:-4})}}]},
 {id:'jh_dau_vo',t:'Lôi đài tỉ võ',job:JH,
  x:'Một võ quán lớn dựng lôi đài, ai thắng liền ba trận được thưởng trăm lạng.',
  o:[{l:'Lên đài',r:[{vo:1,suc:0.4},70],y:c=>'Thắng liền ba trận, danh chấn một phương!'+fx(c,{purse:m(R(15,25)),fame:R(15,25),m:4}),yy:c=>'Đánh bại cả quán chủ, được mời làm khách khanh.'+fx(c,{purse:m(40),fame:40,m:6}),n:c=>'Thua trận thứ hai, gãy xương sườn.'+fx(c,{suc:-R(15,25),hpMax:-1})},
