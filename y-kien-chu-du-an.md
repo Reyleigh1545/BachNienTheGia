@@ -1307,3 +1307,11 @@ Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 h�
 *Kết quả (9/12, nhánh v7.0.0-d.1.5.103, chưa commit):* viết tools/troi.js quét lựa chọn trội theo 9 mặt, gắn làm bước 6 của check-all (sự kiện mới có lựa chọn trội thì chặn). Quét kho: 320 sự kiện có lựa chọn trội, 348 có đáp án hiển nhiên mềm trên 1.628 sự kiện so được. Chưa sửa kho cũ, hỏi cách sửa.
 
 *Trả lời qua hộp (9/12, sau d.1.5.103):* commit và push d.1.5.103; sửa kho theo lô khoảng 40 sự kiện mỗi nhánh, sự kiện hay gặp trước, cách sửa: lựa chọn trội thêm cái giá khác loại, lựa chọn thua thêm cái lợi riêng.
+
+*Kết quả lô 1 (9/12, nhánh v7.0.0-d.1.5.104):* troi.js chính xác hơn (mỗi nhánh chạy 3 lần, tính tác dụng tính cách, tách hưng thịnh với ổn định), quét lại còn 156 sự kiện trội. Sửa 40 sự kiện hay gặp nhất: lựa chọn trội thêm giá khác loại (thời gian, tâm trạng, sức khỏe, tiền, danh vọng, hưng thịnh), lựa chọn thua thêm lợi riêng; lời kể nói đúng tác dụng mới. Quét lại lô: 0 trội thật. check-all qua. Chưa chơi tay.
+
+*Trả lời qua hộp (9/12, sau d.1.5.104):* commit và push d.1.5.104; tiếp theo: lô 2 lựa chọn trội.
+
+*Kết quả lô 2 (9/12, nhánh v7.0.0-d.1.5.105):* sửa 32 sự kiện theo cùng cách. 8 sự kiện họ Phạm và 3 sự kiện khác là báo nhầm của khung thử, không sửa; troi giờ ghi chú khi cốt truyện chưa mở. Quét lại lô: 0 trội thật. check-all qua. Chưa chơi tay. Thấy thêm: sự kiện nông `nong631_*` vẫn ra cho nhà không có đất, đất được chia bị bán ngay thành tiền; chưa sửa.
+
+*Trả lời qua hộp (9/12, sau d.1.5.105):* commit và push d.1.5.105; tiếp theo: lô 3 lựa chọn trội.

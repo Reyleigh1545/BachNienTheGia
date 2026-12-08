@@ -107,6 +107,6 @@ J({id:'n633_chan_benh',t:'Dịch trong chuồng',job:['chan'],cd:72,
  o:c=>{const pay=m(R(2,4));return [
   {l:`Mời thầy thú y chữa, tách bò bệnh (${fm(pay)})`,c:()=>G.money()>=pay,r:RR({tri:0.6,ky:0.6,eq:0.3},0.6),y:c=>`Thầy chữa bằng nước lá thuốc và vôi. Mất hai con, còn lại khỏi.`+fx(c,{money:-pay,m:R(3,5),sk:{ky:2},tam:2}),n:c=>`Bệnh lan khắp chuồng. Mất quá nửa.`+fx(c,{money:-pay-m(3),tam:-6})},
   {l:'Giết hai con nặng nhất để chặn lây',f:c=>`Dứt khoát đau lòng, nhưng cứu được phần còn lại.`+fx(c,{money:-m(2),m:R(2,3),tam:-2})},
-  {l:'Chờ xem, hy vọng tự khỏi',f:c=>`Hôm sau thêm sáu con ngã bệnh. Cả chuồng mất sạch.`+fx(c,{money:-m(6),tam:-8})}]}}),
+  {l:'Chờ xem, hy vọng tự khỏi',f:c=>chance(0.3)?`Mấy hôm sau đàn bò tự hồi, không mất con nào.`+fx(c,{tam:2}):`Hôm sau thêm sáu con ngã bệnh. Cả chuồng mất sạch.`+fx(c,{money:-m(6),tam:-8})}]}}),
 ];
 });

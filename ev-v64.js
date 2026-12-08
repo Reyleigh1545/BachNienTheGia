@@ -75,7 +75,7 @@ const ev=[
   {l:'Gạt lòng, dồn sức làm việc',f:c=>'Công việc tiến nhanh hơn.'+fx(c,{m:2,tam:-3})}]},
 {id:'v64_vo_chong_buon',t:'Vợ buồn nơi đất khách',job:Q,k:'Gia đình',c:c=>!!spOf(c),
  x:c=>{const s=spOf(c);return `${s?esc(s.given):'Người nhà'} theo ${N(c)} lên ${esc(place(c))}, quen khí hậu, quen tiếng nói chưa tròn. Có hôm chị đứng bên cửa sổ nhìn về hướng quê nhà.`},
- o:c=>[{l:'Dành thời gian đưa đi chơi, làm quen',f:c=>{const s=spOf(c);if(s)fx(s,{tam:8});return 'Vợ chồng đi dạo chợ phiên, gặp vài bà vợ quan khác, vui hơn hẳn.'+fx(c,{tam:4})}},
+ o:c=>[{l:'Dành thời gian đưa đi chơi, làm quen',f:c=>{const s=spOf(c);if(s)fx(s,{tam:8});return 'Vợ chồng đi dạo chợ phiên, sắm vài thứ, gặp vài bà vợ quan khác, vui hơn hẳn.'+fx(c,{tam:4,money:-m(1)})}},
   {l:'Cho phép về thăm quê vài tháng',f:c=>{const s=spOf(c);if(s)fx(s,{tam:10});return 'Vợ về quê ở với nhà ngoại ít lâu rồi mới trở lên.'+fx(c,{tam:-2})}},
   {l:'Bận việc công, khuyên nhẫn nại',f:c=>{const s=spOf(c);if(s)fx(s,{tam:-8});return 'Nàng cắn môi im lặng.'+fx(c,{tam:-2,m:1})}}]},
 {id:'v64_con_hoc_nha_mon',t:'Con học chữ ngay tại nha môn',job:Q,k:'Gia đình',
@@ -89,7 +89,7 @@ const ev=[
 {id:'v64_dem_binh_yen',t:'Một đêm yên ả ở nha môn',job:Q,k:'Quan trường',
  x:c=>`Công việc ở ${esc(seat(c))} hôm nay xong sớm. ${N(c)} ngồi một mình dưới hiên, nghe tiếng ve, nhớ lại ngày còn đèn sách.`,
  o:c=>[{l:'Ngồi đọc sách đến khuya',f:c=>'Một câu chữ cũ sáng bừng lên.'+fx(c,{tri:1,tam:4})},
-  {l:'Rủ đồng liêu uống rượu đàm đạo',f:c=>'Vài mối quen biết hữu ích.'+fx(c,{eq:1,tam:3,money:-m(0.5)})}]},
+  {l:'Rủ đồng liêu uống rượu đàm đạo',f:c=>'Vài mối quen biết hữu ích, tên mình được nhắc trong nha môn.'+fx(c,{eq:1,tam:3,money:-m(0.5),fame:2})}]},
 /* ================= QUAN VÕ ================= */
 {id:'v64_vo_nhan_chuc',t:'Nhận ấn đồn',job:QN,k:'Quân ngũ',st:1,
  x:c=>`${N(c)} dẫn quân đến nhận ấn ở ${esc(seat(c))}. Lính cũ nhìn vị chỉ huy mới bằng con mắt dò xét.`,

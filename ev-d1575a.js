@@ -94,7 +94,7 @@ nuocEv({id:'vqn_huong_gio_mua',nat:'huong_dao',t:'Gió mùa trái tiết',nghe:'
  x:(c,n)=>`${nm(n)}, ${esc(n.nghe)}, đi từng nhà bảo gió đổi sớm, trong ba ngày tới biển sẽ động dữ. Cả bến chẳng mấy người tin.`,
  o:(c,n,d,nho)=>[{l:'Đứng ra khuyên cả bến kéo thuyền lên bờ',r:[{khau:0.8,fame:0.8},55],y:cc=>{nho(0.8);return 'Bão tới đúng hẹn, không chiếc thuyền nào vỡ.'+KQ(cc,n,26,{fame:11,eq:1,cfame:3})},n:cc=>'Không mấy ai nghe. Bão qua, người ta tiếc đã muộn.'+KQ(cc,n,14,{tam:-5})},
   tra_tien('Lo chằng chống kỹ cho nhà mình',5,{f:cc=>'Gió giật suốt đêm, nhà vẫn đứng.'+KQ(cc,n,8,{money:-m(5),tam:2})}),
-  {l:'Trời đang trong, chẳng việc gì phải lo',f:cc=>'Đêm thứ ba gió ập tới, mái nhà bay mất một góc.'+KQ(cc,n,-6,{money:-m(14),tam:-6})}]});
+  {l:'Trời đang trong, chẳng việc gì phải lo',f:cc=>chance(0.45)?'Gió đổi hướng ra khơi, nhà chẳng hề gì. Lão ngư lắc đầu, bảo lần này mình gặp may.'+KQ(cc,n,-2,{}):'Đêm thứ ba gió ập tới, mái nhà bay mất một góc.'+KQ(cc,n,-6,{money:-m(14),tam:-6})}]});
 nuocEv({id:'vqn_oc_nhac_cong',nat:'oc_quoc',t:'Người gảy đàn từ cuối con đường tơ',nghe:'nhạc công phiêu bạt',tuoi:[24,48],main:'mi',on:'dan',
  x:(c,n)=>`${nm(n)}, ${esc(n.nghe)}, ngồi bên giếng giữa chợ, gảy cây đàn cổ dài bằng cánh tay, người nghe đứng lặng quên cả mặc cả.`,
  o:(c,n,d,nho)=>[tra_tien('Mời về nhà ở trọ một mùa',9,{f:cc=>{nho(0.7);return 'Tối tối cả nhà ngồi nghe, trẻ con học lỏm được vài khúc.'+KQ(cc,n,22,{money:-m(9),tam:12,mi:1})}}),

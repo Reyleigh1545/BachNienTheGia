@@ -51,8 +51,8 @@ J({id:'n633_qn_linh',t:'Tên lính trẻ sợ chiến trận',job:['quan_ngu'],a
  x:c=>`Một tên lính mới trong đội ${N(c)} run bần bật mỗi đêm trước ngày hành quân, có hôm nôn cả bữa tối. Các đồng đội cười nhạo. Hắn nhìn ${N(c)} đầy hổ thẹn.`,
  o:c=>[
   {l:'Kể lần đầu ra trận của mình, ngồi bên hắn đến sáng',r:RR({eq:0.9,khau:0.4},0.55),y:c=>`Cậu lính khóc, rồi cười, rồi ngủ. Ngày chiến trận, hắn đứng sau lưng ${N(c)} không lùi một bước. Về sau hắn là người đầu tiên bảo vệ bạn.`+fx(c,{merit:R(5,12),eq:1,fame:2,tam:6}),n:c=>`Lời kể ngượng nghịu, cậu càng lo hơn. Ngày hành quân hắn bỏ chạy.`+fx(c,{merit:-3,tam:-5})},
-  {l:'Quát mắng cho tỉnh',f:c=>`Cậu lính cắn răng. Ngày chiến trận hắn xông lên như điên, bị thương. Từ đó không nhìn ${N(c)} nữa.`+fx(c,{eq:-1,tam:-2})},
-  {l:'Báo thượng cấp đổi hắn về hậu cần',f:c=>`Cậu lính biết ơn, làm việc hậu cần tận tâm. Đồng đội nửa cười nửa tiếc.`+fx(c,{tam:2})}]}),
+  {l:'Quát mắng cho tỉnh',f:c=>`Cậu lính cắn răng. Ngày chiến trận hắn xông lên như điên, cả toán được ghi công, còn hắn bị thương. Từ đó không nhìn ${N(c)} nữa.`+fx(c,{eq:-1,tam:-2,merit:2})},
+  {l:'Báo thượng cấp đổi hắn về hậu cần',f:c=>`Cậu lính biết ơn, làm việc hậu cần tận tâm. Đồng đội nửa cười nửa tiếc, bảo ${N(c)} mềm lòng.`+fx(c,{tam:2,fame:-1})}]}),
 J({id:'n633_qn_luong',t:'Quân lương bị cắt xén',job:['quan_ngu'],age:[20,55],c:c=>c.lv>=2,cd:96,
  x:c=>`Lính trong đội than gạo hôi, thịt ít, rượu nhạt. ${N(c)} lần ra: quan hậu cần bớt một phần ba khẩu phần bán chợ đen. Kẻ cầm đầu có thế lực, nhiều đồng đội biết mà không dám nói.`,
  o:c=>[
