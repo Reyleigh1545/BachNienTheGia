@@ -116,7 +116,7 @@ return [
  x:c=>`Nhà ${pick(['viên ngoại','chủ hiệu vàng','lý trưởng'])} đặt ${N(c)} thêu bộ áo cưới cho con gái, hẹn đúng ba tháng. Tiền công hậu, nhưng hoa văn rất khó.`,
  o:[{l:'Nhận, thức khuya làm cho kịp',r:[{mi:0.6,m:0.4},50],y:c=>'Áo cưới rực rỡ, khách khen nức nở.'+busy(c,3)+fx(c,{purse:m(R(4,7)),fame:4,m:3}),n:c=>'Trễ hạn mấy ngày, bị trừ tiền.'+busy(c,3)+fx(c,{purse:m(1),tam:-5})},
     {l:'Nhận nhưng xin thêm thời hạn',f:c=>'Chủ nhà bằng lòng, tiền ít hơn.'+fx(c,{purse:m(2),m:1})},
-    {l:'Từ chối, sức không kham',f:c=>'Nhường cho người khác.'+fx(c,{})}]},
+    {l:'Từ chối, sức không kham',f:c=>'Nhường cho người khác, mình nghỉ tay mấy hôm.'+fx(c,{suc:1,tam:1})}]},
 {id:'v62_det_hoa_van',job:['det'],t:'Hoa văn mới',age:[14,70],w:1,cd:36,k:'Dệt thêu',
  x:c=>`Ngắm ${pick(['đàn sếu bay qua đồng','bông sen nở sớm','sóng nước dưới cầu'])}, ${N(c)} chợt nghĩ ra một kiểu hoa văn chưa ai thêu.`,
  o:[{l:'Thêu thử một tấm',r:[{mi:0.7,tri:0.3},50],y:c=>'Tấm khăn bán đắt như tôm tươi, người ta tìm đến đặt.'+fx(c,{purse:m(3),m:3,fame:3}),n:c=>'Thêu ra không đẹp như tưởng.'+fx(c,{m:1})},

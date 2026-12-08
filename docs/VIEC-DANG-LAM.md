@@ -217,4 +217,7 @@ Nhánh làm việc: `v7.0.0-d.1.5.99` (9/12, Tin 42 mục 4: đệ tử môn ph�
 
 - Trên 1.628 sự kiện so được: **320 có lựa chọn trội** (20%), **348 có đáp án hiển nhiên mềm** (21%). Nhiều nhất: việc ghế `qtv_*`, Đại Minh luật `lw_*`, kỳ ngộ `kn_*`, họ Phạm `pm_*`, đời thường `dh_*`. Chạy lại: `node tools/run.js "file:///D:/BachNienTheGia/git-repo/admin.html?b=0&n=3&m=3000" tools/troi.js` (b=0,1,2).
 - Giới hạn: khung thử chạy trên một gia chủ dựng sẵn, cốt truyện chưa mở thì nhánh tiến cốt truyện có thể trông như không đổi gì; danh sách là để duyệt, không tự sửa.
-- Chưa sửa kho cũ; sự kiện mới đã bị chặn.
+- Sự kiện mới đã bị chặn.
+- **d.1.5.104:** troi chạy mỗi nhánh 3 lần (`&lap=`), tính tác dụng tính cách `ax` là hậu ẩn, tách hưng thịnh và ổn định thành hai mặt, sự kiện mà gia chủ thử không thỏa điều kiện vẫn quét nhưng ghi chú. Quét lại cả kho (b=0..4, n=5): **156 trội** (34 có ghi chú điều kiện), 407 mềm.
+- **Lô 1 đã sửa** (40 sự kiện hay gặp nhất, d.1.5.104): còn 0 trội thật; `lw_22` báo nhầm (gia chủ thử không có đất). Lô sau: quét lại, xếp theo tần suất, lấy 40 sự kiện kế tiếp.
+- Còn khoảng 116 sự kiện trội, chia lô 2, 3, 4.
