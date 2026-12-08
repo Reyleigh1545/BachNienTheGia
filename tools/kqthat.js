@@ -3,7 +3,7 @@
 // Cờ: SUONG = lời kể nói có hệ quả mà không đổi gì; QH = dòng "Quan hệ với X" mà quan hệ thật không đổi; GIA = giá ghi bên lựa chọn khác tiền bị trừ; TRONG = nhánh không đổi gì và không hẹn gì.
 (async()=>{const G=BNTG,ad=G._adm,sl=ms=>new Promise(r=>setTimeout(r,ms));ad.closeModal();await sl(100);
 const Q=new URLSearchParams(location.search);const B=+(Q.get('b')||0),NB=+(Q.get('n')||1);
-const GOC=structuredClone(G.S());const E=ad.EVENTS();const mine=E.filter((e,i)=>i%NB===B);
+const GOC=structuredClone(G.S());const E=ad.EVENTS();const mine=E.filter((e,i)=>i%NB===B).filter(e=>!Q.get('re')||new RegExp(Q.get('re')).test(e.id));
 const strip=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
 const CLAIM=/(được thăng|được bổ|bổ nhiệm|bị cách chức|bị bắt|bị giam|bị phạt|bị đánh|bị thương|trúng|khỏi bệnh|hồi phục|lành hẳn|bình phục|đỗ|trượt|cưới|thành thân|kết duyên|nhận nuôi|mất mạng|qua đời|chết|tha bổng|trúng mánh|lãi|thua lỗ|vốn về|phát tài|kiếm được|thu về|nhận được|mất hết|mất sạch|thoát tội|bị tịch|bị đuổi|trục xuất|tiền thưởng|được thưởng|nộp phạt|đền bù|nhà gửi|trả lại|trả nợ|cho vay)/i;
 const snap=()=>{const S=G.S();const h=S.people.find(p=>p.id===S.head);const hs=h?{'Danh vọng':h.fame,'Trí tuệ':h.tri,'Võ lực':h.vo,'Mị lực':h.mi,EQ:h.eq,'Sức khỏe':h.suc,'Tâm trạng':h.tam,'Thông thạo':h.m,'Túi riêng':h.purse,'Danh vọng gia tộc':S.fame,'Hưng thịnh':S.hung,'Ổn định':S.on}:{};const rel={};Object.values((S.np&&S.np.l)||{}).forEach(n=>rel[n.id]=[n.n,n.rel||0,n.on||0,n.oan||0]);

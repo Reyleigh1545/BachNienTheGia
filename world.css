@@ -96,6 +96,29 @@
 .wm .lanhtho{mix-blend-mode:multiply;pointer-events:none}
 .wm .lanh{fill-opacity:.16;stroke:none}
 .wm .hanhquan{fill:none;stroke:#8f2614;stroke-width:calc(2.2px / var(--s));stroke-dasharray:calc(7px / var(--s)) calc(4px / var(--s));stroke-linecap:round;opacity:.85}
+.wm .hanhquan.lo{stroke:#3a5f8a;opacity:.6}
 .wm .vaythanh{fill:none;stroke:#8f2614;stroke-width:calc(3px / var(--s));stroke-dasharray:calc(2px / var(--s)) calc(3px / var(--s))}
 .wm .dq text.lt{fill:#8f2614}
 .wm.z0 .trai{display:none}
+/* d.1.5.95 (Tin 34, 35): cột thông tin dài bên trái, dấu chỗ đang chọn, chú giải gập, nhãn chồng nhau thì ẩn */
+.wmbox{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:10px;align-items:start}
+.wmbox .wm{height:clamp(460px,calc(100vh - 150px),900px);background:#d9ccad}
+.wm-side{height:clamp(460px,calc(100vh - 150px),900px);overflow:auto;background:#f7f0de;border:1px solid #6b5a45;border-radius:8px;padding:10px 12px;font-size:13px;color:#2b2118;box-sizing:border-box}
+.wm-side h4{margin:0 26px 2px 0;font:700 17px 'Palatino Linotype',Palatino,serif}
+.wm-cur{position:relative;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid #a3311d}
+.wm-cur .wm-tipx{right:-4px;top:-4px}
+.wm-nha{margin-top:8px;padding-top:6px;border-top:1px dashed #b9a67f}
+.wm-goi{color:#7a6a52;font-style:italic;padding:4px 0 10px;border-bottom:1px dotted #c9b892;margin-bottom:8px}
+.wm-khu .card{margin:0 0 8px;padding:10px;box-shadow:none}
+.wm-khu .card h2{font-size:17px}
+.wm-mark .mk1{fill:none;stroke:#c0301a;stroke-width:3}
+.wm-mark .mk2{fill:none;stroke:#c0301a;stroke-width:2;animation:wmnhay 1.4s ease-out infinite;transform-origin:0 0}
+.wm-mark.khu .mk1{stroke-dasharray:4 3}
+@keyframes wmnhay{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.wm-svg text.an{display:none}
+details.wm-leg{padding:3px 8px;max-width:calc(100% - 70px)}
+details.wm-leg summary{cursor:pointer;font-weight:600;color:#5b4c3b;list-style:revert}
+details.wm-leg:not([open]){display:block}
+.wm-legc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px}
+.wm-leg .lg.mk{border-radius:50%;border:2.5px solid #c0301a;background:none}
+@media (max-width:860px){.wmbox{grid-template-columns:1fr}.wm-side{order:2;height:auto;max-height:60vh}.wmbox .wm{height:clamp(360px,62vh,700px)}}

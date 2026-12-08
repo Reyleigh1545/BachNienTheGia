@@ -93,6 +93,11 @@ function deBat(c,sup){const tb=E().bacOf(c)+1;const g=ghe(c,tb,{nhuong:1});const
   if(!g){log(`${supT} muốn đề bạt ${nameOf(c)} nhưng chưa có ghế bậc trên trống; tên ghi vào sổ chờ.`,'gd');return}
   const W=E().seatWh(g.k);const kc=boXet(false,natP(W.p));const pK=clamp(0.8+((kc?kc.liem:50)-50)/250+((c.fame||0)>=300?0.05:0),0.45,0.95);
   const canVua=(g.T.r||0)>=4;const pV=canVua?vuaXet(g.k,c):1;
+  /* d.1.5.98 (Tin 41, mục 11 "thế gia chưa tham gia tranh ghế" khi đề bạt): ghế bậc trên đang trống thì một thế gia cùng nước có thể đưa người tranh (ứng viên chốt theo ghế, seatCands);
+     thế gia thân với nhà (quan hệ từ 40) thì nhường; còn lại so tài với người được đề bạt, thua thì người của thế gia ngồi ghế thật (rivalNote), mình chờ năm sau, vẫn giữ một lần vượt */
+  {const st=X.EC.offState(g.k);if(st&&st.vac&&!st.holder){const cd=(X.EC.seatCands(g.k,st)||[]).filter(z=>z.house)[0];const hs=cd&&X.EC.house?X.EC.house(cd.house):null;
+    if(cd&&hs&&(hs.rel||0)<40){const ta=X.EC.myAb(c)+(sup?5:0);const pT=clamp(cd.ab/(cd.ab+ta)-((hs.rel||0)/400),0.1,0.8);
+      if(chance(pT)){const t=X.EC.rivalNote(c,g.k);qk(c).v=Math.max(0,qk(c).v-1);log(`${supT} đề bạt ${nameOf(c)} lên ${E().seatName(g.k)}, nhưng ${String(t).replace(/<[^>]+>/g,'').trim()}`,'hi');return}}}}
   const d={key:g.k,sup:sup&&sup.np?sup.np.id:null,supN:sup?sup.n:'',supG:sup?E().seatName(sup.key):'',kc:kc&&kc.np?kc.np.id:null,kcN:kc?kc.n:'',vua:canVua?vuaTen():'',okK:chance(pK),okV:chance(pV),xa:g.xa};
   if(!d.okK||!d.okV){qk(c).v=Math.max(0,qk(c).v-1);log(`${supT} đề bạt ${nameOf(c)} lên ${E().seatName(g.k)}, nhưng ${!d.okK?'Khảo công ty '+(d.kcN||'bộ Lại')+' gạt đi':vuaTen()+' chưa phê'}.`,'hi');
     if(E().isCtrl(c))enqueue('ev',c.id,{ev:'qt_debat',data:d});return}
@@ -104,7 +109,13 @@ function dieu(c,sup,why){const g=ghe(c,E().bacOf(c),{xa:1});if(!g)return;const d
 function giang(c,sup){const tb=E().bacOf(c)-1;if(tb<0)return;const g=ghe(c,tb);qk(c).k=0;if(!g){log(`${nameOf(c)} nhiều năm không đạt chỉ tiêu, bị phạt bổng.`,'hi');E().addStat(c,'fame',-6);return}
   nhan(c,g.k,'nhiều năm không đạt chỉ tiêu, bị giáng xuống');E().addStat(c,'tam',-8)}
 /* hộp Việc của chức: người chơi chọn cách làm năm nay; quan ở xa tự làm theo liêm */
-function viecNam(c){if(E().isCtrl(c)){enqueue('ev',c.id,{ev:'qt_viec',data:{sup:c.flags.qtSup||null}});return}
+/* d.1.5.96 (Tin 33: "việc thì ít mà lặp lại thì nhiều, giá trị không có"): hộp chỉ hiện khi mới nhận ghế hoặc đã ba năm; năm khác làm theo cách đã chọn, ghi nhật ký */
+const CACH={1:'tận tâm với việc',0:'làm đúng phận',[-1]:'buông việc cho nha lại'};
+function vungQ(c,dl,dt){try{const W=E().seatWh(c.seat);if(!W||!W.local)return;const kt=G().kt&&G().kt.ensure?G().kt.ensure():S().kt;const k=kt&&kt.k&&kt.k[W.p];if(!k)return;if(dl)k.long=clamp((k.long||50)+dl,0,100);if(dt)k.trat=clamp((k.trat||50)+dt,0,100)}catch(e){}}
+function viecNam(c){if(E().isCtrl(c)){const f=c.flags;const moi=f.qtVS!==c.seat||f.qtCach==null||S().t-(f.qtVT||-999)>=36;
+    if(moi){f.qtVS=c.seat;f.qtVT=S().t;enqueue('ev',c.id,{ev:'qt_viec',data:{sup:f.qtSup||null}});return}
+    const k=f.qtCach;f.qtE=k;if(k===1){E().addStat(c,'tam',-2);E().addStat(c,'suc',-1);vungQ(c,2,1)}else if(k===-1){c.purse=(c.purse||0)+bong(c)*2;c.liem=clamp((c.liem==null?50:c.liem)-2,0,100);vungQ(c,-2,-1)}
+    log(`${nameOf(c)} năm nay vẫn ${CACH[k]||'làm đúng phận'} ở chức ${E().seatName(c.seat)}.`,'hi');return}
   const l=c.liem==null?50:c.liem;c.flags.qtE=l>=70&&chance(0.6)?1:l<35&&chance(0.5)?-1:0;if(c.flags.qtE<0){c.purse=(c.purse||0)+bong(c)*2;c.liem=clamp(l-2,0,100)}}
 /* ---------- quan võ ---------- */
 function voXet(c){const ARMY=E().ARMY;const nx=ARMY[c.lv+1];if(!nx)return;const tq=G().dt&&G().dt.thuongQuan?G().dt.thuongQuan(c):null;
@@ -138,10 +149,15 @@ function voChucNam(){for(const c of alive()){if(!inClan(c)||c.dead!=null||c.job!
 /* nói đỡ (sự kiện cũ gọi 'promo' cho quan văn): tính như một lần vượt chỉ tiêu */
 function nang(c){if(c.job!=='quan')return;qk(c).v++}
 function nam(){for(const c of alive()){if(!inClan(c)||c.dead!=null)continue;
-  if(c.job==='quan'&&c.seat&&E().seatTm(c.seat)){if(c.postT!=null&&S().t-c.postT<10){viecNam(c);continue}try{khao(c)}catch(e){console.error(e)}if(c.job==='quan'&&c.seat){viecNam(c);viecGhe(c)}}}}
+  if(c.job==='quan'&&c.seat&&E().seatTm(c.seat)){if(c.postT!=null&&S().t-c.postT<10){viecNam(c);continue}try{khao(c)}catch(e){console.error(e)}if(c.job==='quan'&&c.seat){viecNam(c);viecGhe(c)}}
+  /* d.1.5.98 (Tin 41): ngự y ngồi ghế Thái y viện và quan võ có ghế cũng gặp việc riêng của ghế (ev-d1598a.js) */
+  else if((c.job==='nguy'||c.job==='quan_ngu')&&c.seat&&E().seatTm(c.seat)){try{viecGhe(c)}catch(e){console.error(e)}}}}
 /* d.1.5.92 (ý 17): việc riêng của loại ghế, hẹn vài tháng sau kỳ khảo công, chỉ cho quan người chơi điều khiển */
-const VGHE={dan:1,thue:1,an:1,hoc:1,giam:1,kinh:1};
-function viecGhe(c){if(!E().isCtrl(c))return;const T=E().seatTm(c.seat);if(!T||!VGHE[T.tag]||!chance(0.7))return;G().later(c,'qtv_'+T.tag,R(3,7),{})}
+/* d.1.5.96 (Tin 33): mỗi loại ghế ba việc (ev-d1592a.js, ev-d1596a.js), bốc việc chưa gặp gần đây; việc hẹn nhớ ghế, đổi ghế thì bỏ (seatChk) */
+/* Tin 38: mỗi loại ghế 12 việc (qtv_<loại>, qtv_<loại>2 … qtv_<loại>12), lấy từ kho theo tên, việc nào không hợp ghế (địa phương, trung ương, phẩm) thì bỏ */
+let VG=null;const VGHE=tg=>{if(!VG){VG={};const re=/^qtv_(dan|thue|an|hoc|giam|kinh|y|vo)([0-9]*)$/;for(const e of X.EVENTS){const m=e.id.match(re);if(m)(VG[m[1]]=VG[m[1]]||[]).push(e.id)}}return VG[tg]||[]};
+function viecGhe(c){const T=E().seatTm(c.seat); /* d.1.5.97 (Tin 39, Tin 33 còn thiếu): quan ở xa người chơi không điều khiển cũng gặp việc ghế; engine tự quyết theo tính cách (autoEv), ghi thư nhà, việc lớn mới hiện hộp Tin nhà */const L=T&&VGHE(T.tag).filter(id=>{const ev=X.EVMAP[id];try{return ev&&(!ev.c||ev.c(c,{}))}catch(e){return false}});if(!L||!L.length||!chance(0.7))return;
+  const da=c.flags.qtvL||[];const con=L.filter(id=>!da.includes(id));const id=pick(con.length?con:L);c.flags.qtvL=da.concat(id).slice(-Math.max(1,L.length-1));G().later(c,id,R(3,7),{seatChk:c.seat})}
 X.yearly.push(nam,voChucNam);
 X.EC.G.kc={quanVo,hang,dauCap,chucVo,voSub,VOCHUC,khao,capTren,boXet,diem,chiTieu,deBat,dieu,giang,voXet,boVo,nang,viec,bong,ghe,nhan,qk,vuaTen,PHAM};X.fn.qtNam=nam;
 });

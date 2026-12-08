@@ -59,7 +59,7 @@ tuhuan|Tư huân ty chủ sự|C6|B|1|kinh|at:lai|Lo việc phong tặng, tập 
 cokinh|Cổ kim kho bạc đại sứ|T6|B|1|thue|at:ho s1.8|Coi kho bạc triều đình.
 thuesu|Hộ bộ thuế vụ viên ngoại|T5|B|2|thue|at:ho s1.5|Nắm sổ thuế ruộng, thuế muối cả nước.
 nghiche|Nghi chế ty lang trung|C5|B|1|kinh|at:le|Soạn nghi thức cúng tế, triều hội.
-tudich|Tứ dịch quán đại sứ|T6|B|1|thue|at:le s1.2|Đón tiếp sứ thần các nước.
+tudich|Tứ dịch quán đại sứ|T6|B|1|kinh|at:le s1.2|Đón tiếp sứ thần các nước.
 chucphuong|Chức phương ty lang trung|C5|B|1|kinh|at:binh|Giữ sổ võ quan, bản đồ địa hình.
 xagia|Xa giá ty chủ sự|C6|B|1|kinh|at:binh|Lo xe ngựa, trạm dịch cho cả nước.
 hinhdanh|Hình danh ty lang trung|C5|B|1|an|at:hinh s1.2|Xem xét án từ các nơi gửi lên.
@@ -73,7 +73,7 @@ thiemdongu|Thiêm đô ngự sử|C4|K|2|giam|tri78 eq58|Giúp việc đàn hặ
 ngusu|Giám sát ngự sử|C7|P|2|giam|tri62 eq40|Đàn hặc quan lại một đạo. Được nghe phong thanh tấu sự.
 tuanan|Tuần án ngự sử|C6|P|1|giam|tri70 eq48 s.6|Đi tuần xét tình hình quan lại một tỉnh.
 capsu|Cấp sự trung|C6|B|1|giam|tri72 eq50|Phong bác chiếu chỉ, giám sát một bộ.
-kinhluich|Kinh lịch Đô sát viện|C8|K|2|giam||Giữ hồ sơ cho Đô sát viện.
+kinhluich|Kinh lịch Đô sát viện|C8|K|2|kinh|s.3|Giữ hồ sơ cho Đô sát viện.
 dosu|Đô sự Đô sát viện|C9|K|3|giam||Chép sổ, thu nhận đơn tố cáo.
 #Hàn lâm viện
 hanlamhs|Hàn lâm học sĩ|C5|K|2|kinh|tri80 mi45|Đứng đầu Hàn lâm viện, soạn văn cho triều đình.
@@ -138,14 +138,14 @@ thamchinh|Tham chính|T4|P|2|dan|tri76 eq66 s1.3|Giúp Bố chính sứ lo dân 
 thamnghi|Tham nghị|C5|P|2|dan|tri70 eq60 s1.2|Bàn bạc việc dân với Bố chính sứ.
 anphosu|Án sát phó sứ|C4|P|1|an|tri76 eq58 s1|Phó của Án sát sứ.
 thiemsu|Thiêm sự án sát|C5|P|2|an|tri68 eq54 s1|Đi xét án ở các phủ huyện.
-kinhluichsd|Kinh lịch ty kinh lịch|C8|P|1|dan||Giữ văn thư của tỉnh.
-dosubo|Bố chính ty đô sự|C9|P|2|dan||Chép sổ sách ở nha tỉnh.
-chieuma|Chiếu ma|T9|P|2|dan||Đăng ký, đóng dấu công văn tỉnh.
+kinhluichsd|Kinh lịch ty kinh lịch|C8|P|1|kinh|s1.4|Giữ văn thư của tỉnh.
+dosubo|Bố chính ty đô sự|C9|P|2|kinh|s1.4|Chép sổ sách ở nha tỉnh.
+chieuma|Chiếu ma|T9|P|2|kinh|s1.4|Đăng ký, đóng dấu công văn tỉnh.
 diemvan|Đề cử diêm vận ty|T4|P|1|thue|tri70 eq64 m1.05 s2.2|Nắm việc muối. Lợi lớn, kẻ dòm ngó cũng nhiều.
 diemlai|Diêm đại sứ|C8|P|2|thue|tri52 eq50 s2|Thu thuế muối ở ruộng muối.
 thuyly|Thủy lợi sứ|T5|P|1|dan|tri68 eq56 s1.1|Lo đê điều, mương máng cả tỉnh.
 machinh|Mã chính ty|T5|P|1|kinh|tri64 vo40|Nuôi ngựa cho trạm và quân đội.
-tramvan|Trạm vận sứ|C7|P|1|dan|tri56 eq50 s1.2|Lo trạm dịch, vận chuyển công văn.
+tramvan|Trạm vận sứ|C7|P|1|kinh|tri56 eq50 s1.2|Lo trạm dịch, vận chuyển công văn.
 yhocdd|Y học đề điểm|T6|P|1|an|tri66|Coi việc thuốc men và thầy thuốc trong tỉnh.
 amduong|Âm dương học chính thuật|C9|P|1|kinh|tri50|Chọn ngày giờ, coi phong thủy cho nha tỉnh.
 thuetinh|Thuế vụ sứ|C5|P|1|thue|tri66 eq62 s1.8|Thu thuế các loại trong tỉnh.
@@ -154,8 +154,8 @@ triphu|Tri phủ|T4|F|1|dan|tri75 eq65 m1.1 s1.6|Cai trị một phủ, dưới 
 dongtriphu|Đồng tri phủ|C5|F|1|dan|tri68 eq58 s1.3|Phó của Tri phủ.
 thongphan|Thông phán phủ|C6|F|1|an|tri62 eq55 s1.1|Lo hình án, lương thảo cấp phủ.
 suyquan|Suy quan|C7|F|1|an|tri58 eq50 s1.1|Xét xử án hình trong phủ.
-kinhluichphu|Kinh lịch phủ|C8|F|1|dan||Giữ văn thư của phủ.
-trisu|Tri sự phủ|T9|F|2|dan||Coi hồ sơ, sổ sách của phủ.
+kinhluichphu|Kinh lịch phủ|C8|F|1|kinh|s1.4|Giữ văn thư của phủ.
+trisu|Tri sự phủ|T9|F|2|kinh|s1.4|Coi hồ sơ, sổ sách của phủ.
 yhocphu|Y học phủ huấn khoa|T9|F|1|an||Dạy nghề thuốc, chữa bệnh cho dân trong phủ.
 amduongphu|Âm dương huấn thuật|T9|F|1|kinh||Xem ngày cho dân trong phủ.
 tangcuong|Tăng cương phủ|T9|F|1|kinh||Lo việc chùa chiền trong phủ.
@@ -163,13 +163,13 @@ tangcuong|Tăng cương phủ|T9|F|1|kinh||Lo việc chùa chiền trong phủ.
 trichau|Tri châu|T5|C|1|dan|tri68 eq60 m1.05 s1.5|Cai trị một châu.
 dongtrichau|Đồng tri châu|T6|C|1|dan|tri62 eq54 s1.3|Phó của Tri châu.
 chauphan|Châu phán|T7|C|1|an|tri56 eq50 s1.2|Coi án và tuần phòng trong châu.
-laimuc|Lại mục châu|T9|C|2|dan||Giữ sổ hộ khẩu, ruộng đất của châu.
+laimuc|Lại mục châu|T9|C|2|thue|s1.4|Giữ sổ hộ khẩu, ruộng đất của châu.
 #Huyện
 trihuyen|Tri huyện|C7|H|1|dan|tri58 eq50 m1.05 s1.5|Phụ mẫu chi quan, nắm cả việc dân, thuế, án.
 huyenthua|Huyện thừa|C8|H|1|dan|tri52 eq45 s1.1|Phó quan huyện, lo lương thực, hộ tịch.
-chubo|Chủ bộ|C9|H|1|dan|tri46 eq42|Giữ sổ sách của huyện.
+chubo|Chủ bộ|C9|H|1|kinh|tri46 eq42 s1.4|Giữ sổ sách của huyện.
 dienSu|Điển sử|T9|H|1|an|tri40 vo40|Coi ngục, bắt trộm cướp trong huyện.
-dichthua|Dịch thừa|T9|H|1|dan|tri40 eq40 s.8|Coi trạm dịch, đón đưa quan khách.
+dichthua|Dịch thừa|T9|H|1|kinh|tri40 eq40 s.8|Coi trạm dịch, đón đưa quan khách.
 hobac|Hà bạc sở đại sứ|C8|H|1|thue|tri45 eq50 s1.6|Thu thuế bến sông, chợ cá. Béo bở, dễ bị dòm ngó.
 tuankiem|Tuần kiểm ty tuần kiểm|T9|H|1|an|vo45 tri38 s1.3|Giữ bến đò, cửa ải nhỏ trong huyện.
 thuehuyen|Thuế đại sứ|T9|H|1|thue|tri42 eq46 s1.8|Thu thuế chợ, thuế đò trong huyện.
@@ -185,7 +185,7 @@ thibac|Thị bạc đề cử|C5|G|1|thue|tri70 eq66 s2.4|Quản thuyền buôn 
 thibacpho|Thị bạc phó đề cử|T6|G|1|thue|tri62 eq60 s2|Giúp Thị bạc đề cử việc thuế thuyền.
 thibacsu|Thị bạc đại sứ|C8|G|3|thue|tri50 eq52 s2|Kiểm hàng, đánh thuế thuyền buôn.
 haiquan|Hải quan thuế sứ|T7|G|2|thue|tri54 eq52 s1.9|Thu thuế hải quan, chống buôn lậu.
-thongsu|Thông sự|T9|G|4|dan|mi45 eq45 s1.2|Thông dịch cho thuyền buôn nước ngoài.
+thongsu|Thông sự|T9|G|4|kinh|mi45 eq45 s1.2|Thông dịch cho thuyền buôn nước ngoài.
 `);
 
 /* ---------- xây bảng ---------- */

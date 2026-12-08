@@ -130,7 +130,9 @@ function taxCollect(){const t=taxS(),s=S();if(!X.S||!s.money&&s.money!==0)return
   log('Thuế mùa thu, '+POLN[t.pol]+': nộp '+X.money(pay)+(t.owed>0?', còn nợ '+X.money(t.owed)+', năm sau tính thêm 20%':'')+(taxEx()>0.01?'; nhà có phẩm tước được miễn giảm '+Math.round(taxEx()*100)+'%':'')+'.','gd');
   if(t.owed>0)X.fn&&0}
 function taxYear(){taxPolicy();const s=S();/* quan huyện lạm thu: người làm quan thật ở sổ (vai quan_huyen) có tham thì đặt thuế phụ */
-  if(!s.biz&&!G.tierIdx())return;const lo=G.localOfficer?G.localOfficer('trihuyen'):null;/* d9.12.65: chỉ khi quan huyện thật đang ngồi ghế ở tỉnh nhà và không thanh liêm (liêm dưới 50) */if(lo&&lo.st.liem<50&&chance(0.07+(50-lo.st.liem)/400+(s.war?0.05:0))&&X.EVMAP.thu_lam_thu&&(G.tierIdx()>=2||s.biz)){ /* d.1.5.88 (ý 24): khoản thuế phụ đánh vào nhà có của; người nhận là chủ cơ sở ở nhà, không thì gia chủ ở nhà; không giao cho người làm thuê */
+  if(!s.biz&&!G.tierIdx())return;const lo=G.localOfficer?G.localOfficer('trihuyen'):null;/* d9.12.65: chỉ khi quan huyện thật đang ngồi ghế ở tỉnh nhà và không thanh liêm (liêm dưới 50) *//* d.1.5.96 (Tin 33: "việc quan cấp tri huyện liên tục đòi thuế giả để tham ô với đủ loại cấp quan thì khá khó hiểu"): nhà có người làm quan văn (kể cả Cửu phẩm), quan võ từ Bách hộ, ngự y, hay có tước thì tri huyện không dám đặt thuế phụ */
+  const coQuan=alive().some(p=>inClan(p)&&p.dead==null&&((p.job==='quan'&&(p.seat||p.lv>=0))||(p.job==='quan_ngu'&&p.lv>=3)||p.job==='nguy'||(p.tuoc||0)>0));if(coQuan)return;
+  if(lo&&lo.st.liem<50&&chance(0.07+(50-lo.st.liem)/400+(s.war?0.05:0))&&X.EVMAP.thu_lam_thu&&(G.tierIdx()>=2||s.biz)){ /* d.1.5.88 (ý 24): khoản thuế phụ đánh vào nhà có của; người nhận là chủ cơ sở ở nhà, không thì gia chủ ở nhà; không giao cho người làm thuê */
     const ok=p=>p&&p.dead==null&&!p.away&&X.age(p)>=20;const chu=alive().find(p=>p.job==='chu'&&inClan(p)&&ok(p));const h=chu||alive().find(p=>p.id===s.head&&ok(p));if(h)enqueue('ev',h.id,{ev:'thu_lam_thu',data:{}})}}
 G.tax={base:taxBase,ex:taxEx,state:taxS,pol:taxSetPol,POLN};
 /* thu nhập của chức võ sư dân binh và chủ võ đường (v641_vo_do) */

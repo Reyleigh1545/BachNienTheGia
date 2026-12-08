@@ -207,7 +207,7 @@ function w_wed(id){const S=X.S;
 function w63Month(mo){const EVMAP=X.EVMAP;const S=X.S;
   if(!S.w)w_ensure(S);
   if(window.BNTG&&window.BNTG.kt){window.BNTG.kt.chienThang();if(mo===10)window.BNTG.kt.nam()} /* d.1.5.85: kinh tế thế giới (engine-tg.js) */
-  w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month(); /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
+  w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month();if(window.BN_WLO)try{window.BN_WLO.month()}catch(e){console.error(e)}if(window.BN_WPHAI)try{window.BN_WPHAI.month()}catch(e){console.error(e)} /* d.1.5.99: đệ tử phái là người thật */ /* d.1.5.97 đợt 3: đoàn người có lộ trình */ /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
   if(S.t%12===0)w_clansYear();
   if(S.war&&mo%3===0){const lv=Math.round(expenses().total*0.1);if(lv>0){S.money-=lv;if(mo===3)log(`Thuế binh năm nay: ${money(lv*4)}.`)}}
   if(S.war&&S.war.near===0){const hd=head();if(hd&&chance(0.05))enqueue('ev',hd.id,{ev:pick(['w63_giac_tran','w63_giac_tran','w63_chay_loan','w63_thue_luong'])})}

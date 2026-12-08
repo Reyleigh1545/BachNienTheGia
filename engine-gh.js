@@ -104,6 +104,7 @@ const voTxt=v=>v>=180?'võ công thâm sâu khó lường':v>=150?'võ công cao
 function card(c){const sc=sectOf(c),f=fzOf(sc),k=cho(c),i=mcInfo();const W0=S().wr&&S().wr.gwar;const bk=c.flags.bk||{};const bks=[bk.kiem&&'kiếm phổ',bk.noi&&'nội công',bk.khinh&&'khinh công'].filter(Boolean);
   let h=`<div class="kvline">Danh xưng <b>${esc(ten(c))}</b>${bks.length?' · bí kíp: '+bks.join(', '):''}</div>`;
   if(sc&&(c.flags.gh||0)>=1)h+=`<div class="kvline">${esc(sc.n)} ở ${esc(pN(sc.p))} · sức ${sc.pow||50} · ${sc.ds||0} đệ tử${f&&!f.chu.pc?` · chưởng môn ${esc(f.chu.n)}`:''}${(chucOf(c)==='truonglao'||isChuong(c))?` · ngân khố ${money(sc.kho||0,1)}`:''}${W0&&(W0.a===sc.id||W0.b===sc.id)?' · <span class="down">đang giao tranh</span>':''}</div>`;
+  if(sc&&(c.flags.gh||0)>=1&&window.BN_WPHAI)try{h+=`<div class="kvline muted">${window.BN_WPHAI.html(sc,esc)}</div>`}catch(e){} /* d.1.5.99: đệ tử là người thật */
   else h+=`<div class="kvline">Chưa vào môn phái nào</div>`;
   if(k)h+=`<div class="kvline">Đang ở ${esc(pN(c.away.p))}: ${CHO[k][0]}</div>`;
   if(isJh(c))h+=`<div class="kvline">Mỗi tháng: bổng ${money(bong(c),1)} · kiếm được khoảng ${money(kiem(c),1)} · chi ${money(chiTieu(c),1)}</div>`;

@@ -24,6 +24,24 @@ function quan(p){const s=S();const out=[];if(!s||!s.off)return out;
     out.push({k,ten:(D().seatLabel?D().seatLabel(k):T.n),chuc:T.n,r:T.r||0,local:w.local,n,ab,liem,nha,trong:!n})}
   return out.sort((a,b)=>b.r-a.r)}
 
+/* ---------- quan đứng đầu một thành, trấn (d.1.5.95, Tin 34: thành, trấn không có lý trưởng) ----------
+   thành và kinh: ghế địa phương cao nhất ở khu (tỉnh, phủ, châu), không có thì ghế trung ương cao nhất ở kinh;
+   trấn: ghế huyện, ải, cảng được đặt ở trấn ấy (cùng cách chia của world-map noiNguoi), không có thì ghế huyện bất kỳ trong khu */
+/* mọi ghế của một khu theo quan chế (S.off chỉ có ghế đã từng được tạo); tạo ghế ấy bằng offState của engine như trang Quan trường */
+const KEYC={};function gheKhu(p){const n=natOf(p);const ck=p+'|'+n;if(KEYC[ck])return KEYC[ck];const out=[];const O=D().OFFICES;
+  for(const tid in O){let ks=[];try{ks=D().seatKeys(tid,n)}catch(e){}for(const k of ks){const w=D().seatWhere(k);if(w&&w.p===p)out.push(k)}}return KEYC[ck]=out}
+function dauQuan(st,tao){const s=S();if(!s||!D().seatWhere)return null;if(!s.off)s.off={};const p=st.p;const L=[];
+  if(tao&&X.EC.offState){const want=st.t>=2?['P','F','C','K']:['H','A','G'];for(const k of gheKhu(p)){if(s.off[k])continue;const T0=D().OFFICES[k.split('|')[0]];if(!T0||T0.tag==='vo'||T0.mil)continue;const w=D().seatWhere(k);if(w&&want.includes(w.t))try{X.EC.offState(k)}catch(e){}}}
+  for(const k in s.off){const w=D().seatWhere(k);if(!w||w.p!==p)continue;const T=D().OFFICES[k.split('|')[0]];if(!T||T.tag==='vo'||T.mil)continue;L.push({k,w,T})}
+  const nguoi=o=>{const x=s.off[o.k];let n=null,nha=0;if(x&&x.holder){const c=X.P(x.holder);if(c&&!c.dead){n=X.nameOf(c);nha=1}}else if(x&&!x.vac&&x.n)n=x.n;return {chuc:o.T.n,n,nha}};
+  const cao=A=>A.sort((a,b)=>(b.T.r||0)-(a.T.r||0))[0];
+  if(st.t>=2){const loc=L.filter(o=>['P','F','C'].includes(o.w.t));const chinh=WD().thanhOf(p)===st;const kt=st.t===3&&loc.filter(o=>o.T.n==='Kinh triệu doãn');if(kt&&kt.length)return nguoi(kt[0]);
+    const o=chinh?cao(loc.filter(o=>o.w.t==='P').length?loc.filter(o=>o.w.t==='P'):loc):cao(loc.filter(o=>o.w.t!=='P').length?loc.filter(o=>o.w.t!=='P'):loc);
+    if(o)return nguoi(o);const k=cao(L.filter(o=>o.w.t==='K'));return k?nguoi(k):null}
+  if(st.t===1){const H=L.filter(o=>['H','A','G'].includes(o.w.t));if(!H.length)return null;const tr=(WD().stOf[p]||[]).filter(z=>z.t===1);
+    const cua=H.filter(o=>tr.length&&tr[WD().hash(String(o.k))%tr.length]===st);const A=cua.length?cua:H;const th=A.filter(o=>o.T.n==='Tri huyện');return nguoi(cao(th.length?th:A))}
+  return null}
+
 /* ---------- người đứng đầu làng, trấn, phường: đổi người theo nhiệm kỳ 15 đến 25 năm, không cần lưu ---------- */
 const SURN=()=>X.EC.SURN||['Trần','Lê','Phạm'];
 function dauNoi(st){const s=S();const h=hs(st.id);const ky=180+h%120;const t=(s?s.t:0)+(h>>>3)%ky;const lan=Math.floor(t/ky);const h2=hs(st.id+':'+lan);
@@ -59,8 +77,10 @@ const binhKhu=p=>{try{return G().kt.tranSo(p)}catch(e){return 0}};
 function thanh(st,x){const p=st.p;const chinh=WD().thanhOf(p)===st;const kinh=st.t===3;
   const L=WD().stOf[p]||[];const phanThanh=chinh?1:(L.filter(s=>s.t>=2).length>1?0.35:1);
   const binh=Math.round((x&&x.binh!=null?x.binh:binhKhu(p))*(kinh?0.7:chinh?0.5:0.18));
-  const kho=x?Math.round(x.kho*(kinh?0.45:0.3)*phanThanh):0;
-  const nganKho=x?Math.round((x.thue||0)*0.2*phanThanh):0;
+  /* d.1.5.96 (Tin 33): ngân khố thành có thêm phần thuế buôn bán của khu; kinh đô giữ Thái thương (bốn phần mười lương cả nước) và kho bạc triều đình (bốn phần mười quốc khố) */
+  const NN=N(natOf(p));const buon=x&&NN?(x.hang||0)*(NN.thue||0.1)*0.6*0.3:0;
+  const kho=x?Math.round(x.kho*(kinh?0.45:0.3)*phanThanh+(kinh&&NN?Math.max(0,NN.luong)*0.4:0)):0;
+  const nganKho=x?Math.round(((x.thue||0)*0.2+buon)*phanThanh+(kinh&&NN?Math.max(0,NN.bac)*0.4:0)):0;
   const tuong=x?Math.round(chinh?x.thanh:x.thanh*0.7):40;
   const ss=so();const cong=Math.round(ss&&ss.cong[st.id]!=null?ss.cong[st.id]:cl(tuong+8,0,100));
   const Q=quan(p);const co=Q.filter(q=>!q.trong);
@@ -95,6 +115,6 @@ function quanNam(){const s=S();if(!s||!s.kt)return;
     const ss=so();const th=WD().thanhOf(p);const o=N(natOf(p));if(th&&ss.cong[th.id]!=null&&o&&o.bac>0)ss.cong[th.id]=cl(ss.cong[th.id]+3+(ab-60)/10,0,100)}}
 X.yearly.push(()=>{try{quanNam()}catch(e){console.error(e)}});
 
-const API={noi,khu,quan,hong,congSua,quanNam,dauNoi,dauNp,MS_TXT};
+const API={noi,khu,quan,hong,congSua,quanNam,dauNoi,dauNp,dauQuan,MS_TXT};
 G().wso=API;window.BN_WSO=API;X.fn.wsoNoi=noi;X.fn.wsoKhu=khu;
 });
