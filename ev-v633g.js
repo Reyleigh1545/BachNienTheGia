@@ -26,7 +26,7 @@ K({id:'n633_quan_nuoc',t:'Ông lão bán nước dưới gốc đa',job:['quan']
  x:c=>`Trên đường đi công cán, ${N(c)} ghé gốc đa uống bát nước vối. Ông lão bán nước nói chuyện triều chính như người trong cuộc, bảo ${N(c)} đừng nhìn quan trên mà học tật xấu: "Làm quan không khó. Khó là ra khỏi cổng phủ mà dân chào bằng lòng."`,
  o:c=>[
   {l:'Ngồi nghe suốt buổi chiều, ghi nhớ từng lời',f:c=>`Ông không nhắc đến tên, chỉ kể những vụ việc xưa. Cuối buổi, ông cười: "Ta già, chỉ nói vậy thôi." Vài năm sau, ${N(c)} đọc mới hay ông là cựu thượng thư đã cáo quan.`+fx(c,{tri:2,eq:2,liem:5,m:R(5,8),tam:8})},
-  {l:'Trả tiền nước gấp mười, cảm tạ rồi đi',f:c=>`Ông ngẩng nhìn, lắc đầu. "Tiền không mua được lời nói." ${N(c)} thấy xấu hổ.`+fx(c,{money:-m(0.5),tam:-3})},
+  {l:'Trả tiền nước gấp mười, cảm tạ rồi đi',f:c=>`Ông ngẩng nhìn, lắc đầu. "Tiền không mua được lời nói." ${N(c)} thấy xấu hổ, nhưng người quanh quán khen vị quan hào phóng.`+fx(c,{money:-m(0.5),tam:-3,fame:1})},
   {l:'Bảo ông đừng bàn chuyện triều chính',f:c=>`Ông im lặng, đưa chén nước, không nói thêm. ${N(c)} đi, lòng thoáng khó chịu.`+fx(c,{tam:-2})}]}),
 J({id:'n633_quan_le',t:'Lễ biếu của cấp dưới',job:['quan'],age:[22,70],c:c=>c.lv>=1,cd:60,
  x:c=>`Đầu năm, các chức sắc dưới quyền lần lượt mang lễ đến biếu ${N(c)}: gạo, lụa, rượu, thậm chí một khoản tiền kín đáo. Người đưa ai cũng nói là "tấm lòng". Phía sau tấm lòng ấy là mong được chiếu cố.`,
@@ -99,8 +99,8 @@ J({id:'n633_chu_nha',t:'Con cháu tranh tài sản',job:['chu'],age:[40,80],cd:1
 K({id:'f633_gioong',t:'Đứa trẻ ba tuổi cất tiếng',age:[2,5],c:c=>tense(),
  x:c=>`${N(c)} đã ba tuổi mà chưa nói một câu, cả nhà lo. Hôm ấy tiếng trống quân từ xa vọng về làng, mọi người nháo nhào. ${N(c)} bỗng ngẩng lên, nói rành rọt: "Giặc đến rồi. Cha, mẹ, cho con cái gậy."`,
  o:c=>[
-  {l:'Cho đứa trẻ cái gậy tre, ôm nó vào lòng',f:c=>`Cả nhà bật khóc, nửa vì mừng, nửa vì sợ. Đứa trẻ lớn lên với ánh mắt rất sáng, thích nghe chuyện tướng quân.`+fx(c,{vo:R(3,5),suc:2,tam:8,fame:1})},
-  {l:'Tạ ơn trời, dắt đứa trẻ đến đình làng',f:c=>`Dân làng kéo nhau đến xem, cụ già sờ đầu nó, lẩm nhẩm đọc câu chúc. Từ đó bọn trẻ trong làng nghe lời nó.`+fx(c,{eq:2,tam:6,fame:2})}]}),
+  {l:'Cho đứa trẻ cái gậy tre, ôm nó vào lòng',f:c=>`Cả nhà bật khóc, nửa vì mừng, nửa vì sợ. Đứa trẻ lớn lên với ánh mắt rất sáng, thích nghe chuyện tướng quân.`+fx(c,{vo:R(3,5),suc:2,tam:5,fame:1})},
+  {l:'Tạ ơn trời, dắt đứa trẻ đến đình làng',f:c=>`Dân làng kéo nhau đến xem, cụ già sờ đầu nó, lẩm nhẩm đọc câu chúc. Từ đó bọn trẻ trong làng nghe lời nó, cả nhà mừng như bắt được vàng.`+fx(c,{eq:2,tam:10,fame:2})}]}),
 K({id:'f633_gieng',t:'Giếng làng cạn nước',age:[18,70],sea:['ha','thu'],
  x:c=>`Năm hạn, giếng làng chỉ còn một vũng nước đục. Các nhà tranh nhau từng gáo. Nhà ${N(c)} có một giếng riêng vẫn đầy. Hàng xóm ngập ngừng đứng ngoài cổng, không dám xin.`,
  o:c=>[

@@ -44,7 +44,7 @@ return [
  o:c=>[
   pay('Nộp đủ',140,{f:c=>'Nộp đủ cho yên chuyện.'+fx(c,{money:-m(140)})}),
   {l:'Xin khất',r:[{eq:0.7,khau:0.6},50],y:c=>'Quan châm chước, chỉ lấy một nửa.'+fx(c,{money:-m(70)}),n:c=>'Bị quở là chây ì, phải nộp thêm.'+fx(c,{money:-m(200),cfame:-3})},
-  pay('Lót tay cho thư lại',90,{f:c=>'Thư lại nhận tiền, khoản thuế được ghi nhỏ đi.'+fx(c,{money:-m(90)})})]},
+  pay('Lót tay cho thư lại',90,{f:c=>Math.random()<0.2?'Thư lại nhận tiền rồi bị quan bắt quả tang, khai ra nhà mình. Vẫn phải nộp đủ, lại mang tiếng.'+fx(c,{money:-m(140),cfame:-3,liem:-3}):'Thư lại nhận tiền, khoản thuế được ghi nhỏ đi.'+fx(c,{money:-m(90),liem:-3})})]},
 {id:'wl_phu_ho',t:'Người rủ hùn vốn làm ăn lớn',k:KW,fixed:1,
  x:c=>`Một thương nhân lạ đến rủ nhà ${N(c)} hùn vốn vào một mối làm ăn lớn. Hắn nói chắc chắn có lãi, nhưng chưa ai kiểm chứng được.`,
  o:c=>[

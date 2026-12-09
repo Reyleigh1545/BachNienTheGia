@@ -28,11 +28,11 @@ E('dt_tuong_goi','Thượng quan gọi riêng',(c,d)=>{const n=ai(c,d,'tq');retu
   {l:'Thưa rằng mình chỉ biết vâng lệnh',f:cc=>{rel(n,1,cc);return 'Ông phẩy tay cho lui.'+fx(cc,{})}}]}),
 E('dt_thu_nha','Phiên thư đến doanh trại',(c,d)=>{const n=ai(c,d);return G.dt.coThu(c)?`Ngựa trạm tới. Có thư nhà gửi ${N(c)}, giấy đã nhàu vì đường xa.`:`Ngựa trạm tới, cả doanh xúm vào chia thư. ${N(c)} không có ai gửi. ${n?esc(n.n)+' cũng ngồi một góc, tay không.':''}`},
  (c,d)=>{const n=ai(c,d);if(G.dt.coThu(c))return [
-  {l:'Ngồi viết thư hồi âm thật dài',f:cc=>'Viết xong thì đèn cũng cạn dầu, lòng nhẹ hẳn.'+fx(cc,{tam:10})},
+  {l:'Ngồi viết thư hồi âm thật dài',f:cc=>'Viết xong thì đèn cũng cạn dầu, lòng nhẹ hẳn, sáng ra mắt thâm quầng.'+fx(cc,{tam:10,suc:-1})},
   {l:'Đọc xong cất kỹ vào ngực áo',f:cc=>'Lá thư được đọc đi đọc lại nhiều đêm.'+fx(cc,{tam:6})}];
   return [{l:'Rủ người cùng cảnh đi ăn bát mì ngoài đồn',c:()=>!!n&&G.money()>=m(1),f:cc=>{S().money-=m(1);rel(n,12,cc);return 'Hai kẻ không nhà ngồi tới lúc quán dọn hàng.'+fx(cc,{tam:8})}},
   {l:'Đem binh thư ra đọc cho qua buổi',f:cc=>'Chữ nghĩa lấp được chỗ trống một lúc.'+fx(cc,{tri:2,tam:-1})},
-  {l:'Nằm quay mặt vào vách',f:cc=>'Đêm ấy dài hơn mọi đêm.'+fx(cc,{tam:-5})}]}),
+  {l:'Nằm quay mặt vào vách',f:cc=>'Đêm ấy dài hơn mọi đêm, nhưng thân xác được nghỉ.'+fx(cc,{tam:-5,suc:2})}]}),
 E('dt_nghi_ngoi','Mấy ngày được nghỉ',c=>`Phiên đổi quân tới, đội của ${N(c)} được nghỉ năm ngày. Ngoài đồn có phiên chợ, sau đồn có suối, trong doanh có bãi tập vắng người.`,
  (c,d)=>{const n=ai(c,d);const v=m(2);return [
   {l:'Ngủ cho đã, tắm suối, ăn cho lại sức',f:cc=>'Năm ngày sau người nhẹ hẳn.'+fx(cc,{suc:12,tam:8})},

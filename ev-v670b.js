@@ -155,7 +155,7 @@ KN({id:'kn_17',t:'Mạch khoáng nhỏ trên đất nhà',u:'clan',cyc:[60,120],
 KN({id:'kn_32',t:'Hang động có bí kíp',age:[18,50],c:c=>c.vo>=55,w:0.3,
  x:c=>`Trong lúc trú mưa, ${N(c)} lách vào một hang động ven núi. Đá phía trong có vết khắc: đường quyền, thế kiếm, hình người đứng tấn. Có người đã ở đây rất lâu.`,
  o:c=>[{l:'Ở lại mấy ngày chép và luyện',r:[{vo:0.7,tri:0.5},50],y:c=>'Những đường khắc trên đá nối thành một bộ công phu hoàn chỉnh.'+fx(c,{vo:R(5,10),tri:1,tam:5}),n:c=>'Luyện sai một thế, kinh mạch căng cứng nhiều ngày.'+fx(c,{suc:-R(5,10),vo:2})},
-  {l:'Chép lại rồi mang về hỏi thầy',f:c=>'Thầy xem xong, chỉ ra những chỗ cần cẩn thận. Luyện chậm mà chắc.'+fx(c,{vo:R(3,6),tam:3})},
+  {l:'Chép lại rồi mang về hỏi thầy',f:c=>'Biếu thầy lễ xem sách. Thầy chỉ ra những chỗ cần cẩn thận. Luyện chậm mà chắc.'+fx(c,{vo:R(3,6),tam:3,money:-m(3)})},
   {l:'Ra khỏi hang, không đụng gì',f:c=>'Mưa tạnh, đường dẫn xuống núi. Mình nhìn lại cửa hang một lần.'+fx(c,{tam:1})}]}),
 /* ===================== THẾ LỰC TỰ PHÁT ===================== */
 LO({id:'lo_10',t:'Đốt kho thóc',head:1,age:[28,75],c:c=>farmOk(),tier:[1,6],ms:1,w:0.4,

@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Ủy quyền theo chính sách (d.1.5.107, Tin 49 ý 5), chưa chơi tay.** Đo bằng bot admin (gia tộc 9 người nhiều nghề, 25 năm, `?b=1`): tắt 2,0 hộp/tháng; giao cả hai nhóm theo nguyên tắc Tiết kiệm 1,24; theo tính 1,43; không lỗi. Phần còn hở: nhóm đời thường nhận cả sự kiện không ghi loại `k` (136 sự kiện) nên có thể lọt chuyện nên hỏi; nhóm này chưa gồm sự kiện gắn nghề quan, lính, giang hồ (đi xa đã tự quyết sẵn). Ý còn lại của Tin 49: nhà đối thủ, mưu sĩ hay người đưa tin, giai đoạn ván.
+
 **Tin 45 (9/12), để sau:** sổ sự kiện thế giới chung (ý chủ dự án nêu ngày 8/12): **chỉ bắt đầu khi bốn việc đầu của Tin 45 đã xong** và các nhánh trước đã được chơi tay; làm sớm sẽ lại thành một khối lớn chưa chơi tay.
 
 **Chủ dự án đã chọn qua hộp (9/12, sau Tin 43), chưa làm, mỗi việc một nhánh:**
@@ -221,5 +223,6 @@ Nhánh làm việc: `v7.0.0-d.1.5.99` (9/12, Tin 42 mục 4: đệ tử môn ph�
 - **d.1.5.104:** troi chạy mỗi nhánh 3 lần (`&lap=`), tính tác dụng tính cách `ax` là hậu ẩn, tách hưng thịnh và ổn định thành hai mặt, sự kiện mà gia chủ thử không thỏa điều kiện vẫn quét nhưng ghi chú. Quét lại cả kho (b=0..4, n=5): **156 trội** (34 có ghi chú điều kiện), 407 mềm.
 - **Lô 1 đã sửa** (40 sự kiện hay gặp nhất, d.1.5.104): còn 0 trội thật; `lw_22` báo nhầm (gia chủ thử không có đất). Lô sau: quét lại, xếp theo tần suất, lấy 40 sự kiện kế tiếp.
 - **Lô 2 đã sửa** (d.1.5.105): 32 sự kiện. Báo nhầm, không sửa: 8 sự kiện họ Phạm `pm_*` (khung thử chưa mở cốt truyện nên biến ẩn chứng cứ, cảnh giác, Duy không đo được; troi giờ ghi chú "cốt truyện chưa mở" cho sự kiện có `arc`), `nong_ep_to` (thử khi không thuê ruộng), `v64_vo_chong_buon` (thử khi không có vợ), `lw_14` (thử khi không có con, nhánh kiện ẩn). Lựa chọn có may rủi phải quét `&lap=20` mới chắc.
-- Còn khoảng 76 sự kiện trội, chia lô 3, 4.
+- **Lô 3 đã sửa** (d.1.5.106): troi mở cốt truyện (`G.arc.start`) trước khi chạy sự kiện có `arc` hay id `pm_*`, nên biến ẩn của cốt truyện đo được; quét lại cả kho chỉ còn **40 trội** (trước 156, phần chênh là báo nhầm). Sửa 30 sự kiện thật. `t_n_dia_chu_ban` giờ chỉ ra cho nhà có quan hay tước (luật đất). `t_q_thu_nha` (lính gửi tiền về nhà) bị coi là kỳ ngộ vì tên `t_q_` nên tiền về công quỹ bị nhân 3: bỏ nhãn kỳ ngộ, thêm tiền trạm.
+- **Báo nhầm còn lại, không sửa** (khung thử không dựng đủ hoàn cảnh): `lw_22`, `nong_ep_to`, `v64_vo_chong_buon`, `lw_14`, `stf_quit`, `stf_sick`, `ch_lang_chay`, `gt_nha_chat`, `t_n_dia_chu_ban`, `c631_tre_di_cho`, `buon_lua_dao`, `n633_chan_benh`, `vqn_huong_gio_mua` (ba cái cuối là may rủi, quét `&lap=20` thì sạch). Việc quét lựa chọn trội kho cũ coi như xong; còn danh sách mềm (khoảng 427 sự kiện có một lựa chọn sạch duy nhất) chưa đụng.
 - Thấy thêm, chưa sửa: các sự kiện nông `nong631_*` có điều kiện `F().own<8` nên nhà không có đất cũng gặp; đất được chia bị bán ngay lấy nửa giá, thành tiền không công.

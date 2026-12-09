@@ -13,7 +13,7 @@ const V=o=>Object.assign({k:'Kỳ ngộ',good:1,pcd:120},o);
 const ngheo=[0,2];
 return [
 /* ================= nông dân ================= */
-V({id:'t_n_dia_chu_ban',t:'Địa chủ sa sút bán ruộng',job:NONG,
+V({id:'t_n_dia_chu_ban',t:'Địa chủ sa sút bán ruộng',job:NONG,c:()=>G.landOk(),
  x:'Nhà địa chủ đầu làng có con trai mê cờ bạc, phải bán gấp mấy mẫu ruộng tốt, giá rẻ hơn hẳn thường lệ.',
  o:[{l:'Mua ngay 2 mẫu, giá chỉ bằng nửa (8 lạng)',c:()=>G.money()>=8000,f:c=>{const p=8000;return 'Được hai mẫu ruộng tốt.'+fx(c,{money:-p})+land(2)}},
     {l:'Ngỏ ý mua chịu, trả dần',r:[{eq:1,fame:0.3},40],y:c=>'Địa chủ nể tình cho mua chịu một mẫu, trả dần không lấy lãi.'+land(1)+fx(c,{money:-m(40)}),n:c=>'Người ta chỉ bán tiền tươi.'+fx(c,{tam:-3})},
@@ -24,9 +24,9 @@ V({id:'t_n_duoc_mua',t:'Được mùa lớn',job:NONG,sea:['thu','ha'],
     {l:'Trữ thóc vào kho chờ giá',f:c=>'Thóc đầy bồ.'+kho('lua',R(15,30))+fx(c,{tam:6})},
     {l:'Biếu một phần cho người nghèo trong làng',f:c=>'Cả làng biết ơn.'+fx(c,{money:-m(8),fame:R(12,20),cfame:6,tam:6})}]}),
 /* ================= binh lính ================= */
-V({id:'t_q_thu_nha',t:'Thư nhà',job:QN,
+V({id:'t_q_thu_nha',t:'Thư nhà',job:QN,k:'Thư nhà',ky:0,good:0,
  x:c=>`Người đưa thư mang đến lá thư nhà. Chữ người viết hộ nguệch ngoạc, kể chuyện mùa màng, con cái.`,
- o:[{l:'Viết thư trả lời, gửi kèm tiền dành dụm',c:c=>(c.purse||0)>=m(6),f:c=>{const v=Math.min(Math.max(m(6),Math.round((c.purse||0)*0.5)),m(20));const h=G.S().people.find(p=>p.id===G.S().head)||c;return 'Nhà vui, bớt lo.'+fx(c,{purse:-v,tam:10})+fx(h,{money:v})+G.fxAll({tam:3})}},
+ o:[{l:'Viết thư trả lời, gửi kèm tiền dành dụm',c:c=>(c.purse||0)>=m(6),f:c=>{const v=Math.min(Math.max(m(6),Math.round((c.purse||0)*0.5)),m(20));const h=G.S().people.find(p=>p.id===G.S().head)||c;return 'Gửi theo ngựa trạm, mất thêm tiền trạm. Nhà vui, bớt lo.'+fx(c,{purse:-v-m(1),tam:10})+fx(h,{money:v})+G.fxAll({tam:3})}},
     {l:'Đọc đi đọc lại',f:c=>fx(c,{tam:12})}]}),
 /* ================= nhà nghèo: đường đổi đời ================= */
 V({id:'t_g_cho_vay',t:'Viên ngoại cho vay vốn',tier:ngheo,age:[18,55],

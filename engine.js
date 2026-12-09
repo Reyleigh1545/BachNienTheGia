@@ -1089,7 +1089,7 @@ function headerFor(c,other){
   return `<aside class="mside"><div class="mhead">${avatarSVG(c,48)}<div><b>${esc(nameOf(c))}</b>${c.tuoc?` <span class="chip gold">${TUOC[c.tuoc]}</span>`:''}<div class="mini">${relation(c)} · ${age(c)} tuổi · ${esc(jobName(c))}${c.away?' · '+awayText(c):''}</div></div></div>
   <div class="chips">${ctChips(c)}${axChips(c)}${realTraits(c).map(traitChip).join('')}${viceChips(c)}</div>${statBlock(c,true)}</aside><!--/side-->`;
 }
-let AUTO_C=null;
+let AUTO_C=null,AUTO_UQ=null;
 function autoChoice(...a){return ENGX.fn.autoChoice(...a)}
 /* v6.4.1.5: trẻ con, người già không chọn được những việc phải đi xa */
 const FAR_RE=/chu du|lên kinh|bốn phương|vạn dặm|giang hồ|du ngoạn|biên ải|ra trận|tòng quân|đi xa|viễn du|ngao du|vân du/i;
@@ -1126,8 +1126,8 @@ function choicePopup(c,eyebrow,title,text,opts,arc,data,evId){
   if(window.BN_LOI){title=window.BN_LOI(title);text=window.BN_LOI(text)} /* d.1.5.53: ở tiểu quốc vua chỉ xưng vương */
   if(DRY)return;
   data=data||{};
-  if(AUTO_C&&AUTO_C===c){AUTO_C=null;if(autoChoice(c,title,opts,data))return}
-  AUTO_C=null;
+  if(AUTO_C&&AUTO_C===c){AUTO_C=null;const uq=AUTO_UQ;AUTO_UQ=null;if(autoChoice(c,title,opts,data,uq))return}
+  AUTO_C=null;AUTO_UQ=null;
   if(evId&&farBad(c)){const keep=opts.filter(o=>!FAR_RE.test(String(o.l||'')+' '+String(o.s||'')));if(keep.length)opts=keep}
   const ok=opts.filter(o=>{try{return (!o.c||o.c(c,data))&&(!evId||optOk(c,o))}catch(e){return false}});
   if(!ok.length)ok.push({l:'Cho qua',f:()=>'Mọi chuyện trôi qua.'});
@@ -1230,7 +1230,8 @@ function showPopup(it,c){
   const logE=popLog(it,c);
   const skip=()=>{if(logE&&S&&S.evl){const i=S.evl.lastIndexOf(logE);if(i>=0)S.evl.splice(i,1)}setTimeout(nextPopup,0)}; /* d.1.5.24 (chủ dự án 25/11: 'tao không hề chọn bỏ qua'): việc bị chặn trước khi hiện hộp không phải popup, xóa khỏi nhật ký thay vì gán nhầm '(bỏ qua)' cho dòng khác */
   /* v6.4.1.5: hộp mốc chỉ số, mốc thông thạo của người ngoài quyền điều khiển cũng tự quyết */
-  AUTO_C=(['ms','mm','preg','sick','retire','job','job18','law'].includes(it.kind)&&!isCtrl(c))?c:null; /* v6.6.0: người ngoài quyền điều khiển tự quyết cả chuyện thai sản, bệnh, hưu, nghề */
+  AUTO_C=(['ms','mm','preg','sick','retire','job','job18','law'].includes(it.kind)&&!isCtrl(c))?c:null;
+  AUTO_UQ=null;if(!AUTO_C&&['preg','sick'].includes(it.kind)&&ENGX.fn.uqMuc){const mu=ENGX.fn.uqMuc('benh');if(mu!=='hoi'){AUTO_C=c;AUTO_UQ={uq:mu,max:Math.max(1,S.money)*0.1}}} /* d.1.5.107: nhóm Bệnh, thai sản đã ủy quyền */ /* v6.6.0: người ngoài quyền điều khiển tự quyết cả chuyện thai sản, bệnh, hưu, nghề */
   if(it.kind==='ev'&&it.data&&it.data.xg){const p=P(it.data.xg);if(p&&p.outSp){if(it.ev==='v62_xg_bi_bat_nat'){p.outSp.coi=1;p.outSp.nhin=1}if(it.ev==='v62_xg_ly_hon_ve')p.outSp.back=1}}
   switch(it.kind){
     case 'ev':{const ev=EVMAP[it.ev];if(!ev){skip();return}const d=it.data||{};
@@ -1268,6 +1269,7 @@ function showPopup(it,c){
       if(!window.BN_ADMIN&&Array.isArray(opts)&&opts.length===1&&!opts[0].r&&!opts[0].c&&!opts[0].go&&typeof opts[0].f==='function'&&!ev.arc&&!/^(pm|pc|vp|vpv|tk|tc)_/.test(it.ev)){let res='';try{res=String(opts[0].f(c,d)||'')}catch(e){}log(`${ttl}${res?': '+res.replace(/<[^>]+>/g,' ').replace(/s+/g,' ').trim():''}`.slice(0,220),'gd');skip();return}
       /* v6.4.1.3: người chơi không điều khiển người này thì người ấy tự quyết theo tính cách */
       if(!d._force&&!isCtrl(c)&&autoEv(c,ev,d,ttl,txt,opts))return;
+      if(!d._force&&ENGX.fn.uqGiao&&ENGX.fn.uqGiao(c,ev,it,d,ttl,txt,opts))return; /* d.1.5.107: việc gia chủ đã ủy quyền theo chính sách */
       stt('show');if(window.BN_ADMIN){S.evc=S.evc||{};S.evc[it.ev]=(S.evc[it.ev]||0)+1;S.evp=S.evp||{};const kk=c.id+'|'+it.ev;S.evp[kk]=(S.evp[kk]||0)+1;if(Array.isArray(opts)&&opts.length<=1){S.ev1=S.ev1||{};S.ev1[it.ev]=1}}
       choicePopup(c,ev.k||(ev.arc?'Cốt truyện':ev.ky?'Kỳ ngộ':'Sự kiện'),ttl,txt,opts,ev.arc,d,ev.id);break}
     case 'vio':return vioPopup(c,it);
@@ -1309,7 +1311,9 @@ function showPopup(it,c){
     case 'school':if(!isCtrl(c)){schoolAuto(c,it.lvl);skip();return}return schoolPopup(c,it.lvl);
     case 'law':return lawPopup(c,it);
     case 'preg':if(c.preg)return pregPopup(c);skip();return;
-    case 'birth':if(c.preg){if(!isCtrl(c)){AUTO_B=true;const mw=MIDWIFE[1];doBirth(c,mw[2],mw[3],mw[0]);return}return birthPopup(c)}skip();return;
+    case 'birth':if(c.preg){if(!isCtrl(c)){AUTO_B=true;const mw=MIDWIFE[1];doBirth(c,mw[2],mw[3],mw[0]);return}
+      {const uw=ENGX.fn.uqDe?ENGX.fn.uqDe(c,birthMW(c)):null;if(uw){S.money-=uw[1]?mmF(uw[1]/10):0;log(`${nameOf(c)} trở dạ · việc đã giao: mời ${uw[0].toLowerCase()}.`);doBirth(c,uw[2],uw[3],uw[0]);return}} /* d.1.5.107: nhóm Bệnh, thai sản đã ủy quyền; hộp kết quả sinh vẫn hiện */
+      return birthPopup(c)}skip();return;
     case 'wed':{const q=P(it.pid);if(q&&q.dead==null&&inClan(c)){return weddingPopup(c,q,it.free)}skip();return}
     case 'death':return deathPopup(c,it.cause);
     case 'heir':return heirPopup();
@@ -2199,9 +2203,10 @@ function pregPopup(c){
     {l:`Mời thầy thuốc theo dõi (${money(mmF(3))}/tháng)`,s:'Giảm mạnh rủi ro',f:c=>{c.preg.care=2;return 'Thầy thuốc bắt mạch đều đặn.'+fx(c,{tam:6})}}]);
 }
 const MIDWIFE=[['Tự đỡ ở nhà',0,0.22,1.3],['Bà mụ trong làng',3,0.12,1],['Bà đỡ có tiếng',20,0.06,0.7],['Thầy thuốc giỏi',80,0.03,0.5]];
+function birthMW(m){const mw=home().filter(p=>p.job==='mo'&&p.id!==m.id&&!p.away).sort((a,b)=>b.lv-a.lv||b.m-a.m)[0];
+  return mw?[[`${mw.given} trong nhà đỡ`,0,Math.max(0.03,0.13-mw.lv*0.03-mw.m/2000),Math.max(0.5,1-mw.lv*0.15)],...MIDWIFE]:MIDWIFE}
 function birthPopup(m){
-  const mw=home().filter(p=>p.job==='mo'&&p.id!==m.id&&!p.away).sort((a,b)=>b.lv-a.lv||b.m-a.m)[0];
-  const MW=mw?[[`${mw.given} trong nhà đỡ`,0,Math.max(0.03,0.13-mw.lv*0.03-mw.m/2000),Math.max(0.5,1-mw.lv*0.15)],...MIDWIFE]:MIDWIFE;
+  const MW=birthMW(m);
   openModal(`${hdrEv(m,m.preg&&P(m.preg.father))}<span class="eyebrow">Chuyển dạ · ${dateStr(S.t)}</span><h2>Mời ai đỡ đẻ?</h2>
    <p>${esc(m.given)} trở dạ.${m.preg.twins?' Song thai, ca sinh nguy hiểm hơn.':''} Người đỡ đẻ quyết định nhiều đến sống chết của cả mẹ và con.</p>
    <div class="choices">${MW.map(([n,c,r],i)=>`<button class="btn" data-w="${i}" ${S.money<mmF(c/10)*1&&c?'disabled':''}><strong>${n}${c?` · ${money(mmF(c/10))}`:''}</strong><small>Rủi ro sinh khó ${(x=>x<0.06?'rất thấp':x<0.12?'thấp':x<0.2?'khá cao':'cao')(r+(age(m)>35?0.08:0)+(m.preg.twins?0.12:0)-(m.preg.care*0.06))}</small></button>`).join('')}</div>`);
@@ -4669,6 +4674,7 @@ function bind(){
   const tp=app.querySelector('[data-trip]');if(tp)tp.onclick=()=>tradePopup();
   app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>{const k=b.dataset.rule;if(S.rules.includes(k)||ruleWhy(k))return;addRule(k);done()});
   app.querySelectorAll('[data-ctrl]').forEach(b=>b.onclick=()=>{S.opt=S.opt||{};S.opt.ctrl=+b.dataset.ctrl;save();render()});
+  if(ENGX.fn.uqBind)ENGX.fn.uqBind(app,()=>{save();render()}); /* d.1.5.107 */
   app.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const k=b.dataset.drop;confirmBox(`Bỏ điều "${esc(RULES[k].n)}"?`,`Bỏ gia quy làm Ổn định giảm${rule('tohuan')&&k!=='tohuan'?' nhiều':''}. Muốn thêm lại phải đợi đủ hạn.`,'Bỏ',()=>{dropRule(k);O.hidden=true;M.innerHTML='';done()},()=>{O.hidden=true;M.innerHTML='';render()})});
   const kg=app.querySelector('[data-kg]');if(kg)kg.onclick=()=>keugoiPopup();
   const tsb=app.querySelector('[data-tsbo]');if(tsb)tsb.onclick=()=>confirmBox('Từ bỏ mưu đại sự?','Con đường này sẽ khép lại. Mọi thứ đã bỏ ra là mất. Lộ càng cao thì càng dễ có tin lọt ra ngoài.','Từ bỏ',()=>{const t=usAbandon();closeModal();setTimeout(()=>{const hd=head();if(hd)infoPopup(hd,'Mưu đại sự','Đã từ bỏ',t)},50)},closeModal);

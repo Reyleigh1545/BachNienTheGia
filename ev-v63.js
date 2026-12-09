@@ -188,7 +188,7 @@ return [
   {l:'Chèo thuyền cứu người kẹt trong nước',s:'Nguy hiểm nhưng được tiếng nghĩa hiệp',r:[{vo:0.6,suc:0.4},DW(0.5,49)],y:c=>'Cứu được cả xóm bốn năm người, được tạc ơn.'+fx(c,{fame:R(4,8),cfame:1,suc:-3}),n:c=>'Thuyền lật giữa dòng xoáy.'+fx(c,{suc:-R(12,22),hpMax:-1,fame:1})+sweep(0.05*sev,'bị nước lũ cuốn trôi')}]),
  dis('chau','Nạn châu chấu','Châu chấu kéo đến che kín trời, ruộng lúa bị gặm trơ gốc.','kiệt sức vì đói sau nạn châu chấu',sev=>[
   {l:'Rủ cả làng đốt lửa, gõ trống chiêng đuổi',r:[{eq:0.5,vo:0.5},DW(0.62,40)],y:c=>'Cả làng cùng đánh trống đốt lửa, cứu được nửa ruộng.'+fx(c,{fame:R(1,3),tam:2,cfame:0.5}),n:c=>'Châu chấu quá đông, lửa cũng không xua nổi.'+fx(c,{tam:-5,suc:-R(3,8)})},
-  {l:'Bắt châu chấu rang bán, nuôi gà vịt',s:'Lấy lợi từ họa',f:c=>'Châu chấu rang giòn bán rất chạy, gà vịt béo ú.'+fx(c,{money:m(3+2*sev),tam:1})}]),
+  {l:'Bắt châu chấu rang bán, nuôi gà vịt',s:'Lấy lợi từ họa',f:c=>{c.busyUntil=Math.max(c.busyUntil||0,G.S().t+2);return 'Châu chấu rang giòn bán rất chạy, gà vịt béo ú. Hai tháng lăn lộn ngoài đồng, người rạc đi.'+fx(c,{money:m(3+2*sev),tam:1,suc:-2})}}]),
  dis('han','Đại hạn','Mấy tháng không một giọt mưa, ruộng nứt nẻ, giếng cạn dần.','kiệt sức vì đói khát trong nạn hạn',sev=>[
   {l:'Đào giếng sâu, tát nước từ sông xa',s:'Tốn công và tiền',c:()=>G.money()>=m(4*sev),r:[{suc:0.5,vo:0.5},DW(0.65,52)],y:c=>'Tìm được mạch nước, cả xóm đến xin xách nước.'+fx(c,{money:-m(4*sev),fame:R(2,4),suc:-4}),n:c=>'Giếng đào khô không thấy nước, người kiệt sức.'+fx(c,{money:-m(4*sev),suc:-R(8,16),tam:-5})},
   {l:'Làm lễ cầu mưa cùng cả làng',s:'Chỉ có tinh thần',f:c=>pick(['Cả làng đội nắng cầu mưa. Ba hôm sau trời đổ mưa nhỏ, ai cũng cho là linh ứng.','Cầu mưa mãi mà trời vẫn xanh ngắt.'])+fx(c,{cfame:0.8,tam:3})}]),
@@ -203,7 +203,7 @@ return [
   {l:'Vào rừng hái thuốc quý, bán giá cao',s:'Liều, lời lớn',r:[{vo:0.5,suc:0.5},DW(0.5,52)],y:c=>'Hái được nhiều thuốc quý, thương nhân tranh nhau mua.'+fx(c,{money:m(8+5*sev),suc:-6}),n:c=>'Bị lam chướng thấm vào người.'+fx(c,{suc:-R(15,28),hpMax:-R(1,3)})+sweep(0.04*sev,'chết vì lam chướng')}]),
  dis('tuyet','Bão tuyết','Tuyết phủ trắng thảo nguyên, gió rít như dao cắt, gia súc chết cóng hàng đàn.','chết cóng trong bão tuyết',sev=>[
   {l:'Dồn củi, nhốt gia súc vào nhà, cả nhà ngủ chung',s:`Tốn khoảng ${fm(m(4*sev))}`,c:()=>G.money()>=m(4*sev),r:[{suc:0.5,tri:0.5},DW(0.78,54)],y:c=>'Cả nhà quây quần bên bếp lửa, qua được mùa rét.'+fx(c,{money:-m(4*sev),tam:1}),n:c=>'Củi cạn trước khi tuyết ngớt.'+fx(c,{money:-m(8*sev),suc:-R(6,14),tam:-5})+sweep(0.05*sev,'chết cóng trong bão tuyết')},
-  {l:'Làm thịt gia súc yếu, ướp muối để dành',s:'Mất gia súc nhưng có lương thực',f:c=>'Thịt ướp muối đủ nuôi cả nhà cho tới khi tuyết tan.'+fx(c,{money:-m(3*sev),tam:-3})+sweep(0.02*sev,'chết cóng trong bão tuyết')}])]})(),
+  {l:'Làm thịt gia súc yếu, ướp muối để dành',s:'Mất gia súc nhưng có lương thực',f:c=>'Thịt ướp muối đủ nuôi cả nhà cho tới khi tuyết tan, nhưng đàn gia súc vơi một nửa, vốn liếng mỏng đi.'+fx(c,{money:-m(3*sev),tam:-3,hung:-2})+sweep(0.02*sev,'chết cóng trong bão tuyết')}])]})(),
 
 /* ---------- chiến sự ---------- */
 {id:'w63_giac_tran',fixed:1,t:'Giặc tràn tới',k:'Chiến sự',

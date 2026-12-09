@@ -1315,3 +1315,19 @@ Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 h�
 *Kết quả lô 2 (9/12, nhánh v7.0.0-d.1.5.105):* sửa 32 sự kiện theo cùng cách. 8 sự kiện họ Phạm và 3 sự kiện khác là báo nhầm của khung thử, không sửa; troi giờ ghi chú khi cốt truyện chưa mở. Quét lại lô: 0 trội thật. check-all qua. Chưa chơi tay. Thấy thêm: sự kiện nông `nong631_*` vẫn ra cho nhà không có đất, đất được chia bị bán ngay thành tiền; chưa sửa.
 
 *Trả lời qua hộp (9/12, sau d.1.5.105):* commit và push d.1.5.105; tiếp theo: lô 3 lựa chọn trội.
+
+**Tin 50 (9/12):** "push xong thì dừng"
+
+*Kết quả:* đã push d.1.5.105 rồi dừng; chưa mở nhánh lô 3.
+
+**Tin 51 (9/12):** "tiếp tục làm đi"
+
+*Kết quả (9/12, nhánh v7.0.0-d.1.5.106):* troi giờ mở cốt truyện trước khi quét nên đo được biến ẩn; cả kho chỉ còn 40 sự kiện trội (phần lớn 156 cũ là báo nhầm). Sửa 30 cái thật; 13 cái còn lại là báo nhầm của khung thử. Sửa thêm hai lỗi thật: `t_n_dia_chu_ban` (chào bán đất) chỉ ra cho nhà có quan hay tước; `t_q_thu_nha` (lính gửi tiền về) bị tính như kỳ ngộ nên công quỹ nhận gấp ba số tiền gửi. check-all qua. Chưa chơi tay. Việc lựa chọn trội kho cũ coi như xong; danh sách "đáp án hiển nhiên mềm" (khoảng 427) chưa đụng.
+
+*Trả lời qua hộp (9/12, sau d.1.5.106):* commit và push d.1.5.106; tiếp theo: ủy quyền theo chính sách.
+
+*Kiểm trước khi làm ủy quyền (9/12):* save còn lại không ghi đủ hộp (nhật ký evl bỏ qua hộp engine). Đo bằng bot trong admin: gia tộc 9 người nhiều nghề, 30 năm, **1,85 hộp/tháng** (nhà teo còn 7 vì bot không tự cưới). 82% là hộp sự kiện; nhiều nhất: sự kiện không gán loại 156, quân ngũ 84 (chỉ một người đi lính), bệnh 20 (`ill_chua`), giang hồ 27, họ khác 24. Engine đã có đường tự quyết theo tính cách cho người ở xa (`autoEv`, `autoPick`, thư nhà, hộp Tin nhà khi việc lớn) và mức điều khiển `S.opt.ctrl` theo người.
+
+*Trả lời qua hộp (9/12):* ủy quyền: cả hai cách (người gặp tự quyết theo tính cách, hoặc theo nguyên tắc nhà); nhóm được giao: đời thường, con trẻ, nghề; bệnh, thai sản; báo tin: chỉ nhật ký.
+
+*Kết quả (9/12, d.1.5.107, chưa chơi tay):* làm ủy quyền theo chính sách: thẻ "Ủy quyền" ở trang Gia tộc dưới thẻ Quyền quyết định; hai nhóm, mỗi nhóm ba mức (hỏi gia chủ, người gặp tự quyết theo tính, theo nguyên tắc nhà) và bốn nguyên tắc nhà. Việc đã giao chỉ ghi nhật ký. Đo bằng bot 25 năm: 2,0 xuống 1,24 hộp/tháng (nguyên tắc) và 1,43 (theo tính).

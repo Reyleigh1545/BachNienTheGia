@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.105` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.105` (sửa lựa chọn trội lô 2). Nhánh đã push gần nhất: `v7.0.0-d.1.5.104` (sửa lựa chọn trội lô 1). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.107` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). Nhánh đã push gần nhất: `v7.0.0-d.1.5.106` (sửa lựa chọn trội lô 3, cuối). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -236,6 +236,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Gia phả là thẻ chân dung (nam xanh, nữ hồng, người mất xám). Đất phong là ô từng mẫu.
 - **Ảnh đại diện vẽ sẵn** (`ava-anh.js`, `av/<khuôn>/<kiểu>.webp`): một người giữ một khuôn cả đời; kiểu theo tuổi, tâm trạng, trang phục theo nghề và thân phận; nghề y luôn mặc đồ thầy thuốc; phụ nữ từ 28 không mặt trẻ con, dưới 48 không mặt bà cụ; `nam_13` chỉ từ 38 tuổi. Chỉ vẽ thêm khi chủ dự án bảo.
 - Thư tay: tin lớn hiện ngay, quan trọng gom 5 năm, thường gom 15 năm, vặt chỉ nhật ký.
+- **Ủy quyền theo chính sách** (thẻ "Ủy quyền" trang Gia tộc, `engine-uq.js`): hai nhóm việc (đời thường, con trẻ, nghề; bệnh, thai sản), mỗi nhóm chọn hỏi gia chủ, người gặp tự quyết theo tính, hay theo nguyên tắc nhà (Tiết kiệm, Giữ tiếng, Thận trọng, Dám liều). Việc đã giao chỉ ghi nhật ký; hậu quả lớn vẫn hiện hộp Tin nhà; hộp kết quả sinh vẫn hiện. Luôn hỏi: cốt truyện, kỳ ngộ, cưới, kế vị, chết, công đường, mưu đại sự, lựa chọn được chọn tốn từ 10% công quỹ. Nhóm đời thường chỉ gồm sự kiện ngẫu nhiên, người ở nhà, không gắn nghề quan, lính, giang hồ, y.
 - Sử sách có nút xuất và nhập (gộp gia bảo, kết đã đạt).
 - Màn mở game và icon ấn đỏ 百年世家; icon gia tộc theo chữ Hán của họ (`data-han.js`).
 - Dòng phiên bản mờ góc phải dưới (`.verlbl`), bản admin thêm `· admin`.

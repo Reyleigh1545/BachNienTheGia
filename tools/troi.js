@@ -10,6 +10,7 @@
 // Lựa chọn có hẹn việc sau, có vụ án hay hộp mới trong hàng đợi thì không đem so (hậu quả chưa biết), đếm riêng là "có hậu".
 // Mỗi nhánh chạy LAP lần (mặc định 3, &lap=) để gặp cả may rủi bên trong nhánh. Tác dụng tính cách ghi trên lựa chọn (ax) tính là hậu ẩn.
 // Sự kiện có điều kiện c mà gia chủ dựng sẵn không thỏa vẫn quét nhưng dòng in có ghi chú (đếm khongdk): kết quả có thể lệch, phải đọc mã.
+// Sự kiện có arc (hay id pm_*) thì mở cốt truyện ấy trước mỗi lần chạy để biến ẩn của cốt truyện đo được; mở không được thì ghi chú.
 // Cờ: TROI = có lựa chọn trội; KHONGGIA = sự kiện có lựa chọn chỉ được không mất ở mọi nhánh, trong khi mọi lựa chọn khác đều mất gì đó (đáp án hiển nhiên mềm).
 (async()=>{const G=BNTG,ad=G._adm,sl=ms=>new Promise(r=>setTimeout(r,ms));ad.closeModal();await sl(100);
 const Q=new URLSearchParams(location.search);const B=+(Q.get('b')||0),NB=+(Q.get('n')||1),MAXIN=+(Q.get('m')||60);
@@ -41,11 +42,12 @@ const gon=d=>MAT.filter(k=>Math.abs(d[k])>=NG[k]).map(k=>k+(d[k]>0?'+':'')+(k===
 const out=[],tk={TROI:0,KHONGGIA:0,COHAU:0,SOSANH:0,khongdk:0};let chay=0,loi=0;const t0=Date.now();const NH=['f','y','n','yy','nn'];
 const dongIn=(c,s)=>{tk[c+'_in']=(tk[c+'_in']||0)+1;if(tk[c+'_in']<=MAXIN)out.push(s)};
 for(const e of mine){if(Date.now()-t0>540000){out.push('HẾT GIỜ ở '+e.id);break}
- const KQ=[]; /* mỗi lựa chọn: {l, nh:[vector], hau} */let boQua=false;
+ const KQ=[]; /* mỗi lựa chọn: {l, nh:[vector], hau} */let boQua=false;const arcId=e.arc||(/^pm_/.test(e.id)?'pm':null);
  for(let oi=0;oi<8;oi++){let thieu=false;const ro={l:'',nh:[],hau:false,an:false,ad:new Set()};
   nhanh:for(const br of NH)for(let lap=0;lap<LAP;lap++){
    ad.setS(structuredClone(GOC));ad.closeModal();const S=G.S();S.t=700;S.money=5e6;S.fame=3000;S.queue=[];S.sched=[];S.war=null;S.np=S.np||{n:0,l:{}};
    const h=S.people.find(p=>p.id===S.head);Object.assign(h,{born:S.t-((e.age&&e.age[0]+Math.min(12,(e.age[1]-e.age[0])/2))||36)*12,job:((e.job&&window.D.JOBS[e.job[0]])?e.job[0]:'none'),lv:e.lv||2,g:e.g||'nam',suc:80,tam:55,m:60,tri:75,vo:70,mi:65,eq:70,fame:200,purse:50000,flags:{},seen:{},away:null});if(h.job==='quan')h.lv=3;
+   if(arcId&&G.arc&&!G.arc.get(arcId)){try{G.arc.start(arcId)}catch(x){}S.queue=[];S.sched=[]}
    let d={},o,opt,kq;try{if(oi===0&&br==='f'&&lap===0&&typeof e.c==='function'&&!e.c(h,d)){boQua=true}if(typeof e.x==='function')e.x(h,d);o=typeof e.o==='function'?e.o(h,d):e.o}catch(x){break nhanh}
    if(!Array.isArray(o)||oi>=o.length){thieu=true;break nhanh}opt=o[oi];if(!opt)continue;ro.l=String(opt.l||'').replace(/<[^>]+>/g,'').slice(0,60);if(typeof opt[br]!=='function')break;
    if(opt.go){ro.hau=true;continue}
@@ -55,7 +57,7 @@ for(const e of mine){if(Date.now()-t0>540000){out.push('HẾT GIỜ ở '+e.id);
    try{kq=opt[br](h,d)}catch(x){loi++;continue}
    ad.closeModal();const b=vec();ro.nh.push(hieu(a,b));ro.ad.add(anDoi(aa,an())+(opt.ax?'|ax='+JSON.stringify(opt.ax):''));if(b._q!==a._q||b._sc!==a._sc)ro.hau=true}
   if(thieu)break;if(ro.l)KQ.push(ro)}
- if(boQua)tk.khongdk++;const arcTat=!!(e.arc&&!(G.S().arcs&&G.S().arcs[e.arc]));if(arcTat)tk.arcTat=(tk.arcTat||0)+1;const dk=(boQua?' (gia chủ thử không thỏa điều kiện sự kiện)':'')+(arcTat?' (cốt truyện chưa mở: biến ẩn của cốt truyện không đo được, phải đọc mã)':'');
+ if(boQua)tk.khongdk++;const arcTat=!!(arcId&&!(G.S().arcs&&G.S().arcs[arcId]));if(arcTat)tk.arcTat=(tk.arcTat||0)+1;const dk=(boQua?' (gia chủ thử không thỏa điều kiện sự kiện)':'')+(arcTat?' (cốt truyện chưa mở: biến ẩn của cốt truyện không đo được, phải đọc mã)':'');
  const so=KQ.filter(r=>!r.an&&r.nh.length);if(so.length<2)continue;
  if(so.some(r=>r.hau))tk.COHAU++;
  const cmp=so.filter(r=>!r.hau);if(cmp.length<2)continue;tk.SOSANH++;

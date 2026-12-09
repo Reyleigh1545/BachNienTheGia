@@ -285,9 +285,11 @@ function qtMonth(mo){const S=X.S;if(!head())return;
   if(mo===3)qtTick();if(mo===6&&(S.court||alive().some(p=>inClan(p)&&p.job==='quan')))courtTick()}
 function autoFill(b){const S=X.S;if(!b.autoHire||b.lv<2)return;const o=P(b.owner);if(!o||!inClan(o)||o.away)return;
   bizStaffInfo(b).empty.forEach(r=>{const st=mkStaff(r);st.role=r;st.wage=wageFor(st,b,r);st.since=S.t;b.staff.push(st);log(`${nameOf(o)} tự tuyển ${st.n} làm ${ROLES[r].n.toLowerCase()} ở ${BIZ[b.type].lv[b.lv][0].toLowerCase()}.`)})}
-function autoChoice(c,ttl,opts,d){const S=X.S;const ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))}catch(e){return false}});if(!ok.length)return false;
-  const probs=ok.map(o=>o.r?prob(c,o.r[0],o.r[1]):null);const i=autoPick(c,ok,probs);popOpt(c,ok[i]);const r=runOpt(c,ok[i],probs[i],d);if(S.over)return true;
-  log(`${nameOf(c)} · ${ttl} · tự quyết:${r}`);letterAdd(c,`<b>${esc(ttl)}</b>: ${esc(c.given)} chọn "${esc(ok[i].l)}". ${r}`,letterLvEv(ttl,r));stt('auto');setTimeout(nextPopup,0);return true}
+function autoChoice(c,ttl,opts,d,uq){const S=X.S;const ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))}catch(e){return false}});if(!ok.length)return false;
+  const probs=ok.map(o=>o.r?prob(c,o.r[0],o.r[1]):null);const i=uq&&uq.uq==='nt'&&ENGX.fn.uqPick?ENGX.fn.uqPick(c,ok,probs,d):autoPick(c,ok,probs);
+  if(uq&&ENGX.fn.uqCost&&ENGX.fn.uqCost(c,ok[i],d)>=uq.max)return false; /* d.1.5.107: tốn từ một phần mười công quỹ thì vẫn hỏi */
+  popOpt(c,ok[i]);const r=runOpt(c,ok[i],probs[i],d);if(S.over)return true;
+  log(`${nameOf(c)} · ${ttl} · ${uq?'việc đã giao':'tự quyết'}:${r}`);if(!uq)letterAdd(c,`<b>${esc(ttl)}</b>: ${esc(c.given)} chọn "${esc(ok[i].l)}". ${r}`,letterLvEv(ttl,r));stt('auto');setTimeout(nextPopup,0);return true}
 function autoAx(l){if(!l)return null;const d={};let any=false;for(const [re,o] of AXKW)if(re.test(l)){for(const k in o){d[k]=(d[k]||0)+o[k]*0.6}any=true}return any?d:null}
 function autoSplit(){const S=X.S;const h=head();if(!h)return 'Không có ai để chia.';const main=mainHH();
   const cand=alive().filter(p=>inClan(p)&&p.hh===main&&!isHead(p)&&age(p)>=22&&married(p)&&!p.away&&p.id!==h.spouse&&!h.parents.includes(p.id));
@@ -306,18 +308,20 @@ function autoPick(c,ok,probs){const S=X.S;ensurePersona(c);const uy=S.uy??50;con
     const v=vioOf(o);if(v)s-=AUTO_K.vio[ruleG(v)]*(0.4+uy/100)*(0.3+obey(c)/100)*ran*(obey(c)>=70?3:1); /* v6.5.4: người nghe lời gần như không phạm gia quy */   /* sợ gia pháp thì né */
     return s+Math.random()*0.8});
   let bi=0;sc.forEach((s,i)=>{if(s>sc[bi])bi=i});return bi}
-function autoEv(c,ev,d,ttl,txt,opts){const S=X.S;
+function autoEv(c,ev,d,ttl,txt,opts,uq){const S=X.S;
   const ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))&&optOk(c,o)}catch(e){return false}});
   if(!ok.length)return false;
-  const probs=ok.map(o=>o.r?prob(c,o.r[0],o.r[1]):null);const i=autoPick(c,ok,probs);const o=ok[i];popOpt(c,o);optTook(c,o);
+  const probs=ok.map(o=>o.r?prob(c,o.r[0],o.r[1]):null);const i=uq&&uq.uq==='nt'&&ENGX.fn.uqPick?ENGX.fn.uqPick(c,ok,probs,d):autoPick(c,ok,probs);const o=ok[i];
+  if(uq&&ENGX.fn.uqCost&&ENGX.fn.uqCost(c,o,d)>=uq.max)return false; /* d.1.5.107: việc giao mà cách định chọn tốn từ một phần mười công quỹ thì vẫn hỏi gia chủ */
+  popOpt(c,o);optTook(c,o);
   const m0=S.money,f0=S.fame;
   let r=runOpt(c,o,probs[i],d);if(S.over)return true;
   ruleHit(c,o,false);
-  log(`${nameOf(c)} · ${ttl} · tự quyết:${r}`,/class="down"/.test(r)&&!/class="up"/.test(r)?'hi':'');
+  log(`${nameOf(c)} · ${ttl} · ${uq?'việc đã giao':'tự quyết'}:${r}`,/class="down"/.test(r)&&!/class="up"/.test(r)?'hi':'');
   const big=ev.ky||ev.arc||c.dead!=null||!inClan(c)||Math.abs(S.money-m0)>=Math.max(mm(20),Math.abs(m0)*0.1)||Math.abs(S.fame-f0)>=Math.max(15,S.fame*0.01);
-  if(!big)letterAdd(c,`<b>${esc(ttl)}</b>: ${esc(c.given)} chọn "${esc(o.l)}". ${r}`); /* v6.6.0: việc lớn chỉ báo bằng hộp Tin nhà, việc thường chỉ vào thư; không báo hai lần */
+  if(!big&&!uq)letterAdd(c,`<b>${esc(ttl)}</b>: ${esc(c.given)} chọn "${esc(o.l)}". ${r}`); /* d.1.5.107: việc ủy quyền chỉ ghi nhật ký */ /* v6.6.0: việc lớn chỉ báo bằng hộp Tin nhà, việc thường chỉ vào thư; không báo hai lần */
   stt('auto');
-  if(big){stt('big');infoPopup(c,'Tin nhà · '+(c.hh===mainHH()?'người nhà ở xa':esc(HH(c.hh)?HH(c.hh).name:'chi họ')),ttl,`${txt}<p class="muted"><i>${esc(c.given)} không ở dưới mắt gia chủ, tự quyết theo tính mình: chọn "${esc(o.l)}".</i></p><div class="result">${r}</div>`)}
+  if(big){stt('big');infoPopup(c,uq?'Tin nhà · việc đã giao':'Tin nhà · '+(c.hh===mainHH()?'người nhà ở xa':esc(HH(c.hh)?HH(c.hh).name:'chi họ')),ttl,`${txt}<p class="muted"><i>${uq?(uq.uq==='nt'?`Việc này gia chủ đã giao theo nguyên tắc nhà: chọn "${esc(o.l)}".`:`Việc này gia chủ đã giao cho ${esc(c.given)} tự quyết: chọn "${esc(o.l)}".`):`${esc(c.given)} không ở dưới mắt gia chủ, tự quyết theo tính mình: chọn "${esc(o.l)}".`}</i></p><div class="result">${r}</div>`)}
   else setTimeout(nextPopup,0);
   return true}
 function jobInc(c){

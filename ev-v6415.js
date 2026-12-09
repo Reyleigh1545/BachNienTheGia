@@ -168,7 +168,7 @@ ev({id:'rg_song_con',t:'Một sống một còn',rgcd:120,rg:{b:['songcon']},
  o:(c,d)=>[{l:'Gửi quà mừng cháu',f:c=>'Hai nhà cùng vui.'+fx(c,{cfame:3,tam:4})}]},
 {id:'xg_thong_gia_giup',t:'Thông gia giúp làm ăn',fixed:1,k:'Thông gia',
  x:(c,d)=>{const p=xgOf(d);return p?`Nhờ ${N(p)} nói giúp, nhà họ ${esc(surOf(p))} giới thiệu cho nhà mình mấy mối làm ăn.`:''},
- o:(c,d)=>[{l:'Nhận, hẹn ngày đáp ơn',f:c=>'Mối mới làm ăn thuận lợi.'+fx(c,{money:m(8),tam:3})},{l:'Cảm ơn, nhưng không dám phiền',f:c=>'Nhà thông gia quý nhà mình biết điều.'}]},
+ o:(c,d)=>[{l:'Nhận, hẹn ngày đáp ơn',f:c=>'Mối mới làm ăn thuận lợi.'+fx(c,{money:m(8),tam:3})},{l:'Cảm ơn, nhưng không dám phiền',f:c=>'Nhà thông gia quý nhà mình biết điều, tiếng lành đồn ra.'+fx(c,{fame:2})}]},
 {id:'xg_nha_chong_nan',t:'Nhà chồng gặp đại họa',fixed:1,k:'Thông gia',
  x:(c,d)=>{const p=xgOf(d);return p?`${N(p)} gửi thư về trong nước mắt: nhà họ ${esc(surOf(p))} ${pick(['bị cuốn vào một vụ án','bị giặc cướp phá sạch','mất trắng mấy chuyến hàng'])}, xin nhà mẹ đẻ cứu giúp.`:''},
  o:(c,d)=>{const p=xgOf(d);const cl=p&&p.outSp?RL.bySur(p.outSp.sur):null;const g=m(20);return [
