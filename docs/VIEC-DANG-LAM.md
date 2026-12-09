@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Ủy quyền theo chính sách (d.1.5.107, Tin 49 ý 5), chưa chơi tay.** Đo bằng bot admin (gia tộc 9 người nhiều nghề, 25 năm, `?b=1`): tắt 2,0 hộp/tháng; giao cả hai nhóm theo nguyên tắc Tiết kiệm 1,24; theo tính 1,43; không lỗi. Phần còn hở: nhóm đời thường nhận cả sự kiện không ghi loại `k` (136 sự kiện) nên có thể lọt chuyện nên hỏi; nhóm này chưa gồm sự kiện gắn nghề quan, lính, giang hồ (đi xa đã tự quyết sẵn). Ý còn lại của Tin 49: nhà đối thủ, mưu sĩ hay người đưa tin, giai đoạn ván.
+
 **Tin 45 (9/12), để sau:** sổ sự kiện thế giới chung (ý chủ dự án nêu ngày 8/12): **chỉ bắt đầu khi bốn việc đầu của Tin 45 đã xong** và các nhánh trước đã được chơi tay; làm sớm sẽ lại thành một khối lớn chưa chơi tay.
 
 **Chủ dự án đã chọn qua hộp (9/12, sau Tin 43), chưa làm, mỗi việc một nhánh:**
