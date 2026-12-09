@@ -405,6 +405,6 @@ E('pm_w5','Quan mới đến nhắc tên Kiên',
  {ch:null,vw:1,vonce:false,vcd:120,vc:(c,a)=>a.ch>=2&&a.ch<=5}),
 E('pm_w6','Mộng',
  c=>`Đêm ấy ${N(c)} mơ thấy mình đứng trong một sân rộng, hai bên là hai hàng người mặt mờ, tiếng trống đánh dồn. Trước mặt là một chiếc ghế trống, và ai đó thì thầm: "Ngồi hay không?" Tỉnh dậy trời chưa sáng.`,
- c=>[F('Thắp nén hương, cầu cho gia đạo bình yên',{t:'Mùi hương làm lòng lắng lại. Dù mộng hay thực, nhà mình vẫn phải đi tiếp.',u:{},f:{tam:3}}),F('Ghi lại giấc mơ vào sổ riêng',{t:'Giấc mơ nằm trong sổ, cạnh những ghi chép khác. Có lẽ sau này sẽ hiểu.',u:{},f:{tam:1}})],
+ c=>[F('Thắp nén hương, cầu cho gia đạo bình yên',{t:'Mùi hương làm lòng lắng lại. Dù mộng hay thực, nhà mình vẫn phải đi tiếp.',u:{},f:{tam:3}}),F('Ghi lại giấc mơ vào sổ riêng',{t:'Giấc mơ nằm trong sổ, cạnh những ghi chép khác. Đọc lại thấy mình nghĩ sâu hơn.',u:{},f:{tam:1,tri:1}})],
  {ch:null,vw:1,vonce:false,vcd:240,vc:(c,a)=>a.ch>=2&&a.ch<=5})
 ];});

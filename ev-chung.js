@@ -349,7 +349,7 @@ return [
 /* ============ KỲ NGỘ LẠ ============ */
 {id:'chua_co',t:'Ngôi chùa trên núi',age:[14,90],
  x:c=>`Lạc đường trong mây mù, ${N(c)} gặp ngôi chùa cổ. Sư trụ trì mời vào dùng trà.`,
- o:[{l:'Ở lại nghe giảng',f:c=>fx(c,{eq:3,tam:8})},
+ o:[{l:'Ở lại nghe giảng',f:c=>{c.busyUntil=Math.max(c.busyUntil||0,G.S().t+1);return 'Ở lại chùa cả tháng nghe giảng, việc nhà gác lại.'+fx(c,{eq:3,tam:8})}},
     {l:'Xin lá số tử vi',f:c=>fx(c,{money:-m(2),tam:3})},
     {l:'Cúng dường',f:c=>'Sư cầu an cho cả nhà.'+fx(c,{money:-m(10),fame:2,tam:5})}]},
 {id:'giac_mo_to',t:'Giấc mơ lạ',age:[16,90],
