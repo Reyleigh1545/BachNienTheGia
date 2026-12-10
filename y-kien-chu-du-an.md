@@ -1378,3 +1378,26 @@ Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 h�
 - Việc cũ đã biết, không thuộc lỗi nhãn: nhiều sự kiện `nong` (`n_thue_nguoi`, `n_ta_dien_xin`, `nong_dien_chu`, `t_n_duoc_mua`, `nong631_khai_hoang`…) kể "đất nhà, tá điền của nhà" trong khi tá điền không có ruộng.
 
 *Trả lời qua hộp (10/12, sau Tin 56):* sửa hết, nhánh d.1.5.109.
+
+**Tin 57 (10/12):** "Bên cạnh đó là một số sự kiện có tiền thì mức tiền đang bị cao hoặc thấp một cách vô lí, không phù hợp với hoàn cảnh"
+
+*Kiểm (10/12, đọc mọi dòng tiền trong nhật ký save năm 20; chưa sửa):* Nhà bậc Hương thân, quỹ đầu năm 15 là 183 bạc, ở kinh ăn học khoảng 3 bạc mỗi tháng (1 bạc = 1.000 đồng). Gốc lỗi: tiền sự kiện nhân theo bậc nhà (bảng CHI, THU, NHẸ), kể cả thứ có giá chợ cố định và khoản người khác trả cho mình. Ví dụ trong save:
+- **Đồ có giá chợ mà nhân theo bậc nhà:** một bình rượu mời khách lạ ở quán (`gj_01`, gắn thang CHI) 720 đồng, gần bằng mời thầy lang chữa bệnh 900; thuê đò qua sông 540; giấy bút cho trẻ vẽ 450; "viết thư kèm chút lễ mọn" 1.080, trong khi phúng đám tang hàng xóm chỉ 120.
+- **Khoản người khác trả cho mình nhân theo bậc nhà mình:** bà mẹ nghèo tạ ơn cứu con (`cuu_nguoi_duoi_nuoc`) 1.296 đồng, hơn một tháng tiền ăn của nhà bà; nhà càng giàu thì người nghèo trả càng nhiều.
+- **Việc cùng tầm mà chênh nhau xa:** góp sửa đình "phần lớn nhất" (`quyen_gop_dinh`, CHI cỡ 60) 36 bạc, trong khi mở kho phát gạo cứu cả làng trong hạn (`nang_han`, thang NHẸ) 3 bạc, dựng trạm thuốc cứu dịch 2,7 bạc, lợp lại cả mái chùa 3,2 bạc.
+- **Người không nên tự chi công quỹ lớn:** Ngọc Vũ 12 tuổi tự chọn mang lương thực cứu lũ (`lu_lut`) 7,2 bạc công quỹ.
+- **Hai dòng tiền và sai nghề:** `tie_quy_nhan_giup` "Xin giấy phép và lối làm ăn" cho nhà làm quan, kể "việc buôn bán suôn sẻ hơn", ra hai dòng "Công quỹ +1 bạc 920" và "+3 bạc 960" (tiền thưởng cộng thêm phần trăm thu nhập).
+- **Chữa bệnh trẻ đắt gấp đôi người lớn:** trẻ ốm mời thầy (`v63_k_*`) 1.800, người lớn mời thầy lang 900 (cùng là giá chung theo luật d.1.5.68).
+- Ngoài sự kiện: năm 16 tới 19 quỹ từ 172 bạc xuống âm, phần lớn do ăn học ở kinh (học 1,9 bạc, ăn 1 bạc mỗi tháng) khi bổng Trợ giáo thấp. Chuyện cân bằng, ghi lại để biết.
+
+*Trả lời qua hộp (10/12, sau Tin 57):* quét cả kho rồi sửa, nhánh d.1.5.110; gửi danh sách cho chủ dự án xem trước khi sửa.
+
+*Quét cả kho (10/12, `tools/giatien.js` + `tools/giatien-loc.js`, chưa sửa):* 2.231 sự kiện, 1.147 có tiền: 299 thang CHI (đặt tự động khi tên có tiệc, lễ, biếu, quyên…), 817 thang NHẸ, 18 THU, 13 một giá. Danh sách đủ ở `Test result/gia-tien-su-kien-d1.5.110.md` (giá ghi Thường dân · Hương thân · Thế gia). Bốn nhóm:
+- **Đồ, dịch vụ, phí có giá chợ mà nhân theo bậc nhà: 166 sự kiện.** Tệ nhất ở thang CHI (Thế gia gấp 150 lần Thường dân): bình rượu `gj_01` 18 bạc ở Thế gia; báo quan khi mất trộm `lw_03` 90 bạc; báo quan khi người nhà bị bắt `lo_04` 540 bạc; khai báo ruộng `lw_26` 120 bạc; kháng cáo `cd_19` 90 bạc; phúng đám hàng xóm `c631_dam_ma_lang` 3 bạc; dúi lễ nhỏ lính rừng `ts_vung_cam` 72 bạc.
+- **Tiền người khác trả cho mình nhân theo bậc nhà mình: 102 sự kiện,** kể cả tiền công lao động: đi phu đắp đê `t_g_dan_den` 7 bạc ở Thường dân, 27 bạc ở Thế gia; gặt thuê `mua_gat`; áp tiêu `tc_ap_tieu_xa`; dẫn đường đi săn `ts_doi_san` 3,2 bạc thành 162 bạc; thương nhân lạc tuyết, người xưa báo ân tạ theo túi nhà mình.
+- **Việc làng cùng tầm khác thang: 94 sự kiện.** Góp sửa đình CHI, phát gạo cứu đói lúc hạn NHẸ, cứu tế lũ CHI, phát cháo dân đói `lo_25` CHI, cưu mang dân tị nạn `w63_ti_nan` NHẸ.
+- **Trẻ dưới 16 tự chi công quỹ: 27 lựa chọn,** phần lớn là việc của trẻ do cha mẹ trả (chữa bệnh, mời thầy) thì hợp; không hợp: `lu_lut` (từ 10 tuổi), `nang_han`, `mua_gat` (từ 12), `trom_cuoi_nam`, `chua_co`, `u_uat`, `het_u_uat` (từ 14), `thanh_minh`, `tui_bac` (từ 8), `sach_hiem`, `tet_nguyen_dan`.
+
+*Trả lời qua hộp (10/12, sau khi quét):* đổi mặc định ở engine (chỉ việc theo thể diện nhà còn nhân theo bậc, mọi khoản khác một giá); một giá hệ số 1,5; sự kiện việc người lớn nâng tuổi lên 16.
+
+*Kết quả (10/12, d.1.5.110, chưa chơi tay):* engine chỉ nhân tiền theo bậc cho sự kiện thể diện (danh sách `GIU_CHI` khoảng 170 sự kiện: tiệc, lễ, mang lễ dịp lớn, quyên góp, cứu đói, thiệt hại cháy lũ, thuế theo của, gia nghiệp, góp vốn), mọi khoản khác một giá hệ số 1,5. Ví dụ sau sửa: bình rượu 270 đồng mọi nhà (trước Thế gia 18 bạc), thuê đò 450, giấy bút 270, phúng hàng xóm 45; góp sửa đình, cứu lũ vẫn theo bậc. Quét lại: 0 khoản người khác trả còn nhân theo bậc nhà mình. 11 sự kiện việc người lớn từ 16 tuổi. Trẻ ốm mời thầy thường 900 (bằng thầy lang người lớn). "Xin giấy phép và lối làm ăn" chỉ cho nhà có người buôn, thợ hay cơ sở. Chưa đổi: sàn kỳ ngộ `mm(4)` ×3 (luật đã chốt) nên bà mẹ nghèo vẫn tạ 1.080 đồng.

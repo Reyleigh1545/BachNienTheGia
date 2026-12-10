@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.109` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.109` (sửa nhãn nghề sai của sự kiện cũ, Tin 56). Nhánh trước chưa push: `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.110` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.110` (tiền sự kiện: thể diện theo bậc, còn lại một giá, Tin 57). Nhánh trước chưa push: `v7.0.0-d.1.5.109` (nhãn nghề sai, Tin 56), `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -32,7 +32,7 @@
 16. **Lựa chọn không có đáp án hiển nhiên** (Tin 49): mỗi lựa chọn tốn một loại tài nguyên khác nhau (tiền, danh vọng, người, quan hệ, sức khỏe, thời gian); `tools/troi.js` bắt lựa chọn trội, sự kiện mới có lựa chọn trội bị chặn. Lựa chọn không kèm dòng chú thích; chỉ ghi giá khi trả tiền ngay. Bản thường không hiện phần trăm tỉ lệ thành. Hiện đủ mọi dòng cộng trừ kể cả ±1.
 17. Không đặt lời giải thích trong ngoặc đơn ở bất cứ chữ nào người chơi thấy.
 18. Mọi sự kiện gắn người cụ thể có thật (người nhà hay NPC có thẻ); lời kể nhắc ai thì điều kiện phải kiểm người ấy tồn tại; không có thì sự kiện không ra.
-19. Mọi chuyện hợp luật gia thế: tiền qua `mm` theo bậc, việc giao du cao khóa `tier`, việc cứu nghèo chỉ cho nhà nghèo.
+19. Mọi chuyện hợp luật gia thế: tiền qua `mm` (chỉ việc thể diện mới theo bậc, mục 5), việc giao du cao khóa `tier`, việc cứu nghèo chỉ cho nhà nghèo.
 20. Cốt truyện xảy ra một lần mỗi ván (đánh dấu `opener` hay `S.cotDa`); việc lẻ lặp theo hồi chiêu không phải cốt truyện.
 21. Kết quả sự kiện phải xảy ra thật: tiền, quan hệ, đất, hệ số nói ra đều đổi đúng trong trạng thái; không lời suông, không hệ quả giấu.
 22. Mỗi lỗi hay ý chủ dự án chỉ ra: rút luật áp cho cả kho và các chỗ cùng loại, không chỉ sửa chỗ bị chỉ; tự quét hồi quy trước khi báo xong.
@@ -94,6 +94,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Trục xuất:** người bị trục xuất và con cháu biến khỏi gia phả.
 - **Nghề đời sau:** Thợ săn, Lái đò chỉ mở từ đời thứ ba (khóa `gen`). **Thợ rèn** là nghề khởi đầu (sức 50, 5 bậc, mở Lò rèn từ Thợ rèn cả, 4 sự kiện `rn_*`).
 - **Thông thạo đúng nghề:** người theo nghề dùng `c.m`; chưa theo có vốn `c.pre[nghề]`; bỏ nghề giữ `c.mexp`; sự kiện gắn nghề mà người gặp không theo thì cất vào `pre`. Sự kiện học nghề chỉ cho người đang theo nghề hoặc trẻ 12–16 chưa đi làm. Giấu tài chỉ cho trẻ 4–18 có tài thật.
+- **Việc người lớn không giao cho trẻ:** sự kiện có lựa chọn chi công quỹ cho việc nhà (cứu lũ, tích gạo, cúng dường, Tết, xây mộ…) chỉ ra từ 16 tuổi; việc của trẻ do cha mẹ trả (bệnh, mời thầy) giữ nguyên. Trẻ ốm mời thầy thường bằng giá thầy lang người lớn.
 - **Học tập:** trẻ tự vào trường hợp tiềm năng; học phí ×1,6; con lính học trong doanh, 14 tuổi chọn tiếp; nữ muốn thi khi trí trên 100 và tham vọng cao, giả nam có nguy cơ bị bắt.
 
 ## 4. Luật: quan trường, khoa cử, tước, quân ngũ
@@ -136,7 +137,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 
 ## 5. Luật: tiền, đất, kinh doanh
 
-- **Tiền sự kiện theo bậc:** `tiền = cỡ × 60 đồng × hệ số bậc`; cỡ 10/30/100/300. Thang CHI 1·2·4·10·30·100·300; THU 1·1,5·2,5·4·7·12·20; NHẸ (mặc định) 1·1,3·1,8·2,5·3,5·5·7. Hộp engine (tang, bệnh, thọ, cưới) mặc định CHI.
+- **Tiền sự kiện (d.1.5.110, Tin 57):** `tiền = cỡ × 60 đồng × hệ số`; cỡ 10/30/100/300. Chỉ **việc thể diện và của cải nhà** (tiệc, lễ nhà làm, mang lễ dự dịp lớn, quyên góp và cứu đói việc làng, thiệt hại cháy lũ, thuế phạt theo của, gia nghiệp, góp vốn làm ăn lớn) nhân thang CHI 1·2·4·10·30·100·300 (danh sách `GIU_CHI` ở `ev-d15110a.js` hoặc cờ `the:1`). **Mọi khoản khác một giá cho mọi nhà**, hệ số 1,5 (`FLAT_SK`): đồ chợ, dịch vụ, phí quan, tiền công, tiền thưởng, tiền người khác trả cho mình. Hộp engine (tang, bệnh, thọ, cưới) như cũ. Đo bằng `tools/giatien.js` và `tools/giatien-loc.js`.
 - **Việc quan:** mỗi khoản lấy số lớn hơn giữa mức theo bậc và bổng người ấy × số tháng theo cỡ (đến 20: 0,5; đến 60: 2; đến 200: 6; trên: 12).
 - **Kỳ ngộ:** sàn tiền `mm(4)`, danh vọng 4, danh vọng gia tộc 2; khoản nhận ×3; trí, võ, mị, EQ, thông thạo ×1,5 (làm ở `fx`, áp mọi kỳ ngộ).
 - **Cùng tác dụng cùng giá:** chăm thai, chữa bệnh, thầy dạy, mua đề, đột phá không nhân bậc (`mmF`, cờ `phang`); việc rảnh, thói quen không đắt theo mức sống.
