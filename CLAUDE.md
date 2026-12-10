@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.110` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.110` (tiền sự kiện: thể diện theo bậc, còn lại một giá, Tin 57). Nhánh trước chưa push: `v7.0.0-d.1.5.109` (nhãn nghề sai, Tin 56), `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.111` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.111` (tháng trôi không đóng khối đang mở, Tin 58). Nhánh trước chưa push: `v7.0.0-d.1.5.110` (tiền sự kiện, Tin 57), `v7.0.0-d.1.5.109` (nhãn nghề sai, Tin 56), `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -242,6 +242,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Ủy quyền theo chính sách** (thẻ "Ủy quyền" trang Gia tộc, `engine-uq.js`): hai nhóm việc (đời thường, con trẻ, nghề; bệnh, thai sản), mỗi nhóm chọn hỏi gia chủ, người gặp tự quyết theo tính, hay theo nguyên tắc nhà (Tiết kiệm, Giữ tiếng, Thận trọng, Dám liều). Việc đã giao chỉ ghi nhật ký; hậu quả lớn vẫn hiện hộp Tin nhà; hộp kết quả sinh vẫn hiện. Luôn hỏi: cốt truyện, kỳ ngộ, cưới, kế vị, chết, công đường, mưu đại sự, lựa chọn được chọn tốn từ 10% công quỹ. Nhóm đời thường chỉ gồm sự kiện ngẫu nhiên, người ở nhà, không gắn nghề quan, lính, giang hồ, y.
 - Sử sách có nút xuất và nhập (gộp gia bảo, kết đã đạt).
 - Màn mở game và icon ấn đỏ 百年世家; icon gia tộc theo chữ Hán của họ (`data-han.js`).
+- **Tháng trôi không làm mất việc đang dở** (d.1.5.111, Tin 58): trang vẽ lại giữ khối gập đang mở (`<details>`, như "Thêm điều mới" gia quy) và vị trí cuộn khung con, theo từng trang, cả khi đổi trang rồi quay lại (`uiSave`, `uiLoad` trong `render`). Hộp và hồ sơ đang mở thì đồng hồ tự dừng. Chức năng mới trên trang phải giữ trạng thái mở bằng biến hoặc `<details>`, không bằng DOM tạm.
 - Dòng phiên bản mờ góc phải dưới (`.verlbl`), bản admin thêm `· admin`.
 - Cơ ngơi, Gia tộc không tràn: thẻ triều đình, thời thế, hoàng tộc, cướp ngôi gom vào khối gập. Hộp chọn trường hiện tiềm lực trẻ bằng chữ.
 

@@ -4622,6 +4622,16 @@ function foldCards(app){S.fold=S.fold||{};const L=[...app.querySelectorAll('.gri
     const sm=document.createElement('summary');sm.innerHTML='<b>'+((eb&&eb.textContent)||'Mục')+'</b>'+(h2?' · <span class="muted">'+h2.textContent+'</span>':'');
     d.appendChild(sm);[...sec.childNodes].forEach(n=>{if(n!==sm)d.appendChild(n)});if(eb&&eb.parentNode===d)eb.remove();
     d.addEventListener('toggle',()=>{S.fold[key]=d.open});sec.replaceWith(d)})}
+/* d.1.5.111 (Tin 58): tháng trôi thì trang vẽ lại; giữ những gì người chơi đang mở dở (khối gập <details>, vị trí cuộn trong khung con) theo từng trang, để không phải dừng game khi lập gia quy hay xem các khối. */
+let uiPage=null;const UIKEEP={};
+const uiKey=d=>{const sm=d.querySelector(':scope>summary');return String(sm?sm.textContent:'').replace(/[0-9.,·()]+/g,'').replace(/\s+/g,' ').trim().slice(0,40)};
+const uiScrollers=r=>[...r.querySelectorAll('main div,main section,main ul,main table')].filter(el=>el.scrollHeight>el.clientHeight+4||el.scrollWidth>el.clientWidth+4).filter(el=>{const cs=getComputedStyle(el);return /auto|scroll/.test(cs.overflowY+cs.overflowX)&&!el.classList.contains('treescroll')});
+function uiSave(app){if(!uiPage)return;const K=UIKEEP[uiPage]=UIKEEP[uiPage]||{d:{},sc:[]};const seen={};
+  app.querySelectorAll('main details').forEach(d=>{const k=uiKey(d);const i=seen[k]=(seen[k]||0)+1;K.d[k+'#'+i]=d.open});
+  try{K.sc=uiScrollers(app).map(el=>[el.className,el.scrollTop,el.scrollLeft])}catch(e){}}
+function uiLoad(app){const K=UIKEEP[page];uiPage=page;if(!K)return;const seen={};
+  app.querySelectorAll('main details').forEach(d=>{const k=uiKey(d);const i=seen[k]=(seen[k]||0)+1;const v=K.d[k+'#'+i];if(v!=null&&d.open!==v)d.open=v});
+  try{const L=uiScrollers(app);(K.sc||[]).forEach(([cn,t,l],i)=>{const el=L[i];if(el&&el.className===cn){el.scrollTop=t;el.scrollLeft=l}})}catch(e){}}
 function render(){if(window.BN_VQ&&S&&S.people)window.BN_VQ.ensure();/* d.1.5.50: tên bốn tiểu quốc theo thế giới */if(window.BN_TL&&S&&S.people)window.BN_TL.ensure();if(window.BN_CT&&S&&S.people)window.BN_CT.apNat(S);
   if(!S||DRY)return;
   unlockPages();
@@ -4632,8 +4642,10 @@ function render(){if(window.BN_VQ&&S&&S.people)window.BN_VQ.ensure();/* d.1.5.50
   const wy=window.scrollY;
   if(page==='quan'&&!alive().some(p=>inClan(p)&&p.job==='quan'))page='giapha';
   const body=({giapha:pageGiapha,cosngoi:pageCosngoi,ruong:pageRuong,kinhdoanh:pageKinhdoanh,kho:pageKho,bando:pageBando,quan:pageQuan,giatoc:pageGiatoc,nhatky:pageNhatky}[page]||pageGiapha)();
+  try{uiSave(app)}catch(e){}
   app.innerHTML=`<header class="top" id="top">${topHTML()}</header>${navHTML()}<main>${body}</main>`;
-  if(!U2()&&(page==='giatoc'||page==='cosngoi')){try{foldCards(app)}catch(e){console.error('foldCards',e)}} /* d9.10 (lỗi thật: ném lỗi ở đây làm render dừng, trang không bấm được gì nữa; nay bọc try): các thẻ từ thẻ thứ ba trở đi gập lại, bấm tiêu đề để mở */
+  if(!U2()&&(page==='giatoc'||page==='cosngoi')){try{foldCards(app)}catch(e){console.error('foldCards',e)}}
+  try{uiLoad(app)}catch(e){} /* d9.10 (lỗi thật: ném lỗi ở đây làm render dừng, trang không bấm được gì nữa; nay bọc try): các thẻ từ thẻ thứ ba trở đi gập lại, bấm tiêu đề để mở */
   const nt=document.querySelector('.treescroll');
   if(nt){nt.scrollLeft=sx;const n=nt.querySelector(`[data-sel="${sel}"]`);
     if(n){const x=n.getBoundingClientRect().left-nt.getBoundingClientRect().left;if(centerNext||x<0||x+n.offsetWidth>nt.clientWidth)nt.scrollLeft+=x-nt.clientWidth/2+n.offsetWidth/2}centerNext=false}
