@@ -45,7 +45,7 @@ E({id:'sach_hiem',t:'Bản sách quý',age:[12,90],c:c=>!(c.habits||[]).includes
   {l:'Ngồi đọc ké mấy buổi ở hiệu',r:[{tri:0.8},48],y:c=>`Chủ hiệu cho đọc cả bộ, ông còn chỉ thêm mấy điểm hay.`+fx(c,{[d.s]:3,sk:d.sk,tam:3}),n:c=>'Bị đuổi ra, chỉ đọc được mấy trang.'+fx(c,{[d.s]:1,tam:-2})},
   {l:'Chép lại phần hay, trả sách',f:c=>`Chép tay mất nhiều công, nhưng có bản riêng để đọc.`+fx(c,{[d.s]:2,tam:1})}]}),
 /* ============ Đường núi bị chặn (gộp lo_02 và lo_03) ============ */
-E({id:'lo_02',t:'Đường núi bị chặn',job:TRADE,age:[20,60],w:0.6,
+E({id:'lo_02',t:'Đường núi bị chặn',job:['tieunhi','hangrong','tieu','chu'],age:[20,60],w:0.6,
  x:(c,d)=>{const L=['con đường núi','ngã ba trên đường chợ','bến sông'];d.p=pick(L);return `Một toán cầm giáo dựng rào chặn ${d.p} ${N(c)} thường qua. Họ không cướp, chỉ thu "tiền mãi lộ". Mỗi chuyến hàng đi qua đều thấy họ đứng đó.`},
  o:(c,d)=>[
   {l:'Rút gậy đánh phá rào',r:[{vo:0.7,suc:0.3,muu:0.2},44],y:c=>{const w=G.S().wr&&G.S().wr.tl;if(w&&w.length){const t=w.slice().sort((a,b)=>b.pow-a.pow)[0];t.pow=Math.max(0,t.pow-3)}return `Phá được rào, toán chặn đường tản đi. Thu được ít vật dụng và con đường thông thoáng cho cả vùng.`+fx(c,{money:m(R(8,16)),vo:2,fame:3,tam:4,cfame:1})},n:c=>`Chúng đông hơn mình nghĩ. Bị đánh trả, mất hàng, phải nộp đủ mới được đi.`+fx(c,{money:-m(8),suc:-R(8,16),tam:-5})},
@@ -53,7 +53,7 @@ E({id:'lo_02',t:'Đường núi bị chặn',job:TRADE,age:[20,60],w:0.6,
   pay('Nộp tiền mãi lộ, đi tiếp',5,{f:c=>{G.S().maiLoT=G.S().t;return 'Chúng nhận, không làm khó. Nghe nói từ nay phải nộp mỗi chuyến.'+fx(c,{money:-m(5)})}}),
   {l:'Đi đường khác dài hơn',f:c=>`Mất thêm hai ngày nhưng khỏi nộp, hàng chậm và giá có hơi giảm.`+fx(c,{money:-m(4),suc:-1})}]}),
 /* ============ Giá muối lên: muối là hàng quan doanh ============ */
-E({id:'tg_20',t:'Giá muối lên',job:TRADE,age:[20,65],th:1,w:0.5,
+E({id:'tg_20',t:'Giá muối lên',job:['tieunhi','hangrong','chu'],age:[20,65],th:1,w:0.5,
  x:c=>`Giá muối ở chợ huyện lên gấp rưỡi chỉ trong mười hôm. Muối là hàng quan doanh, buôn bán phải có "muối dẫn" của quan; nhưng giá cao thì lái buôn đều thấy lời.`,
  o:c=>[
   pay('Mua muối dẫn đúng phép, bán lại',20,{f:c=>`Có giấy phép, bán đúng phép, lãi vừa phải và yên tâm.`+fx(c,{money:m(R(6,12)),eq:1})}),

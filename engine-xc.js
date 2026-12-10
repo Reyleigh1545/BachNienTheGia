@@ -223,7 +223,7 @@ function w63Month(mo){const EVMAP=X.EVMAP;const S=X.S;
     if(tp){let cands=L;
       if(tp[0]==='w63_ho_xin_vay')cands=L.filter(c=>c.wealth<=58&&(c.askT==null||c.askT+144<=S.t)&&!(c.head&&c.head.tr==='tham lam'&&c.rel<-20));
       if(tp[0]==='w63_ho_gia_nan')cands=L.filter(c=>c.wealth<=70);
-      if(tp[0]==='w63_ho_canh_tranh')cands=L.filter(c=>c.job===w_ourKind()); /* v6.4.1.5: chỉ họ cùng nghề mới tranh khách */
+      if(tp[0]==='w63_ho_canh_tranh')cands=['buon','tho','thuoc'].includes(w_ourKind())?L.filter(c=>c.job===w_ourKind()):[]; /* v6.4.1.5: chỉ họ cùng nghề mới tranh khách; d.1.5.109: chỉ nghề có khách (buôn, thợ, thuốc) */
       if(cands.length){const c=pick(cands);S.cool[tp[0]]=S.t+tp[2];if(tp[0]==='w63_ho_xin_vay')c.askT=S.t;enqueue('ev',hd.id,{ev:tp[0],data:{cl:c.id,p:S.loc.p}})}}}}
   /* v6.4.1.5.1: họ khác chỉ ngỏ ý thông gia khi nhà mình ngang hoặc cao hơn họ, và hai nhà đã thân (hảo cảm từ 25) */
   if(tierIdx()>=2&&chance(0.012*(clanLv()>=3?2:1))){const hd=head();const L=w_clans().filter(c=>c.kids.some(k=>k.age>=16&&k.age<=30)&&c.rel>=25&&ctierC(c)<=tierIdx());if(hd&&L.length&&alive().some(p=>inClan(p)&&!p.spouse&&age(p)>=16&&age(p)<=32)){const c=pick(L);enqueue('ev',hd.id,{ev:'w63_ho_ket_than',data:{cl:c.id,p:S.loc.p}})}}

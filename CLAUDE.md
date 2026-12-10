@@ -6,9 +6,10 @@
 - `docs/CAU-TRUC.md`: bảng tệp, gói, công cụ (mục 2 cũ). Thêm tệp thì ghi ở đó.
 - `docs/VIEC-DANG-LAM.md`: việc đang làm, việc mở, kế hoạch, bảng **đã chơi tay hay chưa**, lịch sử nhánh.
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
+- `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.107` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). Nhánh đã push gần nhất: `v7.0.0-d.1.5.106` (sửa lựa chọn trội lô 3, cuối). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.111` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.111` (tháng trôi không đóng khối đang mở, Tin 58). Nhánh trước chưa push: `v7.0.0-d.1.5.110` (tiền sự kiện, Tin 57), `v7.0.0-d.1.5.109` (nhãn nghề sai, Tin 56), `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -32,7 +33,7 @@
 16. **Lựa chọn không có đáp án hiển nhiên** (Tin 49): mỗi lựa chọn tốn một loại tài nguyên khác nhau (tiền, danh vọng, người, quan hệ, sức khỏe, thời gian); `tools/troi.js` bắt lựa chọn trội, sự kiện mới có lựa chọn trội bị chặn. Lựa chọn không kèm dòng chú thích; chỉ ghi giá khi trả tiền ngay. Bản thường không hiện phần trăm tỉ lệ thành. Hiện đủ mọi dòng cộng trừ kể cả ±1.
 17. Không đặt lời giải thích trong ngoặc đơn ở bất cứ chữ nào người chơi thấy.
 18. Mọi sự kiện gắn người cụ thể có thật (người nhà hay NPC có thẻ); lời kể nhắc ai thì điều kiện phải kiểm người ấy tồn tại; không có thì sự kiện không ra.
-19. Mọi chuyện hợp luật gia thế: tiền qua `mm` theo bậc, việc giao du cao khóa `tier`, việc cứu nghèo chỉ cho nhà nghèo.
+19. Mọi chuyện hợp luật gia thế: tiền qua `mm` (chỉ việc thể diện mới theo bậc, mục 5), việc giao du cao khóa `tier`, việc cứu nghèo chỉ cho nhà nghèo.
 20. Cốt truyện xảy ra một lần mỗi ván (đánh dấu `opener` hay `S.cotDa`); việc lẻ lặp theo hồi chiêu không phải cốt truyện.
 21. Kết quả sự kiện phải xảy ra thật: tiền, quan hệ, đất, hệ số nói ra đều đổi đúng trong trạng thái; không lời suông, không hệ quả giấu.
 22. Mỗi lỗi hay ý chủ dự án chỉ ra: rút luật áp cho cả kho và các chỗ cùng loại, không chỉ sửa chỗ bị chỉ; tự quét hồi quy trước khi báo xong.
@@ -66,6 +67,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Sau 100:** hệ số 0,6 (100–119), 0,48 (120–149), 0,41 (từ 150). Chỉ số tăng tự do tới 150; vượt 150 chỉ bằng **Thiên cơ** (mở tới 200, 1,2%/tháng nhân duyên, mở cả cho người đi xa). Chạm 100, 120, 140 thì 40/30/25% tự nhận một danh hiệu hợp người, không hộp.
 - **Bệnh theo nhà ở và mức sống:** hệ số nhà (Lều tranh 1,4 … Trang viên 0,62) nhân mức sống (Kham khổ 1,45 … Xa hoa 0,68), giới hạn 0,4–2; làng 1,2, trấn 1, thành 0,9.
 - **Tuổi thọ:** từ tuổi suy ẩn (32–42) trần sức khỏe giảm theo nghề, võ (võ 160 chậm khoảng nửa), nhà và mức sống, danh hiệu; trung bình 60 thường dân, 70 hương thân tới hào phú, 80–90 từ thế gia; mỗi ván có người tới 90, hiếm người quá 100 (Trường thọ).
+- **Tăng chỉ số theo nghề và việc rảnh** (bảng `JOBMETA.g`, `FOCUS` trong `data.js`): nghề nào cũng tăng ít nhất một chỉ số thấy được (Nội trợ EQ, Chăn nuôi và Nông võ); Rèn thân thể hồi sức 1,6 mỗi tháng, hơn Nghỉ ngơi 1,2 nhưng không thêm tâm trạng. Tốc độ giữ nguyên: nghề khoảng +0,1 đến +0,4 mỗi năm, việc rảnh chuyên (Đọc sách, Luyện võ) khoảng +3 mỗi năm.
 - **Nghỉ hưu:** không ép; hộp nghỉ hưu hiện một lần khi sức khỏe dưới 10; nút Nghỉ hưu ở trang Việc và tiền.
 - **Sức khỏe:** tối đa cố định 100, không rèn; danh hiệu sức khỏe bẩm sinh 8 mức (ít bệnh, già chậm 5–35%).
 - **Mị lực** giảm từ 38 tuổi (0,6/năm; từ 50 là 1,2; từ 60 là 1,8). Võ không cần trí để rèn.
@@ -93,6 +95,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Trục xuất:** người bị trục xuất và con cháu biến khỏi gia phả.
 - **Nghề đời sau:** Thợ săn, Lái đò chỉ mở từ đời thứ ba (khóa `gen`). **Thợ rèn** là nghề khởi đầu (sức 50, 5 bậc, mở Lò rèn từ Thợ rèn cả, 4 sự kiện `rn_*`).
 - **Thông thạo đúng nghề:** người theo nghề dùng `c.m`; chưa theo có vốn `c.pre[nghề]`; bỏ nghề giữ `c.mexp`; sự kiện gắn nghề mà người gặp không theo thì cất vào `pre`. Sự kiện học nghề chỉ cho người đang theo nghề hoặc trẻ 12–16 chưa đi làm. Giấu tài chỉ cho trẻ 4–18 có tài thật.
+- **Việc người lớn không giao cho trẻ:** sự kiện có lựa chọn chi công quỹ cho việc nhà (cứu lũ, tích gạo, cúng dường, Tết, xây mộ…) chỉ ra từ 16 tuổi; việc của trẻ do cha mẹ trả (bệnh, mời thầy) giữ nguyên. Trẻ ốm mời thầy thường bằng giá thầy lang người lớn.
 - **Học tập:** trẻ tự vào trường hợp tiềm năng; học phí ×1,6; con lính học trong doanh, 14 tuổi chọn tiếp; nữ muốn thi khi trí trên 100 và tham vọng cao, giả nam có nguy cơ bị bắt.
 
 ## 4. Luật: quan trường, khoa cử, tước, quân ngũ
@@ -135,7 +138,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 
 ## 5. Luật: tiền, đất, kinh doanh
 
-- **Tiền sự kiện theo bậc:** `tiền = cỡ × 60 đồng × hệ số bậc`; cỡ 10/30/100/300. Thang CHI 1·2·4·10·30·100·300; THU 1·1,5·2,5·4·7·12·20; NHẸ (mặc định) 1·1,3·1,8·2,5·3,5·5·7. Hộp engine (tang, bệnh, thọ, cưới) mặc định CHI.
+- **Tiền sự kiện (d.1.5.110, Tin 57):** `tiền = cỡ × 60 đồng × hệ số`; cỡ 10/30/100/300. Chỉ **việc thể diện và của cải nhà** (tiệc, lễ nhà làm, mang lễ dự dịp lớn, quyên góp và cứu đói việc làng, thiệt hại cháy lũ, thuế phạt theo của, gia nghiệp, góp vốn làm ăn lớn) nhân thang CHI 1·2·4·10·30·100·300 (danh sách `GIU_CHI` ở `ev-d15110a.js` hoặc cờ `the:1`). **Mọi khoản khác một giá cho mọi nhà**, hệ số 1,5 (`FLAT_SK`): đồ chợ, dịch vụ, phí quan, tiền công, tiền thưởng, tiền người khác trả cho mình. Hộp engine (tang, bệnh, thọ, cưới) như cũ. Đo bằng `tools/giatien.js` và `tools/giatien-loc.js`.
 - **Việc quan:** mỗi khoản lấy số lớn hơn giữa mức theo bậc và bổng người ấy × số tháng theo cỡ (đến 20: 0,5; đến 60: 2; đến 200: 6; trên: 12).
 - **Kỳ ngộ:** sàn tiền `mm(4)`, danh vọng 4, danh vọng gia tộc 2; khoản nhận ×3; trí, võ, mị, EQ, thông thạo ×1,5 (làm ở `fx`, áp mọi kỳ ngộ).
 - **Cùng tác dụng cùng giá:** chăm thai, chữa bệnh, thầy dạy, mua đề, đột phá không nhân bậc (`mmF`, cờ `phang`); việc rảnh, thói quen không đắt theo mức sống.
@@ -185,6 +188,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Sự kiện mới đọc nơi ở (`S.loc.t`, `G.noiO()`): không nhắc thứ nơi đó không có, mỗi nơi có khó khăn, đối tượng hay lựa chọn riêng; ở trấn, thành tự đổi "lý trưởng, dân làng…" thành cách gọi phường.
 - Hệ số làng · trấn · thành: sinh hoạt 0,85 · 1 · 1,35; dựng nhà 0,8 · 1 · 1,4; nghề nông 1,15 · 0,8 · 0,5; thợ 0,85 · 1,1 · 1,2; buôn nhỏ 0,75 · 1,1 · 1,35; y, dạy 0,9 · 1 · 1,2.
 - Trường theo nơi ở (bảng `TRUONG_NOI`); nhà ở nơi thấp gửi con lên trọ học (150 hoặc 300 đồng/tháng).
+- **Nhãn nghề đúng nghĩa (d.1.5.109, Tin 56):** `tieuphu` là Tiều phu (đốn củi, săn), không phải tiểu thương; `tieu` là Tiêu sư (áp tải), không tự buôn; Tiểu nhị không ra khơi, không làm ruộng. Sự kiện không khóa nghề thì lời kể không được mặc định nghề (bán nông sản, khách quen của nhà): rẽ lời theo nghề nhà hoặc thêm điều kiện. Rà nhãn phải đọc lời kể, không chỉ đọc nhãn.
 - Sự kiện đúng địa hình (`BN_DIA`): biển, cát, tuyết, núi rừng, sông, vương phủ chỉ ở nơi có; chuyện ruộng, việc làng không ra khi ở thành.
 - Chín chuyện hay gặp có cách xử riêng theo nơi; ở làng xóm giềng góp đỡ khi khó (5 năm một lần); ở thành dễ bị rủ vào sòng.
 - **Chuyện từng thành** theo khuôn Thiên Kinh: ba mạch bốn bước có người thật, chuyện ẩn mở bằng manh mối từ hai mạch, chạm vào hệ thống thật; chỉ xảy ra khi nhà ở thành đó.
@@ -195,7 +199,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Chiến tranh có nguyên nhân (thiên tai biên, mùa thu kỵ binh, triều rối, thù cũ, lý do kinh tế); vừa hòa thì 5 năm không đánh lại; căng thẳng nổ thành xung đột biên giới (biên giới giữ) hoặc tuyên chiến (phải có đất đổi chủ, mỗi bên tối đa hai khu); nước thừa đất yếu đi, nước mất đất mạnh thêm.
 - Đất đổi chủ: ghế quan theo nước mới; quê bị cắt thì nhà chọn ra hàng, ở lại làm dân, hay bỏ chạy.
 - Dời nhà theo đường: cả nhà 600 dặm/tháng, biển 900, địa hình khó chậm 25%, đông bắc chậm thêm; đang đi thì không làm ra tiền, khoảng 38%/tháng gặp trở ngại; sang nước khác phải từ chức và xin giấy thông hành.
-- **Bản đồ vẽ mực** ở trang Thế giới: phóng, kéo, thu nhỏ thấy cả bản đồ; cột thông tin bên trái (chỗ chọn rồi khu, thế lực, vương triều); vòng đỏ chỗ đang chọn; ký hiệu điểm bấm 26 điểm ảnh; nhãn chồng thì ẩn nhãn kém quan trọng.
+- **Bản đồ vẽ mực** ở trang Thế giới (cột trái luôn bảng màu giấy sáng, kể cả máy để chế độ tối; lúc kéo, phóng chỉ dịch lớp ảnh, nét, nhãn, ô ảnh tính lại khi buông tay; nút DOM bản đồ giữ lại giữa các lần vẽ trang, viền khu và lộ trình điền riêng): phóng, kéo, thu nhỏ thấy cả bản đồ; cột thông tin bên trái (chỗ chọn rồi khu, thế lực, vương triều); vòng đỏ chỗ đang chọn; ký hiệu điểm bấm 26 điểm ảnh; nhãn chồng thì ẩn nhãn kém quan trọng.
 - **Chỉ hiện điều đã biết:** mức biết 0–3 cho dân, kho, binh theo thân phận và nơi người nhà đang ở; tin trễ theo đường (dân 450 dặm/tháng, quan văn 1.500, quan võ 1.200); giá, thế lực, vương triều tiểu quốc cũng chỉ hiện khi đã biết.
 - Số liệu làng, trấn, thành sinh từ kinh tế khu; thành có quân, kho, ngân khố, tường, cổng, sĩ khí, quan; người đứng đầu theo hạng nơi (làng trưởng làng, trấn Tri huyện, thành quan văn địa phương cao nhất) là NPC thật.
 - Kinh đô giàu nhất nhờ tào vận (đoàn thuyền xe thật, có thể bị cướp hay cắt đường), Thái thương và kho bạc triều đình.
@@ -239,6 +243,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Ủy quyền theo chính sách** (thẻ "Ủy quyền" trang Gia tộc, `engine-uq.js`): hai nhóm việc (đời thường, con trẻ, nghề; bệnh, thai sản), mỗi nhóm chọn hỏi gia chủ, người gặp tự quyết theo tính, hay theo nguyên tắc nhà (Tiết kiệm, Giữ tiếng, Thận trọng, Dám liều). Việc đã giao chỉ ghi nhật ký; hậu quả lớn vẫn hiện hộp Tin nhà; hộp kết quả sinh vẫn hiện. Luôn hỏi: cốt truyện, kỳ ngộ, cưới, kế vị, chết, công đường, mưu đại sự, lựa chọn được chọn tốn từ 10% công quỹ. Nhóm đời thường chỉ gồm sự kiện ngẫu nhiên, người ở nhà, không gắn nghề quan, lính, giang hồ, y.
 - Sử sách có nút xuất và nhập (gộp gia bảo, kết đã đạt).
 - Màn mở game và icon ấn đỏ 百年世家; icon gia tộc theo chữ Hán của họ (`data-han.js`).
+- **Tháng trôi không làm mất việc đang dở** (d.1.5.111, Tin 58): trang vẽ lại giữ khối gập đang mở (`<details>`, như "Thêm điều mới" gia quy) và vị trí cuộn khung con, theo từng trang, cả khi đổi trang rồi quay lại (`uiSave`, `uiLoad` trong `render`). Hộp và hồ sơ đang mở thì đồng hồ tự dừng. Chức năng mới trên trang phải giữ trạng thái mở bằng biến hoặc `<details>`, không bằng DOM tạm.
 - Dòng phiên bản mờ góc phải dưới (`.verlbl`), bản admin thêm `· admin`.
 - Cơ ngơi, Gia tộc không tràn: thẻ triều đình, thời thế, hoàng tộc, cướp ngôi gom vào khối gập. Hộp chọn trường hiện tiềm lực trẻ bằng chữ.
 

@@ -120,7 +120,7 @@ function lopSvg(selP){const W=WD();const L=[];const s=S();
   L.push(`<path d="${bienKhu()}" class="bkhu l2"/>`);L.push(`<path d="${bienNuoc()}" class="bnuoc"/>`);
   L.push(`<path d="${W.roads.map(r=>'M'+String(r[4]).split(' ').join('L')).join('')}" class="duong l1"/>`);
   /* khu đang chọn: viền đậm */
-  if(selP){const d=Object.values(dungBien()).filter(o=>o.a===selP||o.b===selP).map(o=>o.d).join('');if(d)L.push(`<path d="${d}" class="khuchon"/>`)}
+  L.push(`<path d="" class="khuchon"/>`); /* d.1.5.108: viền khu đang chọn điền ở bind (khuChon), chuỗi bản đồ không đổi theo khu */
   /* thiên tai đang có hay sắp tới */
   if(OPT.dis)try{OPT.dis().forEach(d=>d.provs.forEach(p=>{const [x,y]=khuXY(p);L.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${32+d.sev*10}" class="thientai${d.sap?' sap':''}"/>`);L.push(g(x,y-30-d.sev*10,'l0 tai','khu:'+p,'',d.n+(d.sap?' (sắp tới)':''),'ltai'))}))}catch(e){}
   /* căng thẳng biên giới, tiền tuyến, khu đang bị chiếm */
@@ -138,7 +138,7 @@ function lopSvg(selP){const W=WD();const L=[];const s=S();
   /* d.1.5.97 (Tin 39, đợt 3): đoàn người có lộ trình ở khu nhà và khu kề; tào vận nước mình khi nhà có quan */
   if(window.BN_WLO&&s){try{window.BN_WLO.ds().forEach(o=>{if(o.con.length>1&&o.loai==='tao')L.push(`<path d="M${o.con.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" class="hanhquan lo"/>`);L.push(g(o.x,o.y,'l1 lo','lo:'+o.id,SYM['lo_'+o.loai]||SYM.nguoi,o.n,'lt'))})}catch(e){console.error(e)}}
   /* lộ trình tới khu đang chọn */
-  if(s&&s.loc&&selP&&selP!==s.loc.p&&window.D.route){const r=window.D.route(s.loc.p,selP,OPT.thang?OPT.thang():null);if(r&&r.di){let d='';for(let i=1;i<r.di.length;i++)d+='M'+W.road(r.di[i-1],r.di[i]).map(p=>f1(p[0])+' '+f1(p[1])).join('L');L.push(`<path d="${d}" class="lotrinh"/>`)}}
+  L.push(`<path d="" class="lotrinh"/>`); /* d.1.5.108: lộ trình tới khu đang chọn điền ở bind (khuChon) */
   if(s&&s.journey){const j=s.journey;const di=j.di||[];let d='';for(let i=1;i<di.length;i++)d+='M'+W.road(di[i-1],di[i]).map(p=>f1(p[0])+' '+f1(p[1])).join('L');L.push(`<path d="${d}" class="lotrinh di"/>`)}
   /* điểm đặc biệt (vẽ trước nơi ở để thành nằm trên ải cùng chỗ, d.1.5.95) */
   for(const q of W.poi){const sy=SYM[q.k];if(!sy)continue;const lv=q.k==='ai'?'l1':q.k==='ben'?'l3':q.k==='mo'?'l4':'l2';if(q.k==='son')continue;if(q.k==='ai'&&aiTrong(q))continue; /* d.1.5.97 (Tin 39): Ngọc Môn quan và Côn Nam quan vẽ chồng nhau */const sat=(W.stOf[q.p]||[]).concat(...(q.r||[]).map(p=>W.stOf[p]||[])).find(s=>s.t>=2&&Math.hypot(s.x-q.x,s.y-q.y)<85);const off=sat?[q.x>=sat.x?22:-22,-16]:null;L.push(g(q.x,q.y,lv+' poi','poi:'+q.id,sy,q.n,'ls',off))}
@@ -229,15 +229,24 @@ function info(sel){const [k,id]=[sel.k,sel.id];try{if(k==='st')return infoNoi(id
    d.1.5.95 (Tin 34, 35): bảng thông tin là cột dài bên trái bản đồ (chỗ đang chọn ở trên, thông tin khu, thế lực, vương triều ở dưới), không còn ô nổi bị cắt;
    chỗ đang chọn có vòng đỏ nhấp nháy trên bản đồ; thu nhỏ được tới khi thấy cả bản đồ (vừa khung, đặt giữa); chú giải gập lại được; nhãn chồng nhau thì ẩn nhãn kém quan trọng. */
 let CUR=null;
+/* d.1.5.108 (Tin 54: bản đồ giật trên điện thoại): giữ nút DOM bản đồ giữa các lần vẽ lại trang; chuỗi khác thì dựng mới */
+const GIU={s:null,node:null};
+function loTrinh(selP){const s=S();const W=WD();let d='';if(s&&s.loc&&selP&&selP!==s.loc.p&&window.D.route){const r=window.D.route(s.loc.p,selP,OPT.thang?OPT.thang():null);if(r&&r.di)for(let i=1;i<r.di.length;i++)d+='M'+W.road(r.di[i-1],r.di[i]).map(p=>f1(p[0])+' '+f1(p[1])).join('L')}return d}
+function khuChon(vp,selP){const el=vp.querySelector('.khuchon');if(el)el.setAttribute('d',selP?Object.values(dungBien()).filter(o=>o.a===selP||o.b===selP).map(o=>o.d).join(''):'');
+  const lt=vp.querySelector('.lotrinh');if(lt){let d='';try{d=loTrinh(selP)}catch(e){}lt.setAttribute('d',d)}}
 function html(selP,side){const W=WD();if(!W)return '';CUR=selP;
+  const inn=`<div class="wm-in" style="width:${W.W}px;height:${W.H}px"><img class="wm-img" src="map/world.webp" width="${W.W}" height="${W.H}" alt="" draggable="false"><div class="wm-hi"></div><svg class="wm-svg" viewBox="0 0 ${W.W} ${W.H}" width="${W.W}" height="${W.H}">${lopSvg(selP)}<g class="wm-mark" style="display:none"><g class="k"><circle r="15" class="mk1"/><circle r="15" class="mk2"/></g></g></svg></div>`;
+  const giu=inn===GIU.s&&GIU.node;if(!giu){GIU.s=inn;GIU.node=null}
   return `<div class="wmbox"><aside class="wm-side" id="wmside"><div class="wm-selc">${selHtml()}</div><div class="wm-khu">${side||''}</div></aside>
-   <div class="wm" id="wmap"><div class="wm-in" style="width:${W.W}px;height:${W.H}px"><img class="wm-img" src="map/world.webp" width="${W.W}" height="${W.H}" alt="" draggable="false"><div class="wm-hi"></div><svg class="wm-svg" viewBox="0 0 ${W.W} ${W.H}" width="${W.W}" height="${W.H}">${lopSvg(selP)}<g class="wm-mark" style="display:none"><g class="k"><circle r="15" class="mk1"/><circle r="15" class="mk2"/></g></g></svg></div>
+   <div class="wm" id="wmap">${giu?'<div class="wm-in" data-giu="1"></div>':inn}
    <div class="wm-ctl"><button data-wmz="1" title="Phóng to">+</button><button data-wmz="-1" title="Thu nhỏ">−</button><button data-wmz="2" title="Xem cả bản đồ">⤢</button><button data-wmz="0" title="Về nhà">⌂</button></div>
    <details class="wm-leg"><summary>Chú giải</summary><div class="wm-legc"><span><i class="lg kinh"></i>Kinh</span><span><i class="lg thanh"></i>Thành</span><span><i class="lg tran"></i>Trấn</span><span><i class="lg lang"></i>Làng</span><span><i class="lg nha"></i>Nhà mình</span><span><i class="lg ng"></i>Người nhà</span><span><i class="lg chi"></i>Chi họ</span><span><b class="lgs">⨯</b>Cướp</span><span><b class="lgs v">⚑</b>Môn phái</span><span><i class="lg bn"></i>Biên giới</span><span><b class="lgs">▲</b>Doanh trại</span><span><b class="lgs">⚑</b>Đạo quân</span><span><i class="lg ct"></i>Căng thẳng, chiến sự</span><span><i class="lg tt"></i>Thiên tai</span><span><i class="lg mk"></i>Chỗ đang xem</span><span class="mo">Lăn chuột hay chụm hai ngón để phóng, kéo để dời</span></div></details></div></div>`}
 function selHtml(){const c=SEL?info(SEL):'';if(c)return `<div class="wm-cur"><button class="wm-tipx" aria-label="Bỏ chọn" title="Bỏ chọn">×</button>${c}</div>`;
   return `<div class="wm-goi">Bấm một nơi trên bản đồ để xem. Bấm đất trống để xem cả khu.</div>`}
+/* d.1.5.108: lúc đang kéo, phóng chỉ dịch lớp bản đồ (nhe); nét, cỡ dấu, nhãn chồng, ô ảnh tính lại khi buông tay (apdung) */
+function nhe(root){const vp=root.querySelector('#wmap');if(!vp)return;const inn=vp.querySelector('.wm-in');if(inn)inn.style.transform=`translate(${f1(V.x)}px,${f1(V.y)}px) scale(${V.s})`}
 function apdung(root){const vp=root.querySelector('#wmap');if(!vp)return;const inn=vp.querySelector('.wm-in');
-  inn.style.transform=`translate(${f1(V.x)}px,${f1(V.y)}px) scale(${V.s})`;vp.style.setProperty('--s',V.s);
+  inn.style.transform=`translate(${f1(V.x)}px,${f1(V.y)}px) scale(${V.s})`;inn.style.willChange='';vp.style.setProperty('--s',V.s);
   const z=V.s<0.32?0:V.s<0.6?1:V.s<1.05?2:V.s<1.7?3:4;const cl='wm z'+z;if(vp.className!==cl)vp.className=cl;oCao(vp);danhDau(vp);nhanTrung(vp)}
 /* ô ảnh gấp đôi điểm ảnh (map/hi/<cột>_<hàng>.webp, 450 dặm mỗi ô), chỉ tải ô đang nhìn khi phóng từ 0,7; tải rồi giữ */
 const TILE=450;function oCao(vp){if(V.s<0.7)return;const W=WD();const r=vp.getBoundingClientRect();const box=vp.querySelector('.wm-hi');if(!box)return;
@@ -267,7 +276,7 @@ function danhDau(vp){const m=vp.querySelector('.wm-mark');if(!m)return;const xy=
 /* nhãn chồng nhau: giữ nhãn quan trọng (nhà mình, kinh, thành, quân), ẩn nhãn kém hơn; tính bằng tọa độ, không đọc DOM từng lần */
 const UU=[['nha',0],['kinh',1],['dq',2],['tai',2],['tran',2],['st l1',3],['trai',4],['tl',5],['lo',5],['poi l1',5],['st l3',6],['poi',7],['nm',8],['st l4',9]];
 let NHAN=null;
-function dsNhan(vp){if(NHAN&&NHAN.vp===vp&&NHAN.el.isConnected)return NHAN.L;const L=[];
+function dsNhan(vp){if(NHAN&&NHAN.el===vp.querySelector('.wm-svg'))return NHAN.L;const L=[];
   vp.querySelectorAll('.wm-svg > g').forEach(gg=>{const t=gg.querySelector('text');if(!t)return;const m=/translate\(([-\d.]+),([-\d.]+)\)/.exec(gg.getAttribute('transform')||'');if(!m)return;
     const cls=gg.getAttribute('class')||'';let uu=8;for(const [k,v] of UU){if(k.split(' ').every(w=>cls.split(' ').includes(w))){uu=v;break}}
     const fs=parseFloat(getComputedStyle(t).fontSize)||11;const w=(t.textContent||'').length*fs*0.52+4;const ty=+(t.getAttribute('y')||0);const inn=gg.querySelector('.k > g[transform]');let ox=0,oy=0;if(inn){const q=/translate\(([-\d.]+),([-\d.]+)\)/.exec(inn.getAttribute('transform'));if(q){ox=+q[1];oy=+q[2]}}
@@ -281,9 +290,13 @@ function nhanTrung(vp){const L=dsNhan(vp);const r=vp.getBoundingClientRect();con
 function chon(root,sel,chonKhu){SEL=sel;const p=sel?selKhu(sel):null;if(p&&p!==CUR&&chonKhu){chonKhu(p);return}
   const side=root.querySelector('#wmside');if(side){side.querySelector('.wm-selc').innerHTML=selHtml();side.scrollTop=0}const vp=root.querySelector('#wmap');if(vp)danhDau(vp)}
 
-function bind(root,chonKhu,opt){OPT=opt||OPT;const vp=root.querySelector('#wmap');if(!vp)return;NHAN=null;
+function bind(root,chonKhu,opt){OPT=opt||OPT;const vp=root.querySelector('#wmap');if(!vp)return;
+  {const ph=vp.querySelector('.wm-in[data-giu]');if(ph&&GIU.node)ph.replaceWith(GIU.node);else GIU.node=vp.querySelector('.wm-in')}
+  khuChon(vp,CUR);
   if(!V.ok){veNha(vp);V.ok=true}else gioi(vp);apdung(root);
-  let raf=0;const ve=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;apdung(root)})};
+  let raf=0,ngung=0;const inn=vp.querySelector('.wm-in');
+  const xong=()=>{clearTimeout(ngung);ngung=0;apdung(root)};
+  const ve=()=>{if(inn&&!inn.style.willChange)inn.style.willChange='transform';clearTimeout(ngung);ngung=setTimeout(xong,140);if(raf)return;raf=requestAnimationFrame(()=>{raf=0;nhe(root)})};
   vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();phong(vp,Math.pow(1.0015,-e.deltaY),e.clientX-r.left,e.clientY-r.top);ve()},{passive:false});
   let dr=null,moved=0;const tro=new Map();let chum=null;
   vp.addEventListener('pointerdown',e=>{if(e.target.closest('.wm-ctl,.wm-leg'))return;tro.set(e.pointerId,[e.clientX,e.clientY]);try{vp.setPointerCapture(e.pointerId)}catch(_){}
@@ -293,11 +306,11 @@ function bind(root,chonKhu,opt){OPT=opt||OPT;const vp=root.querySelector('#wmap'
   vp.addEventListener('pointermove',e=>{if(tro.has(e.pointerId))tro.set(e.pointerId,[e.clientX,e.clientY]);
     if(chum&&tro.size===2){const [a,b]=[...tro.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;const r=vp.getBoundingClientRect();phong(vp,(chum.s*d/chum.d)/V.s,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);ve();return}
     if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved<4)return;V.x=dr.vx+dx;V.y=dr.vy+dy;gioi(vp);ve()});
-  vp.addEventListener('pointerup',e=>{bo(e);const d=dr;dr=null;if(!d||moved>=4)return;
+  vp.addEventListener('pointerup',e=>{bo(e);const d=dr;dr=null;if(ngung&&!tro.size)xong();if(!d||moved>=4)return;
     const el=document.elementFromPoint(e.clientX,e.clientY);const hit=el&&el.closest('[data-wm]');const r=vp.getBoundingClientRect();
     if(hit){const [k,...rest]=hit.dataset.wm.split(':');chon(root,{k,id:rest.join(':')},chonKhu);return}
     const wx=(e.clientX-r.left-V.x)/V.s,wy=(e.clientY-r.top-V.y)/V.s;const p=WD().ownerAt(wx,wy);if(p&&P()[p])chon(root,{k:'khu',id:p,xy:[wx,wy]},chonKhu)});
-  vp.querySelectorAll('[data-wm]').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const [k,...rest]=el.dataset.wm.split(':');chon(root,{k,id:rest.join(':')},chonKhu)}}));
+  vp.querySelectorAll('[data-wm]').forEach(el=>{if(el._kd)return;el._kd=1;el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const [k,...rest]=el.dataset.wm.split(':');chon(root,{k,id:rest.join(':')},chonKhu)}})});
   const side=root.querySelector('#wmside');
   if(side)side.addEventListener('click',e=>{if(e.target.closest('.wm-tipx')){SEL=null;chon(root,null,null);return}const b=e.target.closest('[data-wmgo]');if(!b)return;const [k,...rest]=b.dataset.wmgo.split(':');const id=rest.join(':');
     if(k==='so'&&window.BN_WTHANH&&window.BN_WTHANH.mo)window.BN_WTHANH.mo(id);else if(k==='khu'&&chonKhu)chon(root,{k:'khu',id},chonKhu);else if(k==='doi'&&OPT.doi){const st=WD().stById[id];if(st)OPT.doi(st.p,id)}});

@@ -30,6 +30,7 @@ Chuyển nguyên văn từ CLAUDE.md mục 2 ngày 9/12/2026 (Tin 45). Thêm t�
 | `tools/kichban.js` (d.1.5.73) | **Test theo hoàn cảnh** (luật 0.17): `admin.html?kb=0-5&nam=25`, thêm `&doc=1` để in lời các hộp ra đọc. Cờ `?` là nghi vấn, phải đọc mẫu rồi mới kết luận |
 | `engine-dt.js`, `ev-d1565a.js` (d.1.5.65) | **Đời lính** (`G.dt`): đồng đội và thượng quan là NPC thật, tâm trạng và hồi sức ở doanh trại, lọc chuyện không thuộc doanh trại (`chan`, `laQuan`; **sự kiện mới cho lính phải qua được `laQuan`**), hôn sự do người lớn trong họ, danh hiệu có hộp, bà mối nơi đóng quân; sáu cảnh `dt_*` |
 | `engine-cong.js` (d.1.5.66) | **Xét công sau chiến sự** (`G.cong`): sổ công `c.cs`, kẻ cản là NPC thật, phần bị treo `S.xcCho`, ban nhà ở kinh, chỉ hôn, **luật tước cho nữ nhân** (gắn trong `tuocCheck`) |
+| `ev-d15110a.js` (d.1.5.110) | Danh sách `GIU_CHI` sự kiện thể diện còn nhân tiền theo bậc (mọi sự kiện khác `ms = 0`, một giá); nâng tuổi 16 cho 11 sự kiện việc người lớn |
 | `ev-d1568a.js` (d.1.5.68) | Cờ **giá chung** `e.phang` cho chuyện chữa bệnh và thầy dạy; **tên hộp đổi theo nơi ở**; thêm cảnh chỉ có ở quê |
 | `data-v64.js`, `data-v64m.js` | Quan chế Đại Nguyễn: ghế quan văn, quan võ theo nơi |
 | `data-v670.js` | Khung đại cốt truyện, hạt giống thế giới, Sử sách |
@@ -69,4 +70,5 @@ Kho hiện tại (d9.10, đếm bằng `_adm.EVENTS()`): **1.823 sự kiện, tr
 | `tools/check-all.js`, `tools/check-all-goc.json` (d.1.5.100, Tin 45) | **Kiểm trước mỗi commit** (hook `.git/hooks/pre-commit` cài bằng `node tools/check-all.js --cai-hook`): `node --check` mọi tệp, id sự kiện trùng, cờ `flags.X` chỉ đặt không đọc, evlint R27a, R27b, R28a, R28b, và `kqthat` cho sự kiện mới hay đã sửa so với HEAD (`--nhanh` bỏ bước này). So với gốc `check-all-goc.json`: chỉ chặn cái mới. `--ghi-goc` ghi lại gốc (chỉ khi đã duyệt cái cũ) |
 | `tools/test-cosuong.js` (d.1.5.101) | Thử ba hậu quả mới của cờ suông: bao che lộ, theo hội giáo bị tra, vào Thái y viện |
 | `tools/test-hendai.js` (d.1.5.102) | Hẹn từ 13 tháng truyền cho con cháu khi người giữ mất, hẹn ngắn không truyền |
+| `tools/giatien.js`, `tools/giatien-loc.js` (d.1.5.110, Tin 57) | Đo tiền thật mỗi lựa chọn mỗi nhánh (chạy qua `tools/run.js`, chia `b`, `n`), rồi lọc: đồ chợ còn nhân bậc, tiền người khác trả nhân bậc, việc làng cùng tầm, trẻ dưới 16 tự chi |
 | `tools/troi.js` (d.1.5.103, Tin 49) | Quét lựa chọn trội: chạy từng nhánh như kqthat, đo 9 mặt (tiền, danh, người, quan hệ, sức khỏe, năng lực, tâm trạng, thế nhà, thời gian); TROI khi nhánh tệ nhất của A không kém nhánh tốt nhất của B ở mọi mặt; hai lựa chọn có hậu ẩn khác nhau hay có hẹn, có vụ án thì không so. KHONGGIA: một lựa chọn chỉ được không mất, các lựa chọn khác đều mất. Bước 6 của check-all |
