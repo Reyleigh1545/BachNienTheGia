@@ -103,7 +103,9 @@
 /* d.1.5.95 (Tin 34, 35): cột thông tin dài bên trái, dấu chỗ đang chọn, chú giải gập, nhãn chồng nhau thì ẩn */
 .wmbox{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:10px;align-items:start}
 .wmbox .wm{height:clamp(460px,calc(100vh - 150px),900px);background:#d9ccad}
-.wm-side{height:clamp(460px,calc(100vh - 150px),900px);overflow:auto;background:#f7f0de;border:1px solid #6b5a45;border-radius:8px;padding:10px 12px;font-size:13px;color:#2b2118;box-sizing:border-box}
+.wm-side{height:clamp(460px,calc(100vh - 150px),900px);overflow:auto;background:#f7f0de;border:1px solid #6b5a45;border-radius:8px;padding:10px 12px;font-size:13px;color:#2b2118;box-sizing:border-box;
+  /* d.1.5.108 (Tin 54): nền giấy sáng cố định nên mọi thứ bên trong dùng bảng màu sáng, kể cả khi máy để chế độ tối */
+  --paper:#efe6cf;--panel:#fbf6e8;--ink:#2b2118;--muted:#6b5a45;--line:#d6c8a8;--seal:#a5342a;--on-seal:#fff8ef;--gold:#946f1f;--jade:#2f7258;--jade-soft:#d5e5da;--bad:#a5342a;--good:#2f7258;--mood:#3e6a9a;--purple:#7a4bb0;color-scheme:light}
 .wm-side h4{margin:0 26px 2px 0;font:700 17px 'Palatino Linotype',Palatino,serif}
 .wm-cur{position:relative;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid #a3311d}
 .wm-cur .wm-tipx{right:-4px;top:-4px}

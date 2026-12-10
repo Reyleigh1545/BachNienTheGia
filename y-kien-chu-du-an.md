@@ -1331,3 +1331,39 @@ Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 h�
 *Trả lời qua hộp (9/12):* ủy quyền: cả hai cách (người gặp tự quyết theo tính cách, hoặc theo nguyên tắc nhà); nhóm được giao: đời thường, con trẻ, nghề; bệnh, thai sản; báo tin: chỉ nhật ký.
 
 *Kết quả (9/12, d.1.5.107, chưa chơi tay):* làm ủy quyền theo chính sách: thẻ "Ủy quyền" ở trang Gia tộc dưới thẻ Quyền quyết định; hai nhóm, mỗi nhóm ba mức (hỏi gia chủ, người gặp tự quyết theo tính, theo nguyên tắc nhà) và bốn nguyên tắc nhà. Việc đã giao chỉ ghi nhật ký. Đo bằng bot 25 năm: 2,0 xuống 1,24 hộp/tháng (nguyên tắc) và 1,43 (theo tính).
+
+**Tin 52 (9/12):** "còn gì nữa không, có gì chưa tốt không"
+
+*Kiểm (9/12, tự soát ủy quyền d.1.5.107; chưa sửa):*
+- Nhóm đời thường đang nhận 462 sự kiện. 307 trên 362 lựa chọn tốn tiền không ghi giá trong nhãn và không có điều kiện đủ tiền, nên uqCost đọc ra 0: nguyên tắc Tiết kiệm tưởng là miễn phí, luật "tốn từ 10% quỹ thì hỏi" không bắt được. Engine có sẵn dryRun (chạy thử trên bản sao) để đo giá thật.
+- 30 sự kiện được giao có lựa chọn có thể chết người (v63_k_roi_ao, v63_k_nuot_vat trẻ nhỏ; ho_lao …), trái ý "chết thì luôn hỏi"; người chết thì chỉ thấy hộp Tin nhà sau khi đã xong.
+- Bệnh không ghi loại (ho_lao …) rơi vào nhóm đời thường thay vì nhóm bệnh.
+- Sự kiện con nhỏ: chế độ "theo tính" để chính đứa trẻ quyết, lời Tin nhà ghi "giao cho [đứa bé] tự quyết"; nên là cha mẹ quyết.
+- 13 sự kiện dính kiện tụng hay quan phủ, 8 dính cưới hỏi, 3 thêm người mới (nhận trẻ bỏ rơi) đang được giao.
+- Mới đo nguyên tắc Tiết kiệm và theo tính; Giữ tiếng, Thận trọng, Dám liều chưa đo xem chọn có hợp lý không.
+- Việc chung: từ d.1.5.84 tới .107 chưa nhánh nào chơi tay; main mới tới v6.7.10-d9.7.
+
+*Trả lời qua hộp (9/12, sau Tin 52):* dừng, chủ dự án chơi tay; sáu chỗ chưa tốt của ủy quyền chưa sửa.
+
+**Tin 53 (10/12):** "Còn gì chưa làm không"
+
+**Tin 54 (10/12, kèm ảnh điện thoại trang Bản đồ, khu Sơn Thái, bản d.1.5.107 trên vercel):** "Lỗi hiển thị do màu chữ, với lại khi bấm vào trang bản đồ thì game khá là lag, đơ, giật, khó thao tác"
+
+*Kiểm (10/12, chưa sửa):*
+- **Màu chữ:** cột trái bản đồ (`.wm-side` trong `world.css`) tô nền giấy sáng và chữ nâu cố định, nhưng thẻ khu bên trong (`section.card`) vẫn lấy màu nền theo chế độ tối của máy (`--panel` tối). Điện thoại để chế độ tối thì ra nền xanh đậm, chữ nâu đỏ: không đọc được. Máy tính chế độ sáng không thấy lỗi.
+- **Giật lag:** bản đồ có 3.559 phần tử SVG, 692 nhãn chữ, ảnh nền 3600 × 2025. Đo trên máy tính (Chrome không giới hạn CPU, khung 412 × 915): mở trang Bản đồ 274 ms; kéo 16,5 ms mỗi khung (đủ 60 khung/giây); phóng to thu nhỏ trung bình 37 ms, có khung 66 ms. Điện thoại chậm hơn máy tính khoảng 4 đến 6 lần nên mở trang đơ khoảng 1 giây trở lên, phóng chỉ còn vài khung mỗi giây.
+- Nguyên nhân chính: mỗi khung khi phóng đổi biến `--s` mà khoảng 23 luật CSS dùng để giữ nét và chữ không đổi cỡ, nên trình duyệt tính lại kiểu cho cả 3.559 phần tử; mỗi khung khi kéo hay phóng còn chạy lại việc ẩn nhãn chồng (692 nhãn) và đọc lại kích thước khung. Mỗi lần trang vẽ lại (qua tháng, bấm khu khác) thì dựng lại cả bản đồ.
+
+*Trả lời qua hộp (10/12):* sửa cả hai ở d.1.5.108.
+
+*Kết quả (10/12, d.1.5.108, chưa thử trên điện thoại thật):* cột trái bản đồ luôn dùng bảng màu giấy sáng (chụp màn hình chế độ tối 412 × 915: nền kem, chữ nâu, đọc rõ). Kéo, phóng chỉ dịch lớp ảnh, nét, cỡ dấu, nhãn chồng, ô ảnh tính lại khi buông tay (140 ms sau thao tác cuối): phóng 37 xuống 16,6 ms mỗi khung. Bản đồ giữ nút DOM giữa các lần vẽ lại trang (viền khu đang chọn và lộ trình điền riêng): vẽ lại trang 50–185 xuống 40–48 ms. Mở trang lần đầu vẫn nặng như cũ.
+
+**Tin 55 (10/12, trả lời trong hộp hỏi commit d.1.5.108):** "Giúp tao rà soát lại các sự kiện nghề nghiệp, hiện vẫn hiển thị sự kiện sai nghề, và giúp tao xem xét lại xem cái tăng chỉ số theo thời gian do nghề, việc, việc làm lúc rảnh còn hoạt động tốt không"
+
+*Kiểm (10/12, chưa sửa):*
+- **Sự kiện sai nghề:** engine kiểm nghề ở ba chỗ (lúc bốc, lúc việc hẹn tới hạn, lúc hiện hộp). Bot hai ván 25 năm, khoảng 1.100 hộp sự kiện: 0 hộp có khóa nghề hiện cho người sai nghề. Quét lời kể cả kho bằng từ khóa nghề: 3 sự kiện không khóa nghề có từ khóa nghề, đọc lại đều hợp; sự kiện nhiều nghề lời kể chỉ hợp một nghề: 1 (kn_66 Lò gốm cổ cho thợ, chăn nuôi, bà đỡ; lời kể không giả định nghề). 17 bước nối chuỗi không mang khóa nghề (phần lớn cố ý, là hậu quả sau khi rời chức); nong_ban_ruong_re → nong_tra_no không cố định nên có thể ra sau khi đã đổi nghề. "Nhờ gia chủ ra mặt" ở 10 sự kiện tranh chấp đẩy sự kiện sang gia chủ bỏ qua kiểm nghề, nhưng lời kể nói "nhà mình" nên không sai. **Chưa bắt được ca sai nghề chủ dự án thấy; cần ảnh hoặc save.**
+- **Tăng chỉ số theo thời gian:** đo 5 năm, mỗi nghề một người 25 tuổi, chỉ số 50, không cho sự kiện xảy ra. Còn chạy, đúng chỉ số theo bảng. Nhưng: (1) nghề tăng rất chậm, 5 năm chỉ +0,2 đến +1,6 (Tiêu sư, Phu khuân vác võ +1,4; Y trí +1,1; Dạy học trí chỉ +0,2), việc rảnh mạnh gấp 4 đến 8 lần (Đọc sách trí +5,6; Giao du mị +9,2, EQ +9,4; Cầm kỳ thi họa mị +12,5, trí +5); (2) Nội trợ, Chăn nuôi không tăng chỉ số nào thấy được (Chăn nuôi chỉ tăng sức khỏe vốn đã đầy), Nông chỉ võ +0,3; (3) "Rèn thân thể" không tăng gì, hồi sức 1,0 mỗi tháng còn kém "Nghỉ ngơi" 1,2, không có lý do chọn; (4) thông thạo nghề +1,4 mỗi năm (Thợ cả cần 50: từ 20 mất khoảng 21 năm), "Trau dồi tay nghề" thêm 1,5; (5) người đi buôn xa không tăng thông thạo và chỉ số nghề trong chuyến. Đo một người mỗi nghề nên có nhiễu do đặc tính; hai người chết vì bệnh không chữa do test chặn hộp, không phải lỗi game.
+
+*Trả lời qua hộp (10/12, sau Tin 55):* sửa chỗ hỏng, giữ tốc độ; gộp chung vào nhánh d.1.5.108 rồi commit một lần.
+
+*Kết quả (10/12, d.1.5.108, chưa chơi tay):* Rèn thân thể hồi sức 1,6 mỗi tháng (trước 1, Nghỉ ngơi 1,2); Nội trợ tăng EQ (bảng 0,6, hàm tăng theo nghề nay nhận cả nội trợ); Chăn nuôi thêm võ 0,4; Nông võ 0,3 lên 0,6. Đo lại 5 năm, khóa chỉ số tự nhiên để bớt nhiễu: Nội trợ EQ +0,7, Chăn nuôi võ +0,5, Nông võ +0,7; các nghề khác +0,5 đến +1,8; Đọc sách trí +16, Luyện võ võ +14,6. Sự kiện sai nghề chưa sửa vì chưa tìm ra ca nào; chờ ảnh hoặc save.

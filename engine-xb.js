@@ -348,7 +348,7 @@ function jobChoice(c,first){
   // không ghi nhật ký cho bước trung gian
 }
 function jobDig(id,lv){const M=JOBMETA[id];if(!M||M.dig==null)return 2;const d=M.dig;return Array.isArray(d)?d[Math.min(lv||0,d.length-1)]:d}
-function jobGrow(c){if(age(c)<16||!working(c))return;if(c.away&&!['army'].includes(c.away.type))return;const M=JOBMETA[c.job];if(!M||!M.g)return;
+function jobGrow(c){if(age(c)<16||(!working(c)&&c.job!=='noi'))return; /* d.1.5.108 (Tin 55): nội trợ cũng tăng chỉ số theo bảng nghề */if(c.away&&!['army'].includes(c.away.type))return;const M=JOBMETA[c.job];if(!M||!M.g)return;
   const f=(0.45+Math.min(120,c.m)/90)*0.6;for(const k in M.g)growStat(c,k,M.g[k]*f)}
 function gbGrant(m,endId){const I=gbItems();const pool=Object.keys(I).filter(k=>I[k].end===endId);if(!pool.length)return null;m.gb=m.gb||{};const fresh=pool.filter(k=>!m.gb[k]);if(!fresh.length)m.gbPts=(m.gbPts||0)+1; /* đủ món của kết này: cộng điểm gia bảo thay cho món mới */
   const k=pick(fresh.length?fresh:pool);m.gb[k]=(m.gb[k]||0)+1;return Object.assign({id:k,fresh:fresh.length>0},I[k])}

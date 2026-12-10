@@ -25,6 +25,10 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Tăng chỉ số và sự kiện nghề (d.1.5.108, Tin 55).** Đã sửa chỗ hỏng (Rèn thân thể, Nội trợ, Chăn nuôi, Nông), giữ tốc độ. Để cân bằng sau: nghề tăng chậm hơn việc rảnh chuyên khoảng 10 lần; thông thạo +1,4 mỗi năm; người đi buôn xa không tăng thông thạo trong chuyến. Sự kiện sai nghề: chưa bắt được ca nào bằng bot và quét lời kể; chờ chủ dự án gửi ảnh hoặc save.
+
+**Bản đồ trên điện thoại (d.1.5.108, Tin 54), chưa thử trên điện thoại thật.** Đo trên máy tính khung 412 × 915: phóng 37 xuống 16,6 ms mỗi khung; kéo 16,5 (vốn đủ nhanh, nay bớt việc mỗi khung); vẽ lại trang khi đang ở bản đồ 50–185 xuống 40–48 ms. Còn lại: mở trang lần đầu vẫn khoảng 150 ms dựng chuỗi và DOM (3.559 phần tử, 692 nhãn); mỗi lần vẽ lại trang nút bản đồ bị tháo ra gắn lại nên trình duyệt tính lại kiểu khoảng 30 ms. Muốn nhẹ hơn nữa phải bớt phần tử (ẩn hẳn điểm nhỏ khi thu nhỏ) hoặc không vẽ lại cả trang khi chọn khu.
+
 **Ủy quyền theo chính sách (d.1.5.107, Tin 49 ý 5), chưa chơi tay.** Đo bằng bot admin (gia tộc 9 người nhiều nghề, 25 năm, `?b=1`): tắt 2,0 hộp/tháng; giao cả hai nhóm theo nguyên tắc Tiết kiệm 1,24; theo tính 1,43; không lỗi. Phần còn hở: nhóm đời thường nhận cả sự kiện không ghi loại `k` (136 sự kiện) nên có thể lọt chuyện nên hỏi; nhóm này chưa gồm sự kiện gắn nghề quan, lính, giang hồ (đi xa đã tự quyết sẵn). Ý còn lại của Tin 49: nhà đối thủ, mưu sĩ hay người đưa tin, giai đoạn ván.
 
 **Tin 45 (9/12), để sau:** sổ sự kiện thế giới chung (ý chủ dự án nêu ngày 8/12): **chỉ bắt đầu khi bốn việc đầu của Tin 45 đã xong** và các nhánh trước đã được chơi tay; làm sớm sẽ lại thành một khối lớn chưa chơi tay.

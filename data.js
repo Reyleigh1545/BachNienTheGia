@@ -69,7 +69,7 @@ const FOCUS={
   nghi:{n:'Nghỉ ngơi',cost:0,g:{},hp:1.2,tam:3,d:'Hồi sức, thư thả'},
   hoc:{n:'Đọc sách',cost:40,g:{tri:6},tam:-1,d:'Trí tuệ'},
   vo:{n:'Luyện võ',cost:40,g:{vo:6},hp:0.5,tam:0,d:'Võ lực, sức khỏe'},
-  ren:{n:'Rèn thân thể',cost:0,g:{},hp:1,tam:0,d:'Sức khỏe hồi nhanh'},
+  ren:{n:'Rèn thân thể',cost:0,g:{},hp:1.6,tam:0,d:'Sức khỏe hồi nhanh'}, /* d.1.5.108 (Tin 55): trước là 1, kém Nghỉ ngơi 1,2 */
   nghe:{n:'Trau dồi tay nghề',cost:80,g:{},mm:1.5,tam:-2,d:'Thông thạo nghề'},
   giao:{n:'Giao du tửu lâu',cost:300,g:{mi:3,eq:4},tam:4,fame:1,d:'Mị lực, EQ, quen biết'},
   cam:{n:'Cầm kỳ thi họa',cost:200,g:{mi:4,tri:2},tam:3,d:'Mị lực, Trí tuệ'},
@@ -453,8 +453,8 @@ Object.assign(JOBX,{det:{ax:{cc:1,diem:.5},sk:{ky:3}},mo:{ax:{rong:1,gan:.5},sk:
 /* đặc điểm nghề: self = từ bậc này trở đi là nghề tự thân, không chủ, không cấp trên; piece = thu theo năng suất (từ bậc này);
    dig = thể diện của nghề (0 hèn nhất, 9 cao nhất); hand = việc tay chân; light = việc nhẹ, việc của người có học; g = chỉ số tăng theo năm làm nghề */
 const JOBMETA={
-  none:{dig:0},huu:{dig:9},noi:{dig:9},vua:{dig:9},
-  nong:{self:0,dig:[1,2,4,5],hand:1,g:{suc:.8,vo:.3}},
+  none:{dig:0},huu:{dig:9},noi:{dig:9,g:{eq:.6}},vua:{dig:9},
+  nong:{self:0,dig:[1,2,4,5],hand:1,g:{suc:.8,vo:.6}},
   tieunhi:{dig:[2,2,4,5],g:{eq:1.2},light:1},
   khuanvac:{self:0,piece:0,dig:[0,1,2],hand:1,g:{vo:1.4,suc:.6}},
   tieuphu:{self:0,piece:0,dig:[1,1,2],hand:1,g:{suc:1,vo:.8}},
@@ -463,7 +463,7 @@ const JOBMETA={
   hau:{dig:[0,2,3],g:{eq:.9}},
   tho:{self:2,piece:2,dig:[1,2,3,4,6],hand:1,g:{vo:.6,tri:.3}},
   tho_ren:{self:2,piece:2,dig:[1,2,3,4,6],hand:1,g:{vo:.8,suc:.4,tri:.2}},
-  chan:{self:1,piece:1,dig:[1,1,3],hand:1,g:{suc:.8}},
+  chan:{self:1,piece:1,dig:[1,1,3],hand:1,g:{suc:.8,vo:.4}},
   y:{self:2,piece:2,dig:[3,4,5,6],light:1,g:{tri:1.1,eq:.5}},
   su:{self:2,dig:[3,4,5,7,8],light:1,g:{tri:1.3,eq:.5}},
   nghe:{self:1,piece:1,dig:[1,1,2,4],g:{mi:1.4,eq:.4}},
