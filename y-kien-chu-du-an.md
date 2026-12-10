@@ -1444,3 +1444,5 @@ Chỗ cần chủ dự án chốt: các mốc (24 tháng chi tiêu, Thế gia c�
 **Tin 59 (10/12, sau bản phác ba giai đoạn):** "Cái kế hoạch này nên làm thành một bản kĩ càng đến từng thông số một, lưu lại trước, hiện tại tập trung fix lỗi và chơi thử bản sẵn có trước, cái này là một đợt nâng cấp lớn, thay đổi cả gameplay nên để sau khi game đã ổn định trước, hoặc lưu lại, để làm thành bản ở admin để test trước"
 
 *Kết quả (10/12, sau Tin 59):* lưu kế hoạch đủ thông số ở `docs/KE-HOACH-BA-GIAI-DOAN.md`: cách làm chỉ ở admin, mốc chuyển giai đoạn, tự giao việc vặt từng giai đoạn, lựa chọn theo túi tiền (bệnh, thai, đỡ đẻ, trẻ phụ việc, dốc vốn cho con học, đổi đời), giá lương thực và hết gạo, giặc tới và quân mình trưng thu, thể diện, khinh thương, đồ ngự ban, trang Thanh thế và Đại sự, chỗ chạm luật cũ, thứ tự làm, cách đo, bảy chỗ cần chốt. Chưa code. Việc trước mắt: sửa lỗi và để chủ dự án chơi thử bản sẵn có.
+
+**Tin 60 (10/12):** "push đi" · đã push bốn nhánh v7.0.0-d.1.5.108 tới .111.
