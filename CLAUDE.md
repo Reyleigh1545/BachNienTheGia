@@ -8,7 +8,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.108` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.108` (bản đồ trên điện thoại: màu chữ, giật lag; sửa chỗ hỏng của tăng chỉ số theo nghề và việc rảnh). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.109` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.109` (sửa nhãn nghề sai của sự kiện cũ, Tin 56). Nhánh trước chưa push: `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -186,6 +186,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Sự kiện mới đọc nơi ở (`S.loc.t`, `G.noiO()`): không nhắc thứ nơi đó không có, mỗi nơi có khó khăn, đối tượng hay lựa chọn riêng; ở trấn, thành tự đổi "lý trưởng, dân làng…" thành cách gọi phường.
 - Hệ số làng · trấn · thành: sinh hoạt 0,85 · 1 · 1,35; dựng nhà 0,8 · 1 · 1,4; nghề nông 1,15 · 0,8 · 0,5; thợ 0,85 · 1,1 · 1,2; buôn nhỏ 0,75 · 1,1 · 1,35; y, dạy 0,9 · 1 · 1,2.
 - Trường theo nơi ở (bảng `TRUONG_NOI`); nhà ở nơi thấp gửi con lên trọ học (150 hoặc 300 đồng/tháng).
+- **Nhãn nghề đúng nghĩa (d.1.5.109, Tin 56):** `tieuphu` là Tiều phu (đốn củi, săn), không phải tiểu thương; `tieu` là Tiêu sư (áp tải), không tự buôn; Tiểu nhị không ra khơi, không làm ruộng. Sự kiện không khóa nghề thì lời kể không được mặc định nghề (bán nông sản, khách quen của nhà): rẽ lời theo nghề nhà hoặc thêm điều kiện. Rà nhãn phải đọc lời kể, không chỉ đọc nhãn.
 - Sự kiện đúng địa hình (`BN_DIA`): biển, cát, tuyết, núi rừng, sông, vương phủ chỉ ở nơi có; chuyện ruộng, việc làng không ra khi ở thành.
 - Chín chuyện hay gặp có cách xử riêng theo nơi; ở làng xóm giềng góp đỡ khi khó (5 năm một lần); ở thành dễ bị rủ vào sòng.
 - **Chuyện từng thành** theo khuôn Thiên Kinh: ba mạch bốn bước có người thật, chuyện ẩn mở bằng manh mối từ hai mạch, chạm vào hệ thống thật; chỉ xảy ra khi nhà ở thành đó.

@@ -147,7 +147,7 @@ return [
  x:c=>`Con trâu bị ong đốt, lồng lên giữa bãi. ${N(c)} đang ngồi trên lưng, bị hất tung rồi quăng đi mấy trượng.`,
  o:[care({l:'Nằm sát đất, ôm đầu chờ trâu qua',p:0.78,e:48,spec:{vo:0.4,suc:0.6},ok:'Trâu giẫm sát bên mà không trúng. {n} run lẩy bẩy nhưng toàn vẹn.',good:{tam:-5,vo:1},die:'Móng trâu giáng xuống ngực. {n} không kịp kêu.',cause:'chết vì trâu húc giẫm',kill:0.5}),
     care({l:'Nhảy sang bờ ruộng, lăn xuống mương',p:0.52,e:28,spec:{vo:0.8,suc:0.2},ok:'Phản xạ nhanh, {n} lăn xuống mương thoát nạn. Dân làng khen can đảm.',good:{vo:2,fame:2},die:'Mương cạn, đá lởm chởm. {n} đập đầu bất tỉnh rồi mất.',cause:'chết vì trâu húc giẫm',kill:0.4})]},
-{id:'v63_k_cuop_cho',t:'Đi chợ xa',k:'Con trẻ',age:[12,17],w:1.1,cd:8,pcd:30,c:c=>c.vo>=15,
+{id:'v63_k_cuop_cho',t:'Đi chợ xa',k:'Con trẻ',age:[12,17],w:1.1,cd:8,pcd:30,c:c=>c.vo>=15&&G.alive().some(p=>['nong','chan'].includes(p.job)),
  x:c=>`Chủ gia sai ${N(c)} gánh nông sản ra chợ xa bán. Đường tắt băng qua đồi vắng, đường lớn thì vòng thêm nửa ngày.`,
  o:[{l:'Đi cùng đoàn người buôn, theo đường lớn',s:'Chậm nhưng an toàn',f:c=>'Đi cùng đoàn, bán được giá vừa phải, về nhà an toàn.'+fx(c,{money:m(4),eq:1})},
     {l:'Băng đường tắt một mình cho kịp phiên',s:'Nhanh, nhiều lời, nhiều rủi ro',r:[{vo:0.6,eq:0.4},20],y:c=>'Chợ còn vắng, hàng bán hết ngay lúc đầu phiên với giá tốt.'+fx(c,{money:m(11),vo:1,eq:1,tam:3}),

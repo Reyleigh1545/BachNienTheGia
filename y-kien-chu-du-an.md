@@ -1367,3 +1367,14 @@ Một thứ phụ: ván dài thì mỗi tháng bật vài hộp (khoảng 2,5 h�
 *Trả lời qua hộp (10/12, sau Tin 55):* sửa chỗ hỏng, giữ tốc độ; gộp chung vào nhánh d.1.5.108 rồi commit một lần.
 
 *Kết quả (10/12, d.1.5.108, chưa chơi tay):* Rèn thân thể hồi sức 1,6 mỗi tháng (trước 1, Nghỉ ngơi 1,2); Nội trợ tăng EQ (bảng 0,6, hàm tăng theo nghề nay nhận cả nội trợ); Chăn nuôi thêm võ 0,4; Nông võ 0,3 lên 0,6. Đo lại 5 năm, khóa chỉ số tự nhiên để bớt nhiễu: Nội trợ EQ +0,7, Chăn nuôi võ +0,5, Nông võ +0,7; các nghề khác +0,5 đến +1,8; Đọc sách trí +16, Luyện võ võ +14,6. Sự kiện sai nghề chưa sửa vì chưa tìm ra ca nào; chờ ảnh hoặc save.
+
+**Tin 56 (10/12, kèm save bach-nien-the-gia_ho-V__nam-20.json):** "Đây, mày đọc save này là sẽ tìm thấy việc sai nghề, đừng chỉ đọc nhãn nữa, hãy đọc cả nội dung đi, vì có một số sự kiện cũ bị gán sai nhãn"
+
+*Kiểm (10/12, đọc lời kể 201 lượt sự kiện trong save; chưa sửa):* Save năm 20: Công Sảng làm Tiểu nhị tới 28 tuổi rồi làm quan, vợ Hồng Mẫn chăn nuôi. Engine không hiện sai nhãn; cái sai nằm ở **nhãn gắn sai** và **lời kể mặc định nghề**.
+- **Nhãn sai, gốc chính: `tieuphu` (Tiều phu, đốn củi săn bắn) bị dùng như "tiểu thương".** Các sự kiện buôn bán gắn `tieuphu`: `lo_02` (rào thu tiền mãi lộ chuyến hàng), `lo_11` (cướp thương đội), `tg_12` (làm đầu mối thương nhân Tây Mạc), `tg_20` (buôn muối), `lw_16` (chở muối lậu), `lw_17` (bao tiêu trà lậu), `kn_57` (nhà buôn nước ngoài), `lw_06` (nối tiếp `lo_02`). `tieu` (Tiêu sư, áp tải) cũng gắn vào `tg_12`, `tg_20`, `lw_17`, `kn_57` dù lời kể là tự buôn. `tg_26` (tiền giả ở chợ) và `nong_duoc_lieu` thì hợp với tiều phu.
+- **Nhãn sai khác:** `lo_18` gắn `tieunhi` nhưng lựa chọn "Vẫn ra khơi" (của ngư phủ), save đã hiện cho Công Sảng lúc làm tiểu nhị. `lw_18` gắn `tieunhi`: "lúa dư, nấu rượu bán", save đã hiện. `nong_tin_gia` gắn `hangrong, tieunhi, chu`: lựa chọn "chuẩn bị đổi cây trồng", save đã hiện. `nong_khoai_tay` gắn `ngu, hangrong, tieunhi`: đổi củ về trồng.
+- **Không nhãn mà lời kể mặc định nghề (save đã hiện):** `c631_cho_phien` "đem ít nông sản ra chợ, Bán nông sản" hiện cho tiểu nhị. `w63_ho_canh_tranh` "họ X cũng **quan lại** trong vùng, dạo này hạ giá, chèo kéo khách quen" hiện lúc gia chủ làm quan (engine lấy nghề gia chủ để chọn họ tranh khách, kể cả quan, nho, võ). Cùng kiểu trong kho: `rg_tranh_cai` (giành mối hàng của nhà mình, không xét nghề nhà), `v63_k_cuop_cho` (trẻ gánh nông sản ra chợ, nhà nào cũng gặp).
+- **Lưng chừng, đề nghị giữ:** tiểu nhị gặp việc tự cất hàng, mặc cả lô hàng (`hr_hang_moi`, `v6_mac_ca`, `buon_lua_dao`, `c2_thuyen`): mô tả nghề Tiểu nhị cho phép đi buôn chuyến.
+- Việc cũ đã biết, không thuộc lỗi nhãn: nhiều sự kiện `nong` (`n_thue_nguoi`, `n_ta_dien_xin`, `nong_dien_chu`, `t_n_duoc_mua`, `nong631_khai_hoang`…) kể "đất nhà, tá điền của nhà" trong khi tá điền không có ruộng.
+
+*Trả lời qua hộp (10/12, sau Tin 56):* sửa hết, nhánh d.1.5.109.
