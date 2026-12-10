@@ -6,6 +6,7 @@
 - `docs/CAU-TRUC.md`: bảng tệp, gói, công cụ (mục 2 cũ). Thêm tệp thì ghi ở đó.
 - `docs/VIEC-DANG-LAM.md`: việc đang làm, việc mở, kế hoạch, bảng **đã chơi tay hay chưa**, lịch sử nhánh.
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm (mục 10 cũ chuyển hết vào cuối file này).
+- `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
 **Phiên bản:** `v7.0.0-d.1.5.111` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.111` (tháng trôi không đóng khối đang mở, Tin 58). Nhánh trước chưa push: `v7.0.0-d.1.5.110` (tiền sự kiện, Tin 57), `v7.0.0-d.1.5.109` (nhãn nghề sai, Tin 56), `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.

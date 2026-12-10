@@ -25,7 +25,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
-**Ba giai đoạn gia tộc và nhà nghèo ít lựa chọn (Tin 58), chưa làm, đang hỏi chủ dự án.** Hiện có: mức sống 5 bậc (`LIFE`), hộp chăm thai 3 mức (nghèo vẫn thấy mức mời thầy), hộp đỡ đẻ khóa mức không đủ tiền, ủy quyền theo chính sách. Chưa có: giai đoạn, lựa chọn đổi theo mức sống (nghèo chỉ chịu hay thuốc dân gian, mẹ nghèo mang thai vẫn đi làm), nhà cao mà tằn tiện bị dèm, khinh thương, đồ ngự ban.
+**Ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59): hoãn.** Kế hoạch đủ thông số ở `docs/KE-HOACH-BA-GIAI-DOAN.md`, có mục "Chỗ chủ dự án cần chốt". Chủ dự án dặn: lúc này tập trung sửa lỗi và chơi thử bản sẵn có; đợt này làm sau khi game ổn định, làm ở admin trước (tệp chỉ nạp trong `admin.html`, cờ `BN_ADMIN.gd`). Ghi chú cũ: Hiện có: mức sống 5 bậc (`LIFE`), hộp chăm thai 3 mức (nghèo vẫn thấy mức mời thầy), hộp đỡ đẻ khóa mức không đủ tiền, ủy quyền theo chính sách. Chưa có: giai đoạn, lựa chọn đổi theo mức sống (nghèo chỉ chịu hay thuốc dân gian, mẹ nghèo mang thai vẫn đi làm), nhà cao mà tằn tiện bị dèm, khinh thương, đồ ngự ban.
 
 **Tháng trôi không đóng khối đang mở (d.1.5.111, Tin 58), chưa chơi tay.** Thử headless: mở "Thêm điều mới" và "Triều đình và thời thế" ở trang Gia tộc, cho trôi 3 tháng ở tốc độ cao nhất, cả hai vẫn mở; đổi sang Gia phả rồi quay lại vẫn mở.
 
