@@ -611,7 +611,7 @@ const BORDER=[
 /* thiên tai theo vùng. w: trọng số theo vùng, mo: tháng có thể xảy ra, d: kéo dài (tháng), warn: có báo trước, epi: gây dịch,
    crop: hệ số thu hoạch ruộng khi trúng, g: hàng tăng giá */
 const DIS={
-  lu:{n:'Lũ lụt',w:{trung:1.5,nam:.8,dong:.3},mo:[5,6,7,8,9],d:[2,4],warn:1,crop:.45,g:['lua','ngo'],epi:.3,say:'Nước sông dâng cao, đê vỡ nhiều chỗ.'},
+  lu:{n:'Lũ lụt',w:{trung:1.5,nam:.8,dong:.3},mo:[5,6,7,8,9],d:[2,4],warn:1,crop:.45,g:['lua','ngo'],epi:.3,say:'Nước sông dâng cao, tràn bờ.',say3:'Nước sông dâng cao, đê vỡ nhiều chỗ.'}, /* d.1.5.112: mức nhẹ không nói đê vỡ */
   chau:{n:'Nạn châu chấu',w:{trung:1,bac:.3,nam:.4},mo:[6,7,8,9],d:[2,3],warn:0,crop:.5,g:['lua','ngo'],epi:.1,say:'Châu chấu kéo đến che kín trời.'},
   han:{n:'Đại hạn',w:{trung:.7,tay:1.4,bac:.6},mo:[4,5,6,7,8],d:[3,6],warn:0,crop:.5,g:['lua','ngo','bong'],epi:.2,say:'Mấy tháng không một giọt mưa, ruộng nứt nẻ.'},
   bao:{n:'Bão biển',w:{dong:2.2,trung:.5,nam:.8},mo:[7,8,9,10],d:[1,2],warn:1,crop:.6,g:['muoi','lua','go'],epi:.1,say:'Bão đổ bộ, sóng cuốn thuyền bè và mái nhà.'},

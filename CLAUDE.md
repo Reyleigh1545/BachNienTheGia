@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.112` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.112` (9 lỗi từ save họ Quách năm 33, Tin 61), chưa push. Nhánh đã push gần nhất: `v7.0.0-d.1.5.111` (cùng .108, .109, .110). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.112` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62), chưa push. Nhánh đã push gần nhất: `v7.0.0-d.1.5.111` (cùng .108, .109, .110). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -97,7 +97,9 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Thông thạo đúng nghề:** người theo nghề dùng `c.m`; chưa theo có vốn `c.pre[nghề]`; bỏ nghề giữ `c.mexp`; sự kiện gắn nghề mà người gặp không theo thì cất vào `pre`. Sự kiện học nghề chỉ cho người đang theo nghề hoặc trẻ 12–16 chưa đi làm. Giấu tài chỉ cho trẻ 4–18 có tài thật.
 - **Việc người lớn không giao cho trẻ:** sự kiện có lựa chọn chi công quỹ cho việc nhà (cứu lũ, tích gạo, cúng dường, Tết, xây mộ…) chỉ ra từ 16 tuổi; việc của trẻ do cha mẹ trả (bệnh, mời thầy) giữ nguyên. Trẻ ốm mời thầy thường bằng giá thầy lang người lớn.
 - **Người lớn mới gặp việc người lớn** (d.1.5.112): kỳ ngộ gia tộc (`u:'clan'`) chỉ cho người từ 16 tuổi; chào mua đất (`lw_31`, `lw_36`) chỉ hỏi gia chủ. "Chị em dâu" là vợ của hai anh em, chỉ nhắc mẹ chồng khi bà còn sống.
-- **Việc rảnh hợp thân phận** (d.1.5.112): quan, ngự y, quan võ từ Bách hộ, người có học vị từ Cử nhân không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`FOCUS_THUE`, `hocViQuan`); người có học vị ở nhà chính được công quỹ trả tiền đọc sách, luyện võ.
+- **Lời kết quả đúng người** (d.1.5.112): sự kiện của trẻ dưới 16 mà lựa chọn không có lời kể riêng thì câu mở đầu đứng tên cha hay mẹ đang ở nhà, không thì gia chủ (`withLead`); dòng cộng trừ của người thứ hai có tên người ấy đứng trước (`FXLEAD`, thẻ `fxwho`); đặc tính mất rồi được lại trong cùng tháng thì không ghi hai dòng ngược nhau. Nhật ký sự kiện một lựa chọn không ghi khi kết quả rỗng.
+- **Mệnh phụ không làm nghề thuê** (d.1.5.112, chủ dự án 12/12): được phong thì thôi nghề làm thuê (`MP_THUE`: bà đỡ, gia nhân, tiểu nhị, khuân vác, hàng rong, đầu bếp, tiều phu, ngư phủ, lái đò, chăn nuôi, nông, nghệ nhân, thợ săn, thợ, nha dịch, tiêu sư), chuyển nội trợ, và không chọn lại các nghề ấy; nghề y, dạy học, dệt thêu vẫn giữ.
+- **Việc rảnh hợp thân phận** (d.1.5.112): quan, ngự y, quan võ từ Bách hộ, người có học vị từ Cử nhân không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`FOCUS_THUE`, `hocViQuan`); người có học vị và người chưa có nghề dưới 25 tuổi ở nhà chính được công quỹ trả tiền đọc sách, luyện võ; nhà chính ở thành không chài lưới, đốn củi lúc rảnh.
 - **Học tập:** trẻ tự vào trường hợp tiềm năng; học phí ×1,6; con lính học trong doanh, 14 tuổi chọn tiếp; nữ muốn thi khi trí trên 100 và tham vọng cao, giả nam có nguy cơ bị bắt.
 
 ## 4. Luật: quan trường, khoa cử, tước, quân ngũ
@@ -127,7 +129,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Sắc phong mệnh phụ:** vợ quan văn hay quan võ từ Bách hộ được phong theo phẩm chồng (Nhụ nhân … Nhất phẩm phu nhân), cách ba năm, có thể nhường cho mẹ chồng.
 - **Quan thạo việc:** thông thạo từ 70 mở cách xử riêng ở tám việc quan.
 - **Họ Phạm có người thật ngồi ghế** từ đầu ván (`phamSeats`); chưa mở chuyện thì Kiên dừng ở Thượng thư. Người giữ ghế từ Tứ phẩm hay ở tỉnh nhà là NPC thật từ khi tạo ghế. Trang Quan trường chỉ hiện khi nhà có quan.
-- **Miễn bắt lính** (d.1.5.112): nhà có quan văn, ngự y, quan võ từ Bách hộ hay có tước, và người có học vị từ Cử nhân không bị bắt lính (`linhMien`); quân hộ đời đời vẫn theo luật riêng. Quan không mua hàng thương đoàn về buôn lại.
+- **Miễn bắt lính** (d.1.5.112): nhà có quan văn, ngự y, quan võ từ Bách hộ hay có tước, và người có học vị từ Cử nhân không bị bắt lính (`linhMien`); quân hộ đời đời vẫn theo luật riêng. Quan không mua hàng thương đoàn về buôn lại; sự kiện góp vốn buôn (`dh_08`, `hg_n_thuonglai`) vẫn ra cho quan nhưng lời kể và lựa chọn là góp vốn qua người quen đứng tên (chủ dự án 12/12).
 - **Quan võ:** chiến công bắt đầu từ 0, không mặc định theo cấp; Đại tướng quân cần 1.500; phần vượt 1.500 đổi 5 chiến công = 1 công trạng. Từ Thiên hộ vợ con mới theo vào trại. Lên cấp do thượng quan thật xét; ghế do Binh bộ bổ.
 - **Chức danh quan võ kiểu Minh** trong 8 cấp (Tiểu kỳ, Tổng kỳ, Thí/Chánh bách hộ … Đô đốc), đổi theo chiến công, không đổi bổng; mỗi chức quản số quân thật, thêm danh vọng; chức đứng đầu cấp được ưu tiên xét và thêm lòng quân; góp thế lực đường Võ quan.
 - **Đời lính:** chỗ ở theo cấp; hai đồng đội và một thượng quan là người thật; tâm trạng theo đời lính chứ không theo nhà; hồi sức thêm; chỉ gặp việc quân, chiến sự, thư, bệnh, danh hiệu; chuyện ở quê chuyển cho người lớn ở nhà.

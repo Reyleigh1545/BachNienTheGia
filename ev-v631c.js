@@ -28,7 +28,7 @@ return [
  x:c=>`Đêm đông lạnh, bà ngồi bên bếp lửa kể chuyện cổ cho cháu nghe. ${N(c)} ngồi nép bên bà, mắt mở to không muốn ngủ.`,
  o:c=>[{l:'Chăm chú nghe, nhớ từng lời',r:[{tri:0.7,mi:0.3},DW(0.6,45)],y:c=>'Nhớ gần hết chuyện, hôm sau kể lại cho bạn bè nghe say sưa.'+fx(c,{tri:R(1,2),eq:1,tam:5}),n:c=>'Ngủ gật giữa chừng, tỉnh dậy chỉ nhớ nửa đầu.'+fx(c,{tam:3})},
     {l:'Hỏi bà đủ điều "vì sao"',f:c=>'Bà cười bảo cháu tò mò như ông nội thuở nhỏ.'+fx(c,{tri:1,tam:4})},
-    {l:'Ngủ thiếp đi trong lòng bà',f:c=>fx(c,{tam:4,suc:1})}]},
+    {l:'Ngủ thiếp đi trong lòng bà',f:c=>`${N(c)} ngủ thiếp đi trong lòng bà.`+fx(c,{tam:4,suc:1})}]},
 {id:'c631_tam_song',t:'Rủ nhau tắm sông',k:'Con trẻ',age:[6,15],sea:['ha'],c:()=>wet()&&rural(),pcd:48,cd:10,
  x:c=>`Trưa hè oi bức, đám trẻ trong xóm rủ nhau ra sông tắm. Nước trong, mát rượi, nhưng chỗ đầu bến nước sâu và xoáy.`,
  o:c=>[{l:'Chỉ tắm ở chỗ nông gần bờ',f:c=>'Chơi thỏa thích mà an toàn.'+fx(c,{tam:5,suc:1})},

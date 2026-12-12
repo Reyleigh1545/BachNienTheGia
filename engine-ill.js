@@ -19,7 +19,7 @@ const DIS={
  viem_phoi:{n:'Viêm phổi',sev:3,dur:[2,5],d:5,mort:0.012,ch:0.35,sea:null},
  gay_xuong:{n:'Gãy xương',sev:2,dur:[2,4],d:3,mort:0,ch:0.1,sea:null},
  hoa_lieu:{n:'Bệnh hoa liễu',sev:1,dur:[6,18],d:1,mort:0.001,ch:0.2,sea:null},
- chua_dut:{n:'Bệnh chưa dứt',sev:2,dur:[3,6],d:3,mort:0.003,ch:0.2,sea:null}
+ chua_dut:{n:'Bệnh dai dẳng', /* d.1.5.112: tên cũ đọc thành "khỏi bệnh chưa dứt" */sev:2,dur:[3,6],d:3,mort:0.003,ch:0.2,sea:null}
 };
 const ills=c=>c.ill||(c.ill=[]);
 function start(c,id,o){o=o||{};const D=DIS[id];if(!D||!c||c.dead!=null)return null;if(ills(c).some(i=>i.id===id))return null;

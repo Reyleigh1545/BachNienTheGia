@@ -33,7 +33,7 @@ DH({id:'dh_07',t:'Thợ làm giả tìm đến',age:[30,80],tier:[4,6],ms:1,w:0.
   pay('Đặt chế một món để trưng bày',30,{f:c=>'Món đồ đẹp thật. Khách đến đều khen. Chỉ mình biết sự thật.'+fx(c,{money:-m(30),cfame:2,liem:-4})}),
   {l:'Báo quan huyện',f:c=>'Quan bắt người thợ. Nghe nói từ đó nhà bị mấy người trong nghề ghét.'+fx(c,{fame:3,liem:3})}]}),
 DH({id:'dh_08',t:'Người rủ đóng thuyền buôn',age:[30,75],tier:[3,6],ms:1,w:0.5,
- x:c=>`Một chủ thuyền ở bến sông tìm ${N(c)}, bảo cần thêm vốn để đóng chiếc thuyền buôn thứ hai. Lãi chia theo phần, thuyền xong là chạy được ngay.`,
+ x:c=>`Một chủ thuyền ở bến sông tìm ${N(c)}, bảo cần thêm vốn để đóng chiếc thuyền buôn thứ hai. Lãi chia theo phần, thuyền xong là chạy được ngay.${['quan','nguy'].includes(c.job)?` Người làm quan không được buôn, nên nếu góp thì ${N(c)} góp qua một người quen đứng tên.`:''}`, /* d.1.5.112: quan góp vốn qua người khác */
  o:c=>[pay('Góp phần lớn',100,{r:[{tri:0.6,eq:0.4},55],y:c=>'Thuyền chạy tốt, mối hàng đều. Lãi về đều mỗi vụ.'+fx(c,{money:m(160),cfame:2}),n:c=>'Thuyền gặp bão chuyến đầu, lỗ nặng.'+fx(c,{money:-m(100)})}),
   pay('Góp một phần nhỏ',30,{r:[{tri:0.6,eq:0.4},60],y:c=>'Lãi ít mà chắc.'+fx(c,{money:m(50)}),n:c=>'Mất phần vốn nhỏ.'+fx(c,{money:-m(30)})}),
   {l:'Từ chối',f:c=>'Mối làm ăn trôi qua.'}]}),

@@ -512,7 +512,7 @@ function kingDie(d,why){const DRY=X.DRY;const EVMAP=X.EVMAP;const S=X.S;d=d||dyn
   d.heir={set:false,n:mkGiven('nam'),age:0};
   dynSnap(d);
   if(!DRY)alive().forEach(p=>{const K=p.flags&&p.flags.pheK;if(p.flags.phe&&K&&K.n===oldN&&inClan(p)&&EVMAP.qk_phe_b)later(p,'qk_phe_b',R(2,6))});
-  log(`Hoàng đế ${old} ${why||'băng hà'}. Hoàng Đế ${d.emp} lên ngôi, niên hiệu ${d.era}.${d.k.age<16?' Vua còn nhỏ, triều chính trong tay quan nhiếp chính.':''}`,'gd');
+  log(`Hoàng đế ${old} ${why||'băng hà'}. Hoàng đế ${d.emp} lên ngôi, niên hiệu ${d.era}.${d.k.age<16?' Vua còn nhỏ, triều chính trong tay quan nhiếp chính.':''}`,'gd');
   qtLog('Đổi đời vua',`Hoàng đế ${old} ${why||'băng hà'}, ${d.emp} lên ngôi, niên hiệu ${d.era}.`)}
 function kinhOff(){return alive().some(p=>inClan(p)&&["quan","quan_ngu"].includes(p.job)&&p.seat&&(()=>{const W=seatWh(p.seat);return !!W&&!!PROV[W.p]&&PROV[W.p].k==="kinh"})())}
 function kingMonth(){const EVMAP=X.EVMAP;const S=X.S;const d=S.dyn;if(!d||!d.k||!head())return;crMonth();
