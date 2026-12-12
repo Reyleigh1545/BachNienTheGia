@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.113` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai chưa push. Nhánh đã push gần nhất: `v7.0.0-d.1.5.111` (cùng .108, .109, .110). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.113` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 

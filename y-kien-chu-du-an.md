@@ -1476,3 +1476,6 @@ Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" r
 *Trả lời hộp (12/12):* lời kể "Việc của chức" còn 2 câu, kết quả một câu; rút gọn cả hai dòng nhật ký mỗi năm, 96 việc riêng của từng ghế và hộp Đề bạt.
 
 *Kết quả (12/12, nhánh v7.0.0-d.1.5.113, chưa chơi tay):* hộp Việc của chức: "Thế Mạnh, Đồng tri châu Thủy Phong: giữ dân yên, thu đủ thuế, xử án không để tồn. Chỉ tiêu năm nay 60 điểm (năm rồi 99, vượt); cách làm chọn hôm nay giữ ba năm."; kết quả "Vất vả, nhưng việc chạy đều, công khảo cao." và "Lễ vào đều, dân bị nha lại hạch sách."; Đề bạt còn "X đề bạt Y lên ghế (phẩm). Vua đã phê, chiếu bổ đã tới."; nhật ký mỗi năm một dòng "Khảo công: Thế Mạnh, tận tâm với việc, vượt chỉ tiêu (99/60); Viên Hồng Ninh khen, thưởng…"; 73 lời kể việc ghế viết lại còn 1–2 câu (trung bình 154 → 108 chữ).
+
+**Tin 64 (12/12):** "push lên đi"
+ · đã push hai nhánh v7.0.0-d.1.5.112 và .113.
