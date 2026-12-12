@@ -439,7 +439,7 @@ function mkSpouse(c,free,o){const DRY=X.DRY;const S=X.S;
   if(p.needT!=null&&tierIdx()-p.needT>=3&&!free)cf(-2,'Kết thông gia không môn đăng hộ đối');
   S.people.push(p);S.hung=clamp(S.hung+2,0,100);if(!DRY&&S.queue&&S.head!=null)enqueue('wed',c.id,{pid:p.id,free:!!free});else cf(free?2:5,'Cưới hỏi');
   addStat(c,'tam',12);addStat(p,'tam',10);
-  log(`${nameOf(c)} kết duyên cùng ${nameOf(p)}${p.job&&p.job!=='none'?`, ${jobName(p).toLowerCase()},`:''}.`,'gd');
+  log(`${nameOf(c)} kết duyên cùng ${nameOf(p)}${p.job&&p.job!=='none'?`, ${jobName(p).toLowerCase()}`:''}.`,'gd'); /* d.1.5.112: bỏ dấu phẩy thừa ở cuối */
   return p;
 }
 function mkGiven(g,o){

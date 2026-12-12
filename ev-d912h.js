@@ -61,17 +61,17 @@ E({id:'v641_vo_do',t:'Bổ dụng sau võ cử',fixed:1,k:'Võ cử',
   {l:'Ở lại, làm huấn luyện võ cho dân binh làng',f:c=>{c.flags.vosinh=G.S().t;return `${N(c)} giữ chức "võ sư dân binh": mỗi tháng có bổng nhẹ, dạy dân binh luyện tập, an ninh làng nhà được bảo đảm hơn.`+fx(c,{vo:R(3,6),eq:2,bonus:0.08,cfame:2,tam:4})}},
   pay('Mở võ đường dạy học trò',20,{f:c=>{c.flags.vodduong=1;return `${N(c)} mở võ đường mang tên mình, học trò đến học ngày một đông, người nhà muốn học võ có nơi theo.`+fx(c,{money:-m(20),vo:R(3,5),eq:3,bonus:0.12,cfame:3,tam:5})}})]}),
 /* ============ Mua ruộng: giá đồng bộ với giá đất thật ============ */
-E({id:'lw_31',t:'Mua ruộng không văn tự',c:c=>G.landOk(),tier:[1,6],ms:1,w:0.5,
+E({id:'lw_31',t:'Mua ruộng không văn tự',head:1,age:[22,80],c:c=>G.landOk(), /* d.1.5.112: mua đất là việc gia chủ */tier:[1,6],ms:1,w:0.5,
  x:c=>`Một người nghèo bán đất cho ${N(c)} giá rất rẻ, chỉ có lời nói, không có văn tự: "Ông cố tôi để lại cho, ai cũng biết". Giá chỉ bằng khoảng một phần ba giá thường.`,
  o:c=>{const base=Math.max(m(2),G.landCost());const l=Math.round(base*0.45),r=Math.round(base*0.3);return [
   {l:`Mua, nhờ lý trưởng làm chứng (${FM(l)})`,c:()=>G.money()>=l,f:c=>{G.landDelta(1);return 'Lý trưởng ghi nhận, giấy tờ đàng hoàng. Một mẫu ruộng thêm vào nhà.'+fx(c,{money:-l,cfame:1})}},
   {l:`Mua rẻ, không giấy tờ (${FM(r)})`,c:()=>G.money()>=r,r:[{tri:0.5,muu:0.4},50],y:c=>{G.landDelta(1);return 'Mua thành. Chưa ai tranh.'+fx(c,{money:-r})},n:c=>{G.landDelta(1);return 'Mua rồi con cháu người bán đến đòi, kiện ra quan. Mất cả tiền lẫn tiếng.'+fx(c,{money:-r,fame:-3,tam:-5})}},
   {l:'Từ chối',f:c=>'Người ấy bán cho người khác.'}]}}),
-E({id:'lw_36',t:'Ruộng quan bán rẻ',c:c=>G.landOk(),tier:[2,6],ms:1,w:0.4,
+E({id:'lw_36',t:'Ruộng quan bán rẻ',head:1,age:[22,80],c:c=>G.landOk(), /* d.1.5.112: mua đất là việc gia chủ */tier:[2,6],ms:1,w:0.4,
  x:c=>`Quan huyện cần tiền, mở bán ruộng công với giá hời cho nhà khá giả: chỉ bằng một nửa giá thường. Nhiều nhà lớn đang tính.`,
  o:c=>{const base=Math.max(m(2),G.landCost());const h=Math.round(base*0.5);return [
-  {l:`Mua hai mẫu (${FM(h*2)})`,c:()=>G.money()>=h*2,f:c=>{G.landDelta(2);return 'Ruộng công về tay nhà. Quan huyện nhớ ơn.'+fx(c,{money:-h*2,fame:1})}},
-  {l:`Mua một mẫu (${FM(h)})`,c:()=>G.money()>=h,f:c=>{G.landDelta(1);return 'Mua một mẫu vừa sức.'+fx(c,{money:-h})}},
+  {l:`Mua hai mẫu (${FM(h*2)})`,c:()=>G.money()>=h*2&&G.landOk(),f:c=>{if(!G.landOk())return 'Nhà không có quan, tước nên không được đứng tên ruộng công.';G.landDelta(2);return 'Ruộng công về tay nhà. Quan huyện nhớ ơn.'+fx(c,{money:-h*2,fame:1})}},
+  {l:`Mua một mẫu (${FM(h)})`,c:()=>G.money()>=h&&G.landOk(),f:c=>{if(!G.landOk())return 'Nhà không có quan, tước nên không được đứng tên ruộng công.';G.landDelta(1);return 'Mua một mẫu vừa sức.'+fx(c,{money:-h})}},
   {l:'Không mua',f:c=>'Nhà khác mua hết.'}]}}),
 /* ============ Ghen tuông: có tác nhân thật và hệ quả hôn nhân ============ */
 E({id:'ghen_tuong',t:'Ghen tuông',age:[18,60],c:c=>G.married(c)&&c.mi>=60,

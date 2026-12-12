@@ -1446,3 +1446,20 @@ Chỗ cần chủ dự án chốt: các mốc (24 tháng chi tiêu, Thế gia c�
 *Kết quả (10/12, sau Tin 59):* lưu kế hoạch đủ thông số ở `docs/KE-HOACH-BA-GIAI-DOAN.md`: cách làm chỉ ở admin, mốc chuyển giai đoạn, tự giao việc vặt từng giai đoạn, lựa chọn theo túi tiền (bệnh, thai, đỡ đẻ, trẻ phụ việc, dốc vốn cho con học, đổi đời), giá lương thực và hết gạo, giặc tới và quân mình trưng thu, thể diện, khinh thương, đồ ngự ban, trang Thanh thế và Đại sự, chỗ chạm luật cũ, thứ tự làm, cách đo, bảy chỗ cần chốt. Chưa code. Việc trước mắt: sửa lỗi và để chủ dự án chơi thử bản sẵn có.
 
 **Tin 60 (10/12):** "push đi" · đã push bốn nhánh v7.0.0-d.1.5.108 tới .111.
+
+**Tin 61 (12/12):** "Tao mới tải lên 1 bản save mới, đọc đi"
+
+*Kiểm save (12/12, sau Tin 61):* save `bach-nien-the-gia_ho-Quách_nam-33.json`, bản d.1.5.111, họ Quách năm 33, 10 người, ở Thiên Kinh từ khoảng năm 21. Gia chủ Thế Mạnh 50 tuổi, Đồng tri châu Tòng lục phẩm; công quỹ 131 bạc. Báo cáo sự kiện: 340 lần gặp, 238 loại. Lỗi tìm thấy:
+1. `gd_chi_dau` "Chị em dâu" (tháng 12 năm 32) gọi Ông Thục San và Uất Trì Ánh Phượng là chị em dâu, nhưng hai người là mẹ chồng và con dâu. Điều kiện chỉ kiểm hai người nữ cưới vào cùng hộ, không kiểm chồng họ là anh em.
+2. Nhật ký cưới in thừa dấu: "kết duyên cùng Uất Trì Ánh Phượng, nội trợ,." (`engine-xd.js` dòng 442).
+3. Chuyện làng quê xảy ra ở kinh đô: `v63_k_trau_long` "Trâu lồng" (tháng 11 năm 24, bờ ruộng, mương), `lo_09` "Toán thổ phỉ qua làng" (tháng 7 năm 29). Quét thô cả kho: 57 sự kiện nhắc ruộng, trâu, cấy gặt mà không khóa nơi; phần lớn đã khóa nghề nông, chăn nuôi, quan coi dân nên không sao, còn khoảng 15 đến 20 chuyện đời thường, con trẻ cần thêm vào danh sách không ra ở thành (`BN_DIA`).
+4. Kỳ ngộ gia tộc `kn_cu_ao_cho_muon` "Cụ già cho mượn đất" (tháng 11 năm 27) rơi vào Thiên Thông 5 tuổi: đứa trẻ "nhận lời, hứa lo giỗ cụ, sang đất cụ trồng rau". Kỳ ngộ gia tộc (`u:'clan'`) không chọn người lớn.
+5. `lw_31` "Mua ruộng không văn tự" (tháng 7 năm 31) hỏi Mạnh Quang 17 tuổi chưa có nghề; việc mua đất là việc gia chủ.
+6. `bat_linh` (tháng 10 năm 32) bắt Mạnh Quang, con quan Tòng lục phẩm, đi lính. Điều kiện bắt lính (`engine.js` dòng 786) không miễn nhà có quan. Lệ thời Minh, Nguyễn nhà quan được miễn binh dịch, sai dịch.
+7. Cảnh Liệt (Tiến sĩ, sau là quan Tòng cửu phẩm) "hết tiền theo đọc sách, chuyển sang đi phu đắp đê, làm đường" (tháng 10 năm 32) và vẫn giữ việc rảnh đi phu khi đã làm quan; Mạnh Quang cũng chuyển sang chài lưới. Người lớn tự trả việc rảnh bằng túi riêng dù nhà có 131 bạc; việc làm thuê lúc rảnh (đi phu, chài, đốn củi) chỉ chặn "làm thuê" cho quan, không chặn đi phu cho người có học vị hay nhà khá.
+8. Nhẹ hơn: `tlb_thach_dau` "Tìm đến so tài" 5 lần trên Thế Mạnh (quan văn, võ 94), cứ khoảng 3 năm một lần từ khi làm quan; `wlo_buon` 14 lần, quan Lục phẩm vẫn "mua một xe hàng về bán lại".
+Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" rơi vào Cảnh Liệt vì lúc ấy Cảnh Liệt làm thầy thuốc.
+
+*Trả lời qua hộp (12/12, sau kiểm save):* sửa cả 9 chỗ, nhánh d.1.5.112.
+
+*Kết quả (12/12, d.1.5.112, chưa chơi tay):* sửa cả 9 chỗ. (1) `gd_chi_dau` chỉ khi chồng hai người là anh em; lời kể chỉ nhắc mẹ chồng khi bà còn sống. (2) Bỏ dấu phẩy thừa ở nhật ký cưới. (3) Thêm `ran_can`, `mua_gat`, `nang_han`, `ts_ho_lon`, `v63_k_ran_can_tre`, `v63_k_trau_long`, `lo_09`, `kn_cu_ao_cho_muon` vào danh sách không ra ở thành; năm danh sách lựa chọn ngẫu nhiên có ruộng, trâu bỏ mục ấy khi ở thành; "Vẫn ra đồng như thường" đổi thành "Vẫn làm lụng như thường". (4) Kỳ ngộ gia tộc chỉ cho người từ 16 tuổi. (5) `lw_31`, `lw_36` chỉ hỏi gia chủ. (6) Nhà có quan văn, ngự y, quan võ từ Bách hộ, có tước, và người có học vị từ Cử nhân miễn bắt lính. (7) Quan, quan võ từ Bách hộ, người có học vị không đi phu, đốn củi, chài, làm thuê lúc rảnh; người có học vị ở nhà chính được công quỹ trả tiền đọc sách, luyện võ. (8) Phe võ chỉ tìm người theo đường võ để so tài, 8 năm một lần. (9) Quan không thấy lựa chọn mua hàng thương đoàn về buôn lại. Thử headless: các điều kiện trả đúng; nạp chính save họ Quách, Cảnh Liệt đang đi phu chuyển sang đọc sách sau 2 tháng; không lỗi chạy.

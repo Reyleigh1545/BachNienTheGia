@@ -783,7 +783,9 @@ function world(mo){
   w63Month(mo);
   if(!S.war&&mo===1&&chance(0.12)){S.recruit=S.t+6;log('Triều đình mở đợt tuyển quân trong sáu tháng.')}
   // bắt lính
-  if(S.war&&S.t>=36&&chance(0.5))alive().forEach(p=>{if(p.g==='nam'&&age(p)>=16&&age(p)<20&&!p.away&&!p.flags.exempt&&!isHead(p)&&alive().filter(q=>q.g==='nam'&&q.hh===p.hh&&age(q)>=16&&age(q)<60&&!q.away).length>1&&(income(p)<ARMY[0][1]||['none','tieuphu','khuanvac','chan','hangrong','nong'].includes(p.job))&&chance(0.05))enqueue('ev',p.id,{ev:'bat_linh'})});
+  /* d.1.5.112 (save họ Quách năm 33: con quan Tòng lục phẩm bị bắt lính): lệ nhà quan, người có học vị miễn binh dịch */
+  const linhMien=p=>(p.degree||0)>=1||alive().some(q=>inClan(q)&&(q.job==='quan'||q.job==='nguy'||(q.job==='quan_ngu'&&(q.lv||0)>=3)||(q.tuoc||0)>0));
+  if(S.war&&S.t>=36&&chance(0.5))alive().forEach(p=>{if(p.g==='nam'&&age(p)>=16&&age(p)<20&&!p.away&&!p.flags.exempt&&!isHead(p)&&!linhMien(p)&&alive().filter(q=>q.g==='nam'&&q.hh===p.hh&&age(q)>=16&&age(q)<60&&!q.away).length>1&&(income(p)<ARMY[0][1]||['none','tieuphu','khuanvac','chan','hangrong','nong'].includes(p.job))&&chance(0.05))enqueue('ev',p.id,{ev:'bat_linh'})});
   // thiên tai mùa hạ
   // dịch bệnh: mùa đông, hoặc sau chiến tranh, thiên tai
   if(mo===11){S.epi=chance((0.18+S.epiRisk*0.5)*REG().epi);S.epiRisk=0;if(S.epi)log('Mùa đông năm nay dịch bệnh hoành hành khắp vùng.','hi')}
@@ -1003,7 +1005,8 @@ function eligible(e,c){
   if(e.st!=null&&stg(c)<e.st)return false;
   if(e.stMax!=null&&stg(c)>e.stMax)return false;
   if(e.age&&(age(c)<e.age[0]||age(c)>e.age[1]))return false;
-  if(!e.age&&!e.baby&&!e.ky&&age(c)<16&&!(e.meta&&e.meta.who==='child'))return false; /* d9.12 R9: sự kiện không ghi tuổi và không phải việc của trẻ thì không ra cho người dưới 16 (24/11 chủ dự án chọn 16, câu 3) */
+  if(!e.age&&!e.baby&&!e.ky&&age(c)<16&&!(e.meta&&e.meta.who==='child'))return false;
+  if(e.u==='clan'&&!e.age&&!e.baby&&age(c)<16&&!(e.meta&&e.meta.who==='child'))return false; /* d.1.5.112 (save họ Quách năm 33: "Cụ già cho mượn đất" rơi vào đứa trẻ 5 tuổi): kỳ ngộ gia tộc là việc của người lớn */ /* d9.12 R9: sự kiện không ghi tuổi và không phải việc của trẻ thì không ra cho người dưới 16 (24/11 chủ dự án chọn 16, câu 3) */
   if(e.sea&&!e.sea.includes(season()))return false;
   if(e.tier&&(tierIdx()<e.tier[0]||tierIdx()>e.tier[1]))return false;
   if(e.fame&&c.fame+S.fame*0.2<e.fame)return false;
@@ -3312,7 +3315,11 @@ function persuadeKids(c,v){const hd=head();const sp=spouseOf(c);if(!hd||!sp)retu
 /* ---------- thời gian rảnh theo ý từng người ---------- */
 const hashN=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 function focusCost(c,k){const F=FOCUS[k];const h=HH(c.hh)||HH(mainHH());return F.cost>0?F.cost*(1+h.life*0.25):0}
+/* d.1.5.112 (save họ Quách năm 33: Tiến sĩ, rồi quan, đi phu đắp đê lúc rảnh): việc làm thuê tay chân lúc rảnh không hợp người làm quan hay có học vị */
+const FOCUS_THUE=['phu','cui','ca','thue'];
+const hocViQuan=c=>['quan','nguy','vua'].includes(c.job)||(c.job==='quan_ngu'&&(c.lv||0)>=3)||(c.degree||0)>=1;
 function affordFocus(c,k){const v=focusCost(c,k);if(!v)return true;
+  if(['hoc','vo'].includes(k)&&inMain(c)&&(c.degree||0)>=1)return S.money>v*12||c.purse>v*3;
   if(!inMain(c)&&S.hh[c.hh])return S.hh[c.hh].money>v*6;
   if(clanKeeps(c))return S.money>v*12;
   return c.purse>v*3}
@@ -3338,12 +3345,13 @@ function prefFocus(c){const a=age(c);const A=k=>axv(c,k);const poor=!clanKeeps(c
   Object.keys(FOCUS).forEach(k=>{if(FOCUS[k].side)sc[k]=A('cc')*0.35+(poor?35:0)+(HH(c.hh)&&HH(c.hh).life<=1?12:0)+(['nong','none','noi','hau'].includes(job)?12:0)-(sideNow({focus:k})?0:30)});
   if(sc.cui!=null)sc.cui+=c.vo*0.1;if(sc.phu!=null)sc.phu+=c.vo*0.1+c.suc*0.05;if(sc.dan!=null)sc.dan+=(c.g==='nữ'?10:0)+skv(c,'ky')*0.1;if(sc.buonnho!=null)sc.buonnho+=skv(c,'khau')*0.15+(c.purse>=mm(2)?5:-30);if(sc.ca!=null)sc.ca+=(REG().coast?10:0);
   let best='nghi',bv=-1e9;
-  for(const k in sc){if(!FOCUS[k])continue;if(a<12&&!keep.includes(k))continue;if(a<16&&['giao','lac','du','thue','phu'].includes(k))continue;if(k==='thue'&&['quan','nguy','quan_ngu','chu','vua'].includes(job))continue;if(!affordFocus(c,k))continue;
+  for(const k in sc){if(!FOCUS[k])continue;if(a<12&&!keep.includes(k))continue;if(a<16&&['giao','lac','du','thue','phu'].includes(k))continue;if(k==='thue'&&['quan','nguy','quan_ngu','chu','vua'].includes(job))continue;if(FOCUS_THUE.includes(k)&&hocViQuan(c))continue;if(!affordFocus(c,k))continue;
     const v=sc[k]+(hashN(c.id+k+Math.floor(S.t/36))%18);if(v>bv){bv=v;best=k}}
   return best}
 function focusHold(c){return clamp(Math.round(6+obey(c)/5+(axv(c,'ht')-50)/8-(axv(c,'dl')-50)/8),3,30)}
 function focusTick(c){const a=age(c);if(a<6||(c.away&&c.away.type!=='army')||c.brk)return;
   if(c.focusUntil&&S.t>=c.focusUntil){const p=prefFocus(c);c.focusUntil=0;if(p!==c.focus){const o=c.focus;c.focus=p;if(a>=10&&inClan(c))log(`${nameOf(c)} chán ${FOCUS[o].n.toLowerCase()}, lại quay về ${FOCUS[p].n.toLowerCase()}.`)}return}
+  if(FOCUS_THUE.includes(c.focus)&&hocViQuan(c)){c.focus=prefFocus(c);c.focusUntil=0;return}
   if(!affordFocus(c,c.focus)){const o=c.focus;c.focus=prefFocus(c);c.focusUntil=0;if(o!==c.focus&&a>=12&&inClan(c))log(`${nameOf(c)} hết tiền theo ${FOCUS[o].n.toLowerCase()}, chuyển sang ${FOCUS[c.focus].n.toLowerCase()}.`);return}
   if(!c.focusUntil&&(S.t+hashN(c.id))%6===0)c.focus=prefFocus(c)}
 function setFocus(c,k){c.focus=k;const p=prefFocus(c);c.focusUntil=k===p?0:S.t+focusHold(c)}

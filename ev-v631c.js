@@ -112,7 +112,7 @@ return [
  x:c=>`Trời trở rét, khớp gối của ${N(c)} đau nhức dữ dội mỗi khi bước đi. Đêm trằn trọc không ngủ được.`,
  o:c=>[{l:'Mời thầy lang châm cứu, xoa bóp',s:`Tốn khoảng ${fm(m(1.5))}`,c:()=>G.money()>=m(1.5),f:c=>'Đỡ đau rõ rệt sau vài lần.'+fx(c,{money:-m(1.5),suc:R(2,5),tam:3})},
     {l:'Đắp lá ngải, ngâm chân nước nóng',f:c=>'Đỡ phần nào, ấm bụng dễ ngủ.'+fx(c,{suc:1,tam:2,money:-m(0.2)})},
-    {l:'Cắn răng chịu, quen rồi',f:c=>'Vẫn ra đồng như thường, kiếm thêm được ít tiền.'+fx(c,{suc:-R(1,3),tam:-3,purse:m(0.5)})}]},
+    {l:'Cắn răng chịu, quen rồi',f:c=>'Vẫn làm lụng như thường, kiếm thêm được ít tiền.'+fx(c,{suc:-R(1,3),tam:-3,purse:m(0.5)})}]},
 {id:'c631_hop_phu_lao',t:'Hội phụ lão mời dự',age:[60,90],c:()=>rural()||kind()==='phu',pcd:96,cd:14,
  x:c=>`Các cụ cao niên trong làng họp bàn việc tu sửa đình làng và cứu tế người nghèo. Họ mời ${N(c)} dự bàn.`,
  o:c=>[{l:'Góp tiền và ý kiến',s:`Tốn khoảng ${fm(m(1))}`,c:()=>G.money()>=m(1),r:[{khau:0.5,eq:0.5,tri:0.3},DW(0.7,50)],y:c=>'Ý kiến được nghe, làng tin cậy.'+fx(c,{money:-m(1),fame:R(2,5),cfame:1,tam:3}),n:c=>'Các cụ cãi nhau chuyện cũ, việc lại hoãn.'+fx(c,{money:-m(1),tam:-2})},

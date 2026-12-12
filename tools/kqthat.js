@@ -19,7 +19,7 @@ for(const e of mine){if(Date.now()-t0>520000)break;
    ad.setS(structuredClone(GOC));ad.closeModal();const S=G.S();S.t=700;S.money=5e6;S.fame=3000;S.queue=[];S.sched=[];S.war=null;S.np=S.np||{n:0,l:{}};
    const h=S.people.find(p=>p.id===S.head);Object.assign(h,{born:S.t-((e.age&&e.age[0]+Math.min(12,(e.age[1]-e.age[0])/2))||36)*12,job:((e.job&&window.D.JOBS[e.job[0]])?e.job[0]:'none'),lv:e.lv||2,g:e.g||'nam',suc:80,tam:55,m:60,tri:75,vo:70,mi:65,eq:70,fame:200,purse:50000,flags:{},seen:{},away:null});if(h.job==='quan')h.lv=3;
    let d={},o,opt,kq;try{if(typeof e.x==='function')e.x(h,d);o=typeof e.o==='function'?e.o(h,d):e.o}catch(x){break}
-   if(!Array.isArray(o)||oi>=o.length){thieu=true;break}opt=o[oi];if(!opt||!opt[br]||typeof opt[br]!=='function')continue;if(opt.go)continue;
+   if(!Array.isArray(o)||oi>=o.length){thieu=true;break}opt=o[oi];if(!opt||!opt[br]||typeof opt[br]!=='function')continue;if(opt.go)continue;if(typeof opt.c==='function'){let ok=true;try{ok=!!opt.c(h,d)}catch(x){}if(!ok)continue} /* d.1.5.112: lựa chọn bị ẩn thì người chơi không chọn được, không thử */
    const a=snap();let money0=S.money;chay++;
    try{kq=opt[br](h,d)}catch(x){loi++;out.push('LOI | '+e.id+'#'+(oi+1)+br+' | '+String(opt.l||'').replace(/<[^>]+>/g,'').slice(0,50)+' | '+String(x&&x.message||x).slice(0,160));continue}
    ad.closeModal();const b=snap();const txt=strip(kq);const dd=doi(a,b);const moneyD=b.money-a.money;

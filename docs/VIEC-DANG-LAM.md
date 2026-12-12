@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Chín lỗi từ save họ Quách năm 33 (d.1.5.112, Tin 61), chưa chơi tay.** Đã sửa: chị em dâu, dấu phẩy nhật ký cưới, chuyện làng quê ở thành (8 sự kiện vào `khongThanh`, 5 danh sách lựa chọn qua `BN_QUE`, một câu chữ), kỳ ngộ gia tộc cho trẻ, chào mua đất hỏi gia chủ, miễn bắt lính nhà quan, việc rảnh làm thuê của quan và người có học vị, phe võ so tài, quan buôn hàng. Thử headless: các điều kiện đúng; trên chính save, Cảnh Liệt đang đi phu đổi sang đọc sách sau 2 tháng. Còn để ý: khoảng 40 sự kiện khác nhắc ruộng, trâu đã khóa nghề (nông, chăn nuôi, quan coi dân) nên chưa đụng; `v63_k_nan_doi_tre` có lựa chọn "ra đồng mò cua" ở thành chưa đổi chữ.
+
 **Ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59): hoãn.** Kế hoạch đủ thông số ở `docs/KE-HOACH-BA-GIAI-DOAN.md`, có mục "Chỗ chủ dự án cần chốt". Chủ dự án dặn: lúc này tập trung sửa lỗi và chơi thử bản sẵn có; đợt này làm sau khi game ổn định, làm ở admin trước (tệp chỉ nạp trong `admin.html`, cờ `BN_ADMIN.gd`). Ghi chú cũ: Hiện có: mức sống 5 bậc (`LIFE`), hộp chăm thai 3 mức (nghèo vẫn thấy mức mời thầy), hộp đỡ đẻ khóa mức không đủ tiền, ủy quyền theo chính sách. Chưa có: giai đoạn, lựa chọn đổi theo mức sống (nghèo chỉ chịu hay thuốc dân gian, mẹ nghèo mang thai vẫn đi làm), nhà cao mà tằn tiện bị dèm, khinh thương, đồ ngự ban.
 
 **Tháng trôi không đóng khối đang mở (d.1.5.111, Tin 58), chưa chơi tay.** Thử headless: mở "Thêm điều mới" và "Triều đình và thời thế" ở trang Gia tộc, cho trôi 3 tháng ở tốc độ cao nhất, cả hai vẫn mở; đổi sang Gia phả rồi quay lại vẫn mở.
