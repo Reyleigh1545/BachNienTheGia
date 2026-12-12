@@ -13,7 +13,7 @@ const khu=c=>{const W=G.seatWh&&G.seatWh(c.seat);if(!W||!W.local)return null;con
 const cong=(c,v)=>{c.flags.qtB=Math.max(-15,Math.min(15,(c.flags.qtB||0)+v));return tra('Công khảo năm nay',v)};
 const vung=(c,dl,dt)=>{const K=khu(c);if(!K)return '';let o='';if(dl){K.k.long=Math.max(0,Math.min(100,(K.k.long||50)+dl));o+=tra('Lòng dân trong vùng',dl)}if(dt){K.k.trat=Math.max(0,Math.min(100,(K.k.trat||50)+dt));o+=tra('Trật tự trong vùng',dt)}return o};
 const rel=(n,v,why)=>{if(!n)return {};/* d.1.5.97 (Tin 39, Tin 33 còn thiếu: việc ghế có hậu sự nhiều năm sau): người được giúp nhiều ghi ơn, người bị đè nặng ghi oán; sổ ơn oán của NPC (engine-npc.js) sẽ đưa họ quay lại báo ơn (np_bao_an) hay trả thù (np_bao_thu) */try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}};
-const bong=c=>Q()?Q().bong(c):300;
+const bong=c=>(Q()&&Q().bong(c))||300; /* d.1.5.113: người chưa có ghế thì bổng 0, giá thành "0 đồng" */
 /* f: loc 1 chỉ ghế địa phương, 0 chỉ ghế trung ương; rmin, rmax theo phẩm bậc ghế (0 Cửu phẩm … 8 Nhất phẩm) */
 const QV=(tg,o,f)=>{f=f||{};const ok=c=>{if(tag(c)!==tg)return false;const T=ghe(c);const W=G.seatWh&&G.seatWh(c.seat);if(f.loc===1&&!(W&&W.local))return false;if(f.loc===0&&W&&W.local)return false;if(f.rmin!=null&&(T.r||0)<f.rmin)return false;if(f.rmax!=null&&(T.r||0)>f.rmax)return false;return true};return Object.assign({tags:{},k:'Quan trường',job:['quan'],fixed:1,c:ok},o)};
 const QH=(...a)=>({qh:a.filter(Boolean)});
@@ -25,7 +25,7 @@ return [
 /* ---------- coi dân ---------- */
 QV('dan',{id:'qtv_dan2',t:'Đê vỡ sau mưa',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_dan2',vai:['huong_truong'],nghe:'lý trưởng làng ven sông',g:'nam',age:R(45,64),tier:1,why:'đê làng vỡ'});
-  return `Mưa liền mười ngày, khúc đê làng ven sông vỡ một quãng. ${esc(n.n)}, lý trưởng, chạy lên nha ${ten(c)} báo: nước đã tràn vào ruộng mạ, mấy chục nhà phải dắt trâu lên gò.`},
+  return `Mưa mười ngày, đê làng ven sông vỡ một quãng. ${esc(n.n)}, lý trưởng, chạy lên nha báo nước đã tràn ruộng mạ.`},
  o:(c,d)=>{const n=ng(d);return [
   {l:'Đích thân ra đê, gọi dân phu đắp lại',r:[{eq:0.6,tri:0.4},55],y:cc=>'Ba ngày ba đêm đội mưa đắp đê. Quãng vỡ được hàn lại, ruộng mạ cứu được quá nửa.'+cong(cc,7)+vung(cc,5,2)+fx(cc,Object.assign({suc:-4,tam:-2,fame:3},rel(n,10,'quan ra đê cùng dân'))),
    n:cc=>'Dân phu tới muộn, nước lên nhanh hơn sức đắp. Đê hàn được thì mạ đã ngập hết.'+cong(cc,2)+vung(cc,1,0)+fx(cc,{suc:-4,tam:-4})},
@@ -33,7 +33,7 @@ QV('dan',{id:'qtv_dan2',t:'Đê vỡ sau mưa',
   {l:'Báo lên trên, chờ lệnh',f:cc=>'Lệnh chưa về, nước đã rút. Làng ven sông mất trắng vụ mạ, dân kéo nhau đi nơi khác kiếm ăn.'+cong(cc,-3)+vung(cc,-5,-2)+fx(cc,rel(n,-8,'quan không ra đê'))}]}},{loc:1}),
 QV('dan',{id:'qtv_dan3',t:'Cường hào lấn ruộng',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_dan3',vai:['quyen_the'],nghe:'cường hào nhiều ruộng trong vùng',g:'nam',age:R(40,60),tier:3,why:'lấn ruộng dân'});
-  return `Mấy nhà nông dâng đơn lên nha ${ten(c)}: ${esc(n.n)}, nhà giàu nhất vùng, dời cột mốc lấn sang ruộng họ, ai cãi thì bị gia nhân đánh. Hôm sau ${esc(n.n)} sai người mang lễ tới, nói "toàn là hiểu lầm".`},
+  return `Dân dâng đơn tố ${esc(n.n)}, nhà giàu nhất vùng, dời mốc lấn ruộng, ai cãi thì bị đánh. Hôm sau hắn mang lễ tới, nói "toàn là hiểu lầm".`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);return [
   {l:'Đo lại ruộng, bắt trả đúng mốc',r:[{tri:0.5,eq:0.5},58],y:cc=>'Mốc cũ được cắm lại, nhà giàu phải trả ruộng và nộp phạt. Cả vùng đồn quan mới không sợ cường hào.'+cong(cc,6)+vung(cc,6,2)+fx(cc,Object.assign({fame:5},rel(n,-25,'bị bắt trả ruộng'))),
    n:cc=>'Sổ địa bạ cũ bị sửa mất mấy chỗ, đo không ra rõ ràng. Việc kéo dài, nhà nông nản lòng.'+cong(cc,0)+vung(cc,-1,0)+fx(cc,Object.assign({tam:-3},rel(n,-10,'bị đem ra đo ruộng')))},
@@ -42,14 +42,14 @@ QV('dan',{id:'qtv_dan3',t:'Cường hào lấn ruộng',
 /* ---------- thuế ---------- */
 QV('thue',{id:'qtv_thue2',t:'Lái buôn trốn thuế chợ',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_thue2',vai:['thuong_nhan'],nghe:'lái buôn lớn ở chợ',g:'nam',age:R(32,55),tier:2,why:'trốn thuế chợ'});
-  return `Lính tuần chợ bắt được mấy thuyền hàng của ${esc(n.n)} cập bến lúc nửa đêm, không qua trạm thu thuế. ${esc(n.n)} xin gặp riêng ${N(c)}, nói thuyền ấy "chỉ chở hàng biếu".`},
+  return `Lính bắt mấy thuyền hàng của ${esc(n.n)} cập bến lúc nửa đêm, lách trạm thuế. Hắn xin gặp riêng, nói "chỉ chở hàng biếu".`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);return [
   {l:'Thu đủ thuế, phạt gấp đôi theo lệ',f:cc=>'Thuế và tiền phạt vào kho. Các lái buôn khác thôi cập bến đêm.'+cong(cc,6)+vung(cc,0,2)+fx(cc,Object.assign({m:1},rel(n,-15,'bị phạt thuế')))},
   {l:'Thu đủ thuế, tha tiền phạt',f:cc=>'Thuế vào kho đủ. Lái buôn nhớ ơn được tha phạt.'+cong(cc,3)+fx(cc,rel(n,6,'được tha phạt'))},
   {l:'Nhận phần, thả thuyền đi',f:cc=>'Thuyền đi lúc gà gáy. Sổ thuế chợ tháng ấy hụt hẳn.'+cong(cc,-4)+fx(cc,Object.assign({purse:b*2,liem:-6},rel(n,10,'được thả thuyền')))}]}},{loc:1}),
 QV('thue',{id:'qtv_thue3',t:'Nha lại thu quá ngạch',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_thue3',vai:['quen'],nghe:'thư lại thu thuế ở nha',g:'nam',age:R(30,52),tier:1,why:'thu lạm của dân'});
-  return `Một bà cụ quỳ trước nha ${ten(c)}, giơ biên lai: thuế nhà bà năm nay bị thu gấp rưỡi. Dò lại, ${N(c)} thấy ${esc(n.n)}, thư lại giữ việc thu, ghi ngạch đúng trong sổ nhưng thu thêm của dân rồi giữ phần chênh.`},
+  return `Một bà cụ quỳ trước nha, giơ biên lai thuế bị thu gấp rưỡi. Dò ra ${esc(n.n)}, thư lại giữ việc thu, ghi sổ đúng ngạch mà thu thêm bỏ túi.`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);return [
   {l:'Trị tội thư lại, trả lại tiền cho dân',f:cc=>'Thư lại bị đánh đòn, đuổi khỏi nha. Phần thu lạm trả về từng nhà.'+cong(cc,6)+vung(cc,6,1)+fx(cc,Object.assign({fame:4},rel(n,-30,'bị trị tội')))},
   {l:'Răn riêng, bắt thôi thu lạm từ nay',f:cc=>'Thư lại cúi đầu nhận lỗi. Phần đã thu thì không ai đòi lại được.'+cong(cc,2)+vung(cc,1,0)+fx(cc,rel(n,4,'được tha'))},
@@ -57,7 +57,7 @@ QV('thue',{id:'qtv_thue3',t:'Nha lại thu quá ngạch',
 /* ---------- án ---------- */
 QV('an',{id:'qtv_an2',t:'Cướp đường',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_an2',vai:['doi_thu'],nghe:'đầu đảng toán cướp đường',g:'nam',age:R(28,45),tier:1,main:'vo',why:'chặn đường cướp của'});
-  return `Ba tháng liền có khách buôn bị chặn ở khúc đường rừng. Người sống sót tả kẻ cầm đầu: ${esc(n.n)}, mặt có sẹo, thạo đao. Các nhà buôn góp đơn xin nha ${ten(c)} dẹp cho yên.`},
+  return `Ba tháng liền khách buôn bị chặn ở đường rừng; kẻ cầm đầu là ${esc(n.n)}, mặt có sẹo. Các nhà buôn góp đơn xin dẹp.`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);const tien=b*2;return [
   {l:'Dẫn lính đi phục bắt',r:[{vo:0.5,tri:0.5},60],y:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Phục ba đêm, bắt được cả toán. Đường rừng thông trở lại.'+cong(cc,7)+vung(cc,2,6)+fx(cc,Object.assign({suc:-3,fame:5},rel(n,-35,'bị bắt')))},
    n:cc=>'Toán cướp biết tin trước, bỏ trốn. Lính về tay không.'+cong(cc,0)+vung(cc,0,-1)+fx(cc,{suc:-3,tam:-3})},
@@ -65,7 +65,7 @@ QV('an',{id:'qtv_an2',t:'Cướp đường',
   {l:'Dặn khách buôn đi thành đoàn, có lính hộ tống',f:cc=>'Đường rừng bớt vụ cướp, nhưng toán cướp vẫn còn đó.'+cong(cc,1)+vung(cc,0,1)+fx(cc,{tam:-1})}]}},{loc:1}),
 QV('an',{id:'qtv_an3',t:'Người già kêu oan trong ngục',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_an3',vai:['lang_gieng'],nghe:'ông lão bị giam vì nợ thuế',g:'nam',age:R(62,75),tier:0,why:'bị giam lâu ngày'});
-  return `Đi xem ngục, ${N(c)} gặp ${esc(n.n)}, một ông lão gầy rộc, bị giam đã hơn một năm vì "nợ thuế đinh". Sổ án ghi ông nợ ba lạng bạc; ông nói con trai đã nộp đủ, có biên lai, nhưng cai ngục không cho thả nếu không có lễ.`},
+  return `Trong ngục có ${esc(n.n)}, ông lão bị giam hơn năm vì "nợ thuế đinh" dù có biên lai đã nộp. Cai ngục không có lễ thì không thả.`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);return [
   {l:'Xét lại sổ án và biên lai',r:[{tri:0.7,eq:0.3},52],y:cc=>'Biên lai đúng là thật. Ông lão được thả, cai ngục bị phạt bổng. Còn tra ra thêm bốn người bị giam như thế.'+cong(cc,6)+vung(cc,4,0)+fx(cc,Object.assign({fame:4,m:1},rel(n,25,'được thả'))),
    n:cc=>'Sổ án rối, biên lai không khớp số. Phải chờ tháng sau mới xét xong.'+cong(cc,1)+fx(cc,{tam:-2})},
@@ -74,7 +74,7 @@ QV('an',{id:'qtv_an3',t:'Người già kêu oan trong ngục',
 /* ---------- học ---------- */
 QV('hoc',{id:'qtv_hoc2',t:'Kỳ khảo hạch học trò',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_hoc2',vai:['quan'],nghe:'quan trên có con đang học',g:'nam',age:R(42,58),tier:4,why:'xin nâng điểm cho con'});
-  return `Kỳ khảo hạch cuối năm. Bài của con trai ${esc(n.n)}, một vị quan có thế trong vùng, đứng gần cuối. Hôm sau có thiệp mời ${N(c)} tới uống trà, kèm câu "mong thầy xem lại bài cho kỹ".`},
+  return `Bài khảo hạch của con trai ${esc(n.n)}, quan có thế trong vùng, đứng gần cuối. Hôm sau có thiệp mời uống trà, "mong thầy xem lại cho kỹ".`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);return [
   {l:'Giữ đúng điểm, giảng riêng cho trò ấy học lại',f:cc=>'Điểm giữ nguyên. Vị quan không vui, nhưng con ông năm sau đỗ thật.'+cong(cc,5)+fx(cc,Object.assign({fame:3,tam:-2},rel(n,-6,'con bị giữ điểm thấp')))},
   {l:'Cho cả lớp thi lại một bài',r:[{tri:0.6,eq:0.4},56],y:cc=>'Thi lại, trò ấy làm khá hơn, lên được hạng giữa. Không ai bắt bẻ được.'+cong(cc,3)+fx(cc,rel(n,4,'con được thi lại')),
@@ -82,7 +82,7 @@ QV('hoc',{id:'qtv_hoc2',t:'Kỳ khảo hạch học trò',
   {l:'Nâng điểm, nhận lễ',f:cc=>'Trò ấy lên đầu bảng. Học trò nghèo đứng thứ hai không hiểu vì sao.'+cong(cc,-3)+fx(cc,Object.assign({purse:b*2,liem:-5},rel(n,12,'con được nâng điểm')))}]}}),
 QV('hoc',{id:'qtv_hoc3',t:'Nhà học dột nát',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_hoc3',vai:['quy_nhan'],nghe:'nhà giàu trong vùng hay làm việc thiện',g:'nam',age:R(45,65),tier:3,why:'được mời góp sửa nhà học'});
-  return `Mùa mưa, mái nhà học thủng mấy chỗ, học trò phải ôm sách ngồi nép vào góc. Tiền sửa xin lên trên đã hai năm chưa có. ${esc(n.n)}, nhà giàu trong vùng, từng nói sẵn lòng góp nếu được khắc tên vào bia.`},
+  return `Mái nhà học thủng, tiền sửa xin hai năm chưa có. ${esc(n.n)}, nhà giàu trong vùng, sẵn lòng góp nếu được khắc tên vào bia.`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);const tien=b*3;return [
   {l:`Bỏ tiền túi ra sửa (${FM(tien)})`,c:()=>tui(c,tien),f:cc=>'Mái được lợp lại trước Tết. Học trò truyền nhau chuyện thầy bỏ tiền nhà.'+cong(cc,5)+fx(cc,{purse:-tien,fame:5,tam:2})},
   {l:`Mời ${esc(n?n.n:'nhà giàu')} góp, khắc tên vào bia`,r:[{mi:0.5,eq:0.5},50],y:cc=>'Nhà giàu góp đủ, còn xây thêm một gian. Bia ghi tên ông đặt ngay cổng.'+cong(cc,5)+fx(cc,Object.assign({fame:3},rel(n,10,'được khắc tên bia'))),
@@ -91,7 +91,7 @@ QV('hoc',{id:'qtv_hoc3',t:'Nhà học dột nát',
 /* ---------- giám sát ---------- */
 QV('giam',{id:'qtv_giam2',t:'Thư nặc danh',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam2',vai:['quan'],nghe:'quan đồng cấp bị tố nhận hối lộ',g:'nam',age:R(38,58),tier:3,why:'bị thư nặc danh tố'});
-  return `Sáng ra, trên bàn ${N(c)} có một lá thư không ký tên: ${esc(n.n)}, quan cùng cấp ở nha bên, nhận ba trăm lạng của một nhà buôn muối để cho chở muối lậu. Thư kể rõ ngày, rõ chỗ giao bạc.`},
+  return `Một lá thư không ký tố ${esc(n.n)}, quan cùng cấp ở nha bên, nhận ba trăm lạng để thả muối lậu, ghi rõ ngày và chỗ giao bạc.`},
  o:(c,d)=>{const n=ng(d);return [
   {l:'Âm thầm cho người dò theo lời thư',r:[{tri:0.6,eq:0.4},60],y:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Dò đúng ngày giao bạc, bắt được tận tay. Sớ hặc kèm tang vật dâng lên.'+cong(cc,8)+fx(cc,Object.assign({fame:6},rel(n,-35,'bị bắt quả tang')))},
    n:cc=>'Hôm ấy không ai tới chỗ giao. Có lẽ thư là của kẻ thù người kia. Người kia lại nghe hơi.'+cong(cc,0)+fx(cc,rel(n,-12,'bị dò theo'))},
@@ -99,7 +99,7 @@ QV('giam',{id:'qtv_giam2',t:'Thư nặc danh',
   {l:'Đốt thư, coi như không biết',f:cc=>'Thư cháy thành tro. Ba tháng sau muối lậu tràn chợ.'+cong(cc,-3)+fx(cc,{liem:-3})}]}}),
 QV('giam',{id:'qtv_giam3',t:'Cấp trên nhắn bỏ qua',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam3',vai:['quan'],nghe:'quan coi kho người cùng phe với cấp trên',g:'nam',age:R(40,60),tier:3,why:'bị dò sai phạm'});const sup=c.flags.qtSup&&G.tie.get(c.flags.qtSup);d.sup=sup?sup.id:null;
-  return `Đang lập sổ hặc ${esc(n.n)} vì làm hao hụt kho, ${N(c)} nhận lời nhắn của ${sup?esc(sup.n)+', cấp trên trực tiếp':'cấp trên'}: người ấy "là người của mình", việc nhỏ thì nên để trong nhà mà xử.`},
+  return `Đang lập sổ hặc ${esc(n.n)} vì hao hụt kho thì ${sup?esc(sup.n):'cấp trên'} nhắn: người ấy "là người của mình", nên xử trong nhà.`},
  o:(c,d)=>{const n=ng(d);const sup=d.sup&&G.tie.get(d.sup);return [
   {l:'Vẫn dâng sớ hặc',f:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Sớ dâng lên. Người kia bị phạt bổng một năm, cấp trên thì lạnh nhạt hẳn.'+cong(cc,5)+fx(cc,Object.assign({fame:5},QH(n&&G.tie.rel(n,-25,'bị hặc'),sup&&G.tie.rel(sup,-12,'không nghe lời nhắn'))))}},
   {l:'Hặc nhẹ, chỉ đòi bù kho',f:cc=>'Kho được bù đủ, sớ chỉ ghi "sơ suất". Cấp trên gật gù.'+cong(cc,2)+fx(cc,QH(n&&G.tie.rel(n,2,'chỉ bị đòi bù kho'),sup&&G.tie.rel(sup,4,'biết điều')))},
@@ -107,14 +107,14 @@ QV('giam',{id:'qtv_giam3',t:'Cấp trên nhắn bỏ qua',
 /* ---------- giấy tờ, trạm dịch, đón sứ ---------- */
 QV('kinh',{id:'qtv_kinh2',t:'Quan khách đòi tiếp đãi',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_kinh2',vai:['quan'],nghe:'quan khách đi công cán ngang qua',g:'nam',age:R(40,60),tier:4,why:'đòi tiếp đãi'});
-  return `${esc(n.n)}, quan khách đi công cán, dừng lại nơi ${ten(c)} coi giữ. Theo lệ chỉ được cấp ngựa, cơm và chỗ nghỉ. Người hầu của ông đòi thêm rượu ngon, đổi ngựa tốt nhất, và "lộ phí" cho cả đoàn.`},
+  return `${esc(n.n)}, quan đi công cán, dừng chân. Lệ chỉ cấp ngựa, cơm, chỗ nghỉ; người hầu của ông đòi thêm rượu, ngựa tốt và "lộ phí".`},
  o:(c,d)=>{const n=ng(d);const b=bong(c);const tien=b;return [
   {l:'Tiếp đúng lệ, không hơn',f:cc=>'Quan khách hừ một tiếng rồi đi. Sổ chi trạm năm nay không hụt.'+cong(cc,4)+fx(cc,rel(n,-8,'bị tiếp đúng lệ'))},
   {l:`Bỏ tiền túi đãi thêm (${FM(tien)})`,c:()=>tui(c,tien),f:cc=>'Quan khách vui vẻ, hứa sẽ nói tốt cho khi về kinh.'+cong(cc,1)+fx(cc,Object.assign({purse:-tien},rel(n,12,'được đãi hậu')))},
   {l:'Lấy tiền công của trạm ra chiều khách',f:cc=>'Khách đi vui. Cuối năm sổ chi trạm hụt, phu trạm bị bớt gạo.'+cong(cc,-3)+vung(cc,-1,0)+fx(cc,Object.assign({liem:-3},rel(n,8,'được đãi')))}]}}),
 QV('kinh',{id:'qtv_kinh3',t:'Sổ sách thất lạc',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_kinh3',vai:['quen'],nghe:'thư lại giữ kho sổ',g:'nam',age:R(30,55),tier:1,why:'bị nghi làm mất sổ'});
-  return `Cấp trên đòi sổ của năm năm trước để đối chiếu, nhưng trong kho không còn quyển ấy. ${esc(n.n)}, thư lại giữ kho sổ, nói chuột cắn; người khác lại thấy hắn mang sổ ra ngoài lúc tối.`},
+  return `Cấp trên đòi sổ năm năm trước mà kho không còn. ${esc(n.n)}, thư lại giữ kho, nói chuột cắn; có người thấy hắn mang sổ ra lúc tối.`},
  o:(c,d)=>{const n=ng(d);return [
   {l:'Chép lại từ sổ gốc ở các nơi',f:cc=>'Hai tuần lục lọi khắp các nha, chép lại được đủ. Cấp trên khen là chu đáo.'+cong(cc,5)+fx(cc,{suc:-3,tam:-2,m:1})},
   {l:'Tra hỏi thư lại giữ kho',r:[{eq:0.6,tri:0.4},55],y:cc=>'Thư lại khai đã bán sổ cho một nhà muốn xóa dấu nợ. Sổ đòi lại được, nhà kia bị phạt.'+cong(cc,6)+fx(cc,Object.assign({fame:3},rel(n,-25,'bị tra ra'))),

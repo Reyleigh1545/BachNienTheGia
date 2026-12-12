@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.112` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62), chưa push. Nhánh đã push gần nhất: `v7.0.0-d.1.5.111` (cùng .108, .109, .110). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.113` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai chưa push. Nhánh đã push gần nhất: `v7.0.0-d.1.5.111` (cùng .108, .109, .110). `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -129,6 +129,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Sắc phong mệnh phụ:** vợ quan văn hay quan võ từ Bách hộ được phong theo phẩm chồng (Nhụ nhân … Nhất phẩm phu nhân), cách ba năm, có thể nhường cho mẹ chồng.
 - **Quan thạo việc:** thông thạo từ 70 mở cách xử riêng ở tám việc quan.
 - **Họ Phạm có người thật ngồi ghế** từ đầu ván (`phamSeats`); chưa mở chuyện thì Kiên dừng ở Thượng thư. Người giữ ghế từ Tứ phẩm hay ở tỉnh nhà là NPC thật từ khi tạo ghế. Trang Quan trường chỉ hiện khi nhà có quan.
+- **Lời kể quan trường ngắn** (d.1.5.113, Tin 63): hộp "Việc của chức" hai câu (chức và việc; chỉ tiêu, năm rồi, giữ ba năm), kết quả một câu; hộp Đề bạt một, hai câu; mỗi năm chỉ một dòng nhật ký "Khảo công: tên, cách làm, đạt hay không (điểm/chỉ tiêu)…", bỏ dòng "năm nay vẫn tận tâm…"; lời kể việc riêng của ghế (`qtv_*`) 1–2 câu, khoảng 100 chữ. Viết việc quan mới theo cỡ ấy.
 - **Miễn bắt lính** (d.1.5.112): nhà có quan văn, ngự y, quan võ từ Bách hộ hay có tước, và người có học vị từ Cử nhân không bị bắt lính (`linhMien`); quân hộ đời đời vẫn theo luật riêng. Quan không mua hàng thương đoàn về buôn lại; sự kiện góp vốn buôn (`dh_08`, `hg_n_thuonglai`) vẫn ra cho quan nhưng lời kể và lựa chọn là góp vốn qua người quen đứng tên (chủ dự án 12/12).
 - **Quan võ:** chiến công bắt đầu từ 0, không mặc định theo cấp; Đại tướng quân cần 1.500; phần vượt 1.500 đổi 5 chiến công = 1 công trạng. Từ Thiên hộ vợ con mới theo vào trại. Lên cấp do thượng quan thật xét; ghế do Binh bộ bổ.
 - **Chức danh quan võ kiểu Minh** trong 8 cấp (Tiểu kỳ, Tổng kỳ, Thí/Chánh bách hộ … Đô đốc), đổi theo chiến công, không đổi bổng; mỗi chức quản số quân thật, thêm danh vọng; chức đứng đầu cấp được ưu tiên xét và thêm lòng quân; góp thế lực đường Võ quan.

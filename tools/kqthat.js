@@ -7,7 +7,7 @@ const GOC=structuredClone(G.S());const E=ad.EVENTS();const mine=E.filter((e,i)=>
 const strip=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
 const CLAIM=/(được thăng|được bổ|bổ nhiệm|bị cách chức|bị bắt|bị giam|bị phạt|bị đánh|bị thương|trúng|khỏi bệnh|hồi phục|lành hẳn|bình phục|đỗ|trượt|cưới|thành thân|kết duyên|nhận nuôi|mất mạng|qua đời|chết|tha bổng|trúng mánh|lãi|thua lỗ|vốn về|phát tài|kiếm được|thu về|nhận được|mất hết|mất sạch|thoát tội|bị tịch|bị đuổi|trục xuất|tiền thưởng|được thưởng|nộp phạt|đền bù|nhà gửi|trả lại|trả nợ|cho vay)/i;
 const snap=()=>{const S=G.S();const h=S.people.find(p=>p.id===S.head);const hs=h?{'Danh vọng':h.fame,'Trí tuệ':h.tri,'Võ lực':h.vo,'Mị lực':h.mi,EQ:h.eq,'Sức khỏe':h.suc,'Tâm trạng':h.tam,'Thông thạo':h.m,'Túi riêng':h.purse,'Danh vọng gia tộc':S.fame,'Hưng thịnh':S.hung,'Ổn định':S.on}:{};const rel={};Object.values((S.np&&S.np.l)||{}).forEach(n=>rel[n.id]=[n.n,n.rel||0,n.on||0,n.oan||0]);
- return {hs,money:S.money,fame:S.fame,hung:S.hung,on:S.on,np:S.people.length,live:S.people.filter(p=>p.dead==null).length,q:S.queue.length,sc:(S.sched||[]).length,npn:Object.keys(rel).length,rel,
+ return {hs,purse:(h&&h.purse)||0,money:S.money,fame:S.fame,hung:S.hung,on:S.on,np:S.people.length,live:S.people.filter(p=>p.dead==null).length,q:S.queue.length,sc:(S.sched||[]).length,npn:Object.keys(rel).length,rel,
   p:S.people.map(p=>[p.id,p.fame,p.tri,p.vo,p.mi,p.eq,p.suc,(p.cap||{}).suc,p.tam,p.m,p.purse,p.merit,p.lv,p.job,p.spouse,p.dead,p.left,JSON.stringify(p.habits),JSON.stringify(p.traits),p.degree,p.tuoc,p.liem,p.bonus,JSON.stringify(p.pre),JSON.stringify(p.away)].join('|')).join('~'),
   flags:JSON.stringify(S.people.map(p=>p.flags)),land:JSON.stringify(S.farm),biz:S.biz.length,hh:JSON.stringify(Object.values(S.hh||{}).map(x=>x.money)),tr:JSON.stringify(S.trips),prj:JSON.stringify(S.proj||''),war:JSON.stringify(S.war||''),ev:JSON.stringify(S.evn||''),cool:Object.keys(S.cool||{}).length}};
 const doi=(a,b)=>{const d=[];for(const k in a){if(k==='rel'||k==='hs')continue;if(JSON.stringify(a[k])!==JSON.stringify(b[k]))d.push(k)}return d};
@@ -40,7 +40,7 @@ for(const e of mine){if(Date.now()-t0>520000)break;
    /* GIA: giá ghi trong nhãn lựa chọn */
    const nl=String(opt.l||'');const gm=nl.match(/\(([^()]*(?:vàng|bạc|đồng)[^()]*)\)/);
    if(gm&&moneyD<0&&br!=='n'&&br!=='nn'){const real=G.fmtMoney(-moneyD);if(!gm[1].includes(real)&&!real.includes(gm[1])){const nu=Math.abs(moneyD);cf.push('GIA')}}
-   if(gm&&moneyD>=0&&!hen&&br==='f'&&!/xin|nhờ|mượn/i.test(nl)&&b.money===a.money)cf.push('GIA0');
+   if(gm&&moneyD>=0&&!hen&&br==='f'&&!/xin|nhờ|mượn/i.test(nl)&&b.money===a.money&&b.purse>=a.purse)cf.push('GIA0'); /* d.1.5.113: trả bằng túi riêng cũng là trả tiền */
    /* SUONG và TRONG */
    if(!rot.length&&!hen&&!lines.length){if(CLAIM.test(txt)&&txt.length>20)cf.push('SUONG');else if(txt.length>0)cf.push('TRONG')}
    if(cf.length){for(const c of cf){tk[c]=(tk[c]||0)+1;if((tk[c+'_m']=(tk[c+'_m']||0)+1)<=(+Q.get('m')||40))out.push(c+' | '+nhan+' | '+String(nl).replace(/<[^>]+>/g,'').slice(0,60)+' | '+txt.slice(0,170)+(lines.length?' || '+lines.join('; ').slice(0,80):''))}}

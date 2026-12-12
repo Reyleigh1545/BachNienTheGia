@@ -17,7 +17,7 @@ const npc=(c,d,o)=>{if(d.npc){const n=G.tie.get(d.npc);if(n)return n}const n=G.t
 const ng=d=>d.npc&&G.tie.get(d.npc);
 const rel=(n,v,why)=>{if(!n)return {};try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}};
 const F=(...a)=>Object.assign({},...a);
-const bong=c=>{try{return G.kc&&G.kc.bong?G.kc.bong(c):300}catch(e){return 300}};
+const bong=c=>{try{return (G.kc&&G.kc.bong&&G.kc.bong(c))||300}catch(e){return 300}};
 const tui=(c,thang)=>Math.max(60,Math.round(bong(c)*thang));
 /* ghế Thái y: chỉ ngự y; ghế võ: chỉ quan võ đang có ghế; loc 1 chỉ ghế võ ở khu (vệ, sở), rmin theo cấp quân */
 const QY=o=>Object.assign({tags:{},k:'Thái y viện',job:['nguy'],fixed:1,c:c=>tag(c)==='y'},o);
@@ -134,7 +134,7 @@ QVO({id:'qtv_vo6',t:'Đồn điền quanh doanh',
   {l:'Cho dân quanh vùng thuê cày, thu tô',f:cc=>'Dân có ruộng làm, doanh có thóc.'+longDan(cc,3)+fx(cc,{merit:3,purse:tui(cc,0.5)})},
   {l:'Bỏ đó, lính để đánh giặc',f:cc=>'Ruộng hoang thêm, doanh phải chờ lương tỉnh.'+lq(cc,-1)}]}),
 QVO({id:'qtv_vo7',t:'Con nhà quyền thế trong quân',
- x:(c,d)=>{const n=npc(c,d,{key:'qtv_vo7',vai:['quyen_the'],nghe:'con trai một vị thượng thư, mới vào quân',g:'nam',age:R(18,24),tier:5,why:'lính kiêu ngạo'});return `${esc(n.n)}, con trai một vị thượng thư, vào vệ làm Tổng kỳ. Không thao luyện, uống rượu trong doanh, đánh lính.`},
+ x:(c,d)=>{const n=npc(c,d,{key:'qtv_vo7',vai:['quyen_the'],nghe:'con trai một vị thượng thư, mới vào quân',g:'nam',age:R(18,24),tier:5,why:'lính kiêu ngạo'});return `${esc(n.n)}, con một vị thượng thư, vào vệ làm Tổng kỳ, không thao luyện, uống rượu, đánh lính.`},
  o:(c,d)=>{const n=ng(d);return [
   {l:'Phạt đúng quân luật',ax:{gan:2,tiet:2},f:cc=>'Lính phục. Nhà thượng thư ghi một mối.'+lq(cc,8)+fx(cc,F({fame:4},rel(n,-20,'bị phạt')))},
   {l:'Gọi riêng ra khuyên',r:[{_g:1,eq:0.8},45],y:cc=>'Cậu ta nghe ra, chịu thao luyện.'+lq(cc,3)+fx(cc,rel(n,12,'được khuyên')),n:cc=>'Cậu ta cười khẩy, vẫn như cũ.'+lq(cc,-3)},
