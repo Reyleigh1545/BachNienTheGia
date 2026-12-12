@@ -12,7 +12,9 @@ const pay=(l,v,them)=>Object.assign({l:`${l} (${FM(m(v))})`,c:()=>G.money()>=m(v
 /* ---------- (1) mệnh phụ ---------- */
 const HIEU=['Nhụ nhân','An nhân','Nghi nhân','Cung nhân','Thục nhân','Phu nhân','Nhất phẩm phu nhân'];
 window.BN_MENH={ten:HIEU};
-const phong=(p,r)=>{p.flags.menh=r;p.flags.menhTen=HIEU[r]};
+const phong=(p,r)=>{p.flags.menh=r;p.flags.menhTen=HIEU[r];
+ /* d.1.5.112 (chủ dự án 12/12 chọn "bỏ nghề thuê khi được phong"; save họ Quách: An nhân vẫn đi đỡ đẻ thuê): nghề y, dạy học, dệt thêu vẫn giữ */
+ if((window.BN_MP_THUE||[]).includes(p.job)){const o=G.jobName(p);G.setJob(p,'noi');G.log(`${G.nameOf(p)} được phong ${HIEU[r]}, thôi nghề ${String(o).toLowerCase()}, ở nhà giữ thể diện.`,'gd')}};
 /* ---------- (2) quân ngũ ---------- */
 const qtam=c=>c.flags.qtam==null?50:c.flags.qtam;
 const doiQT=(c,v)=>{c.flags.qtam=Math.max(0,Math.min(100,qtam(c)+v));return tra('Lòng quân',v)};

@@ -439,7 +439,7 @@ function mkSpouse(c,free,o){const DRY=X.DRY;const S=X.S;
   if(p.needT!=null&&tierIdx()-p.needT>=3&&!free)cf(-2,'Kết thông gia không môn đăng hộ đối');
   S.people.push(p);S.hung=clamp(S.hung+2,0,100);if(!DRY&&S.queue&&S.head!=null)enqueue('wed',c.id,{pid:p.id,free:!!free});else cf(free?2:5,'Cưới hỏi');
   addStat(c,'tam',12);addStat(p,'tam',10);
-  log(`${nameOf(c)} kết duyên cùng ${nameOf(p)}${p.job&&p.job!=='none'?`, ${jobName(p).toLowerCase()},`:''}.`,'gd');
+  log(`${nameOf(c)} kết duyên cùng ${nameOf(p)}${p.job&&p.job!=='none'?`, ${jobName(p).toLowerCase()}`:''}.`,'gd'); /* d.1.5.112: bỏ dấu phẩy thừa ở cuối */
   return p;
 }
 function mkGiven(g,o){
@@ -512,7 +512,7 @@ function kingDie(d,why){const DRY=X.DRY;const EVMAP=X.EVMAP;const S=X.S;d=d||dyn
   d.heir={set:false,n:mkGiven('nam'),age:0};
   dynSnap(d);
   if(!DRY)alive().forEach(p=>{const K=p.flags&&p.flags.pheK;if(p.flags.phe&&K&&K.n===oldN&&inClan(p)&&EVMAP.qk_phe_b)later(p,'qk_phe_b',R(2,6))});
-  log(`Hoàng đế ${old} ${why||'băng hà'}. Hoàng Đế ${d.emp} lên ngôi, niên hiệu ${d.era}.${d.k.age<16?' Vua còn nhỏ, triều chính trong tay quan nhiếp chính.':''}`,'gd');
+  log(`Hoàng đế ${old} ${why||'băng hà'}. Hoàng đế ${d.emp} lên ngôi, niên hiệu ${d.era}.${d.k.age<16?' Vua còn nhỏ, triều chính trong tay quan nhiếp chính.':''}`,'gd');
   qtLog('Đổi đời vua',`Hoàng đế ${old} ${why||'băng hà'}, ${d.emp} lên ngôi, niên hiệu ${d.era}.`)}
 function kinhOff(){return alive().some(p=>inClan(p)&&["quan","quan_ngu"].includes(p.job)&&p.seat&&(()=>{const W=seatWh(p.seat);return !!W&&!!PROV[W.p]&&PROV[W.p].k==="kinh"})())}
 function kingMonth(){const EVMAP=X.EVMAP;const S=X.S;const d=S.dyn;if(!d||!d.k||!head())return;crMonth();

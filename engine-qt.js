@@ -73,13 +73,13 @@ function nhan(c,k,why){const st=E().offState(k);if(!st.vac&&!st.holder){const cu
 const qk=c=>c.flags.qtk||(c.flags.qtk={v:0,k:0,h:[]});
 function khao(c){const T=E().seatTm(c.seat);if(!T)return;const q=qk(c);const sc=diem(c),tg=chiTieu(T);const gr=sc>=tg+10?2:sc>=tg-6?1:0;
   q.h.push({y:Math.floor(S().t/12),sc,tg,gr});if(q.h.length>6)q.h.shift();if(gr===2)q.v++;q.k=gr===0?q.k+1:0;
-  const sup=capTren(c);c.flags.qtSup=sup&&sup.np?sup.np.id:null;const supT=sup?`${E().seatName(sup.key)} ${sup.n}`:'bộ Lại';
+  const sup=capTren(c);c.flags.qtSup=sup&&sup.np?sup.np.id:null;const supT=sup?sup.n:'bộ Lại';const cach=c.flags.qtCach!=null&&CACH[c.flags.qtCach]?`, ${CACH[c.flags.qtCach]}`:''; /* d.1.5.113: một dòng ngắn */
   const n=sup&&sup.np;const ghet=n&&((n.rel||0)<=-25||(n.oan||0)>0);
   c.flags.qtE=0;c.flags.qtB=0;
-  if(gr===2){const v=bong(c);c.purse=(c.purse||0)+v;c.cong=(c.cong||0)+5;E().addStat(c,'fame',3+T.r);log(`Khảo công năm nay: ${nameOf(c)} làm ${E().seatName(c.seat)} vượt chỉ tiêu (${sc} trên ${tg}); ${supT} khen, thưởng ${money(v)}.`,'gd');
+  if(gr===2){const v=bong(c);c.purse=(c.purse||0)+v;c.cong=(c.cong||0)+5;E().addStat(c,'fame',3+T.r);log(`Khảo công: ${nameOf(c)}${cach}, vượt chỉ tiêu (${sc}/${tg}); ${supT} khen, thưởng ${money(v)}.`,'gd');
     if(n&&G().tie)G().tie.rel(n,3,'cấp dưới làm việc giỏi')}
-  else if(gr===1)log(`Khảo công năm nay: ${nameOf(c)} làm ${E().seatName(c.seat)} đạt chỉ tiêu (${sc} trên ${tg}).`,'gd');
-  else{E().addStat(c,'fame',-3);E().addStat(c,'tam',-3);log(`Khảo công năm nay: ${nameOf(c)} làm ${E().seatName(c.seat)} không đạt chỉ tiêu (${sc} trên ${tg}); ${supT} trách.`,'hi')}
+  else if(gr===1)log(`Khảo công: ${nameOf(c)}${cach}, đạt chỉ tiêu (${sc}/${tg}).`,'gd');
+  else{E().addStat(c,'fame',-3);E().addStat(c,'tam',-3);log(`Khảo công: ${nameOf(c)}${cach}, không đạt chỉ tiêu (${sc}/${tg}); ${supT} trách.`,'hi')}
   /* đề bạt */
   if(gr===2&&q.v>=(c.flags.qtThu?1:2)&&!E().promoWhy(c)){
     if(ghet&&chance(0.55)){log(`${supT} gác hồ sơ đề bạt ${nameOf(c)} lại.`,'hi');return}
@@ -115,7 +115,7 @@ function vungQ(c,dl,dt){try{const W=E().seatWh(c.seat);if(!W||!W.local)return;co
 function viecNam(c){if(E().isCtrl(c)){const f=c.flags;const moi=f.qtVS!==c.seat||f.qtCach==null||S().t-(f.qtVT||-999)>=36;
     if(moi){f.qtVS=c.seat;f.qtVT=S().t;enqueue('ev',c.id,{ev:'qt_viec',data:{sup:f.qtSup||null}});return}
     const k=f.qtCach;f.qtE=k;if(k===1){E().addStat(c,'tam',-2);E().addStat(c,'suc',-1);vungQ(c,2,1)}else if(k===-1){c.purse=(c.purse||0)+bong(c)*2;c.liem=clamp((c.liem==null?50:c.liem)-2,0,100);vungQ(c,-2,-1)}
-    log(`${nameOf(c)} năm nay vẫn ${CACH[k]||'làm đúng phận'} ở chức ${E().seatName(c.seat)}.`,'hi');return}
+    return} /* d.1.5.113 (Tin 63): không ghi dòng riêng, cách làm ghi chung dòng khảo công */
   const l=c.liem==null?50:c.liem;c.flags.qtE=l>=70&&chance(0.6)?1:l<35&&chance(0.5)?-1:0;if(c.flags.qtE<0){c.purse=(c.purse||0)+bong(c)*2;c.liem=clamp(l-2,0,100)}}
 /* ---------- quan võ ---------- */
 function voXet(c){const ARMY=E().ARMY;const nx=ARMY[c.lv+1];if(!nx)return;const tq=G().dt&&G().dt.thuongQuan?G().dt.thuongQuan(c):null;

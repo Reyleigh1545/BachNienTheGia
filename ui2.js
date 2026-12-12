@@ -11,7 +11,7 @@ function card(i){if(!i)return '';
 const U={
  header(me,others){const L=[].concat(others||[]).filter(Boolean);const n=L.length+1;return `<div class="pbanner"><div class="pcards${n>=6?' many':n>=4?' cmp':''}">${card(me)}${L.map(card).join('')}</div></div>`},
  /* kết quả: đổi các dòng chỉ số thành thanh */
- result(M,id){const G=window.BNTG;if(!G||!M)return;const c=G.P&&G.P(id);const fxs=[...M.querySelectorAll('.result .fx')];if(!fxs.length||!c)return;fxs.forEach(fx=>{
+ result(M,id){const G=window.BNTG;if(!G||!M)return;const c=G.P&&G.P(id);const fxs=[...M.querySelectorAll('.result .fx')];if(!fxs.length||!c)return;const c0=c;fxs.forEach(fx=>{const wh=fx.querySelector('.fxwho');const c=(wh&&G.P(wh.dataset.who))||c0; /* d.1.5.112: dòng của người thứ hai tính theo người ấy */
   const KEY={'Trí tuệ':'tri','Võ lực':'vo','Sức khỏe':'suc','Mị lực':'mi','EQ':'eq','Tâm trạng':'tam'};const COL={tri:'#2f7258',vo:'#946f1f',suc:'#a5342a',mi:'#7a4bb0',eq:'#2f6a86',tam:'#3e6a9a'};
   const bars=[],rest=[];
   [...fx.children].forEach(sp=>{const t=sp.textContent.trim();const m=t.match(/^(.+?)\s([+-]\s?\d+(?:[.,]\d+)?)$/);const name=m&&m[1],key=name&&KEY[name];

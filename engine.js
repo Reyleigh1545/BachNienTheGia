@@ -9,7 +9,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const chance=p=>Math.random()<p;
 const fmt=n=>Math.round(n).toLocaleString('vi-VN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const strip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const strip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:!?)])/g,'$1').trim();
 /* tiền: đồng → chữ */
 function cf(v,why){const o=S.fame;S.fame=Math.max(0,S.fame+v);const d=S.fame-o;if(d){S.fw=S.fw||{};S.fw[why]=(S.fw[why]||0)+d}return d}
 function money(v,short){
@@ -309,7 +309,8 @@ function fx(c,d){
   if(RECON){const R0=RECON[c.id]=RECON[c.id]||{};out.forEach(([n,v,t])=>{if(typeof v==='number'&&t!=='$'&&t!=='p'){if(n==='Danh vọng gia tộc'||n==='Hưng thịnh'||n==='Ổn định')RECON._clan=RECON._clan||{},RECON._clan[n]=(RECON._clan[n]||0)+v;else R0[n]=(R0[n]||0)+v}})}
   const shown=out.filter(([,v])=>v!==0); /* v6.7.0-d1: hiện đủ mọi dòng cộng trừ, kể cả ±1 */
   if(!shown.length)return axs;
-  return `<span class="fx">${shown.map(([n,v,t])=>{const num=typeof v==='number';const pos=num?v>0:!String(v).startsWith('-');
+  const fxWho=(FXLEAD&&c.given&&c.id&&c.id!==FXLEAD.id)?`<span class="fxwho" data-who="${c.id}">${esc(c.given)}:</span>`:'';
+  return `<span class="fx">${fxWho}${shown.map(([n,v,t])=>{const num=typeof v==='number';const pos=num?v>0:!String(v).startsWith('-');
     const cls=t==='p'?'purple':pos?'up':'down';
     return `<span class="${cls}">${n}${num?' '+(v>0?'+':'')+(t==='$'?money(v):fmt(v)):(v==='+'||v==='-'?'':' '+v)}</span>`}).join('')}</span>`+axs;
 }
@@ -783,7 +784,9 @@ function world(mo){
   w63Month(mo);
   if(!S.war&&mo===1&&chance(0.12)){S.recruit=S.t+6;log('Triều đình mở đợt tuyển quân trong sáu tháng.')}
   // bắt lính
-  if(S.war&&S.t>=36&&chance(0.5))alive().forEach(p=>{if(p.g==='nam'&&age(p)>=16&&age(p)<20&&!p.away&&!p.flags.exempt&&!isHead(p)&&alive().filter(q=>q.g==='nam'&&q.hh===p.hh&&age(q)>=16&&age(q)<60&&!q.away).length>1&&(income(p)<ARMY[0][1]||['none','tieuphu','khuanvac','chan','hangrong','nong'].includes(p.job))&&chance(0.05))enqueue('ev',p.id,{ev:'bat_linh'})});
+  /* d.1.5.112 (save họ Quách năm 33: con quan Tòng lục phẩm bị bắt lính): lệ nhà quan, người có học vị miễn binh dịch */
+  const linhMien=p=>(p.degree||0)>=1||alive().some(q=>inClan(q)&&(q.job==='quan'||q.job==='nguy'||(q.job==='quan_ngu'&&(q.lv||0)>=3)||(q.tuoc||0)>0));
+  if(S.war&&S.t>=36&&chance(0.5))alive().forEach(p=>{if(p.g==='nam'&&age(p)>=16&&age(p)<20&&!p.away&&!p.flags.exempt&&!isHead(p)&&!linhMien(p)&&alive().filter(q=>q.g==='nam'&&q.hh===p.hh&&age(q)>=16&&age(q)<60&&!q.away).length>1&&(income(p)<ARMY[0][1]||['none','tieuphu','khuanvac','chan','hangrong','nong'].includes(p.job))&&chance(0.05))enqueue('ev',p.id,{ev:'bat_linh'})});
   // thiên tai mùa hạ
   // dịch bệnh: mùa đông, hoặc sau chiến tranh, thiên tai
   if(mo===11){S.epi=chance((0.18+S.epiRisk*0.5)*REG().epi);S.epiRisk=0;if(S.epi)log('Mùa đông năm nay dịch bệnh hoành hành khắp vùng.','hi')}
@@ -1003,7 +1006,8 @@ function eligible(e,c){
   if(e.st!=null&&stg(c)<e.st)return false;
   if(e.stMax!=null&&stg(c)>e.stMax)return false;
   if(e.age&&(age(c)<e.age[0]||age(c)>e.age[1]))return false;
-  if(!e.age&&!e.baby&&!e.ky&&age(c)<16&&!(e.meta&&e.meta.who==='child'))return false; /* d9.12 R9: sự kiện không ghi tuổi và không phải việc của trẻ thì không ra cho người dưới 16 (24/11 chủ dự án chọn 16, câu 3) */
+  if(!e.age&&!e.baby&&!e.ky&&age(c)<16&&!(e.meta&&e.meta.who==='child'))return false;
+  if(e.u==='clan'&&!e.age&&!e.baby&&age(c)<16&&!(e.meta&&e.meta.who==='child'))return false; /* d.1.5.112 (save họ Quách năm 33: "Cụ già cho mượn đất" rơi vào đứa trẻ 5 tuổi): kỳ ngộ gia tộc là việc của người lớn */ /* d9.12 R9: sự kiện không ghi tuổi và không phải việc của trẻ thì không ra cho người dưới 16 (24/11 chủ dự án chọn 16, câu 3) */
   if(e.sea&&!e.sea.includes(season()))return false;
   if(e.tier&&(tierIdx()<e.tier[0]||tierIdx()>e.tier[1]))return false;
   if(e.fame&&c.fame+S.fame*0.2<e.fame)return false;
@@ -1156,13 +1160,13 @@ function choicePopup(c,eyebrow,title,text,opts,arc,data,evId){
   M.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.ch;const o=ok[i];let r;popOpt(c,o);if(evId)optTook(c,o);
     if(o.go){const truoc=M.innerHTML;o.go(c,data);if(M.innerHTML===truoc){closeModal();setTimeout(nextPopup,0)}return} /* d.1.5.54: bước sau không mở được hộp mới (nhà đã dời đi, không còn người đứng ra) thì đóng hộp, không kẹt */
-    const m0=S.money;const rs0=relSnap();
+    const m0=S.money;const rs0=relSnap();const fl0=FXLEAD;FXLEAD=c; /* d.1.5.112: dòng của người thứ hai ghi tên */
     try{
       if(o.r){const p=probs[i];const x=AD&&AD.rollX?AD.rollX(p,o):Math.random();
         if(x<p){r=(o.yy&&x<p*0.18)?'<b>Đại thành công!</b> '+o.yy(c,data):o.y(c,data)}
         else{r=(o.nn&&x>1-(1-p)*0.2)?'<b>Thảm bại!</b> '+o.nn(c,data):o.n(c,data)}}
       else r=o.f(c,data);
-    }catch(e){console.error(e);r='Mọi chuyện trôi qua.'}
+    }catch(e){console.error(e);r='Mọi chuyện trôi qua.'}finally{FXLEAD=fl0}
     if(S.over)return;
     if(evId){stt('evm',S.money-m0);ruleHit(c,o,true)}
     r=withLead(c,o,r);ledEv(c,evId,o,data);r+=relDiffTxt(rs0,r);r+=arcTouch(c,evId);
@@ -1187,7 +1191,9 @@ function withLead(c,o,r){
   r=r||'';const plain=r.replace(/<span class="fx">[\s\S]*$/,'').replace(/<[^>]+>/g,'').trim();
   if(plain.length>=4)return r;
   const l=String(o.l||'').replace(/\s*\([^)]*\)\s*$/,'');
-  const lead=l?`${esc(c.given)} ${esc(l.charAt(0).toLowerCase()+l.slice(1))}.`:'Mọi chuyện trôi qua.';
+  /* d.1.5.112 (save họ Quách: "Ánh Thiến (8 tuổi) kèm con học buổi tối"): sự kiện của trẻ dưới 16 thì lựa chọn là việc của cha mẹ, người đứng tên là cha hay mẹ đang ở nhà, không thì gia chủ */
+  const ai=age(c)<16?(alive().find(p=>(c.parents||[]).includes(p.id)&&!p.away&&inClan(p))||P(S.head)||c):c;
+  const lead=l?`${esc(ai.given)} ${esc(l.charAt(0).toLowerCase()+l.slice(1))}.`:'Mọi chuyện trôi qua.';
   return lead+(r?' '+r:'');
 }
 /* d9.6 Q11: chọn người nhà thật cho việc phải bỏ người (chủ dự án 22/11, sự kiện vua ban thưởng kèm điều kiện 'gửi con vào kinh' trước đây chỉ là chữ).
@@ -1268,7 +1274,8 @@ function showPopup(it,c){
       const opts=typeof ev.o==='function'?ev.o(c,d):ev.o;
       const ttl=typeof ev.t==='function'?ev.t(c,d):ev.t;
       /* v6.7.0-d5: một lựa chọn duy nhất, không xúc xắc, không tiền: không bắt người chơi bấm, ghi vào nhật ký */
-      if(!window.BN_ADMIN&&Array.isArray(opts)&&opts.length===1&&!opts[0].r&&!opts[0].c&&!opts[0].go&&typeof opts[0].f==='function'&&!ev.arc&&!/^(pm|pc|vp|vpv|tk|tc)_/.test(it.ev)){let res='';try{res=String(opts[0].f(c,d)||'')}catch(e){}log(`${ttl}${res?': '+res.replace(/<[^>]+>/g,' ').replace(/s+/g,' ').trim():''}`.slice(0,220),'gd');skip();return}
+      if(!window.BN_ADMIN&&Array.isArray(opts)&&opts.length===1&&!opts[0].r&&!opts[0].c&&!opts[0].go&&typeof opts[0].f==='function'&&!ev.arc&&!/^(pm|pc|vp|vpv|tk|tc)_/.test(it.ev)){let res='';try{res=String(opts[0].f(c,d)||'')}catch(e){}/* d.1.5.112 (save họ Quách: "ang năm có thi Hội", năm dòng chỉ có tên sự kiện): \s+ chứ không phải s+; kết quả rỗng (sự kiện mất dữ liệu) thì không ghi */
+        if(res.replace(/<[^>]+>/g,'').trim())log(`${ttl}: ${res.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}`.slice(0,220),'gd');skip();return}
       /* v6.4.1.3: người chơi không điều khiển người này thì người ấy tự quyết theo tính cách */
       if(!d._force&&!isCtrl(c)&&autoEv(c,ev,d,ttl,txt,opts))return;
       if(!d._force&&ENGX.fn.uqGiao&&ENGX.fn.uqGiao(c,ev,it,d,ttl,txt,opts))return; /* d.1.5.107: việc gia chủ đã ủy quyền theo chính sách */
@@ -2775,8 +2782,10 @@ function shiftAx(c,d,mult){
   const gained=after.filter(t=>!before.includes(t)),lost=before.filter(t=>!after.includes(t));
   if(!gained.length&&!lost.length)return '';
   if(DRY)return '';
-  gained.forEach(t=>log(`${nameOf(c)} trở nên ${TRAITS[t].n.toLowerCase()}.`,TRAITS[t].c==='r'?'hi':'gd'));
-  lost.forEach(t=>log(`${nameOf(c)} không còn ${TRAITS[t].n.toLowerCase()} như trước.`));
+  /* d.1.5.112 (save họ Quách: Cảnh Liệt mất rồi lại được "gan dạ" trong cùng tháng): trong cùng tháng đổi ngược lại thì xóa dòng trước, không ghi dòng mới */
+  const huyLog=s=>{const m=strip(s),t=dateStr(S.t);const i=S.log.findIndex(l=>l.t===t&&l.m===m);if(i<0)return false;S.log.splice(i,1);return true};
+  gained.forEach(t=>{if(!huyLog(`${nameOf(c)} không còn ${TRAITS[t].n.toLowerCase()} như trước.`))log(`${nameOf(c)} trở nên ${TRAITS[t].n.toLowerCase()}.`,TRAITS[t].c==='r'?'hi':'gd')});
+  lost.forEach(t=>{if(!huyLog(`${nameOf(c)} trở nên ${TRAITS[t].n.toLowerCase()}.`))log(`${nameOf(c)} không còn ${TRAITS[t].n.toLowerCase()} như trước.`)});
   return `<span class="fx">${gained.map(t=>`<span class="${TRAITS[t].c==='r'?'down':'up'}">Tính cách: ${TRAITS[t].n}</span>`).join('')}${lost.map(t=>`<span class="purple">Hết ${TRAITS[t].n.toLowerCase()}</span>`).join('')}</span>`;
 }
 /* lựa chọn tự kéo tính cách theo chữ trong nhãn (chỉ khi kỳ ngộ không ghi rõ ax) */
@@ -3312,7 +3321,12 @@ function persuadeKids(c,v){const hd=head();const sp=spouseOf(c);if(!hd||!sp)retu
 /* ---------- thời gian rảnh theo ý từng người ---------- */
 const hashN=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
 function focusCost(c,k){const F=FOCUS[k];const h=HH(c.hh)||HH(mainHH());return F.cost>0?F.cost*(1+h.life*0.25):0}
+/* d.1.5.112 (save họ Quách năm 33: Tiến sĩ, rồi quan, đi phu đắp đê lúc rảnh): việc làm thuê tay chân lúc rảnh không hợp người làm quan hay có học vị */
+const FOCUS_THUE=['phu','cui','ca','thue'];
+const viecCam=(c,k)=>(FOCUS_THUE.includes(k)&&hocViQuan(c))||(['ca','cui'].includes(k)&&inMain(c)&&S.loc&&S.loc.t===2); /* d.1.5.112: ở thành không có sông chài, rừng củi cho nhà chính */
+const hocViQuan=c=>['quan','nguy','vua'].includes(c.job)||(c.job==='quan_ngu'&&(c.lv||0)>=3)||(c.degree||0)>=1;
 function affordFocus(c,k){const v=focusCost(c,k);if(!v)return true;
+  if(['hoc','vo'].includes(k)&&inMain(c)&&((c.degree||0)>=1||(c.job==='none'&&age(c)<25)))return S.money>v*12||c.purse>v*3; /* d.1.5.112: người chưa có nghề dưới 25 tuổi (đang chờ thi, chờ việc) cũng được nhà nuôi học */
   if(!inMain(c)&&S.hh[c.hh])return S.hh[c.hh].money>v*6;
   if(clanKeeps(c))return S.money>v*12;
   return c.purse>v*3}
@@ -3338,12 +3352,13 @@ function prefFocus(c){const a=age(c);const A=k=>axv(c,k);const poor=!clanKeeps(c
   Object.keys(FOCUS).forEach(k=>{if(FOCUS[k].side)sc[k]=A('cc')*0.35+(poor?35:0)+(HH(c.hh)&&HH(c.hh).life<=1?12:0)+(['nong','none','noi','hau'].includes(job)?12:0)-(sideNow({focus:k})?0:30)});
   if(sc.cui!=null)sc.cui+=c.vo*0.1;if(sc.phu!=null)sc.phu+=c.vo*0.1+c.suc*0.05;if(sc.dan!=null)sc.dan+=(c.g==='nữ'?10:0)+skv(c,'ky')*0.1;if(sc.buonnho!=null)sc.buonnho+=skv(c,'khau')*0.15+(c.purse>=mm(2)?5:-30);if(sc.ca!=null)sc.ca+=(REG().coast?10:0);
   let best='nghi',bv=-1e9;
-  for(const k in sc){if(!FOCUS[k])continue;if(a<12&&!keep.includes(k))continue;if(a<16&&['giao','lac','du','thue','phu'].includes(k))continue;if(k==='thue'&&['quan','nguy','quan_ngu','chu','vua'].includes(job))continue;if(!affordFocus(c,k))continue;
+  for(const k in sc){if(!FOCUS[k])continue;if(a<12&&!keep.includes(k))continue;if(a<16&&['giao','lac','du','thue','phu'].includes(k))continue;if(k==='thue'&&['quan','nguy','quan_ngu','chu','vua'].includes(job))continue;if(viecCam(c,k))continue;if(!affordFocus(c,k))continue;
     const v=sc[k]+(hashN(c.id+k+Math.floor(S.t/36))%18);if(v>bv){bv=v;best=k}}
   return best}
 function focusHold(c){return clamp(Math.round(6+obey(c)/5+(axv(c,'ht')-50)/8-(axv(c,'dl')-50)/8),3,30)}
 function focusTick(c){const a=age(c);if(a<6||(c.away&&c.away.type!=='army')||c.brk)return;
   if(c.focusUntil&&S.t>=c.focusUntil){const p=prefFocus(c);c.focusUntil=0;if(p!==c.focus){const o=c.focus;c.focus=p;if(a>=10&&inClan(c))log(`${nameOf(c)} chán ${FOCUS[o].n.toLowerCase()}, lại quay về ${FOCUS[p].n.toLowerCase()}.`)}return}
+  if(viecCam(c,c.focus)){c.focus=prefFocus(c);c.focusUntil=0;return}
   if(!affordFocus(c,c.focus)){const o=c.focus;c.focus=prefFocus(c);c.focusUntil=0;if(o!==c.focus&&a>=12&&inClan(c))log(`${nameOf(c)} hết tiền theo ${FOCUS[o].n.toLowerCase()}, chuyển sang ${FOCUS[c.focus].n.toLowerCase()}.`);return}
   if(!c.focusUntil&&(S.t+hashN(c.id))%6===0)c.focus=prefFocus(c)}
 function setFocus(c,k){c.focus=k;const p=prefFocus(c);c.focusUntil=k===p?0:S.t+focusHold(c)}
@@ -3532,7 +3547,9 @@ function jobGrow(...a){return ENGX.fn.jobGrow(...a)}
 
 /* ---------- mong muốn nghề ---------- */
 function eduLv(c){return Math.max(0,c.tri-45)*0.6+(c.degree||0)*18+Math.min(12,c.eduY||0)*1.6}
-function wishScore(c,id){const J=JOBS[id];if(!J||!meets(c,id))return -1e9;const M=JOBMETA[id]||{};
+/* d.1.5.112: mệnh phụ không làm nghề thuê (chủ dự án 12/12) */
+const MP_THUE=window.BN_MP_THUE=['mo','hau','tieunhi','khuanvac','hangrong','bep','tieuphu','ngu','laido','chan','nong','nghe','thosan','tho','tho_ren','nhadich','tieu'];
+function wishScore(c,id){const J=JOBS[id];if(!J||!meets(c,id))return -1e9;if(c.flags&&c.flags.menh!=null&&MP_THUE.includes(id))return -1e9;const M=JOBMETA[id]||{};
   const pj=S.people.filter(p=>c.parents.includes(p.id)).map(p=>p.job);
   let v=statFit(c,id)*0.7+(c.pre[id]||0)*0.6+Math.min(40,expOf(c,id)*0.4);if(!jobOk(c,id))v-=25;
   { /* v6.7.0-d5: nhà đã có nhiều người cùng nghề thì nghề đó kém hấp dẫn, để con cháu không dồn vào một nghề */
@@ -4118,9 +4135,12 @@ function isCtrl(c){if(!c||isHead(c))return true;const lv=ctrlLv();
 function autoSplit(...a){return ENGX.fn.autoSplit(...a)}
 const AUTO_K={bold:2.4,vio:{phat:1.5,truc:3,tu:6}};
 function autoPick(...a){return ENGX.fn.autoPick(...a)}
-function runOpt(c,o,p,d){let r;const m0=S.money;
+/* d.1.5.112 (save họ Quách: "Tâm trạng +2 EQ +1 Tâm trạng +5", +5 là của chồng): người đang gặp sự kiện; fx của người khác thì ghi tên người ấy trước các dòng */
+let FXLEAD=null;
+function runOpt(c,o,p,d){let r;const m0=S.money;const fl0=FXLEAD;FXLEAD=c;try{
   try{if(o.r){const x=Math.random();if(x<p)r=(o.yy&&x<p*0.18)?'<b>Đại thành công!</b> '+o.yy(c,d):o.y(c,d);else r=(o.nn&&x>1-(1-p)*0.2)?'<b>Thảm bại!</b> '+o.nn(c,d):o.n(c,d)}else r=o.f(c,d)}
   catch(e){console.error(e);r='Mọi chuyện trôi qua.'}
+  }finally{FXLEAD=fl0}
   if(S.over)return r||'';r=withLead(c,o,r);const axd=o.ax||autoAx(o.l);if(axd&&c.dead==null)r+=shiftAx(c,axd);
   if(c.suc<=0&&c.dead==null)die(c,'không qua khỏi');stt('evm',S.money-m0);return r}
 function autoEv(...a){return ENGX.fn.autoEv(...a)}

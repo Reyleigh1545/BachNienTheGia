@@ -76,13 +76,15 @@ function year(){if(!ensure())return;const s=S();const W=s.w;
   for(const f of song())if(f.pow<=4&&f.sect==null){f.chet=s.t;tin(f,'tan rã');s.fz.l.forEach(x=>{x.thu=x.thu.filter(i=>i!==f.id);x.ban=x.ban.filter(i=>i!==f.id)})}
   for(let lan=0;lan<2;lan++){const cuopSong=song().filter(f=>LOAI[f.loai].nh==='cuop').length;if(cuopSong<32&&!(G&&G.kt)&&Math.random()<0.7){ /* d.1.5.85: có engine-tg thì ổ cướp chỉ nổi lên từ dân đói, dân cùng quẫn */const loai=pk(['sontac','thophi','haitac','macphi','banghoi','hoigiao']);const khu=Object.keys(P()).filter(p=>LOAI[loai].o(p)&&o(p).length<2);if(khu.length){const p=pk(khu);const n=pk(LOAI[loai].ten)+' mới ở '+P()[p].n;const f=lap(loai,n,p,R(24,50));s.fz.l.push(f);tin(f,'mới tụ tập')}}}
   goiNha()}
+/* d.1.5.112 (save họ Quách năm 33: phe võ tìm quan văn so tài 5 lần): chỉ người theo đường võ (quân ngũ, hiệp khách, tiêu sư, nha dịch, thợ săn, hay đang luyện võ), không phải quan văn */
+const voDuong=q=>G.inClan(q)&&!q.away&&(q.vo||0)>=70&&G.age(q)>=15&&!['quan','nguy','vua'].includes(q.job)&&(['quan_ngu','hiep','tieu','nhadich','thosan'].includes(q.job)||q.focus==='vo');
 /* thế lực ở khu nhà đang sống tìm tới nhà */
 function goiNha(){const s=S();const here=s.loc&&s.loc.p;if(!here||s.journey||(s.fzT||-1e9)>s.t-18)return;const h=G.head();if(!h||h.away)return;const noi=G.noiO?G.noiO():'lang';
   for(const f of o(here)){const nh=LOAI[f.loai].nh;let ev=null,p=0;
     if(nh==='cuop'&&f.rel<40){p=f.pow/100*(noi==='lang'?0.34:noi==='tran'?0.22:0.1);ev=f.loai==='banghoi'?'tlb_doi_le':(noi==='lang'&&f.pow>=45&&G.chance(0.35)?'tlb_cuop_nha':'tlb_doi_le')}
     else if(nh==='giao'){p=f.pow/100*0.18;ev='tlb_chieu_mo'}
     else if(f.loai==='ta'&&f.rel<30){p=f.pow/100*0.14;ev='tlb_ta_phai'}
-    else if(nh==='vo'||nh==='quy'){p=0.1;ev=f.rel>=30?'tlb_cau_vien':G.alive().some(q=>G.inClan(q)&&!q.away&&(q.vo||0)>=70&&G.age(q)>=15)?'tlb_thach_dau':'tlb_ket_giao'}
+    else if(nh==='vo'||nh==='quy'){p=0.1;ev=f.rel>=30?'tlb_cau_vien':(G.alive().some(voDuong)&&(s.tdT||-1e9)<=s.t-96)?'tlb_thach_dau':'tlb_ket_giao';if(ev==='tlb_thach_dau')s.tdT=s.t}
     if(ev&&G.chance(p)){s.fzT=s.t;G.enqueue('ev',h.id,{ev,data:{fz:f.id}});break}}
   /* quan võ cùng khu với ổ cướp lớn được lệnh đi dẹp */
   const vo=G.alive().find(q=>G.inClan(q)&&q.job==='quan_ngu'&&(q.lv||0)>=3);if(vo){const k=o(G.placeOf(vo)).find(f=>LOAI[f.loai].nh==='cuop'&&f.pow>=35);if(k&&G.chance(0.25))G.enqueue('ev',vo.id,{ev:'tlb_dep_cuop',data:{fz:k.id}})}}
@@ -113,7 +115,7 @@ window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);const FM=v=>g
  /* người ra mặt phía thế lực: việc nhỏ thì đầu mục, việc lớn thì phó hoặc người đứng đầu */
  const nguoiRa=(f,muc)=>muc>=2?f.chu:muc===1?f.duoi.find(x=>x.bac===1)||f.chu:f.duoi.find(x=>x.bac===2)||f.chu;
  const doVo=x=>g.cl?g.cl(Math.round(x.st.vo*0.55+8),25,92):Math.max(25,Math.min(92,Math.round(x.st.vo*0.55+8)));
- const nhaVo=()=>G.alive().filter(p=>G.inClan(p)&&!p.away&&G.age(p)>=15).sort((a,b)=>(b.vo||0)-(a.vo||0))[0];
+ const nhaVo=()=>{const L=G.alive().filter(p=>G.inClan(p)&&!p.away&&G.age(p)>=15).sort((a,b)=>(b.vo||0)-(a.vo||0));return L.find(voDuong)||L[0]};
  const chinhQuyen=()=>G.alive().find(p=>G.inClan(p)&&!p.away&&((p.job==='quan'&&(p.lv||0)>=1)||(p.job==='quan_ngu'&&(p.lv||0)>=3)));
  const doi=(f,v,why)=>{f.rel=cl(f.rel+v,-100,100);if(v>=10)f.thu.forEach(id=>{const x=lay(id);if(x)x.rel=cl(x.rel-Math.round(v/3),-100,100)});f.hist.unshift(`Năm ${Math.floor(S().t/12)+1}: ${why}`);if(f.hist.length>5)f.hist.pop()};
  const dong=(f,v)=>`<span class="fx"><span class="${v>0?'up':'down'}">Quan hệ với ${esc(f.n)} ${v>0?'+':''}${v}</span></span>`;

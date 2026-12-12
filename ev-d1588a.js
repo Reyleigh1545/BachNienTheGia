@@ -14,23 +14,25 @@ const vung=(c,dl,dt)=>{try{const W=G.seatWh&&G.seatWh(c.seat);if(!W||!W.local)re
 return [
 QT({id:'qt_viec',t:'Việc của chức',
  x:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q())return `${N(c)} lo việc quan như mọi năm.`;const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const v=Q().viec(Tm);const q=Q().qk(c);const h=q.h[q.h.length-1];
-  return `${c.flags.qtVS===c.seat&&c.flags.qtCach!=null?'Đã ba năm ở chức, ':'Mới nhận chức, '}${N(c)} giữ chức ${ten(c.seat)}. Việc của chức là ${v[0]}. Cuối năm ${n?esc(n.n)+', cấp trên trực tiếp,':'cấp trên'} sẽ xét công; chỉ tiêu năm nay là ${Q().chiTieu(Tm)} điểm.${h?` Năm rồi được ${h.sc} điểm, ${['không đạt','đạt','vượt'][h.gr]} chỉ tiêu.`:''}${q.v?` Ở ghế này đã ${q.v} lần vượt chỉ tiêu.`:''} Cách làm chọn hôm nay giữ cho tới khi đổi ghế hoặc ba năm sau.`},
+  /* d.1.5.113 (Tin 63: lời kể dài dòng): còn hai câu; cấp trên đã có thẻ chân dung ở đầu hộp */
+  return `${N(c)}, ${ten(c.seat)}: ${v[0]}. Chỉ tiêu năm nay ${Q().chiTieu(Tm)} điểm${h?` (năm rồi ${h.sc}, ${['không đạt','đạt','vượt'][h.gr]})`:''}; cách làm chọn hôm nay giữ ba năm.`},
  o:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q())return [{l:'Thôi',f:()=>''}];const v=Q().viec(Tm);const n=T(d);const b=Q().bong(c);const bieu=b*3;
-  const L=[{l:v[1],f:cc=>{cc.flags.qtE=cc.flags.qtCach=1;return 'Việc trong nha chạy đều, người trong vùng thấy quan tận tụy. Mỗi năm vất vả, công khảo cao.'+vung(cc,3,2)+fx(cc,{tam:-3,suc:-2,m:1})}},
+  const L=[{l:v[1],f:cc=>{cc.flags.qtE=cc.flags.qtCach=1;return 'Vất vả, nhưng việc chạy đều, công khảo cao.'+vung(cc,3,2)+fx(cc,{tam:-3,suc:-2,m:1})}},
    {l:'Làm đúng phận, việc nào ra việc nấy',f:cc=>{cc.flags.qtE=cc.flags.qtCach=0;return 'Không ai khen, không ai trách.'+fx(cc,{tam:1})}},
-   {l:'Buông cho nha lại, nhận lễ của kẻ cầu cạnh',f:cc=>{cc.flags.qtE=cc.flags.qtCach=-1;return 'Lễ vào đều đặn mỗi năm, việc trong nha thì để thư lại lo. Dân trong vùng bị nha lại hạch sách.'+vung(cc,-3,-2)+fx(cc,{purse:b*2,liem:-4})}}];
+   {l:'Buông cho nha lại, nhận lễ của kẻ cầu cạnh',f:cc=>{cc.flags.qtE=cc.flags.qtCach=-1;return 'Lễ vào đều, dân bị nha lại hạch sách.'+vung(cc,-3,-2)+fx(cc,{purse:b*2,liem:-4})}}];
   if(n)L.push({l:`Biếu ${esc(n.n)} (${FM(bieu)})`,c:()=>(c.purse||0)>=bieu||G.money()>=bieu,f:cc=>{cc.flags.qtE=cc.flags.qtCach=0;const tui=(cc.purse||0)>=bieu;const r=G.tie.rel(n,10,'được biếu lễ');return `${esc(n.n)} nhận lễ, cười nói vui vẻ.`+fx(cc,Object.assign(tui?{purse:-bieu}:{money:-bieu},{liem:-2,qh:r}))}});
   return L}}),
 QT({id:'qt_debat',t:'Đề bạt',
  x:(c,d)=>{const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const Tm=G.seatTm(d.key);
-  const buoc=`${d.supG?esc(d.supG)+' '+esc(d.supN):'Cấp trên'} dâng tờ đề bạt ${N(c)} lên ${ten(d.key)}, ${G.phTxt?G.phTxt(Tm).toLowerCase():''}${d.xa===0?', ngay trong tỉnh':d.xa===1?', ở khu kề':', ở nơi xa'}. Tờ ấy qua Khảo công ty bộ Lại${d.kcN?' ('+esc(d.kcN)+')':''}${d.vua?', rồi trình '+esc(d.vua)+' vì là chức từ Ngũ phẩm':''}.`;
-  if(!d.okK)return buoc+` Khảo công ty gạt đi: công chưa đủ nổi bật so với người khác cùng xin. Lần vượt chỉ tiêu này coi như bỏ.`;
-  if(!d.okV)return buoc+` Khảo công ty đã duyệt, nhưng ${esc(d.vua)} chưa phê. Lần vượt chỉ tiêu này coi như bỏ.`;
-  return buoc+` Khảo công ty duyệt${d.vua?', '+esc(d.vua)+' phê':''}. Chiếu bổ đã tới.`},
+  /* d.1.5.113 (Tin 63): rút còn một, hai câu */
+  const buoc=`${d.supN?esc(d.supN):'Cấp trên'} đề bạt ${N(c)} lên ${ten(d.key)} (${G.phTxt?G.phTxt(Tm).toLowerCase():''}${d.xa===2?', ở nơi xa':''}).`;
+  if(!d.okK)return buoc+` Khảo công ty gạt đi vì công chưa đủ nổi bật.`;
+  if(!d.okV)return buoc+` ${esc(d.vua)} chưa phê.`;
+  return buoc+` ${d.vua?esc(d.vua)+' đã phê':'Khảo công ty đã duyệt'}, chiếu bổ đã tới.`},
  o:(c,d)=>{const n=T(d);if(!d.okK||!d.okV)return [{l:'Đành chờ năm sau',f:cc=>fx(cc,{tam:-4})},
     ...(n?[{l:`Tới tạ ${esc(n.n)} đã có lòng`,f:cc=>{const r=G.tie.rel(n,5,'được cảm tạ');return 'Cấp trên gật đầu, dặn cứ làm tốt việc.'+fx(cc,{tam:-1,qh:r})}}]:[])];
   return [{l:'Nhận chức',f:cc=>{const ok=Q().nhan(cc,d.key,'được đề bạt lên');if(!ok)return 'Ghế vừa có người khác nhận.';if(n)G.tie.rel(n,4,'đề bạt người giỏi');return `Nhận ấn ${ten(d.key)}.`+fx(cc,{fame:6+G.seatTm(d.key).r*3,tam:8})}},
-   {l:'Xin ở lại chức cũ',f:cc=>{const q=Q().qk(cc);q.v=Math.max(0,q.v-1);return 'Tờ xin ở lại được chấp. Người trong nha khen là không ham chức.'+fx(cc,{fame:4,tam:-2})}}]}}),
+   {l:'Xin ở lại chức cũ',f:cc=>{const q=Q().qk(cc);q.v=Math.max(0,q.v-1);return 'Được ở lại; người trong nha khen không ham chức.'+fx(cc,{fame:4,tam:-2})}}]}}),
 QT({id:'qt_dieu',t:'Điều đi nơi khác',
  x:(c,d)=>{const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const W=G.seatWh&&G.seatWh(d.key);const p=W?(window.D.PROV[W.p]||{}).n:'nơi xa';
   return d.why==='thu'?`${d.supG?esc(d.supG)+' '+esc(d.supN):'Cấp trên'} muốn thử sức ${N(c)}: điều sang làm ${ten(d.key)} ở ${esc(p)}, cùng bậc, nơi việc khó và xa. Làm tốt ở đó thì lần sau chỉ cần một lần vượt chỉ tiêu là được đề bạt.`

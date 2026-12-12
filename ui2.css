@@ -65,6 +65,7 @@ body.ui2 .fb b{text-align:right}body.ui2 .fb b.up{color:var(--good)}body.ui2 .fb
 body.ui2 .frows{display:flex;flex-wrap:wrap;gap:6px}
 body.ui2 .fr{border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;background:#eef2ea}
 body.ui2 .fr.up{color:var(--good);background:#e3f1e9}body.ui2 .fr.down{color:var(--bad);background:#f8e4e1}body.ui2 .fr.purple{color:var(--purple);background:#eee6f7}
+body.ui2 .fr.fxwho{font-weight:700;background:none;padding-left:0}
 /* ===== hồ sơ nhân vật ===== */
 body.ui2 .modal.sheetm{width:min(780px,94vw);max-width:780px;height:min(620px,92vh);padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:16px;background:var(--ui-paper);box-shadow:0 24px 70px rgba(10,20,15,.5)}
 body.ui2 .sheetm>*{flex:none}

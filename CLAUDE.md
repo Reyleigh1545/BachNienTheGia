@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.111` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.111` (tháng trôi không đóng khối đang mở, Tin 58). Nhánh trước chưa push: `v7.0.0-d.1.5.110` (tiền sự kiện, Tin 57), `v7.0.0-d.1.5.109` (nhãn nghề sai, Tin 56), `v7.0.0-d.1.5.108` (bản đồ trên điện thoại; tăng chỉ số theo nghề). Nhánh đã push gần nhất: `v7.0.0-d.1.5.107` (ủy quyền theo chính sách). `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.113` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -96,6 +96,10 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Nghề đời sau:** Thợ săn, Lái đò chỉ mở từ đời thứ ba (khóa `gen`). **Thợ rèn** là nghề khởi đầu (sức 50, 5 bậc, mở Lò rèn từ Thợ rèn cả, 4 sự kiện `rn_*`).
 - **Thông thạo đúng nghề:** người theo nghề dùng `c.m`; chưa theo có vốn `c.pre[nghề]`; bỏ nghề giữ `c.mexp`; sự kiện gắn nghề mà người gặp không theo thì cất vào `pre`. Sự kiện học nghề chỉ cho người đang theo nghề hoặc trẻ 12–16 chưa đi làm. Giấu tài chỉ cho trẻ 4–18 có tài thật.
 - **Việc người lớn không giao cho trẻ:** sự kiện có lựa chọn chi công quỹ cho việc nhà (cứu lũ, tích gạo, cúng dường, Tết, xây mộ…) chỉ ra từ 16 tuổi; việc của trẻ do cha mẹ trả (bệnh, mời thầy) giữ nguyên. Trẻ ốm mời thầy thường bằng giá thầy lang người lớn.
+- **Người lớn mới gặp việc người lớn** (d.1.5.112): kỳ ngộ gia tộc (`u:'clan'`) chỉ cho người từ 16 tuổi; chào mua đất (`lw_31`, `lw_36`) chỉ hỏi gia chủ. "Chị em dâu" là vợ của hai anh em, chỉ nhắc mẹ chồng khi bà còn sống.
+- **Lời kết quả đúng người** (d.1.5.112): sự kiện của trẻ dưới 16 mà lựa chọn không có lời kể riêng thì câu mở đầu đứng tên cha hay mẹ đang ở nhà, không thì gia chủ (`withLead`); dòng cộng trừ của người thứ hai có tên người ấy đứng trước (`FXLEAD`, thẻ `fxwho`); đặc tính mất rồi được lại trong cùng tháng thì không ghi hai dòng ngược nhau. Nhật ký sự kiện một lựa chọn không ghi khi kết quả rỗng.
+- **Mệnh phụ không làm nghề thuê** (d.1.5.112, chủ dự án 12/12): được phong thì thôi nghề làm thuê (`MP_THUE`: bà đỡ, gia nhân, tiểu nhị, khuân vác, hàng rong, đầu bếp, tiều phu, ngư phủ, lái đò, chăn nuôi, nông, nghệ nhân, thợ săn, thợ, nha dịch, tiêu sư), chuyển nội trợ, và không chọn lại các nghề ấy; nghề y, dạy học, dệt thêu vẫn giữ.
+- **Việc rảnh hợp thân phận** (d.1.5.112): quan, ngự y, quan võ từ Bách hộ, người có học vị từ Cử nhân không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`FOCUS_THUE`, `hocViQuan`); người có học vị và người chưa có nghề dưới 25 tuổi ở nhà chính được công quỹ trả tiền đọc sách, luyện võ; nhà chính ở thành không chài lưới, đốn củi lúc rảnh.
 - **Học tập:** trẻ tự vào trường hợp tiềm năng; học phí ×1,6; con lính học trong doanh, 14 tuổi chọn tiếp; nữ muốn thi khi trí trên 100 và tham vọng cao, giả nam có nguy cơ bị bắt.
 
 ## 4. Luật: quan trường, khoa cử, tước, quân ngũ
@@ -125,6 +129,8 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Sắc phong mệnh phụ:** vợ quan văn hay quan võ từ Bách hộ được phong theo phẩm chồng (Nhụ nhân … Nhất phẩm phu nhân), cách ba năm, có thể nhường cho mẹ chồng.
 - **Quan thạo việc:** thông thạo từ 70 mở cách xử riêng ở tám việc quan.
 - **Họ Phạm có người thật ngồi ghế** từ đầu ván (`phamSeats`); chưa mở chuyện thì Kiên dừng ở Thượng thư. Người giữ ghế từ Tứ phẩm hay ở tỉnh nhà là NPC thật từ khi tạo ghế. Trang Quan trường chỉ hiện khi nhà có quan.
+- **Lời kể quan trường ngắn** (d.1.5.113, Tin 63): hộp "Việc của chức" hai câu (chức và việc; chỉ tiêu, năm rồi, giữ ba năm), kết quả một câu; hộp Đề bạt một, hai câu; mỗi năm chỉ một dòng nhật ký "Khảo công: tên, cách làm, đạt hay không (điểm/chỉ tiêu)…", bỏ dòng "năm nay vẫn tận tâm…"; lời kể việc riêng của ghế (`qtv_*`) 1–2 câu, khoảng 100 chữ. Viết việc quan mới theo cỡ ấy.
+- **Miễn bắt lính** (d.1.5.112): nhà có quan văn, ngự y, quan võ từ Bách hộ hay có tước, và người có học vị từ Cử nhân không bị bắt lính (`linhMien`); quân hộ đời đời vẫn theo luật riêng. Quan không mua hàng thương đoàn về buôn lại; sự kiện góp vốn buôn (`dh_08`, `hg_n_thuonglai`) vẫn ra cho quan nhưng lời kể và lựa chọn là góp vốn qua người quen đứng tên (chủ dự án 12/12).
 - **Quan võ:** chiến công bắt đầu từ 0, không mặc định theo cấp; Đại tướng quân cần 1.500; phần vượt 1.500 đổi 5 chiến công = 1 công trạng. Từ Thiên hộ vợ con mới theo vào trại. Lên cấp do thượng quan thật xét; ghế do Binh bộ bổ.
 - **Chức danh quan võ kiểu Minh** trong 8 cấp (Tiểu kỳ, Tổng kỳ, Thí/Chánh bách hộ … Đô đốc), đổi theo chiến công, không đổi bổng; mỗi chức quản số quân thật, thêm danh vọng; chức đứng đầu cấp được ưu tiên xét và thêm lòng quân; góp thế lực đường Võ quan.
 - **Đời lính:** chỗ ở theo cấp; hai đồng đội và một thượng quan là người thật; tâm trạng theo đời lính chứ không theo nhà; hồi sức thêm; chỉ gặp việc quân, chiến sự, thư, bệnh, danh hiệu; chuyện ở quê chuyển cho người lớn ở nhà.
@@ -189,6 +195,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Hệ số làng · trấn · thành: sinh hoạt 0,85 · 1 · 1,35; dựng nhà 0,8 · 1 · 1,4; nghề nông 1,15 · 0,8 · 0,5; thợ 0,85 · 1,1 · 1,2; buôn nhỏ 0,75 · 1,1 · 1,35; y, dạy 0,9 · 1 · 1,2.
 - Trường theo nơi ở (bảng `TRUONG_NOI`); nhà ở nơi thấp gửi con lên trọ học (150 hoặc 300 đồng/tháng).
 - **Nhãn nghề đúng nghĩa (d.1.5.109, Tin 56):** `tieuphu` là Tiều phu (đốn củi, săn), không phải tiểu thương; `tieu` là Tiêu sư (áp tải), không tự buôn; Tiểu nhị không ra khơi, không làm ruộng. Sự kiện không khóa nghề thì lời kể không được mặc định nghề (bán nông sản, khách quen của nhà): rẽ lời theo nghề nhà hoặc thêm điều kiện. Rà nhãn phải đọc lời kể, không chỉ đọc nhãn.
+- Chuyện đời thường chỉ có ở quê (rắn cắn bờ ruộng, được mùa, nắng hạn, trâu lồng, chăn trâu, thổ phỉ qua làng…) thêm vào danh sách `khongThanh`; danh sách lựa chọn ngẫu nhiên có ruộng, trâu thì bọc `window.BN_QUE([...])` để bỏ khi ở thành (d.1.5.112).
 - Sự kiện đúng địa hình (`BN_DIA`): biển, cát, tuyết, núi rừng, sông, vương phủ chỉ ở nơi có; chuyện ruộng, việc làng không ra khi ở thành.
 - Chín chuyện hay gặp có cách xử riêng theo nơi; ở làng xóm giềng góp đỡ khi khó (5 năm một lần); ở thành dễ bị rủ vào sòng.
 - **Chuyện từng thành** theo khuôn Thiên Kinh: ba mạch bốn bước có người thật, chuyện ẩn mở bằng manh mối từ hai mạch, chạm vào hệ thống thật; chỉ xảy ra khi nhà ở thành đó.
@@ -205,7 +212,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Kinh đô giàu nhất nhờ tào vận (đoàn thuyền xe thật, có thể bị cướp hay cắt đường), Thái thương và kho bạc triều đình.
 - **Quân trên bản đồ:** doanh trại ở khu kinh và khu biên; chiến dịch là đạo quân thật đi trên đường, có chủ tướng là người giữ ghế võ cao nhất, dã chiến, vây thành, hao lương và người thật; chủ tướng NPC thắng thì lên võ, thua có thể chết hay bị thương. Người nhà quan võ theo đạo quân chọn vai (tiên phong, lo lương, hậu quân, theo hàng; chủ tướng chọn cách hành quân). Bản đồ hiện đạo quân theo tin đã tới tay.
 - **Đoàn người có lộ trình** (`world-lo.js`): thương đoàn, quan đi nhậm, sứ đoàn, toán cướp, đệ tử phái, tào vận; đi vào khu nhà thì gặp hộp, mỗi đoàn một lần, cả nhà cách 6 tháng; toán cướp có thể bị chặn theo trật tự khu.
-- **Thế lực trên bản đồ** (sơn tặc, cướp biển, bang hội, hội giáo, môn phái…): đóng ở khu đúng địa hình, có người đứng đầu và ba người dưới là người thật; quan hệ với nhà −100 đến 100 (từ 30 không bị gây sự, từ 60 che chở); tự tìm tới nhà cách 18 tháng. Gia nhập sơn trại, hội giáo, danh môn chỉ khi thế lực có ở khu và quan hệ từ 30.
+- **Thế lực trên bản đồ** (sơn tặc, cướp biển, bang hội, hội giáo, môn phái…): đóng ở khu đúng địa hình, có người đứng đầu và ba người dưới là người thật; quan hệ với nhà −100 đến 100 (từ 30 không bị gây sự, từ 60 che chở); tự tìm tới nhà cách 18 tháng; phe võ tìm so tài chỉ với người theo đường võ (quân ngũ, hiệp khách, tiêu sư, nha dịch, thợ săn, hay đang luyện võ), không với quan văn, 8 năm một lần (d.1.5.112). Gia nhập sơn trại, hội giáo, danh môn chỉ khi thế lực có ở khu và quan hệ từ 30.
 
 **Kinh tế thế giới** (`engine-tg.js`)
 - Mỗi khu có dân, đất có hạn, mùa màng, kho, của cải, trật tự, lòng dân; đói sinh lưu dân, cướp, dịch (lây khu kề); mỗi nước có quốc khố, kho lương, quân, thuế theo tính vua; chiến tranh tốn bạc lương, cạn thì bãi binh; ổ cướp lớn lên từ trật tự kém và lưu dân.

@@ -17,6 +17,9 @@ them('vv_mi_yen_tiec ct_mi2',{can:'kinh'});
 them('lu_lut lut_canh_bao lut_b lut_c c631_tam_song v61_ca_tranh dn_13 dn_17 cau_1 nong631_khai_hoang',{khongSaMac:1});
 /* ruộng đất, việc làng: không có trong thành */
 them('c631_tien_cu_huong_truong nong631_ruong_cong nong631_khai_hoang t_n_khai_hoang t_n_ly_truong t_n_hoi_lang t_n_trau_de t_n_hu_vang ch_trau_de nong_cuong_hao v61_ta_dien_tron c16_cau_mua n633_nong_gieng n633_nong_sau f633_gieng kn_gieng_nuoc_ngot tp631_go_lim dh_66 lw_21',{khongThanh:1});
+/* d.1.5.112 (save họ Quách năm 33: trâu lồng, thổ phỉ qua làng xảy ra ở Thiên Kinh): thêm chuyện đời thường chỉ có ở quê */
+them('ran_can mua_gat nang_han ts_ho_lon v63_k_ran_can_tre v63_k_trau_long lo_09 kn_cu_ao_cho_muon',{khongThanh:1});
+window.BN_QUE=a=>{try{const S=window.BNTG&&window.BNTG.S&&window.BNTG.S();if(S&&S.loc&&S.loc.t===2){const b=a.filter(x=>!/trâu|ruộng|ra đồng|cấy|tấm lưới/.test(x));return b.length?b:a}}catch(e){}return a};
 const G0=()=>window.BNTG;
 /* d.1.5.49: nhóm địa hình lấy từ bản đồ */
 if(window.D&&window.D.hasDH){const lay=l=>Object.keys(window.D.PROV).filter(p=>window.D.hasDH(p,l));NH.bien=lay(['bien']);NH.samac=lay(['samac']);NH.tuyet=lay(['tuyet']);NH.nui=lay(['nui','rung'])}
