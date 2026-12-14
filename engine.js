@@ -296,7 +296,7 @@ function fx(c,d){
     else if(k==='cheer'){cheer(c,v,8);out.push(['Tâm trạng khá lên một thời gian',v>0?'+':'-'])}
     else if(k==='bonus'){c.bonus=clamp(c.bonus+v,-0.5,3);out.push(['Thu nhập',(v>0?'+':'')+Math.round(v*100)+'%'])}
     else if(k==='liem'){const o=c.liem;c.liem=clamp(c.liem+v,0,100);out.push(['Liêm chính',c.liem-o])}
-    else if(['cor','risk','fav','loy'].includes(k)){const q=qtOf(c);const o=q[k];qtAdd(c,{[k]:v});const dv=Math.round(q[k]-o);if(dv)out.push([{cor:'Sai phạm',risk:'Nguy cơ bị tra',fav:'Thánh ân',loy:'Trung thành với phe'}[k],(['cor','risk'].includes(k)?-1:1)*dv>0?'+':'-'])}
+    else if(['cor','risk','fav','loy'].includes(k)){const q=qtOf(c);const o=q[k];qtAdd(c,{[k]:v});const dv=Math.round(q[k]-o);if(dv)out.push([{cor:'Sai phạm',risk:'Nguy cơ bị tra',fav:'Thánh ân',loy:'Trung thành với phe'}[k]+(dv>0?' tăng':' giảm'),(['cor','risk'].includes(k)?-1:1)*dv>0?'+':'-'])} /* d.1.5.116 (Tin 70): số ẩn nhưng phải ghi tăng hay giảm, nhật ký trước chỉ còn chữ "Thánh ân" trơn */
     else if(k==='hpMax'){const o=c.cap.suc;c.cap.suc=clamp(c.cap.suc+v,1,v>0?Math.max(c.cap.suc,Math.min(hardCap(c,'suc'),gateCap(c,'suc'))):hardCap(c,'suc'));if(c.suc>c.cap.suc)c.suc=c.cap.suc;out.push(['Sức khỏe tối đa',c.cap.suc-o])}
     else if(SN[k]){const r=addStat(c,k,v,over);if(r)out.push([SN[k],Math.round(r)]);if(k==='suc'&&c.suc<=0&&((!d.lethal&&age(c)<55)||lone(c))){c.suc=1;close=true}}
   }
@@ -488,6 +488,8 @@ function advance(){
   if(ENGX.fn.congMonth)ENGX.fn.congMonth();
   const due=S.sched.filter(s=>s.t<=S.t);S.sched=S.sched.filter(s=>s.t>S.t);
   due.forEach(s=>{const c=P(s.cid);if(!c||!inClan(c))return;if(s.data&&s.data.seatChk&&c.seat!==s.data.seatChk)return; /* d.1.5.96 (Tin 33): việc hẹn của một ghế quan bỏ nếu người ấy đã đổi ghế hoặc thôi chức */const E0=EVMAP[s.ev];if(E0&&E0.job&&!(s.data&&s.data._force)&&!jobMatch(E0,c))return; /* d9.12.68: việc hẹn có điều kiện nghề thì kiểm lại lúc tới hạn: người đã nghỉ hưu, mất chức, đổi nghề không còn gặp việc của nghề cũ */
+  /* d.1.5.116 (Tin 70, save họ Đồng: Thiên Quảng đã cưới qua bà mối, bốn tháng sau bước hẹn của chuyện tình cũ vẫn ra, "đi hỏi cưới" trừ tiền mà không cưới ai): việc hẹn tới hạn phải còn đúng điều kiện c của sự kiện (còn độc thân, còn cờ cốt truyện…); không còn thì bỏ */
+  if(E0&&typeof E0.c==="function"&&!(s.data&&s.data._force)){let ok=true;try{ok=!!E0.c(c,s.data||{})}catch(e){ok=true}if(!ok)return}
   if((c.busyUntil||0)>S.t&&!(E0&&E0.fixed)&&(s.def||0)<6){S.sched.push(Object.assign({},s,{t:c.busyUntil+1,def:(s.def||0)+1}));return}enqueue('ev',c.id,{ev:s.ev,data:s.data})});
   // đi buôn về
   S.trips=S.trips.filter(tr=>{if(S.t<tr.until)return true;const c=tr.cid?P(tr.cid):null;if(c){if(c.away&&c.away.type==='trade')c.away=null;if(!inClan(c))return false}enqueue('trade',c?c.id:S.head,{trip:tr});return false});
@@ -1230,7 +1232,7 @@ function popSkip(c){if(DRY||!S||!S.evl||!c)return;for(let i=S.evl.length-1,n=0;i
 /* kiểm tra sau ván: đối chiếu từng popup đã gọi với điều kiện của sự kiện tại thời điểm gọi */
 function ledCheck(...a){return ENGX.fn.ledCheck(...a)}
 function popOpt(c,o){if(DRY||!S||!S.evl||!c)return;for(let i=S.evl.length-1,n=0;i>=0&&n<40;i--,n++){const e=S.evl[i];if(e[1]===c.id&&e[4]==null){e[4]=String(o&&o.l||'').replace(/<[^>]*>/g,'').slice(0,40);return}}}
-const FIXCD={tie_an_nhan_tra:[36,120],tie_quy_nhan_giup:[36,120],tie_ket_nghia_giup:[36,120],tie_ban_nho:[24,96],w63_duong_xa:[12,60],tc_cuop_duong:[24,120],rg_tranh_cai:[12,48],rg_chen_ep:[18,60],hg_n_tindon:[18,48],hg_n_thu:[36,120],hg_n_thuonglai:[36,120],thu_lam_thu:[36,120]};
+const FIXCD={tie_an_nhan_tra:[36,120],tie_quy_nhan_giup:[36,120],tie_ket_nghia_giup:[36,120],tie_ban_nho:[24,96],w63_duong_xa:[12,60],w63_thue_luong:[12,24],w63_giac_tran:[12,24],w63_chay_loan:[12,36],w63_ti_nan:[12,24],tc_cuop_duong:[24,120],rg_tranh_cai:[12,48],rg_chen_ep:[18,60],hg_n_tindon:[18,48],hg_n_thu:[36,120],hg_n_thuonglai:[36,120],thu_lam_thu:[36,120]};
 /* d.1.5.43: người quen chỉ đến xin giúp khi thân (từ 40), quen đã lâu, và đang thật sự sa sút */
 const ASKIDS=new Set(['np_sa_co','tie_ban_nho','tie_lang_gieng']);
 function askOk(n){return !!(n&&n.ok!==0&&(n.rel||0)>=40&&n.sa!=null&&S.t-n.sa<=60&&S.t-(n.t||0)>=12)}
@@ -1474,7 +1476,7 @@ function examPopup(c,stage,round){
     if(!c.exam){orig();return}
     if(round+1<rs.length){enqueue('exam',c.id,{stage,round:round+1},true);orig();return}
     const avg=Math.round(c.exam.cur.reduce((a,b)=>a+b,0)/c.exam.cur.length);
-    const txt=finishExam(c,stage,avg);O.hidden=true;M.innerHTML='';infoPopup(c,'Khoa cử','Yết bảng',txt)}};
+    const txt=finishExam(c,stage,avg);log(`${nameOf(c)} · Khoa cử · Yết bảng: ${txt}`,'gd');O.hidden=true;M.innerHTML='';infoPopup(c,'Khoa cử','Yết bảng',txt)}};
   M.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',okWrap));
 }
 /* v6.4.1.2: đỗ theo chỉ tiêu. Thi Hương xếp hạng với sĩ tử cả tỉnh, thi Hội với cử nhân cả nước; mỗi khoa số người dự và số lấy đỗ thay đổi.
@@ -1550,7 +1552,7 @@ function vexamPopup(c,round){
   const okWrap=()=>{const b=M.querySelector('[data-ok]');if(!b){setTimeout(okWrap,30);return}const orig=b.onclick;b.onclick=()=>{
     if(!c.vexam){orig();return}
     if(round+1<VO_ROUNDS.length){enqueue('vexam',c.id,{round:round+1},true);orig();return}
-    const txt=finishVo(c);O.hidden=true;M.innerHTML='';infoPopup(c,'Võ cử','Yết bảng',txt)}};
+    const txt=finishVo(c);log(`${nameOf(c)} · Võ cử · Yết bảng: ${txt}`,'gd'); /* d.1.5.116 (Tin 70): kết quả đỗ trượt vào nhật ký, trước chỉ có ở hộp */O.hidden=true;M.innerHTML='';infoPopup(c,'Võ cử','Yết bảng',txt)}};
   choicePopup(c,'Võ cử',`Võ cử · vòng ${round+1}/3: ${rn}`,`${rd}.${round===0?' Lấy đỗ theo chỉ tiêu, xét theo hai vòng võ, mỗi vòng từ 50 điểm. Vòng binh thư không đánh trượt ai, chỉ định cấp được nhận khi vào quân, cao nhất là Bách hộ.':` Điểm các vòng trước: ${c.vexam.cur.join(', ')}.`}${c.tam<40||c.suc<50?' Tinh thần và sức khỏe không tốt sẽ kéo điểm xuống.':''}`,opts);
   M.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',okWrap));
 }
@@ -3325,7 +3327,9 @@ const hashN=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;re
 function focusCost(c,k){const F=FOCUS[k];const h=HH(c.hh)||HH(mainHH());return F.cost>0?F.cost*(1+h.life*0.25):0}
 /* d.1.5.112 (save họ Quách năm 33: Tiến sĩ, rồi quan, đi phu đắp đê lúc rảnh): việc làm thuê tay chân lúc rảnh không hợp người làm quan hay có học vị */
 const FOCUS_THUE=['phu','cui','ca','thue'];
-const viecCam=(c,k)=>(FOCUS_THUE.includes(k)&&hocViQuan(c))||(['ca','cui'].includes(k)&&inMain(c)&&S.loc&&S.loc.t===2); /* d.1.5.112: ở thành không có sông chài, rừng củi cho nhà chính */
+/* d.1.5.116 (Tin 70, chủ dự án chọn 14/12): người nhà chính của nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không đi làm thuê lúc rảnh; hết tiền đọc sách thì chuyển nghỉ ngơi, việc nhà */
+const nhaQuyen=c=>inMain(c)&&alive().some(q=>inClan(q)&&inMain(q)&&(['quan','nguy','vua'].includes(q.job)||(q.job==='quan_ngu'&&(q.lv||0)>=3)||(q.tuoc||0)>0));
+const viecCam=(c,k)=>(FOCUS_THUE.includes(k)&&(hocViQuan(c)||nhaQuyen(c)))||(['ca','cui'].includes(k)&&inMain(c)&&S.loc&&S.loc.t===2); /* d.1.5.112: ở thành không có sông chài, rừng củi cho nhà chính */
 const hocViQuan=c=>['quan','nguy','vua'].includes(c.job)||(c.job==='quan_ngu'&&(c.lv||0)>=3)||(c.degree||0)>=1;
 function affordFocus(c,k){const v=focusCost(c,k);if(!v)return true;
   if(['hoc','vo'].includes(k)&&inMain(c)&&((c.degree||0)>=1||(c.job==='none'&&age(c)<25)))return S.money>v*12||c.purse>v*3; /* d.1.5.112: người chưa có nghề dưới 25 tuổi (đang chờ thi, chờ việc) cũng được nhà nuôi học */
@@ -5156,7 +5160,7 @@ function ctRaw(...a){return ENGX.fn.ctRaw(...a)}
 /* các chức danh đã đủ chỉ số mà chưa được công nhận */
 function ctPending(...a){return ENGX.fn.ctPending(...a)}
 function ctNote(...a){return ENGX.fn.ctNote(...a)}
-function confer(c,k,i){
+function confer(c,k,i,quiet){ /* d.1.5.116 (Tin 70): quiet khi lời kết quả của sự kiện đã ghi danh hiệu, khỏi trùng dòng nhật ký */
   c.ct=c.ct||{};c.ttl=c.ttl||{};
   if(i<=ctRank(c,k))return '';
   const name=STITLE[k][i][1];
@@ -5166,7 +5170,7 @@ function confer(c,k,i){
   const f=Math.round(6+i*5);c.fame+=f;cf(f*0.35,'Người nhà được công nhận danh hiệu');
   S.hung=clamp(S.hung+Math.min(6,1+i*0.6),0,100);
   achieve(c,`được công nhận ${SN[k].toLowerCase()} ${name}`);
-  log(`${nameOf(c)} được người đời công nhận là "${name}".`,'gd');
+  if(!quiet)log(`${nameOf(c)} được người đời công nhận là "${name}".`,'gd');
   const T=TRAITS['ct_'+k+'_'+i];
   return ` Từ nay người đời gọi là <b>${esc(name)}</b>. <span class="muted">${esc(T.d)}.</span>`}
 const CT_P=[0.04,0.03,0.022,0.017,0.012,0.008,0.006,0.0045,0.0035];
@@ -5742,7 +5746,7 @@ const G={totalIncome:()=>totalIncome(),romOk:c=>romOk(c),romP:c=>romP(c),ROM_OPE
   head,isHead,has,addTrait:addTraitEv,removeTrait,traitsOf,shiftAx,axv,skv,addSk,addHabit,dropHabit,cutVice,vlv,isVice,viceOf,axLabels,outsiderName,mkGiven,fullOutsider,inClan,adopt,enlist,wipeClan,assignPost,nguOpen,nguInvite,voEnlist,appoint,postOf,offState,quitOffice,seatName,rankTxt,provN,seatOfC,isOff,famOf,followers,bizOf,priceOf,mk,lone,noble,famLuck,clanTuoc,
   hhOf:c=>HH(c.hh),mainHH,HOMES,LIFE,setAway:(c,a)=>{c.away=a},childOf,doBirth,newHH:(c,home)=>newBranch(c,home,0),
   unlockCrop:k=>{if(!S.farm.unlock.includes(k)){S.farm.unlock.push(k);log(`Gia tộc có thêm giống ${CROPS[k].n.toLowerCase()}.`,'gd');return true}return false},
-  _v61:{becomeHead,econMonth,brkPaths,brkStart,thoPopup,teachPopup,vacantPopup,moveOutPopup,rewardPopup,askGopPopup,askParentPopup,bossRaisePopup,sellBiz,openBizPopup,offHolder,prefFocus,kidWish,startLv,branches,newBranch,msPopup,pageCosngoi,econEst},
+  _v61:{prefFocus,becomeHead,econMonth,brkPaths,brkStart,thoPopup,teachPopup,vacantPopup,moveOutPopup,rewardPopup,askGopPopup,askParentPopup,bossRaisePopup,sellBiz,openBizPopup,offHolder,prefFocus,kidWish,startLv,branches,newBranch,msPopup,pageCosngoi,econEst},
   kidAdj,gain,charge,canPay,fundOf,inMain,clanKeeps,branchLeader,purse:c=>c.purse,
   tierIdx,season,famePromo,clanLv,selfLv,FAME_CLAN,FAME_SELF,
   kho:()=>S.kho,war:()=>S.war,epi:()=>S.epi,expandBiz,gameOver,openBiz,homeLv:()=>HH(mainHH()).home,healthMul,lifeLv:()=>HH(mainHH()).life,fmtMoney:money,relation,jobName,matchmaker,canOwn,mkStaff,staffEff,stfRecruitKin,stfRehire,ROLES,bizDetail,bizVacant,bizStaffInfo,staffTick,staffDie,stAge,isHead,

@@ -109,7 +109,9 @@ function ghe(c,tb,o){o=o||{};const mil=!!o.mil;const kp=E().kinPosts(c);const cu
   if(o.xa){const L=out.filter(x=>x.xa===2).sort((a,b)=>b.kho-a.kho);return L.length?L[Math.floor(Math.random()*Math.min(3,L.length))]:null}
   out.sort((a,b)=>(a.xa-b.xa)||(b.trong-a.trong)||((b.T.mul||1)-(a.T.mul||1)));return out[0]||null}
 function nhan(c,k,why){const st=E().offState(k);if(!st.vac&&!st.holder){const cu=st.n;const gia=(st.age||50)>=60;st.vac=true;log(`${cu} ${gia?'cáo lão':'được điều sang nha môn khác'}, ghế ${E().seatName(k)} để trống.`,'gd')}
-  const kq=E().assignPost(c,k);if(kq){c.flags.qtk={v:0,k:0,h:[]};c.flags.qtThu=null;log(`${nameOf(c)} ${why} ${E().seatName(k)}, ${E().phTxt(E().seatTm(k))}.`,'gd')}return kq}
+  const kq=E().assignPost(c,k);if(kq){c.flags.qtk={v:0,k:0,h:[]};c.flags.qtThu=null;log(`${nameOf(c)} ${why} ${E().seatName(k)}, ${E().phTxt(E().seatTm(k))}.`,'gd')
+    /* d.1.5.116 (Tin 70, save họ Đồng: lên Tri châu tháng 3 năm 29 mà tới tháng 3 năm 30 mới có hộp Việc của chức): nhận ghế mới thì hỏi việc trọng tâm ngay, không chờ kỳ khảo công sau */
+    if(c.job==='quan'&&E().isCtrl(c)&&!S().queue.some(q=>q.ev==='qt_viec'&&q.cid===c.id)){c.flags.qtVS=c.seat;c.flags.qtVT=S().t;enqueue('ev',c.id,{ev:'qt_viec',data:{sup:c.flags.qtSup||null}})}}return kq}
 /* ---------- kỳ khảo công ---------- */
 const qk=c=>c.flags.qtk||(c.flags.qtk={v:0,k:0,h:[]});
 function khao(c){const T=E().seatTm(c.seat);if(!T)return;const q=qk(c);const sc=diem(c),tg=chiTieu(T);const gr=sc>=tg+10?2:sc>=tg-6?1:0;

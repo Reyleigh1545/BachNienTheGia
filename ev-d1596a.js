@@ -128,7 +128,7 @@ QV('kinh',{id:'qtv_kinh2',t:'Quan khách đòi tiếp đãi',
  o:(c,d)=>{const n=ng(d);const b=bong(c);const tien=b;return [
   {l:'Tiếp đúng lệ, không hơn',f:cc=>'Quan khách hừ một tiếng rồi đi. Sổ chi trạm năm nay không hụt.'+cong(cc,4)+fx(cc,rel(n,-8,'bị tiếp đúng lệ'))},
   {l:`Bỏ tiền túi đãi thêm (${FM(tien)})`,c:()=>tui(c,tien),f:cc=>'Quan khách vui vẻ, hứa sẽ nói tốt cho khi về kinh.'+cong(cc,1)+fx(cc,Object.assign({purse:-tien},rel(n,12,'được đãi hậu')))},
-  {l:'Lấy tiền công của trạm ra chiều khách',f:cc=>'Khách đi vui. Cuối năm sổ chi trạm hụt, phu trạm bị bớt gạo.'+cong(cc,-3)+vung(cc,-1,0)+fx(cc,Object.assign({liem:-3},rel(n,8,'được đãi')))}]}}),
+  {l:'Lấy tiền công của trạm ra chiều khách',f:cc=>'Khách đi vui. Cuối năm sổ chi trạm hụt, phu trạm bị bớt gạo.'+cong(cc,-3)+vung(cc,-1,0)+fx(cc,Object.assign({liem:-3},rel(n,8,'được đãi')))}]}},{loc:1}),
 QV('kinh',{id:'qtv_kinh3',t:'Sổ sách thất lạc',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_kinh3',vai:['quen'],nghe:'thư lại giữ kho sổ',g:'nam',age:R(30,55),tier:1,why:'bị nghi làm mất sổ'});
   return `Cấp trên đòi sổ năm năm trước mà kho không còn. ${esc(n.n)}, thư lại giữ kho, nói chuột cắn; có người thấy hắn mang sổ ra lúc tối.`},

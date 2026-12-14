@@ -26,9 +26,9 @@ const X=(k,i,d)=>({
   c:c=>fam(c,Math.round(NEED[i]*(d.fm==null?1:d.fm)))&&(!d.c||d.c(c)),
   x:c=>rp(d.x,c),
   o:c=>[
-    {l:d.a[0],r:[d.sa,diffFor(k,THR[i],d.sa,0.35)+agePen(c,k)],y:c=>rp(d.a[1],c)+G.confer(c,k,i)+fx(c,{fame:R(6,12)+i*3,tam:6}),
+    {l:d.a[0],r:[d.sa,diffFor(k,THR[i],d.sa,0.35)+agePen(c,k)],y:c=>rp(d.a[1],c)+G.confer(c,k,i,1)+fx(c,{fame:R(6,12)+i*3,tam:6}),
      n:c=>rp(d.a[2],c)+wait(c,k,R(12,24))+fx(c,{tam:-5,fame:-R(1,3)})},
-    {l:d.b[0],r:[d.sb,diffFor(k,THR[i],d.sb,0.5)+agePen(c,k)],y:c=>rp(d.b[1],c)+G.confer(c,k,i)+fx(c,{fame:R(2,6)+i*2,tam:3}),
+    {l:d.b[0],r:[d.sb,diffFor(k,THR[i],d.sb,0.5)+agePen(c,k)],y:c=>rp(d.b[1],c)+G.confer(c,k,i,1)+fx(c,{fame:R(2,6)+i*2,tam:3}),
      n:c=>rp(d.b[2],c)+wait(c,k,R(8,16))+fx(c,{tam:-2})},
     {l:'Từ chối, chưa muốn nhận danh hiệu',f:c=>`${N(c)} từ chối. ${d.z||ZT[k]}`+wait(c,k,R(24,48))+fx(c,{tam:1})}]});
 const D=[

@@ -1495,3 +1495,22 @@ Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" r
 *Trả lời hộp (14/12):* phạm vi "Cả hai" (hộp Việc của chức và 96 việc ghế, chia hai đợt); kiểu chọn "Cách giải khác nhau" (3–4 cách hợp riêng từng việc, dựa vào tài khác nhau, được mất khác loại; nhận lễ hay lờ đi chỉ ở việc hợp); hộp chức "Chọn việc trọng tâm" (mỗi loại ghế 3–4 hướng riêng, tiền lễ chỉ hiện khi liêm thấp). Làm ở nhánh v7.0.0-d.1.5.115.
 *Kết quả đợt 1 (14/12, nhánh v7.0.0-d.1.5.115):* hộp Việc của chức đổi thành chọn việc trọng tâm (4 hướng mỗi loại ghế, tác dụng khác loại lên khu thật, cấp trên, sức, danh vọng; kéo việc ghế hợp hướng ra nhiều hơn; hướng nhận lễ chỉ khi liêm dưới 40). 42 việc ghế coi dân, thuế, án, học viết lại thành 3–4 cách giải khác nhau; 6 việc vốn đã khác giữ nguyên. Sửa kèm hai lỗi cũ: tháng 0 coi như chưa chọn hướng; "Một bà cụ" bị đổi thành "Một ông ông". Test máy: 205 lựa chọn ở 63 việc và từng hướng của 6 loại ghế không lỗi; chưa chơi tay. Đợt 2 (giám sát, giấy tờ, Thái y, võ) làm tiếp.
 *Kết quả đợt 2 (14/12):* việc giám sát, giấy tờ, Thái y, võ: thay hay thêm 16 lựa chọn ở 16 việc (dò lén, đối chất, dâng kế, chiêu hàng, thuê người, đối chiếu sổ làng…); hướng giám sát, giấy tờ kéo việc hợp hướng. Test máy: test-qtv2, test-qtv3, test-trongtam, check-all không lỗi; chưa chơi tay. Chưa push.
+
+## Tin 70 (14/12)
+
+> đọc file mới trong folder test result
+
+*Kết quả kiểm (14/12):* file mới nhất là save `bach-nien-the-gia_ho-Đồng_nam-30.json` (21:31). Save chơi trên bản cũ, không phải d.1.5.115: hướng việc của chức trong save là số 1, kiểu cũ. Nhà có 7 người sống, gia chủ Trọng Phương 48 tuổi, Tiến sĩ, Tri châu Thủy Phong tòng ngũ phẩm, Hầu tước; công quỹ khoảng 1.053 bạc. Lỗi tìm thấy:
+1. Cưới hai lần: Thiên Quảng cưới Mạnh Hồng Quế qua bà mối tháng 10 năm 29, bốn tháng sau chuỗi tình duyên cũ `tinh_hoi_xuan_b` vẫn ra, chọn "đi hỏi cưới" thì hiện "Đám cưới đơn sơ mà vui", trừ 360 đồng mà không cưới ai. Gốc: việc hẹn lúc tới hạn không kiểm lại điều kiện `c` của sự kiện (`engine.js` chỗ xử `S.sched`, chỉ kiểm ghế và nghề); `marry` không báo khi người đã có vợ.
+2. Thuế binh hai tháng liền: `w63_thue_luong` ra tháng 8 và tháng 9 năm 30, mỗi lần 3 bạc 600, chưa kể engine đã thu "Thuế binh năm nay" tháng 3. Lời kể "quan huyện sai lính về thu, cả xóm xì xào" cho nhà Hầu tước có quan ngũ phẩm ở kinh.
+3. Thắng ghế mà không có ghế: `qg_c` "Hai người cùng nhắm một ghế", chọn "cùng xin" thắng thì ghi "Mình được chọn", nhưng ghế không đổi, chỉ cộng thánh ân.
+4. Hộp Việc của chức đến trễ một năm sau đề bạt: tháng 3 năm 29 lên Tri châu nhưng hộp không ra, tháng 3 năm 30 mới ra, vì đề bạt được nhận sau khi kỳ khảo công đã chạy.
+5. Việc trạm dịch ra cho quan ở bộ: `qtv_kinh2` "Quan khách đòi tiếp đãi, sổ chi trạm" ra cho Chủ sự bộ Lễ. Nhiều việc ghế có cảnh làng, trạm, ngục không khóa ghế địa phương: `qtv_kinh2`, `qtv_kinh4`, `qtv_kinh9`, `qtv_an5`, `qtv_hoc8`…
+6. Kết quả võ cử không vào nhật ký: Trung Lân thi bốn năm liền, nhật ký chỉ ghi điểm ba vòng, câu đỗ trượt chỉ ở hộp Yết bảng.
+7. Dòng "Sai phạm", "Thánh ân" trong nhật ký không có số hay dấu (`engine.js` dòng 299 chỉ đẩy dấu, nhật ký mất dấu).
+8. NPC mồ côi nhà giúp nuôi mang họ nhà: "Đồng Lệ Đoan" không có trên gia phả, dễ tưởng người nhà; hộp `np_tre_chon_nghe` gọi "bé còn nhỏ" khi cô đã 15 tuổi.
+9. Con Hầu tước làm thuê: Trung Lân, rồi Thiên Quảng "hết tiền theo đọc sách, chuyển sang làm thuê cho nhà giàu" trong khi công quỹ hơn ngàn bạc, cha là Hầu tước có quan. Luật d.1.5.112 chỉ cho công quỹ trả người chưa có nghề, hai người này có nghề. Cần chủ dự án quyết.
+10. Nhật ký trùng: "Hai nhà nhờ phân xử… Từ nay người đời gọi là Thấu tình đạt lý" rồi thêm dòng "được người đời công nhận là Thấu tình đạt lý".
+Chưa sửa gì, chờ chủ dự án bảo.
+*Chủ dự án chọn (hộp):* "Sửa hết trên nhánh mới"; con nhà quan có nghề hết tiền đọc sách: "Không làm thuê, chuyển nghỉ ngơi".
+*Kết quả sửa (14/12, nhánh v7.0.0-d.1.5.116):* sửa 8 lỗi và lỗi 9 theo lựa chọn chủ dự án; lỗi 8 không phải lỗi (đứa trẻ là bà con xa trong họ nên mang họ Đồng; chữ "bé" cho trẻ 14 tuổi là chủ ý). Test máy: test-tin70 (mới), test-qtv2, test-trongtam, check-all, khởi động index.html không lỗi; chưa chơi tay. Chưa push.

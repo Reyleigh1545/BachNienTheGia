@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.115` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.115` (việc quan có cách giải khác nhau, Tin 69), chưa push. Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.116` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.116` (10 lỗi từ save họ Đồng năm 30, Tin 70), tách từ `.115` (việc quan có cách giải khác nhau, Tin 69); cả hai chưa push. Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -99,6 +99,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Người lớn mới gặp việc người lớn** (d.1.5.112): kỳ ngộ gia tộc (`u:'clan'`) chỉ cho người từ 16 tuổi; chào mua đất (`lw_31`, `lw_36`) chỉ hỏi gia chủ. "Chị em dâu" là vợ của hai anh em, chỉ nhắc mẹ chồng khi bà còn sống.
 - **Lời kết quả đúng người** (d.1.5.112): sự kiện của trẻ dưới 16 mà lựa chọn không có lời kể riêng thì câu mở đầu đứng tên cha hay mẹ đang ở nhà, không thì gia chủ (`withLead`); dòng cộng trừ của người thứ hai có tên người ấy đứng trước (`FXLEAD`, thẻ `fxwho`); đặc tính mất rồi được lại trong cùng tháng thì không ghi hai dòng ngược nhau. Nhật ký sự kiện một lựa chọn không ghi khi kết quả rỗng.
 - **Mệnh phụ không làm nghề thuê** (d.1.5.112, chủ dự án 12/12): được phong thì thôi nghề làm thuê (`MP_THUE`: bà đỡ, gia nhân, tiểu nhị, khuân vác, hàng rong, đầu bếp, tiều phu, ngư phủ, lái đò, chăn nuôi, nông, nghệ nhân, thợ săn, thợ, nha dịch, tiêu sư), chuyển nội trợ, và không chọn lại các nghề ấy; nghề y, dạy học, dệt thêu vẫn giữ.
+- **Con nhà quyền quý không làm thuê** (d.1.5.116, Tin 70, chủ dự án chọn 14/12): người nhà chính của nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`nhaQuyen` trong `viecCam`), kể cả khi đã có nghề và hết tiền đọc sách; hết tiền thì chuyển việc rảnh khác.
 - **Việc rảnh hợp thân phận** (d.1.5.112): quan, ngự y, quan võ từ Bách hộ, người có học vị từ Cử nhân không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`FOCUS_THUE`, `hocViQuan`); người có học vị và người chưa có nghề dưới 25 tuổi ở nhà chính được công quỹ trả tiền đọc sách, luyện võ; nhà chính ở thành không chài lưới, đốn củi lúc rảnh.
 - **Học tập:** trẻ tự vào trường hợp tiềm năng; học phí ×1,6; con lính học trong doanh, 14 tuổi chọn tiếp; nữ muốn thi khi trí trên 100 và tham vọng cao, giả nam có nguy cơ bị bắt.
 
@@ -118,7 +119,9 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Quan ở xa** cũng gặp việc ghế, engine tự quyết theo tính cách. Việc ghế đổi quan hệ từ 10 thì ghi ơn hoặc oán vào NPC (quay lại ở `np_bao_an`, `np_bao_thu`).
 - **Thế gia tranh suất đề bạt:** ghế đích đang trống có thể có ứng viên danh gia (khoảng 30%); thân từ 40 thì nhường; thắng 10–80% theo tài; thua thì mình mất một lần vượt.
 - **Thuế phụ tri huyện** (`thu_lam_thu`) không ra khi nhà có quan, quan võ từ Bách hộ, ngự y hoặc tước; chỉ ra khi Tri huyện thật ở tỉnh có liêm dưới 50, và NPC chính là người ấy.
-- **Sự kiện cũ cho quan văn "thăng"** tính thành một lần vượt chỉ tiêu; giáng do sự kiện giữ.
+- **Sự kiện cũ cho quan văn "thăng"** tính thành một lần vượt chỉ tiêu; giáng do sự kiện giữ. Lời kể không được nói đã ngồi ghế khi ghế không đổi (`qg_c` sửa ở d.1.5.116).
+- **Nhận ghế mới thì hỏi việc trọng tâm ngay** (d.1.5.116): `nhan` xếp hộp Việc của chức khi người chơi điều khiển nhận ghế, không chờ kỳ khảo công năm sau.
+- **Kết quả khoa cử, võ cử** (dòng Yết bảng) vào nhật ký. Chỉ số quan ẩn số (thánh ân, sai phạm, nguy cơ bị tra, trung thành với phe) ghi chữ tăng hay giảm.
 - **Quan trường đấu đá:** mỗi năm tối đa sáu ghế NPC đổi chủ (`officeChurn`); người nhà làm quan khoảng 20%/năm bị đổ lỗi, tranh công, ép theo phe với người giữ ghế thật cùng tỉnh, để lại ơn oán. Dưới Thất phẩm không bị ép vào phe; thông thạo từ 70 có cách xử riêng.
 - **Sự kiện quan trường theo phẩm, ghế, nơi:** đọc `BN_GHE.CONG` (77 sự kiện cũ) hoặc tự kiểm ghế; sự kiện quan mới phải vào bảng.
 - **Phe và tội:** bốn phe, ẩn tới khi nhà có quan; thang hậu quả từ thăng tới tru di cửu tộc (hết game, chỉ mưu phản hoặc bỏ qua nhiều cảnh báo); tru di tam tộc thì chi xa sống sót chơi tiếp.
@@ -189,7 +192,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Người quen chỉ xin giúp khi quan hệ từ 40, quen 12 tháng và đang sa sút thật; giúp theo loại khó và nghề nhà, trả ơn đúng loại sau 2–6 năm. Thường dân trở xuống không bị họ khác cầu cạnh. Tranh chấp với họ khác chỉ giao cho người nhà làm buôn.
 - **Hảo cảm có tác dụng:** người quen, họ khác từ 40 (từ 70 gấp đôi), đang ổn, cùng nơi, giúp ngay trong việc đang làm (buôn, cơ sở, khoa cử, thăng quan, công đường, bệnh, mai mối, túng thiếu, tranh chấp); kẻ từ −30 cản; mỗi lần giúp quan hệ −3, 12 tháng mới nhờ lại.
 - Dòng "Quan hệ với …" tự thêm khi đổi quan hệ họ khác mà sự kiện chưa ghi.
-- Việc dài truyền lại khi người giữ mất (con lớn → cháu → vợ chồng → con nhỏ khi đủ 18); **mọi việc hẹn từ 13 tháng trở lên đều tính là việc dài** (dấu `dai` lúc hẹn, d.1.5.102), hẹn ngắn hơn thì mất theo người; kỳ vật hiện bậc x/9, hụt thì cộng tâm huyết. Việc hẹn kiểm lại `job` khi tới hạn. Xưng hô tự chỉnh theo giới, tuổi NPC. Tình địch cùng giới người chơi.
+- Việc dài truyền lại khi người giữ mất (con lớn → cháu → vợ chồng → con nhỏ khi đủ 18); **mọi việc hẹn từ 13 tháng trở lên đều tính là việc dài** (dấu `dai` lúc hẹn, d.1.5.102), hẹn ngắn hơn thì mất theo người; kỳ vật hiện bậc x/9, hụt thì cộng tâm huyết. Việc hẹn kiểm lại `job` khi tới hạn, và **kiểm lại điều kiện `c` của sự kiện** (d.1.5.116, Tin 70: chuyện tình hẹn bước sau vẫn ra cho người đã cưới); không còn đúng thì bỏ. Xưng hô tự chỉnh theo giới, tuổi NPC. Tình địch cùng giới người chơi.
 - Chống lặp: kỳ ngộ và sự kiện mở chuỗi mỗi nhà một lần; chủ đề cùng việc cách 30 tháng trên cùng người (`events-theme.js`); `FIXCD` cho việc cố định hay lặp; NPC quá 90 lưu trữ dần.
 
 **Làng, trấn, thành và nơi chốn**
@@ -205,6 +208,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 **Bản đồ, nước, chiến tranh**
 - Bản đồ 62 khu, chín nước (Đại Nguyễn ở giữa, tám tiểu quốc xưng vương, tên đổi theo thế giới); một khối đất liền, chỉ chiếm khu giáp ranh, mỗi nước còn liền một khối, kinh đô không mất, mỗi nước ít nhất ba khu.
 - Tiểu quốc đủ chín phẩm, ít ghế theo số khu; người ở nước nào làm quan nước đó; lời kể đổi đúng mức vương (`BN_LOI`); 96 chuyện chỉ của Đại Nguyễn không xảy ra ở tiểu quốc; mỗi nước hai chuyện riêng `vqn_*`; vương triều tiểu quốc là người thật.
+- **Việc chiến sự ngẫu nhiên** (`w63_thue_luong`, `w63_giac_tran`, `w63_chay_loan`, `w63_ti_nan`) có hồi chiêu ở `FIXCD`; nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không gặp hộp lính huyện về xóm thu thuế binh (vẫn chịu thuế binh theo quý) (d.1.5.116).
 - Chiến tranh có nguyên nhân (thiên tai biên, mùa thu kỵ binh, triều rối, thù cũ, lý do kinh tế); vừa hòa thì 5 năm không đánh lại; căng thẳng nổ thành xung đột biên giới (biên giới giữ) hoặc tuyên chiến (phải có đất đổi chủ, mỗi bên tối đa hai khu); nước thừa đất yếu đi, nước mất đất mạnh thêm.
 - Đất đổi chủ: ghế quan theo nước mới; quê bị cắt thì nhà chọn ra hàng, ở lại làm dân, hay bỏ chạy.
 - Dời nhà theo đường: cả nhà 600 dặm/tháng, biển 900, địa hình khó chậm 25%, đông bắc chậm thêm; đang đi thì không làm ra tiền, khoảng 38%/tháng gặp trở ngại; sang nước khác phải từ chức và xin giấy thông hành.

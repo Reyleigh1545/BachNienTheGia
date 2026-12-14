@@ -210,8 +210,10 @@ function w63Month(mo){const EVMAP=X.EVMAP;const S=X.S;
   w_tension(mo);w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month();if(window.BN_WLO)try{window.BN_WLO.month()}catch(e){console.error(e)}if(window.BN_WPHAI)try{window.BN_WPHAI.month()}catch(e){console.error(e)} /* d.1.5.99: đệ tử phái là người thật */ /* d.1.5.97 đợt 3: đoàn người có lộ trình */ /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
   if(S.t%12===0)w_clansYear();
   if(S.war&&mo%3===0){const lv=Math.round(expenses().total*0.1);if(lv>0){S.money-=lv;if(mo===3)log(`Thuế binh năm nay: ${money(lv*4)}.`)}}
-  if(S.war&&S.war.near===0){const hd=head();if(hd&&chance(0.05))enqueue('ev',hd.id,{ev:pick(['w63_giac_tran','w63_giac_tran','w63_chay_loan','w63_thue_luong'])})}
-  else if(S.war&&S.war.near===1){const hd=head();if(hd&&chance(0.02))enqueue('ev',hd.id,{ev:pick(['w63_thue_luong','w63_ti_nan'])})}
+  /* d.1.5.116 (Tin 70, save họ Đồng năm 30: thuế binh tháng 8 rồi tháng 9): việc chiến sự có hồi chiêu ở FIXCD; nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không bị lính huyện về thu thuế binh tận xóm (đã chịu thuế binh theo quý ở trên) */
+  const quyen=()=>alive().some(q=>inClan(q)&&(q.job==='quan'||q.job==='nguy'||(q.job==='quan_ngu'&&(q.lv||0)>=3)||(q.tuoc||0)>0));
+  if(S.war&&S.war.near===0){const hd=head();if(hd&&chance(0.05))enqueue('ev',hd.id,{ev:pick(quyen()?['w63_giac_tran','w63_giac_tran','w63_chay_loan']:['w63_giac_tran','w63_giac_tran','w63_chay_loan','w63_thue_luong'])})}
+  else if(S.war&&S.war.near===1){const hd=head();if(hd&&chance(0.02))enqueue('ev',hd.id,{ev:quyen()?'w63_ti_nan':pick(['w63_thue_luong','w63_ti_nan'])})}
   w_khoFee();
   headBSync();
   w633Month(mo);
