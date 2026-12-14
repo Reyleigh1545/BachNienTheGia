@@ -206,6 +206,8 @@ function proFix(t,n){if(typeof t!=='string'||!n||!n.g||!t)return t;const a=n.bor
     const MW='ông|lão|chàng|cụ ông|ông lão|ông già',FW='bà|nàng|cô gái|cụ bà|bà lão|bà già';
     /* đoạn nhắc tới một người thân khác giới thì đại từ có thể đang chỉ người ấy, để nguyên */
     if(has(n.g==='nữ'?'cha|bố|chồng|ông nội|ông ngoại|con trai|người anh':'mẹ|vợ|bà nội|bà ngoại|con gái|người chị'))return s.replace(/\u0001(\d+)\u0002/g,(m0,i)=>keep[+i]);
+    /* d.1.5.115: đoạn giới thiệu một người khác giới không tên ("Một bà cụ quỳ trước nha" trong việc của thư lại nam) thì đại từ chỉ người ấy, để nguyên */
+    if(has(n.g==='nữ'?'một ông|một cụ ông|một ông lão|một ông cụ|một chàng|một người đàn ông':'một bà|một cụ bà|một bà lão|một bà cụ|một cô|một người đàn bà|một thiếu phụ'))return s.replace(/\u0001(\d+)\u0002/g,(m0,i)=>keep[+i]);
     if(n.g==='nữ'&&a<35&&has('ông')&&!has(FW)){rep('ông','cô')}
     if(n.g==='nữ'&&has(MW)&&!has(FW)){rep('cụ ông','cụ bà');rep('ông lão|ông già','bà lão');rep('ông|lão','bà');rep('chàng trai','cô gái');rep('chàng','nàng')}
     else if(n.g==='nam'&&has(FW)&&!has(MW)){rep('cụ bà','cụ ông');rep('bà lão|bà già','ông lão');rep('bà','ông');rep('cô gái','chàng trai');rep('nàng','chàng')}
