@@ -1479,3 +1479,11 @@ Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" r
 
 **Tin 64 (12/12):** "push lên đi"
  · đã push hai nhánh v7.0.0-d.1.5.112 và .113.
+
+**Tin 65 (14/12):** "Vẽ tiếp ảnh đi"
+*Kết quả (14/12, nhánh v7.0.0-d.1.5.114):* vẽ nốt nu_15 (11 ảnh; nữ quan hai lần ra cánh chẻ nên đổi sang mũ không cánh), vẽ lại nam_15 nhà nho (lần đầu ra mũ vuông kiểu Tây, đổi lời tả khăn vải), nam_15 quan già, nu_14 nữ quan và nữ quan già (mũ không cánh); 20 ảnh thân phận hiếm cho nam_13–15, nu_13–15; nam_13 nhà sư vẽ ba lần không giống khuôn nên bỏ trống. Luật mới: nu_15 chỉ cho người từ 42 tuổi. 23 khuôn, 654 ảnh. Soi bằng mắt từng tấm; chưa xem trong game.
+
+**Tin 66 (14/12):** "tiếp đi"
+*Kết quả (14/12, cùng nhánh d.1.5.114):* thêm bốn mặt gốc (nam_16, nam_17, nu_16, nu_17; nam_16 lần đầu da quá đen, nam_17 mũi đỏ như chú hề, vẽ lại). Vẽ đủ bộ nam_16 (28 ảnh), nu_16 (21), nu_17 (21; 10 ảnh nghề ra tóc đen trên mặt bà cụ, vẽ lại bằng lời tả ép tóc bạc). Luật mới: nu_17 chỉ cho người từ 50 tuổi. Còn lại cho ngày mai: bộ nam_17 và thân phận hiếm cho ba khuôn mới. 26 khuôn, 727 ảnh. Soi bằng mắt; chưa xem trong game.
+
+**Tin 67 (14/12):** "push lên đi"
