@@ -48,14 +48,14 @@ const TRONG={
   {k:'ngheo',l:'Mở lớp cho con nhà nghèo',cach:'dạy con nhà nghèo',s:'eq',sc:1,y:{long:2,fame:3},ev:['qtv_hoc','qtv_hoc8','qtv_hoc10']},
   {k:'sach',l:'Khảo sách, soạn bài giảng',cach:'soạn sách',s:'tri',sc:2,y:{m:1,fame:1,suc:-1},ev:['qtv_hoc6','qtv_hoc11']},
   {k:'giao',l:'Mời danh sĩ về giảng, kết giao văn nhân',cach:'kết giao văn nhân',s:'mi',sc:2,y:{fame:2,sup:1,tam:1},ev:['qtv_hoc3','qtv_hoc7','qtv_hoc9']}],
- giam:[{k:'hac',l:'Dò xét kỹ, hặc thẳng tay',cach:'hặc thẳng tay',s:'tri',sc:5,y:{fame:2,sup:-2}},
-  {k:'gian',l:'Dâng sớ can gián việc lớn của triều',cach:'can gián',s:'eq',sc:2,y:{fame:4,tam:-2}},
-  {k:'hoa',l:'Giữ hòa khí, chỉ hặc việc lớn',cach:'giữ hòa khí',s:'eq',sc:0,y:{sup:3,tam:1}},
-  {k:'dan',l:'Nhận đơn kêu oan của dân',cach:'nhận đơn của dân',s:'eq',sc:2,y:{fame:2,suc:-1}}],
- kinh:[{k:'han',l:'Giữ đúng hạn mọi giấy tờ',cach:'giữ đúng hạn',s:'tri',sc:5,y:{suc:-1,tam:-1}},
-  {k:'gon',l:'Sửa lệ lối, bớt giấy tờ thừa',cach:'sửa lệ lối',s:'tri',sc:2,y:{m:1,fame:1}},
-  {k:'giao',l:'Lo quan hệ với các nha môn',cach:'lo quan hệ',s:'mi',sc:2,y:{sup:3}},
-  {k:'kem',l:'Kèm cặp thư lại mới',cach:'kèm thư lại',s:'eq',sc:3,y:{tam:-1,fame:1}}]};
+ giam:[{k:'hac',l:'Dò xét kỹ, hặc thẳng tay',cach:'hặc thẳng tay',s:'tri',sc:5,y:{fame:2,sup:-2},ev:['qtv_giam','qtv_giam3','qtv_giam6','qtv_giam10']},
+  {k:'gian',l:'Dâng sớ can gián việc lớn của triều',cach:'can gián',s:'eq',sc:2,y:{fame:4,tam:-2},ev:['qtv_giam5','qtv_giam8','qtv_giam10']},
+  {k:'hoa',l:'Giữ hòa khí, chỉ hặc việc lớn',cach:'giữ hòa khí',s:'eq',sc:0,y:{sup:3,tam:1},ev:['qtv_giam3','qtv_giam9','qtv_giam11']},
+  {k:'dan',l:'Nhận đơn kêu oan của dân',cach:'nhận đơn của dân',s:'eq',sc:2,y:{fame:2,suc:-1},ev:['qtv_giam2','qtv_giam4','qtv_giam7']}],
+ kinh:[{k:'han',l:'Giữ đúng hạn mọi giấy tờ',cach:'giữ đúng hạn',s:'tri',sc:5,y:{suc:-1,tam:-1},ev:['qtv_kinh','qtv_kinh4','qtv_kinh5','qtv_kinh11']},
+  {k:'gon',l:'Sửa lệ lối, bớt giấy tờ thừa',cach:'sửa lệ lối',s:'tri',sc:2,y:{m:1,fame:1},ev:['qtv_kinh3','qtv_kinh7','qtv_kinh9']},
+  {k:'giao',l:'Lo quan hệ với các nha môn',cach:'lo quan hệ',s:'mi',sc:2,y:{sup:3},ev:['qtv_kinh2','qtv_kinh6','qtv_kinh10']},
+  {k:'kem',l:'Kèm cặp thư lại mới',cach:'kèm thư lại',s:'eq',sc:3,y:{tam:-1,fame:1},ev:['qtv_kinh5','qtv_kinh8','qtv_kinh12']}]};
 const LE={k:'le',l:'Giao việc cho nha lại, nhận lễ của kẻ cầu cạnh',cach:'buông việc cho nha lại',s:'eq',sc:-6,y:{long:-2,trat:-1,liem:-2,le:2}};
 const trongDS=(T,c)=>{const L=(TRONG[T&&T.tag]||TRONG.kinh).slice();if(c&&(c.liem==null?50:c.liem)<40)L.push(LE);return L};
 const trongOf=c=>{const k=c.flags&&c.flags.qtCach;if(k==null||typeof k!=='string')return null;if(k==='le')return LE;const T=E().seatTm(c.seat);return (TRONG[T&&T.tag]||TRONG.kinh).find(x=>x.k===k)||null};

@@ -78,6 +78,7 @@ QV('kinh',{id:'qtv_kinh',t:'Chiếu chỉ gấp',
   {l:'Thức trắng làm cho xong',f:cc=>'Ba đêm không ngủ, văn thư nộp đúng hạn.'+cong(cc,6)+fx(cc,{suc:-4,tam:-3,m:1})},
   {l:'Chia lại việc, bắt đồng liêu làm phần mình',r:[{eq:0.7,mi:0.3},52],y:cc=>'Đồng liêu cằn nhằn nhưng phải làm. Văn thư xong đúng hạn.'+cong(cc,4)+fx(cc,n?rel(n,-5,'bị bắt làm việc'):{}),
    n:cc=>'Cãi nhau một trận, việc vẫn dồn lại. Nộp chậm một ngày.'+cong(cc,1)+fx(cc,Object.assign({tam:-3},n?rel(n,-10,'cãi nhau trong nha'):{}))},
-  {l:'Làm phần mình, để chậm phần kia',f:cc=>'Văn thư nộp chậm. Cấp trên hỏi tới, cả hai cùng bị quở.'+cong(cc,-4)+fx(cc,{tam:-1})}]}})
+  {l:`Thuê thầy viết ngoài chợ chép phần việc thường (${FM(bong(c))})`,c:()=>coChi(c,bong(c)),f:cc=>'Thầy viết chép, mình soát lại. Văn thư xong đúng hạn mà không phải thức.'+cong(cc,4)+fx(cc,chi(cc,bong(cc)))},
+  {l:'Báo cấp trên chuyện đồng liêu đùn việc',f:cc=>'Cấp trên quở đồng liêu, bắt làm bù. Văn thư chậm một ngày, đồng liêu ghét ra mặt.'+cong(cc,2)+fx(cc,n?rel(n,-15,'bị báo lên'):{})}]}})
 ];
 });

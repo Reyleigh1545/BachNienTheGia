@@ -41,7 +41,7 @@ QY({id:'qtv_y3',t:'Đồng liêu kê sai thuốc',
  o:(c,d)=>{const n=ng(d);return [
   {l:'Lặng lẽ sửa đơn rồi nói riêng với người ấy',f:cc=>'Không ai biết. Người ấy nợ mình một lần.'+fx(cc,F({m:1},rel(n,18,'được che sai sót')))},
   {l:'Trình viện sứ theo đúng lệ',ax:{tiet:2},f:cc=>'Viện sứ khen cẩn thận. Người kia bị phạt bổng, ghi hận.'+on(cc,2)+fx(cc,F({fame:4,liem:2},rel(n,-18,'bị tố')))},
-  {l:'Để mặc, không phải việc của mình',f:cc=>'Thuốc được một thái giám tinh ý phát hiện. Cả viện bị trách.'+on(cc,-3)+fx(cc,{fame:-3,tam:-3})}]}}),
+  {l:'Nói thẳng với người ấy, bắt tự trình lỗi',r:[{_g:1,eq:0.7},50],y:cc=>'Người ấy tự trình, chỉ bị phạt nhẹ. Viện sứ khen cả hai thật thà.'+on(cc,1)+fx(cc,F({fame:1},rel(n,-4,'phải tự trình'))),n:cc=>'Người ấy chối, còn bảo mình đọc nhầm đơn. Phải trình viện sứ, hai người thành thù.'+fx(cc,F({tam:-2},rel(n,-15,'bị bắt lỗi')))}]}}),
 QY({id:'qtv_y4',t:'Thái giám xin thuốc lạ',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_y4',vai:['quen'],nghe:'thái giám hầu cận trong cung',g:'nam',age:R(30,55),tier:3,why:'xin thuốc'});return `${esc(n.n)}, thái giám hầu cận, kín đáo xin ${N(c)} một liều thuốc "cho ngủ say", trả hậu, không nói cho ai.`},
  o:(c,d)=>{const n=ng(d);return [
@@ -65,12 +65,12 @@ QY({id:'qtv_y7',t:'Dân nghèo ngoài cửa viện',
  o:(c,d)=>[
   {l:'Mỗi sáng ra cửa xem bệnh một canh giờ, không lấy tiền',ax:{rong:2},f:cc=>'Tiếng lành đồn khắp kinh thành. Viện sứ không vui.'+on(cc,-1)+fx(cc,{fame:12,m:2,suc:-4})},
   {l:'Xin lập trạm phát thuốc ngoài cửa viện',r:[{_g:1,eq:0.6,tri:0.3},45],y:cc=>'Triều đình chuẩn. Dân lập bia ghi ơn.'+on(cc,4)+fx(cc,{fame:15,cfame:4}),n:cc=>'Tờ xin bị gác.'+fx(cc,{tam:-2})},
-  {l:'Giữ đúng lệ',f:cc=>'Cửa viện vẫn đóng.'+fx(cc,{tam:-1})}]}),
+  {l:'Viết bài thuốc trị rét thường dán ở cửa viện cho dân tự bốc',f:cc=>'Dân chép bài thuốc đem về sắc, đỡ được nhiều đứa trẻ. Lệ không phạm, viện sứ không bắt bẻ được.'+fx(cc,{fame:5,m:1})}]}),
 QY({id:'qtv_y8',t:'Soạn sách thuốc',
  x:(c,d)=>`Bộ Lễ muốn in một bộ sách thuốc phát cho các phủ. Thái y viện cử người soạn. ${N(c)} có tên.`,
  o:(c,d)=>[
   {l:'Nhận soạn, viết cả phương thuốc dân gian đã thử',r:[{_g:1,tri:0.9},50],y:cc=>'Sách in xong, ghi tên mình đầu quyển.'+on(cc,4)+fx(cc,{fame:16,m:4,tri:1}),n:cc=>'Viện sứ gạch quá nửa, sách ra nhạt nhẽo.'+fx(cc,{m:2,tam:-3})},
-  {l:'Nhận cho có, chép lại sách cũ',f:cc=>'Sách in ra, chẳng ai nhớ tới.'+fx(cc,{m:1})},
+  {l:`Nhận soạn, bỏ tiền mời thầy lang các tỉnh góp phương (${FM(tui(c,1))})`,c:()=>(c.purse||0)>=tui(c,1),f:cc=>'Sách in xong, có cả phương của thầy lang ba tỉnh. Các phủ dùng sách ấy mấy chục năm.'+on(cc,2)+fx(cc,{purse:-tui(cc,1),fame:10,m:2})},
   {l:'Nhường cho người già hơn',f:cc=>'Viện sứ khen biết điều.'+on(cc,1)+fx(cc,{fame:2})}]}),
 QY({id:'qtv_y9',t:'Thân vương mời chữa bệnh riêng',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_y9',vai:['quyen_the'],nghe:'quản gia một vương phủ',g:'nam',age:R(40,60),tier:4,why:'mời chữa bệnh'});return `${esc(n.n)}, quản gia một vương phủ, mời ${N(c)} tới chữa cho vương gia, hứa hậu lễ. Lệ cấm ngự y ra ngoài cung không có chỉ.`},
@@ -114,7 +114,7 @@ QVO({id:'qtv_vo3',t:'Cướp quấy vùng đóng quân',
  o:(c,d)=>{const f=d.fz&&window.BN_TL&&window.BN_TL.lay(d.fz);const fp=v=>{if(!f)return '';f.pow=Math.max(1,Math.min(100,f.pow+v));return tra('Thế '+f.n,v)};return [
   {l:'Đem quân đi tiễu',ax:{gan:2},r:[{_g:1,vo:0.7,tri:0.3},Math.max(30,62-Math.round((f?f.pow:40)/4))],y:cc=>'Phá được sào huyệt.'+fp(-10)+trat(cc,4)+longDan(cc,3)+fx(cc,{merit:20,fame:8}),n:cc=>'Trúng phục kích, mất vài lính.'+lq(cc,-5)+fx(cc,{merit:2,tam:-5})},
   {l:'Đặt chốt canh các ngả đường',f:cc=>'Cướp bớt quấy, nhưng vẫn còn.'+fp(-3)+trat(cc,2)+fx(cc,{merit:5})},
-  {l:'Báo quan văn, việc cướp là việc của huyện',f:cc=>'Dân thất vọng, thượng quan chê vệ ngồi yên.'+longDan(cc,-2)+fx(cc,{merit:-2})}]}}),
+  {l:'Sai người chiêu hàng, cho đầu thú thì được cày ruộng đồn điền',r:[{_g:1,eq:0.5,mi:0.5},55],y:cc=>'Nửa toán ra hàng, nhận ruộng cày. Phần còn lại yếu hẳn.'+fp(-8)+trat(cc,3)+lq(cc,-2)+fx(cc,{merit:6}),n:cc=>'Cướp nhận lời rồi giết người đi chiêu hàng.'+lq(cc,-3)+fx(cc,{tam:-3})}]}}),
 QVO({id:'qtv_vo4',t:'Thao diễn trước thượng quan',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_vo4',vai:['thuong_quan'],nghe:'thượng quan đi duyệt binh',g:'nam',age:R(45,62),tier:5,why:'duyệt binh'});return `${esc(n.n)} báo sẽ xuống duyệt binh ở vệ ${N(c)} trong tháng.`},
  o:(c,d)=>{const n=ng(d);return [
@@ -132,7 +132,7 @@ QVO({id:'qtv_vo6',t:'Đồn điền quanh doanh',
  o:(c,d)=>[
   {l:'Chia lính thay phiên cày, cho giữ một phần thóc',f:cc=>'Ruộng xanh lại. Doanh bớt chờ lương.'+lq(cc,3)+fx(cc,{merit:6})},
   {l:'Cho dân quanh vùng thuê cày, thu tô',f:cc=>'Dân có ruộng làm, doanh có thóc.'+longDan(cc,3)+fx(cc,{merit:3,purse:tui(cc,0.5)})},
-  {l:'Bỏ đó, lính để đánh giặc',f:cc=>'Ruộng hoang thêm, doanh phải chờ lương tỉnh.'+lq(cc,-1)}]}),
+  {l:`Mua trâu, nông cụ, treo thưởng đội cày giỏi nhất (${FM(tui(c,1))})`,c:()=>(c.purse||0)>=tui(c,1),f:cc=>'Các đội thi nhau cày. Ruộng xanh hết, lính còn được thưởng.'+lq(cc,4)+fx(cc,{purse:-tui(cc,1),merit:5})}]}),
 QVO({id:'qtv_vo7',t:'Con nhà quyền thế trong quân',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_vo7',vai:['quyen_the'],nghe:'con trai một vị thượng thư, mới vào quân',g:'nam',age:R(18,24),tier:5,why:'lính kiêu ngạo'});return `${esc(n.n)}, con một vị thượng thư, vào vệ làm Tổng kỳ, không thao luyện, uống rượu, đánh lính.`},
  o:(c,d)=>{const n=ng(d);return [
@@ -168,5 +168,5 @@ QVO({id:'qtv_vo12',t:'Thư lính gửi nhà',
  o:(c,d)=>[
   {l:'Mời thầy đồ vào doanh viết thư hộ, mình trả công',f:cc=>'Thư bay về các làng. Lính nhớ ơn.'+lq(cc,6)+fx(cc,{purse:-tui(cc,0.5),fame:2})},
   {l:'Mở lớp chữ buổi tối trong doanh',r:[{_g:1,tri:0.5,eq:0.4},50],y:cc=>'Vài chục lính biết viết tên mình.'+lq(cc,5)+fx(cc,{fame:4}),n:cc=>'Lính mệt, lớp tan sau nửa tháng.'+fx(cc,{tam:-2})},
-  {l:'Việc nhà của lính, không can',f:cc=>'Doanh vẫn như cũ, vài đứa buồn rầu.'+lq(cc,-1)}]})
+  {l:'Cho lính biết chữ viết thư hộ đồng đội, đổi lấy miễn một phiên gác',f:cc=>'Mấy chục lá thư gửi về quê. Phiên gác thưa đi một thời gian.'+lq(cc,3)+fx(cc,{merit:-1})}]})
 ];});

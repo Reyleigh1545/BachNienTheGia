@@ -2,7 +2,7 @@
    Giấy tờ gồm sổ sách, trạm dịch, đón sứ, thông sự (nhãn ghế sửa ở data-v64.js cùng bản). Khuôn ở ev-d1596a.js (window.BN_QVH). */
 window.EVF.push(G=>{
 const {R,fx,esc}=G;const N=c=>esc(c.given);const FM=v=>G.fmtMoney(v);
-const {ten,cong,vung,rel,bong,QV,QH,npc,ng,tui}=window.BN_QVH();
+const {ten,cong,vung,rel,bong,QV,QH,npc,ng,tui,coChi,chi}=window.BN_QVH();
 const sup=(c,d)=>{const s=c.flags.qtSup&&G.tie.get(c.flags.qtSup);d.sup=s?s.id:null;return s};
 return [
 /* ---------- giám sát ---------- */
@@ -12,7 +12,9 @@ QV('giam',{id:'qtv_giam4',t:'Đi tuần án',
  o:(c,d)=>{const n=ng(d);return [
   {l:'Từ chối tiệc, đi thẳng xuống làng hỏi dân',r:[{eq:0.5,tri:0.5},58],y:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Dân kể rõ, có cả sổ phu. Tri huyện bị hặc.'+cong(cc,7)+fx(cc,Object.assign({fame:5,suc:-2},rel(n,-30,'bị hặc')))},
    n:cc=>'Lý trưởng đã được dặn, dân không ai dám nói.'+cong(cc,0)+fx(cc,Object.assign({suc:-2},rel(n,-8,'bị dò')))},
-  {l:'Dự tiệc, ghi đơn kêu vào sổ trình',f:cc=>'Sổ trình ghi cả đơn kêu lẫn lời biện của tri huyện. Bộ xét sau.'+cong(cc,3)+fx(cc,rel(n,-4,'bị ghi đơn'))},
+  {l:'Dự tiệc, lén sai người theo hầu xuống công trường đếm phu',r:[{tri:0.7,eq:0.3},55],y:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Người theo hầu đếm được hơn trăm phu làm không công. Tri huyện bị hặc mà không biết ai làm lộ.'+cong(cc,6)+fx(cc,Object.assign({fame:3},rel(n,-15,'bị hặc')))},
+   n:cc=>'Người theo hầu bị tay chân tri huyện bắt gặp, đuổi về. Tri huyện biết mình bị dò.'+cong(cc,0)+fx(cc,rel(n,-12,'bị dò'))},
+  {l:'Gọi tri huyện ra hỏi thẳng, bắt trả công cho phu',f:cc=>'Tri huyện trả đủ công cho phu, không bị hặc. Dân có tiền, triều không biết chuyện.'+cong(cc,2)+vung(cc,2,0)+fx(cc,rel(n,-4,'phải trả công phu'))},
   {l:'Dự tiệc, nhận lễ, bỏ đơn',f:cc=>'Tri huyện tiễn ra tận bến. Dân vùng ấy thôi làm đơn.'+cong(cc,-4)+fx(cc,Object.assign({purse:bong(cc)*3,liem:-7},rel(n,15,'được bỏ qua')))}]}}),
 QV('giam',{id:'qtv_giam5',t:'Sớ can vua',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam5',vai:['quan'],nghe:'đồng liêu đài gián',g:'nam',age:R(40,60),tier:4,why:'bàn chuyện can vua'});
@@ -21,6 +23,8 @@ QV('giam',{id:'qtv_giam5',t:'Sớ can vua',
   {l:'Cùng ký sớ can',r:[{tri:0.5,eq:0.3,mi:0.2},62],y:cc=>'Vua đọc sớ, lặng hồi lâu rồi cho xây nhỏ lại. Hai người được khen là trực thần.'+cong(cc,8)+fx(cc,Object.assign({fame:8},rel(n,12,'cùng can'))),
    n:cc=>'Vua giận, phạt bổng cả hai nửa năm.'+cong(cc,1)+fx(cc,Object.assign({fame:4,purse:-bong(cc)*2},rel(n,10,'cùng chịu phạt')))},
   {l:'Viết sớ riêng, lời mềm hơn',f:cc=>'Vua không đáp, cũng không giận.'+cong(cc,3)+fx(cc,Object.assign({fame:2},rel(n,-3,'không ký chung')))},
+  {l:'Dâng kế xây nhỏ lại bằng gỗ đá của cung cũ bỏ hoang',r:[{tri:0.8,eq:0.2},60],y:cc=>'Vua thấy kế vừa ý, cho làm theo. Hành cung vẫn có, thuế ba tỉnh giữ được quá nửa.'+cong(cc,6)+fx(cc,Object.assign({fame:3},rel(n,-2,'không cùng ký'))),
+   n:cc=>'Bộ Công chê gỗ cũ mục, kế bị gạt. Đồng liêu ký sớ một mình.'+cong(cc,0)+fx(cc,rel(n,-8,'không cùng ký'))},
   {l:'Không ký',f:cc=>'Đồng liêu ký một mình, bị phạt. Người ta nhìn mình khác.'+cong(cc,-3)+fx(cc,Object.assign({fame:-3},rel(n,-15,'bị bỏ một mình')))}]}},{loc:0}),
 QV('giam',{id:'qtv_giam6',t:'Kho quân thiếu',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam6',vai:['tuong'],nghe:'võ quan coi kho quân',g:'nam',age:R(38,58),tier:4,main:'vo',why:'kho quân thiếu'});
@@ -29,6 +33,8 @@ QV('giam',{id:'qtv_giam6',t:'Kho quân thiếu',
   {l:'Ghi đúng số, trình lên',r:[{eq:0.4,tri:0.4,vo:0.2},60],y:cc=>'Bộ Binh sai người về tra. Võ quan bị giáng, kho được bù.'+cong(cc,7)+fx(cc,Object.assign({fame:4},rel(n,-35,'bị trình'))),
    n:cc=>'Võ quan có chỗ dựa trong bộ Binh. Tờ trình bị gác, mình bị ghét.'+cong(cc,0)+fx(cc,rel(n,-25,'bị trình'))},
   {l:'Cho ba tháng bù đủ rồi soát lại',f:cc=>'Ba tháng sau kho đủ số. Giáp mới hay cũ thì không rõ.'+cong(cc,3)+fx(cc,rel(n,4,'được cho hạn'))},
+  {l:'Niêm phong kho, đếm lại trước mặt cả doanh',r:[{eq:0.5,vo:0.5},58],y:cc=>'Đếm công khai, võ quan không chối được, tự xin trừ bổng bù kho.'+cong(cc,6)+fx(cc,rel(n,-15,'bị đếm kho')),
+   n:cc=>'Võ quan cho lính vây kho, không cho đếm. Hai bên giằng co, mình phải lui.'+cong(cc,-1)+fx(cc,Object.assign({tam:-3},rel(n,-20,'bị niêm kho')))},
   {l:'Ghi đủ số',f:cc=>'Sổ đẹp. Năm sau có giặc, quân thiếu giáp.'+cong(cc,-3)+fx(cc,Object.assign({liem:-4},rel(n,10,'được che')))}]}}),
 QV('giam',{id:'qtv_giam7',t:'Người tố cáo xin che chở',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam7',vai:['quen'],nghe:'thư lại dám tố quan trên',g:'nam',age:R(28,45),tier:1,why:'tố cáo quan trên'});
@@ -37,6 +43,7 @@ QV('giam',{id:'qtv_giam7',t:'Người tố cáo xin che chở',
   {l:'Nhận sổ, giấu tên người tố, dâng sớ',r:[{tri:0.6,eq:0.4},58],y:cc=>'Sớ có chứng cứ rõ, quan kia bị tra. Người tố yên ổn.'+cong(cc,8)+fx(cc,Object.assign({fame:4},rel(n,25,'được che chở'))),
    n:cc=>'Quan kia đoán ra người tố. Thư lại bị đuổi việc, mình chỉ giữ được tính mạng cho hắn.'+cong(cc,2)+fx(cc,rel(n,8,'được giữ mạng'))},
   {l:'Nhận sổ, cất đó chờ dịp',f:cc=>'Sổ nằm trong rương. Thư lại thấy không có gì xảy ra, bỏ trốn khỏi vùng.'+cong(cc,0)+fx(cc,rel(n,-10,'bị bỏ mặc'))},
+  {l:`Gửi thư lại sang làm ở nha xa cho an thân rồi mới dâng sớ (${FM(bong(c))})`,c:()=>coChi(c,bong(c)),f:cc=>'Thư lại đã yên chỗ mới. Sớ dâng lên có sổ, quan kia bị tra mà không biết ai tố.'+cong(cc,5)+fx(cc,Object.assign(chi(cc,bong(cc)),{fame:2},rel(n,20,'được che chở')))},
   {l:'Đuổi đi, không dính vào',f:cc=>'Thư lại đi. Một tháng sau nghe hắn bị bắt vì "trộm sổ".'+cong(cc,-3)+fx(cc,Object.assign({tam:-2},rel(n,-20,'bị đuổi')))}]}}),
 QV('giam',{id:'qtv_giam8',t:'Quan thanh liêm bị vu',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam8',vai:['quan'],nghe:'quan thanh liêm bị tố',g:'nam',age:R(40,60),tier:4,why:'bị vu tham'});
@@ -45,6 +52,8 @@ QV('giam',{id:'qtv_giam8',t:'Quan thanh liêm bị vu',
   {l:'Tra cho ra lẽ cả hai đầu',r:[{tri:0.7,eq:0.3},60],y:cc=>'Tra ra đơn vu. Kẻ làm đơn bị phản tọa, ông quan được giữ tiếng.'+cong(cc,7)+fx(cc,Object.assign({fame:3},rel(n,25,'được minh oan'))),
    n:cc=>'Không ra chứng gì. Ông quan bị điều đi nơi khác cho yên.'+cong(cc,0)+fx(cc,rel(n,-5,'bị điều đi'))},
   {l:'Bác đơn vì người tố có thù',f:cc=>'Đơn bị bác. Ông quan yên, nhưng có người nói mình bênh phe.'+cong(cc,2)+fx(cc,rel(n,10,'được bênh'))},
+  {l:'Cho người tố và ông quan đối chất trước công đường',r:[{eq:0.5,mi:0.5},55],y:cc=>'Người tố nói trước sau không khớp, tự lộ là vu. Cả nha được xem tận mắt.'+cong(cc,5)+fx(cc,Object.assign({fame:2},rel(n,15,'được minh oan'))),
+   n:cc=>'Người tố khóc kể oan, người xem tin hắn. Ông quan mất tiếng dù chưa có tội.'+cong(cc,0)+fx(cc,rel(n,-12,'bị đem ra đối chất'))},
   {l:'Trình lên đúng như đơn',f:cc=>'Ông quan bị gọi về tra hơn nửa năm. Về sau trắng án mà mất ghế.'+cong(cc,1)+fx(cc,rel(n,-25,'bị trình'))}]}}),
 QV('giam',{id:'qtv_giam9',t:'Quan đồng hương nhờ vả',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam9',vai:['quan'],nghe:'quan đồng hương',g:'nam',age:R(40,60),tier:4,why:'nhờ bỏ qua'});
@@ -60,6 +69,8 @@ QV('giam',{id:'qtv_giam10',t:'Đàn hặc quyền thần',
   {l:'Dâng sớ hặc',r:[{tri:0.5,eq:0.3,mi:0.2},68],y:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Vua cho tra. Đất được trả, đại thần bị phạt bổng, người nhà bị đày.'+cong(cc,10)+fx(cc,Object.assign({fame:10},rel(n,-40,'bị hặc')))},
    n:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Sớ bị giữ lại. Đại thần biết tên người hặc.'+cong(cc,-3)+fx(cc,Object.assign({fame:3},rel(n,-40,'bị hặc')))}},
   {l:'Chuyển chứng cho người phe đối địch',f:cc=>'Phe kia dâng sớ. Đại thần lung lay, không biết ai đưa chứng.'+cong(cc,2)+fx(cc,{liem:-1})},
+  {l:'Đưa chứng cho dân ba huyện lên kinh đánh trống kêu oan',r:[{mi:0.5,eq:0.5},62],y:cc=>'Trống kêu oan vang tới tai vua. Đất được trả, không ai biết ai dắt dân lên.'+cong(cc,4)+fx(cc,{fame:3}),
+   n:cc=>'Dân bị chặn ở cửa thành, mấy người cầm đầu bị bắt.'+cong(cc,-2)+fx(cc,{tam:-4})},
   {l:'Cất chứng đi',f:cc=>'Ba huyện vẫn mất đất.'+cong(cc,-3)+fx(cc,{tam:-2})}]}},{loc:0,rmin:3}),
 QV('giam',{id:'qtv_giam11',t:'Cấp trên ra lệnh dò người',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_giam11',vai:['quan'],nghe:'quan bị cấp trên muốn hạ',g:'nam',age:R(38,58),tier:4,why:'bị cấp trên nhắm'});const s=sup(c,d);
@@ -81,7 +92,7 @@ QV('kinh',{id:'qtv_kinh4',t:'Ngựa trạm kiệt sức',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_kinh4',vai:['quen'],nghe:'phu trạm lâu năm',g:'nam',age:R(35,58),tier:0,why:'trông ngựa trạm'});
   return `Công văn khẩn dồn dập, ngựa trạm chết ba con, phu trốn hai người. ${esc(n.n)}, phu trạm lâu năm, xin cho ngựa nghỉ.`},
  o:(c,d)=>{const n=ng(d);return [
-  {l:'Mượn ngựa của nhà giàu trong vùng, trả tiền thuê',f:cc=>'Ngựa thuê chạy tạm. Công văn không chậm ngày nào.'+cong(cc,5)+vung(cc,-1,0)+fx(cc,rel(n,8,'được nghe'))},
+  {l:`Thuê ngựa của nhà giàu trong vùng chạy thay (${FM(bong(c))})`,c:()=>coChi(c,bong(c)),f:cc=>'Ngựa thuê chạy tạm. Công văn không chậm ngày nào.'+cong(cc,5)+fx(cc,Object.assign(chi(cc,bong(cc)),rel(n,8,'được nghe')))},
   {l:'Chia lượt chạy, chỉ công văn khẩn mới đi ngay',f:cc=>'Công văn thường chậm vài ngày. Ngựa hồi sức.'+cong(cc,3)+fx(cc,rel(n,6,'được nghe'))},
   {l:'Bắt chạy như thường',f:cc=>'Thêm hai con ngựa chết. Một công văn khẩn chậm ba ngày, bị quở.'+cong(cc,-4)+fx(cc,rel(n,-10,'bị ép'))}]}}),
 QV('kinh',{id:'qtv_kinh5',t:'Công văn khẩn đóng nhầm dấu',
@@ -121,7 +132,9 @@ QV('kinh',{id:'qtv_kinh9',t:'Mưa ướt kho sổ',
   return `Bão làm sập góc kho sổ, mấy rương địa bạ ngấm nước. ${esc(n.n)}, thư lại giữ kho, xin phơi ngay và chép lại trang nhòe.`},
  o:(c,d)=>{const n=ng(d);return [
   {l:'Gọi cả nha phơi sổ, chép lại suốt đêm',f:cc=>'Cứu được chín phần sổ. Cả nha mệt lả.'+cong(cc,6)+fx(cc,Object.assign({suc:-3,tam:-1},rel(n,8,'cùng cứu sổ')))},
-  {l:'Phơi sổ, việc chép để từ từ',f:cc=>'Sổ khô, nhưng mấy trăm trang nhòe không ai chép, về sau tranh ruộng không có gì làm bằng.'+cong(cc,1)+vung(cc,-1,0)+fx(cc,{tam:-1})},
+  {l:`Thuê học trò nghèo chép lại trang nhòe (${FM(bong(c))})`,c:()=>coChi(c,bong(c)),f:cc=>'Mười học trò chép trong một tháng. Sổ đủ, học trò có tiền đong gạo.'+cong(cc,4)+fx(cc,Object.assign(chi(cc,bong(cc)),rel(n,4,'được đỡ việc')))},
+  {l:'Gọi lý trưởng các làng mang sổ làng lên đối chiếu',r:[{eq:0.6,tri:0.4},55],y:cc=>'Sổ làng khớp sổ nha, chép lại đủ. Còn lộ ra mấy thửa ruộng bị khai thiếu.'+cong(cc,5)+vung(cc,0,1)+fx(cc,rel(n,4,'được đỡ việc')),
+   n:cc=>'Sổ làng mỗi nơi ghi một kiểu, đối chiếu không xong. Mấy làng nhân dịp sửa mốc ruộng.'+cong(cc,0)+vung(cc,-1,-1)+fx(cc,{tam:-2})},
   {l:'Báo lên là sổ mất do thiên tai',f:cc=>'Sổ mất được miễn trách. Nhà nào có ruộng không giấy tờ thì khốn.'+cong(cc,-2)+vung(cc,-2,-1)+fx(cc,{liem:-2})}]}}),
 QV('kinh',{id:'qtv_kinh10',t:'Soạn chiếu',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_kinh10',vai:['quan'],nghe:'đại thần giao soạn chiếu',g:'nam',age:R(48,66),tier:6,why:'giao soạn chiếu'});

@@ -118,6 +118,8 @@ QV('giam',{id:'qtv_giam3',t:'Cấp trên nhắn bỏ qua',
  o:(c,d)=>{const n=ng(d);const sup=d.sup&&G.tie.get(d.sup);return [
   {l:'Vẫn dâng sớ hặc',f:cc=>{if(n)n.oan=(n.oan||0)+1;return 'Sớ dâng lên. Người kia bị phạt bổng một năm, cấp trên thì lạnh nhạt hẳn.'+cong(cc,5)+fx(cc,Object.assign({fame:5},QH(n&&G.tie.rel(n,-25,'bị hặc'),sup&&G.tie.rel(sup,-12,'không nghe lời nhắn'))))}},
   {l:'Hặc nhẹ, chỉ đòi bù kho',f:cc=>'Kho được bù đủ, sớ chỉ ghi "sơ suất". Cấp trên gật gù.'+cong(cc,2)+fx(cc,QH(n&&G.tie.rel(n,2,'chỉ bị đòi bù kho'),sup&&G.tie.rel(sup,4,'biết điều')))},
+  {l:'Lặng lẽ tìm xem cấp trên có dính phần hao hụt không',r:[{tri:0.7,eq:0.3},60],y:cc=>'Sổ cho thấy cấp trên có nhận phần. Cấp trên thôi nhắn, người kia phải bù kho và bị hặc.'+cong(cc,5)+fx(cc,QH(n&&G.tie.rel(n,-20,'bị hặc'),sup&&G.tie.rel(sup,-6,'bị nắm thóp'))),
+   n:cc=>'Không ra gì. Cấp trên biết mình dò cả mình.'+cong(cc,0)+fx(cc,Object.assign({tam:-3},QH(sup&&G.tie.rel(sup,-20,'bị cấp dưới dò'))))},
   {l:'Gác sổ lại',f:cc=>'Sổ hặc gác vào ngăn bàn. Cấp trên mời tới dự tiệc tháng sau.'+cong(cc,-3)+fx(cc,Object.assign({liem:-4},QH(n&&G.tie.rel(n,8,'được bỏ qua'),sup&&G.tie.rel(sup,8,'nghe lời'))))}]}}),
 /* ---------- giấy tờ, trạm dịch, đón sứ ---------- */
 QV('kinh',{id:'qtv_kinh2',t:'Quan khách đòi tiếp đãi',
