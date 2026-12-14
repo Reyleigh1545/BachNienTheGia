@@ -1485,3 +1485,5 @@ Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" r
 
 **Tin 66 (14/12):** "tiếp đi"
 *Kết quả (14/12, cùng nhánh d.1.5.114):* thêm bốn mặt gốc (nam_16, nam_17, nu_16, nu_17; nam_16 lần đầu da quá đen, nam_17 mũi đỏ như chú hề, vẽ lại). Vẽ đủ bộ nam_16 (28 ảnh), nu_16 (21), nu_17 (21; 10 ảnh nghề ra tóc đen trên mặt bà cụ, vẽ lại bằng lời tả ép tóc bạc). Luật mới: nu_17 chỉ cho người từ 50 tuổi. Còn lại cho ngày mai: bộ nam_17 và thân phận hiếm cho ba khuôn mới. 26 khuôn, 727 ảnh. Soi bằng mắt; chưa xem trong game.
+
+**Tin 67 (14/12):** "push lên đi"
