@@ -174,8 +174,10 @@ return [
 /* ---------- thiên tai theo vùng ---------- */
 ...(()=>{
 const FLEE={l:'Dắt díu nhau chạy nạn sang nơi khác',s:'Bỏ ruộng bỏ nhà, giữ lấy mạng người',c:()=>!blkMove(),go:()=>V().fleePopup('Thiên tai đã đến mức không thể ở lại.')};
+const thanhO=()=>{const L=G.S().loc;return !!(L&&L.t===2)};
+const THANH_INTRO={lu:'Nước sông dâng cao, đê vỡ nhiều đoạn, nước tràn vào phố phường.',chau:'Châu chấu kéo đến che kín trời, ruộng lúa ngoại thành bị gặm trơ gốc, giá gạo trong thành vọt lên.',han:'Mấy tháng không một giọt mưa, ruộng ngoại thành nứt nẻ, giếng trong phường cạn dần.'};
 const dis=(k,t,intro,cause,extra)=>({id:'w63_dis_'+k,fixed:1,t,k:'Thiên tai',
- x:(c,d)=>`${intro} Thiên tai ở mức <b>${SEV[d.sev||2]}</b>.`,
+ x:(c,d)=>`${thanhO()&&THANH_INTRO[k]||intro} Thiên tai ở mức <b>${SEV[d.sev||2]}</b>.`, /* d.1.5.116 (Tin 72, ảnh 20:23): nhà ở thành lớn thì lời kể nói phố phường */
  o:(c,d)=>{const sev=d.sev||2;
   const prep={l:'Dốc sức phòng tránh, cả nhà cùng làm',s:`Tốn khoảng ${fm(m(5*sev))}`,c:()=>G.money()>=m(5*sev),r:[{vo:0.3,tri:0.35,eq:0.35},DW(0.8-0.05*(sev-2),40)],
     y:c=>'Cả nhà chung sức, thiệt hại giữ ở mức thấp nhất.'+fx(c,{money:-m(5*sev),tam:-2,cfame:0.3})+sweep(0.008*sev,cause),
@@ -184,7 +186,7 @@ const dis=(k,t,intro,cause,extra)=>({id:'w63_dis_'+k,fixed:1,t,k:'Thiên tai',
   return [prep].concat(extra(sev),[idle,FLEE])}});
 return [
  dis('lu','Lũ lụt','Nước sông dâng cao, đê vỡ nhiều đoạn, nước tràn vào ruộng vườn.','bị nước lũ cuốn trôi',sev=>[
-  {l:'Đưa cả nhà lên chùa trên đồi, mang theo thóc giống',s:'Mất nhà, giữ người và giống',r:[{tri:0.5,eq:0.5},DW(0.78,40)],y:c=>'Nước rút, nhà ngập đến mái nhưng người và thóc giống còn nguyên.'+fx(c,{money:-m(3*sev),tam:-3}),n:c=>'Đường lên đồi ngập, đi được nửa đường thì nước dâng.'+fx(c,{money:-m(9*sev),suc:-R(6,14),tam:-6})+sweep(0.06*sev,'bị nước lũ cuốn trôi')},
+  {l:thanhO()?'Đưa cả nhà lên chỗ cao, mang theo đồ quý và giấy tờ':'Đưa cả nhà lên chùa trên đồi, mang theo thóc giống',s:'Mất nhà, giữ người và giống',r:[{tri:0.5,eq:0.5},DW(0.78,40)],y:c=>(thanhO()?'Nước rút, nhà ngập đến mái nhưng người và đồ quý còn nguyên.':'Nước rút, nhà ngập đến mái nhưng người và thóc giống còn nguyên.')+fx(c,{money:-m(3*sev),tam:-3}),n:c=>'Đường lên đồi ngập, đi được nửa đường thì nước dâng.'+fx(c,{money:-m(9*sev),suc:-R(6,14),tam:-6})+sweep(0.06*sev,'bị nước lũ cuốn trôi')},
   {l:'Chèo thuyền cứu người kẹt trong nước',s:'Nguy hiểm nhưng được tiếng nghĩa hiệp',r:[{vo:0.6,suc:0.4},DW(0.5,49)],y:c=>'Cứu được cả xóm bốn năm người, được tạc ơn.'+fx(c,{fame:R(4,8),cfame:1,suc:-3}),n:c=>'Thuyền lật giữa dòng xoáy.'+fx(c,{suc:-R(12,22),hpMax:-1,fame:1})+sweep(0.05*sev,'bị nước lũ cuốn trôi')}]),
  dis('chau','Nạn châu chấu','Châu chấu kéo đến che kín trời, ruộng lúa bị gặm trơ gốc.','kiệt sức vì đói sau nạn châu chấu',sev=>[
   {l:'Rủ cả làng đốt lửa, gõ trống chiêng đuổi',r:[{eq:0.5,vo:0.5},DW(0.62,40)],y:c=>'Cả làng cùng đánh trống đốt lửa, cứu được nửa ruộng.'+fx(c,{fame:R(1,3),tam:2,cfame:0.5}),n:c=>'Châu chấu quá đông, lửa cũng không xua nổi.'+fx(c,{tam:-5,suc:-R(3,8)})},

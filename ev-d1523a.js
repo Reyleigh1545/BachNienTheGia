@@ -13,11 +13,13 @@ const ag=p=>G.age(p);
 
 /* 2. v6_thach_tai "Lời thách thức": thách vật, cày, gánh chỉ cho người từ 15 đến 45 tuổi; người trên 45 chỉ gặp thách đối câu đối và phải có trí (ảnh 18:00: chủ mẫu 59 tuổi bị thách thi cày) */
 {const e=find('v6_thach_tai');if(e&&!e.__g1523){e.__g1523=1;const c0=e.c,x0=e.x;
-  e.c=function(c,d){if(ag(c)>45&&(c.tri||0)<55)return false;return typeof c0==='function'?c0.call(this,c,d):true};
+  /* d.1.5.116 (Tin 72, ảnh 20:05: quan ở Thiên Kinh bị thách thi cày trong phường): ở thành không thi cày, gánh; người làm quan chỉ bị thách đối câu đối */
+  const quanT=c=>['quan','nguy','vua'].includes(c.job);const thanhT=()=>{const L=G.S().loc;return !!(L&&L.t===2)};
+  e.c=function(c,d){if((ag(c)>45||quanT(c))&&(c.tri||0)<55)return false;return typeof c0==='function'?c0.call(this,c,d):true};
   e.x=function(c,d){
-    if(ag(c)<=45)return x0.call(this,c,d);
-    const k=['doi_cau','đối câu đối trước đình','tri'];d.k=k[0];d.s=k[2];d.bet=m(6);
-    const n=G.tie.ensure(c,{vai:['quen'],nghe:'kẻ tự cao trong làng',age:R(30,52),main:'tri',rel:-5,why:'thách '+k[1]});d.npc=n.id;
+    if(ag(c)<=45&&!quanT(c)&&!thanhT())return x0.call(this,c,d);
+    const k=ag(c)<=45&&!quanT(c)&&Math.random()<0.5?['dau_vat','đấu vật ở sới vật đầu phường','vo']:['doi_cau','đối câu đối trước đình','tri'];d.k=k[0];d.s=k[2];d.bet=m(6);
+    const n=G.tie.ensure(c,{vai:['quen'],nghe:'kẻ tự cao trong làng',age:R(30,52),main:k[2],rel:-5,why:'thách '+k[1]});d.npc=n.id;
     return `${esc(n.n)}, ${n.nghe}, công khai thách ${esc(c.given)} ${k[1]}. Hai bên cùng góp ${FM(d.bet)} làm giải, ai thua phải khao cả xóm.`}}}
 
 /* 3. tinh_hoi_xuan_b "Tình trong như đã": người thương phải có tên, không gọi "người ấy" vô danh (ảnh 18:41). Có thẻ "Người thương" bấm xem được (chủ dự án 25/11: hiện thẻ người thương và mối nhà gái khi chọn) */

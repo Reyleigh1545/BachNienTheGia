@@ -54,6 +54,7 @@ window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const G0nha=()=>g.alive().filter
  const rel=(n,v,why)=>{if(n)g.tie.rel(n,v,why)};
  const mon=v=>{const s=S();s.money-=Math.min(s.money,v)};
  const co=v=>()=>g.money()>=v;
+ const cuuKhac=(md,c)=>{const p=md.cuuAi&&md.cuuAi!==c.id&&G.P(md.cuuAi);return p&&p.dead==null?p:null};
  const the=(d,key)=>{const n=NV_(key);d.npc=n.id;return n};
  const nha=v=>{if(g.houseRel)g.houseRel('vu',v)};
  const nhaTxt=v=>`<span class="fx"><span class="${v>0?'up':'down'}">Quan hệ với Vũ Gia ${v>0?'+':''}${v}</span></span>`;
@@ -127,11 +128,11 @@ window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const G0nha=()=>g.alive().filter
 /* ===================================== MẠCH HAI: PHỦ VŨ ===================================== */
  ev('vu','tki_vu_1','Đêm hoa đăng',(c,d)=>{the(d,'khai');return `Đêm rằm tháng Giêng, trên một chiếc thuyền hoa giữa sông, đám người cãi nhau vì tiếng xúc xắc rồi lật bàn. Kẻ bị vây ở giữa là ${esc(NV.khai.n)}, cháu đích tôn của Vũ Gia. ${N(c)} đứng cách đó một nhịp cầu.`},
   (c,d,md)=>[
-   {l:'Nhảy xuống thuyền, kéo hắn ra khỏi đám đánh',ax:{gan:2},r:[{_g:1,vo:1,suc:0.3},55],y:cc=>{md.cuu=1;rel(NV_('khai'),30,'cứu giữa đám đánh');nha(6);tiep('vu','tki_vu_2',4,10,cc);return 'Hắn lau máu trên môi, cười: "Ơn này ta nợ. Đừng kể với ông nội ta."'+fx(cc,{vo:2,fame:4})+nhaTxt(6)},n:cc=>{md.cuu=1;rel(NV_('khai'),20,'vào cứu dù bị đòn');tiep('vu','tki_vu_2',4,10,cc);return 'Cứu được người, bản thân ăn mấy gậy.'+fx(cc,{suc:-R(8,20),tam:-4})}},
+   {l:'Nhảy xuống thuyền, kéo hắn ra khỏi đám đánh',ax:{gan:2},r:[{_g:1,vo:1,suc:0.3},55],y:cc=>{md.cuu=1;md.cuuAi=cc.id;rel(NV_('khai'),30,'cứu giữa đám đánh');nha(6);tiep('vu','tki_vu_2',4,10,cc);return 'Hắn lau máu trên môi, cười: "Ơn này ta nợ. Đừng kể với ông nội ta."'+fx(cc,{vo:2,fame:4})+nhaTxt(6)},n:cc=>{md.cuu=1;md.cuuAi=cc.id;rel(NV_('khai'),20,'vào cứu dù bị đòn');tiep('vu','tki_vu_2',4,10,cc);return 'Cứu được người, bản thân ăn mấy gậy.'+fx(cc,{suc:-R(8,20),tam:-4})}},
    {l:'Đứng yên, nhớ kỹ mặt từng người trên thuyền',ax:{muu:2},r:[{_g:1,tri:0.9},58],y:cc=>{md.nho=1;tiep('vu','tki_vu_2',4,10,cc);return 'Người cầm cái không đánh ai, chỉ ra hiệu bằng cái quạt. Thắt lưng hắn đeo thẻ ngà của một vương phủ.'+fx(cc,{tri:2})},n:cc=>{tiep('vu','tki_vu_2',4,10,cc);return 'Đèn lắc, người chen, chẳng nhớ được ai.'+fx(cc,{tam:-2})}},
    {l:'Nhặt miếng ngọc hắn đánh rơi, hôm sau đem trả tận phủ',ax:{tin:2},f:cc=>{md.ngoc=1;rel(NV_('khai'),-5,'đem ngọc tới làm lộ chuyện đêm qua');nha(10);tiep('vu','tki_vu_2',4,10,cc);return 'Quản gia họ Vũ nhận ngọc, hỏi nhặt được ở đâu. Trả lời thật thì chuyện sòng bạc lộ một nửa.'+fx(cc,{fame:5})+nhaTxt(10)}},
    {l:'Quay đi, việc nhà quyền quý chớ dính',f:cc=>{tiep('vu','tki_vu_2',8,18,cc);return 'Tiếng đánh nhau chìm dần sau tiếng pháo.'+fx(cc,{})}}]),
- ev('vu','tki_vu_2','Món nợ giấu ông nội',(c,d,md)=>{the(d,'khai');return `${esc(NV.khai.n)} tới nhà ${N(c)} lúc chập tối, không xe không người hầu. Hắn thua một món lớn, hẹn ba ngày phải trả, và ${md.cuu?'chỉ nghĩ ra người từng kéo hắn khỏi thuyền':'gõ cửa từng nhà quen'}.`},
+ ev('vu','tki_vu_2','Món nợ giấu ông nội',(c,d,md)=>{the(d,'khai');return `${esc(NV.khai.n)} tới nhà ${N(c)} lúc chập tối, không xe không người hầu. Hắn thua một món lớn, hẹn ba ngày phải trả, và ${!md.cuu?'gõ cửa từng nhà quen':cuuKhac(md,c)?`tìm ${esc(cuuKhac(md,c).given)}, người từng kéo hắn khỏi thuyền; ${esc(cuuKhac(md,c).given)} đã đi xa, hắn đành nói thật với ${N(c)}`:'chỉ nghĩ ra người từng kéo hắn khỏi thuyền'}.`}, /* d.1.5.116 (Tin 72): người cứu Khải đã đi xa thì lời kể nói rõ, không coi người nhận việc là ân nhân */
   (c,d,md)=>{const v=m(30);return [
    {l:`Cho vay, bắt viết giấy có điểm chỉ (${FM(v)})`,c:co(v),f:cc=>{mon(v);md.vay=v;md.giay=1;rel(NV_('khai'),8,'cho vay có giấy');tiep('vu','tki_vu_3',6,12,cc);return 'Hắn điểm chỉ, mặt không vui, nhưng cầm bạc rất nhanh.'+fx(cc,{qltri:1})}},
    {l:`Đưa bạc, không lấy một mảnh giấy (${FM(v)})`,c:co(v),ax:{rong:2},f:cc=>{mon(v);md.vay=v;rel(NV_('khai'),35,'cho tiền lúc đường cùng');tiep('vu','tki_vu_3',6,12,cc);return 'Hắn đứng ngẩn ra: "Cả phủ ta chưa ai đối với ta như thế."'+fx(cc,{tam:2})}},

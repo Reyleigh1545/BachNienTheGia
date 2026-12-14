@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.116` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.116` (10 lỗi từ save họ Đồng năm 30, Tin 70), tách từ `.115` (việc quan có cách giải khác nhau, Tin 69); cả hai chưa push. Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.116` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.116` (10 lỗi từ save họ Đồng năm 30, Tin 70; nút Xong, Tin 71; 5 lỗi từ ảnh, Tin 72), tách từ `.115` (việc quan có cách giải khác nhau, Tin 69); cả hai chưa push. Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -150,6 +150,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 ## 5. Luật: tiền, đất, kinh doanh
 
 - **Tiền sự kiện (d.1.5.110, Tin 57):** `tiền = cỡ × 60 đồng × hệ số`; cỡ 10/30/100/300. Chỉ **việc thể diện và của cải nhà** (tiệc, lễ nhà làm, mang lễ dự dịp lớn, quyên góp và cứu đói việc làng, thiệt hại cháy lũ, thuế phạt theo của, gia nghiệp, góp vốn làm ăn lớn) nhân thang CHI 1·2·4·10·30·100·300 (danh sách `GIU_CHI` ở `ev-d15110a.js` hoặc cờ `the:1`). **Mọi khoản khác một giá cho mọi nhà**, hệ số 1,5 (`FLAT_SK`): đồ chợ, dịch vụ, phí quan, tiền công, tiền thưởng, tiền người khác trả cho mình. Hộp engine (tang, bệnh, thọ, cưới) như cũ. Đo bằng `tools/giatien.js` và `tools/giatien-loc.js`.
+- **Tiền trừ thẳng vẫn hiện dòng** (d.1.5.116, Tin 72): engine so công quỹ trước và sau mỗi lựa chọn (`tienAn`, `FXMN` trong `engine.js`); phần đổi không qua `fx` thì tự thêm dòng Công quỹ. Sự kiện mới vẫn nên trừ qua `fx`.
 - **Việc quan:** mỗi khoản lấy số lớn hơn giữa mức theo bậc và bổng người ấy × số tháng theo cỡ (đến 20: 0,5; đến 60: 2; đến 200: 6; trên: 12).
 - **Kỳ ngộ:** sàn tiền `mm(4)`, danh vọng 4, danh vọng gia tộc 2; khoản nhận ×3; trí, võ, mị, EQ, thông thạo ×1,5 (làm ở `fx`, áp mọi kỳ ngộ).
 - **Cùng tác dụng cùng giá:** chăm thai, chữa bệnh, thầy dạy, mua đề, đột phá không nhân bậc (`mmF`, cờ `phang`); việc rảnh, thói quen không đắt theo mức sống.
@@ -192,7 +193,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Người quen chỉ xin giúp khi quan hệ từ 40, quen 12 tháng và đang sa sút thật; giúp theo loại khó và nghề nhà, trả ơn đúng loại sau 2–6 năm. Thường dân trở xuống không bị họ khác cầu cạnh. Tranh chấp với họ khác chỉ giao cho người nhà làm buôn.
 - **Hảo cảm có tác dụng:** người quen, họ khác từ 40 (từ 70 gấp đôi), đang ổn, cùng nơi, giúp ngay trong việc đang làm (buôn, cơ sở, khoa cử, thăng quan, công đường, bệnh, mai mối, túng thiếu, tranh chấp); kẻ từ −30 cản; mỗi lần giúp quan hệ −3, 12 tháng mới nhờ lại.
 - Dòng "Quan hệ với …" tự thêm khi đổi quan hệ họ khác mà sự kiện chưa ghi.
-- Việc dài truyền lại khi người giữ mất (con lớn → cháu → vợ chồng → con nhỏ khi đủ 18); **mọi việc hẹn từ 13 tháng trở lên đều tính là việc dài** (dấu `dai` lúc hẹn, d.1.5.102), hẹn ngắn hơn thì mất theo người; kỳ vật hiện bậc x/9, hụt thì cộng tâm huyết. Việc hẹn kiểm lại `job` khi tới hạn, và **kiểm lại điều kiện `c` của sự kiện** (d.1.5.116, Tin 70: chuyện tình hẹn bước sau vẫn ra cho người đã cưới); không còn đúng thì bỏ. Xưng hô tự chỉnh theo giới, tuổi NPC. Tình địch cùng giới người chơi.
+- Việc dài truyền lại khi người giữ mất (con lớn → cháu → vợ chồng → con nhỏ khi đủ 18); **mọi việc hẹn từ 13 tháng trở lên đều tính là việc dài** (dấu `dai` lúc hẹn, d.1.5.102), hẹn ngắn hơn thì mất theo người; kỳ vật hiện bậc x/9, hụt thì cộng tâm huyết. Việc hẹn kiểm lại `job` khi tới hạn, và **kiểm lại điều kiện `c` của sự kiện** (d.1.5.116, Tin 70: chuyện tình hẹn bước sau vẫn ra cho người đã cưới); không còn đúng thì bỏ. Việc chuyển sang người khác thì lời kể bước sau không coi người nhận là người đã làm bước trước (Vũ Minh Khải nhớ đúng người cứu mình, d.1.5.116). Xưng hô tự chỉnh theo giới, tuổi NPC. Tình địch cùng giới người chơi.
 - Chống lặp: kỳ ngộ và sự kiện mở chuỗi mỗi nhà một lần; chủ đề cùng việc cách 30 tháng trên cùng người (`events-theme.js`); `FIXCD` cho việc cố định hay lặp; NPC quá 90 lưu trữ dần.
 
 **Làng, trấn, thành và nơi chốn**
@@ -202,6 +203,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - **Nhãn nghề đúng nghĩa (d.1.5.109, Tin 56):** `tieuphu` là Tiều phu (đốn củi, săn), không phải tiểu thương; `tieu` là Tiêu sư (áp tải), không tự buôn; Tiểu nhị không ra khơi, không làm ruộng. Sự kiện không khóa nghề thì lời kể không được mặc định nghề (bán nông sản, khách quen của nhà): rẽ lời theo nghề nhà hoặc thêm điều kiện. Rà nhãn phải đọc lời kể, không chỉ đọc nhãn.
 - Chuyện đời thường chỉ có ở quê (rắn cắn bờ ruộng, được mùa, nắng hạn, trâu lồng, chăn trâu, thổ phỉ qua làng…) thêm vào danh sách `khongThanh`; danh sách lựa chọn ngẫu nhiên có ruộng, trâu thì bọc `window.BN_QUE([...])` để bỏ khi ở thành (d.1.5.112).
 - Sự kiện đúng địa hình (`BN_DIA`): biển, cát, tuyết, núi rừng, sông, vương phủ chỉ ở nơi có; chuyện ruộng, việc làng không ra khi ở thành.
+- **Ở thành** (d.1.5.116, Tin 72): Lời thách thức không thi cày, gánh nặng; người làm quan chỉ bị thách đối câu đối. Lũ lụt, châu chấu, đại hạn ở thành nói phố phường, ruộng ngoại thành, không thóc giống.
 - Chín chuyện hay gặp có cách xử riêng theo nơi; ở làng xóm giềng góp đỡ khi khó (5 năm một lần); ở thành dễ bị rủ vào sòng.
 - **Chuyện từng thành** theo khuôn Thiên Kinh: ba mạch bốn bước có người thật, chuyện ẩn mở bằng manh mối từ hai mạch, chạm vào hệ thống thật; chỉ xảy ra khi nhà ở thành đó.
 
@@ -217,7 +219,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Số liệu làng, trấn, thành sinh từ kinh tế khu; thành có quân, kho, ngân khố, tường, cổng, sĩ khí, quan; người đứng đầu theo hạng nơi (làng trưởng làng, trấn Tri huyện, thành quan văn địa phương cao nhất) là NPC thật.
 - Kinh đô giàu nhất nhờ tào vận (đoàn thuyền xe thật, có thể bị cướp hay cắt đường), Thái thương và kho bạc triều đình.
 - **Quân trên bản đồ:** doanh trại ở khu kinh và khu biên; chiến dịch là đạo quân thật đi trên đường, có chủ tướng là người giữ ghế võ cao nhất, dã chiến, vây thành, hao lương và người thật; chủ tướng NPC thắng thì lên võ, thua có thể chết hay bị thương. Người nhà quan võ theo đạo quân chọn vai (tiên phong, lo lương, hậu quân, theo hàng; chủ tướng chọn cách hành quân). Bản đồ hiện đạo quân theo tin đã tới tay.
-- **Đoàn người có lộ trình** (`world-lo.js`): thương đoàn, quan đi nhậm, sứ đoàn, toán cướp, đệ tử phái, tào vận; đi vào khu nhà thì gặp hộp, mỗi đoàn một lần, cả nhà cách 6 tháng; toán cướp có thể bị chặn theo trật tự khu.
+- **Đoàn người có lộ trình** (`world-lo.js`): thương đoàn, quan đi nhậm, sứ đoàn, toán cướp, đệ tử phái, tào vận; đi vào khu nhà thì gặp hộp, mỗi đoàn một lần, cả nhà cách 6 tháng; thương đoàn một người gặp lại cách ít nhất 5 năm (`FIXCD` `wlo_buon`, Tin 72); toán cướp có thể bị chặn theo trật tự khu.
 - **Thế lực trên bản đồ** (sơn tặc, cướp biển, bang hội, hội giáo, môn phái…): đóng ở khu đúng địa hình, có người đứng đầu và ba người dưới là người thật; quan hệ với nhà −100 đến 100 (từ 30 không bị gây sự, từ 60 che chở); tự tìm tới nhà cách 18 tháng; phe võ tìm so tài chỉ với người theo đường võ (quân ngũ, hiệp khách, tiêu sư, nha dịch, thợ săn, hay đang luyện võ), không với quan văn, 8 năm một lần (d.1.5.112). Gia nhập sơn trại, hội giáo, danh môn chỉ khi thế lực có ở khu và quan hệ từ 30.
 
 **Kinh tế thế giới** (`engine-tg.js`)

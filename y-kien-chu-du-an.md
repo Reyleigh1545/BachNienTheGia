@@ -1520,3 +1520,16 @@ Chưa sửa gì, chờ chủ dự án bảo.
 > thêm lỗi lúc xuất bản lưu ấy, nút xong không bấm được, bấm không có tác dụng gì
 
 *Kết quả kiểm và sửa (14/12, nhánh v7.0.0-d.1.5.116):* nút Xong gọi lại menu game, nhưng menu tự thoát khi còn hộp đang mở, mà hộp Xuất bản lưu chưa đóng nên bấm không có gì xảy ra. Nút Thôi của hộp Bỏ gia tộc bị cùng lỗi. Sửa: đóng hộp trước rồi mới mở menu. Test máy trên index.html: Menu → Xuất → Xong về Menu; Bỏ gia tộc → Thôi về Menu. Chưa chơi tay.
+
+## Tin 72 (14/12)
+
+> mày đã xem cả các ảnh chưa
+
+*Kết quả kiểm (14/12):* lúc trước chưa xem ảnh, chỉ đọc save. Bốn ảnh 19:43 đến 20:23, đối chiếu save họ Đồng năm 30:
+1. Ảnh 20:18 "Món nợ giấu ông nội": chọn "Đưa bạc, không lấy giấy" bị trừ 2 bạc 700 đồng nhưng hộp chỉ hiện Tâm trạng +2. Hàm `mon` trong ev-d1555a.js trừ tiền thẳng (20 chỗ). Rà cả kho: khoảng 119 chỗ khác ở 25 file trừ `money-=` mà kết quả không có dòng Công quỹ.
+2. Cùng ảnh: người kéo Vũ Minh Khải khỏi thuyền là Bảo Đoan 17 tuổi; Bảo Đoan đi lính nên mạch chuyển sang gia chủ, nhưng lời kể vẫn nói Khải "chỉ nghĩ ra người từng kéo hắn khỏi thuyền" như thể gia chủ đã cứu.
+3. Ảnh 20:05 "Lời thách thức": gia chủ 33 tuổi đang làm quan, nhà ở Thiên Kinh, bị thách thi cày trong phường.
+4. Ảnh 20:23 "Lũ lụt": nhà ở kinh thành, không có ruộng khai hoang, lời kể vẫn nói nước tràn vào ruộng vườn và lựa chọn mang theo thóc giống.
+5. Ảnh 19:43 "Thương đoàn ghé qua": gia chủ gặp hộp này 9 lần trong 28 năm (19 đến 47 tuổi), lần nào cũng chọn đãi một bữa.
+*Trả lời qua hộp (15/12):* sửa hết trên .116; lỗi 1 engine tự thêm dòng Công quỹ; lỗi 3 bỏ thi cày, gánh nặng ở thành thị, quan chỉ gặp thách đối câu đối; lỗi 5 thương đoàn gặp lại cách ít nhất 5 năm.
+*Kết quả sửa (15/12, nhánh v7.0.0-d.1.5.116):* sửa đủ 5 lỗi theo lựa chọn. Test máy: test-tin72 (mới), test-tin70, test-qtv2, test-trongtam, tự chơi 15 năm không có dòng Công quỹ trùng, check-all; chưa chơi tay. Chưa push.
