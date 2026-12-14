@@ -256,6 +256,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Thư tay: tin lớn hiện ngay, quan trọng gom 5 năm, thường gom 15 năm, vặt chỉ nhật ký.
 - **Ủy quyền theo chính sách** (thẻ "Ủy quyền" trang Gia tộc, `engine-uq.js`): hai nhóm việc (đời thường, con trẻ, nghề; bệnh, thai sản), mỗi nhóm chọn hỏi gia chủ, người gặp tự quyết theo tính, hay theo nguyên tắc nhà (Tiết kiệm, Giữ tiếng, Thận trọng, Dám liều). Việc đã giao chỉ ghi nhật ký; hậu quả lớn vẫn hiện hộp Tin nhà; hộp kết quả sinh vẫn hiện. Luôn hỏi: cốt truyện, kỳ ngộ, cưới, kế vị, chết, công đường, mưu đại sự, lựa chọn được chọn tốn từ 10% công quỹ. Nhóm đời thường chỉ gồm sự kiện ngẫu nhiên, người ở nhà, không gắn nghề quan, lính, giang hồ, y.
 - Sử sách có nút xuất và nhập (gộp gia bảo, kết đã đạt).
+- **Nút quay lại trong hộp menu** (d.1.5.116, Tin 71): đóng hộp đang mở trước rồi mới mở lại menu, vì `gameMenu` không mở khi còn hộp (trước đây nút Xong của Xuất bản lưu và nút Thôi của Bỏ gia tộc bấm không ăn).
 - Màn mở game và icon ấn đỏ 百年世家; icon gia tộc theo chữ Hán của họ (`data-han.js`).
 - **Tháng trôi không làm mất việc đang dở** (d.1.5.111, Tin 58): trang vẽ lại giữ khối gập đang mở (`<details>`, như "Thêm điều mới" gia quy) và vị trí cuộn khung con, theo từng trang, cả khi đổi trang rồi quay lại (`uiSave`, `uiLoad` trong `render`). Hộp và hồ sơ đang mở thì đồng hồ tự dừng. Chức năng mới trên trang phải giữ trạng thái mở bằng biến hoặc `<details>`, không bằng DOM tạm.
 - Dòng phiên bản mờ góc phải dưới (`.verlbl`), bản admin thêm `· admin`.

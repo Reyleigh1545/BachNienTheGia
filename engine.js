@@ -4823,7 +4823,7 @@ function exportSave(st,back){
    <textarea class="code" readonly rows="5">${esc(txt)}</textarea>
    <div class="choices"><button class="btn" data-copy>Sao chép mã</button><button class="btn ghost" data-back>Xong</button></div>`,false,'menu');
   M.querySelector('[data-copy]').onclick=e=>{const ta=M.querySelector('textarea');ta.select();let done=false;try{done=document.execCommand('copy')}catch(x){}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Đã chép'},()=>{});if(done)e.target.textContent='Đã chép'};
-  M.querySelector('[data-back]').onclick=back||(()=>{O.hidden=true;M.innerHTML='';render()});
+  M.querySelector('[data-back]').onclick=()=>{O.hidden=true;M.innerHTML='';if(back)back();else render()}; /* d.1.5.116 (Tin 71): đóng hộp trước rồi mới quay lại; gameMenu không mở khi còn hộp, nên nút Xong trước đây bấm không ăn */
 }
 function importMenu(){
   openModal(`<span class="eyebrow">Nhập bản lưu</span><h2>Mở bản lưu từ máy</h2>
@@ -4849,9 +4849,9 @@ function gameMenu(){
    <button class="btn primary" data-g="x">Chơi tiếp</button></div>`,false,'menu');
   const b=k=>M.querySelector(`[data-g="${k}"]`);
   b('save').onclick=()=>{save();b('save').querySelector('small').textContent='Đã lưu lúc '+fmtAt(Date.now())};
-  b('exp').onclick=()=>{save();exportSave(S,gameMenu)};
+  b('exp').onclick=()=>{save();exportSave(S,gameMenu)}; const veMenu=()=>{O.hidden=true;M.innerHTML='';gameMenu()};
   b('menu').onclick=()=>{save();O.hidden=true;M.innerHTML='';mainMenu()};
-  b('drop').onclick=()=>confirmBox('Bỏ gia tộc này?',`Gia tộc ${esc(S.surname)} sẽ bị xóa hẳn khỏi ô ${S.slot||1}.`,'Xóa và về menu',()=>{wipe(S.slot||1);S=null;mainMenu()},gameMenu);
+  b('drop').onclick=()=>confirmBox('Bỏ gia tộc này?',`Gia tộc ${esc(S.surname)} sẽ bị xóa hẳn khỏi ô ${S.slot||1}.`,'Xóa và về menu',()=>{wipe(S.slot||1);S=null;mainMenu()},veMenu); /* d.1.5.116: nút Thôi cũng phải đóng hộp xác nhận trước khi mở lại menu */
   b('x').onclick=closeModal;
 }
 

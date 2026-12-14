@@ -1514,3 +1514,9 @@ Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" r
 Chưa sửa gì, chờ chủ dự án bảo.
 *Chủ dự án chọn (hộp):* "Sửa hết trên nhánh mới"; con nhà quan có nghề hết tiền đọc sách: "Không làm thuê, chuyển nghỉ ngơi".
 *Kết quả sửa (14/12, nhánh v7.0.0-d.1.5.116):* sửa 8 lỗi và lỗi 9 theo lựa chọn chủ dự án; lỗi 8 không phải lỗi (đứa trẻ là bà con xa trong họ nên mang họ Đồng; chữ "bé" cho trẻ 14 tuổi là chủ ý). Test máy: test-tin70 (mới), test-qtv2, test-trongtam, check-all, khởi động index.html không lỗi; chưa chơi tay. Chưa push.
+
+## Tin 71 (14/12)
+
+> thêm lỗi lúc xuất bản lưu ấy, nút xong không bấm được, bấm không có tác dụng gì
+
+*Kết quả kiểm và sửa (14/12, nhánh v7.0.0-d.1.5.116):* nút Xong gọi lại menu game, nhưng menu tự thoát khi còn hộp đang mở, mà hộp Xuất bản lưu chưa đóng nên bấm không có gì xảy ra. Nút Thôi của hộp Bỏ gia tộc bị cùng lỗi. Sửa: đóng hộp trước rồi mới mở menu. Test máy trên index.html: Menu → Xuất → Xong về Menu; Bỏ gia tộc → Thôi về Menu. Chưa chơi tay.
