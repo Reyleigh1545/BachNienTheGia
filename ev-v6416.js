@@ -97,7 +97,7 @@ return [
 {id:'br_xin_vien_tro',t:'Chi xa xin viện trợ',k:'Chi họ',fixed:1,
  x:(c,d)=>{const H=S().hh[d.hh];return H?`${esc(H.name)} ở ${esc(G.provN(H.p))} gửi thư về: ${pick(['mất mùa','nhà cháy','người đứng đầu chi lâm bệnh'])}, quỹ chi cạn, xin chính họ giúp.`:''},
  o:(c,d)=>{const H=S().hh[d.hh];if(!H)return [{l:'Cho qua',f:()=>''}];const v=m(15);return [
-  {l:`Gửi tiền giúp (${FM(v)})`,c:()=>G.money()>=v,ax:{rong:1},f:c=>{S().money-=v;H.money+=v;H.gan=Math.min(100,(H.gan??60)+12);return 'Thư cảm tạ gửi về, lời lẽ thiết tha.'}},
+  {l:`Gửi tiền giúp (${FM(v)})`,c:()=>G.money()>=v,ax:{rong:1},f:c=>{const _q1=(v);S().money-=_q1;H.money+=v;H.gan=Math.min(100,(H.gan??60)+12);return ('Thư cảm tạ gửi về, lời lẽ thiết tha.')+fx(c,{quyDa:-_q1})}},
   {l:'Từ chối, bảo chi tự lo',ax:{rong:-1},f:c=>{H.gan=Math.max(0,(H.gan??60)-15);return 'Chi xa không viết thư về nữa.'}}]}},
 {id:'br_thien_tai',t:'Chi xa gặp nạn',k:'Chi họ',cd:120,w:0.6,c:c=>!!fh(c)&&isLead(c),
  x:c=>`${esc(fh(c).name)} ở ${esc(G.provN(fh(c).p))} gặp ${pick(['lũ lớn','dịch bệnh','giặc cướp'])}, thiệt hại không nhỏ.`,
@@ -105,7 +105,7 @@ return [
 {id:'br_dong_gop',t:'Đòi chi xa đóng góp',k:'Chi họ',head:1,cd:120,w:0.6,c:c=>farOf().some(id=>S().hh[id].money>m(40)&&S().hh[id].st!=='doclap'),
  x:c=>{const id=farOf().find(id=>S().hh[id].money>m(40)&&S().hh[id].st!=='doclap');if(!id)return 'Chuyện của chi họ ở xa.';return `Công quỹ cần tiền. ${esc(S().hh[id].name)} ở xa dạo này làm ăn khấm khá.`},
  o:c=>{const id=farOf().find(id=>S().hh[id].money>m(40)&&S().hh[id].st!=='doclap');const H=S().hh[id];if(!H)return [{l:'Cho qua',f:()=>''}];return [
-  {l:'Đòi chi xa nộp một phần năm quỹ',ax:{tv:1},f:c=>{const v=Math.round(H.money*0.2);H.money-=v;S().money+=v;H.gan=Math.max(0,(H.gan??60)-10);return `Chi xa nộp về ${FM(v)}, kèm lời than.`}},
+  {l:'Đòi chi xa nộp một phần năm quỹ',ax:{tv:1},f:c=>{const v=Math.round(H.money*0.2);H.money-=v;const _q2=(v);S().money+=_q2;H.gan=Math.max(0,(H.gan??60)-10);return (`Chi xa nộp về ${FM(v)}, kèm lời than.`)+fx(c,{quyDa:_q2})}},
   {l:'Thôi, để chi tự lo',ax:{rong:1},f:c=>{H.gan=Math.min(100,(H.gan??60)+4);return 'Chi xa biết chính họ thương mình.'}}]}},
 {id:'br_tach_ra',t:'Chi xa muốn tách ra',k:'Chi họ',head:1,cd:180,c:c=>farOf().some(id=>(S().hh[id].gan??60)<30&&S().hh[id].st!=='doclap'),
  x:c=>{const id=farOf().find(id=>(S().hh[id].gan??60)<30&&S().hh[id].st!=='doclap');if(!id)return 'Chuyện của chi họ ở xa.';return `${esc(S().hh[id].name)} ở ${esc(G.provN(S().hh[id].p))} gửi thư: chi đã đủ lớn, xin được tự lập, không phải nộp gì về chính họ nữa.`},
@@ -116,7 +116,7 @@ return [
  x:c=>{const id=farOf().find(id=>S().hh[id].money>Math.max(G.money()*1.5,m(80)));if(!id)return 'Chuyện của chi họ ở xa.';return `Tin về quê: ${esc(S().hh[id].name)} nay giàu hơn cả nhà chính. Có người trong họ bắt đầu so bì.`},
  o:c=>{const id=farOf().find(id=>S().hh[id].money>Math.max(G.money()*1.5,m(80)));const H=S().hh[id];if(!H)return [{l:'Cho qua',f:()=>''}];return [
   {l:'Mừng cho chi, mời chi chủ về giỗ tổ',ax:{rong:1},f:c=>{H.gan=Math.min(100,(H.gan??60)+10);return 'Ngày giỗ tổ năm ấy đông vui hơn mọi năm.'+fx(c,{cfame:2})}},
-  {l:'Đòi chi nộp nhiều hơn',ax:{tv:1,rong:-1},f:c=>{const v=Math.round(H.money*0.25);H.money-=v;S().money+=v;H.gan=Math.max(0,(H.gan??60)-15);return `Chi xa nộp về ${FM(v)}. Mối gắn bó sứt mẻ.`}}]}},
+  {l:'Đòi chi nộp nhiều hơn',ax:{tv:1,rong:-1},f:c=>{const v=Math.round(H.money*0.25);H.money-=v;const _q3=(v);S().money+=_q3;H.gan=Math.max(0,(H.gan??60)-15);return (`Chi xa nộp về ${FM(v)}. Mối gắn bó sứt mẻ.`)+fx(c,{quyDa:_q3})}}]}},
 
 /* ===================== Gia đình người đi lính ===================== */
 {id:'lq_dua_vo',t:'Đưa vợ con theo vào doanh trại',k:'Quân ngũ',fixed:1,
@@ -149,5 +149,5 @@ return [
 {id:'lq_vo_nho',t:'Vợ lính ở quê',k:'Quân ngũ',cd:60,g:'nữ',c:c=>{const s=G.spouseOf(c);return !!s&&G.inClan(s)&&s.job==='quan_ngu'&&s.away&&s.away.type==='army'&&!c.away},
  x:c=>`Chồng đi lính đã lâu, ${N(c)} một mình lo việc nhà, đêm đêm nhớ chồng.`,
  o:c=>{const v=m(2);const s=G.spouseOf(c);return [{l:'Viết thư gửi lên doanh trại',f:c=>'Lá thư đi mấy tháng mới tới.'+fx(c,{tam:4})},
-  {l:`Lặn lội lên thăm chồng (${FM(v)})`,c:()=>G.money()>=v,ax:{gan:1},f:c=>{S().money-=v;if(s)s.flags.phepT=S().t;return 'Gặp nhau được mấy hôm ở trại gia binh.'+fx(c,{tam:10})}}]}}
+  {l:`Lặn lội lên thăm chồng (${FM(v)})`,c:()=>G.money()>=v,ax:{gan:1},f:c=>{const _q4=(v);S().money-=_q4;if(s)s.flags.phepT=S().t;return ('Gặp nhau được mấy hôm ở trại gia binh.'+fx(c,{tam:10}))+fx(c,{quyDa:-_q4})}}]}}
 ];});

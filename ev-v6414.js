@@ -21,8 +21,8 @@ return [
 {id:'qt1_khuyen_hoc',t:'Khuyến học nhập sĩ',k:K,head:1,cd:120,w:0.6,c:c=>!!kidOf(c)&&G.tierIdx()>=1,
  x:c=>{const k=kidOf(c);if(!k)return "Chuyện học hành của con cháu.";return `${esc(k.given)} sáng dạ, thầy đồ bảo nếu được đầu tư thì có ngày đỗ đạt. Trong họ chưa mấy ai bước được vào cửa quan.`},
  o:c=>{const k=kidOf(c);if(!k)return [{l:"Cho qua",f:()=>""}];return [
-  {l:`Mời danh sư về kèm cặp (${G.fmtMoney(m(20))})`,c:()=>G.money()>=m(20),ax:{yc:1},f:c=>{S().money-=m(20);return `Danh sư khó tính nhưng dạy kỹ. ${esc(k.given)} tiến bộ trông thấy.`+fx(k,{tri:R(3,5),tam:2})}},
-  {l:`Lập học điền nuôi con cháu đèn sách (${G.fmtMoney(m(45))})`,c:()=>G.money()>=m(45),s:'Mọi đứa trẻ đang đi học đều được lợi',f:c=>{S().money-=m(45);G.alive().filter(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<18&&p.school!=='nha').forEach(p=>fx(p,{tri:R(1,2)}));return 'Ruộng học điền được lập, tiếng thơm lan khắp làng.'+fx(c,{cfame:4})}},
+  {l:`Mời danh sư về kèm cặp (${G.fmtMoney(m(20))})`,c:()=>G.money()>=m(20),ax:{yc:1},f:c=>{const _q1=(m(20));S().money-=_q1;return (`Danh sư khó tính nhưng dạy kỹ. ${esc(k.given)} tiến bộ trông thấy.`+fx(k,{tri:R(3,5),tam:2}))+fx(c,{quyDa:-_q1})}},
+  {l:`Lập học điền nuôi con cháu đèn sách (${G.fmtMoney(m(45))})`,c:()=>G.money()>=m(45),s:'Mọi đứa trẻ đang đi học đều được lợi',f:c=>{const _q2=(m(45));S().money-=_q2;G.alive().filter(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<18&&p.school!=='nha').forEach(p=>fx(p,{tri:R(1,2)}));return ('Ruộng học điền được lập, tiếng thơm lan khắp làng.'+fx(c,{cfame:4}))+fx(c,{quyDa:-_q2})}},
   {l:'Học được đến đâu hay đến đó',f:c=>'Chuyện học hành để tùy con cháu.'}]}},
 {id:'qt1_truong_thi',fixed:1,t:'Trường thi có biến',k:K,cd:72,c:c=>!!c.exam&&G.age(c)>=16,
  x:c=>`Đêm trước kỳ thi, có kẻ lạ rỉ tai ${N(c)} rằng đề đã lọt ra ngoài, ai có tiền là mua được.`,
@@ -52,7 +52,7 @@ return [
  o:c=>[...Q.FACK.map(k=>joinOpt(k)),{l:'Giữ mình trung lập',ax:{diem:1,dl:1},f:c=>'Không theo ai, cũng không ai che.'+fx(c,{risk:-5,fav:2})}]},
 {id:'qt1_chuc_beo',t:'Một chức quan béo bở',k:K,job:QQ,cd:96,c:c=>c.lv<7,
  x:c=>`Có người mách ${N(c)}: một chức béo bở sắp trống. Chỉ cần lo lót đúng chỗ là được.`,
- o:c=>{const fee=m(25*(c.lv+1));return [{l:`Đút lót để được chức (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2,tv:1},f:c=>{S().money-=fee;if(chance(0.7))return 'Chức về tay. Nhưng sổ sách của kẻ nhận bạc có tên mình.'+fx(c,{lv:1,cor:12});return 'Tiền mất, chức vào tay người trả cao hơn.'+fx(c,{cor:6,tam:-8})}},
+ o:c=>{const fee=m(25*(c.lv+1));return [{l:`Đút lót để được chức (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2,tv:1},f:c=>{const _q3=(fee);S().money-=_q3;if(chance(0.7))return ('Chức về tay. Nhưng sổ sách của kẻ nhận bạc có tên mình.'+fx(c,{lv:1,cor:12}))+fx(c,{quyDa:-_q3});return ('Tiền mất, chức vào tay người trả cao hơn.'+fx(c,{cor:6,tam:-8}))+fx(c,{quyDa:-_q3})}},
   {l:'Không màng',ax:{thanh:1,tiet:1},f:c=>'Giữ được tiếng sạch.'+fx(c,{liem:3})}]}},
 {id:'qt1_tiec_dong_lieu',t:'Đồng liêu mời dự tiệc',k:K,job:QQ,cd:48,
  x:c=>`Mấy đồng liêu rủ ${N(c)} dự tiệc ở tửu lâu. Trên bàn tiệc người ta nói nhiều chuyện không nói ở công đường.`,
@@ -184,7 +184,7 @@ return [
  x:c=>`Có người báo: ngự sử đang cho người theo dõi ${N(c)}, ghi chép thư từ và khách khứa ra vào.`,
  o:c=>{const fee=m(15*(c.lv+1));return [
   {l:'Thu mình, làm việc cẩn trọng',ax:{diem:1,tiet:1},f:c=>'Đóng cửa từ chối khách, làm việc đúng phép.'+fx(c,{risk:-15,bonus:-0.05})},
-  {l:`Đút lót ngự sử (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2},f:c=>{S().money-=fee;if(chance(0.55)){ST(c,0);return 'Người theo dõi rút đi.'+fx(c,{risk:-20,cor:5})}return 'Ngự sử ghi luôn chuyện đút lót vào sổ.'+fx(c,{cor:5,risk:20})+toHac(c)}},
+  {l:`Đút lót ngự sử (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2},f:c=>{const _q4=(fee);S().money-=_q4;if(chance(0.55)){ST(c,0);return ('Người theo dõi rút đi.'+fx(c,{risk:-20,cor:5}))+fx(c,{quyDa:-_q4})}return ('Ngự sử ghi luôn chuyện đút lót vào sổ.'+fx(c,{cor:5,risk:20})+toHac(c))+fx(c,{quyDa:-_q4})}},
   {l:'Mặc kệ',ax:{gan:1},f:c=>'Thẳng thì không sợ ai nhìn.'}]}},
 {id:'qt_dan_hac',t:'Bị dâng sớ đàn hặc',k:K,fixed:1,
  x:c=>{const L=Q.level(c);return `Ngự sử dâng sớ hặc ${N(c)}. Tội danh trong sớ: <b>${Q.CRIME_N[Math.max(1,L)]}</b>.${Q.framed(c)?' Phần nhiều là vì phe của '+N(c)+' vừa thất thế.':''}`},
@@ -193,13 +193,13 @@ return [
   {l:'Dâng sớ nhận lỗi, xin chịu phạt',s:'Nhẹ tội hơn, nhưng khó giữ chức',ax:{diem:1},f:c=>Q.sentence(c,Math.min(Math.max(1,L-1),3),'tự nhận lỗi')},
   ...(F?[{l:`Cầu cứu phe ${FN(qq.f)}`,s:'Phe còn mạnh thì có thể được che',f:c=>{if(chance(F.pow/120*(0.4+qq.loy/100))){ST(c,0);qq.risk=Math.max(0,qq.risk-25);return `${esc(F.lead)} ra tay, tờ sớ chìm xuồng.`+fx(c,{loy:10})}return 'Phe mình cũng đang lo thân, không ai dám đứng ra.'+toAn(c)}},
     {l:`Cắt đứt với phe ${FN(qq.f)} để tỏ lòng`,ax:{dl:1},f:c=>{Q.join(c,null);qq.risk=Math.max(0,qq.risk-15);if(chance(0.5)){ST(c,1);return 'Vua thấy có lòng hối cải, tạm gác lại.'+fx(c,{fav:3})}return 'Cắt đứt đã muộn.'+toAn(c)}}]:[]),
-  {l:`Đút lót ngự sử (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2},f:c=>{S().money-=fee;if(chance(0.5)){ST(c,1);qq.risk=Math.max(0,qq.risk-20);return 'Tờ sớ bị rút lại.'+fx(c,{cor:6})}Q.add(c,{cor:10,crime:2});return 'Ngự sử đem cả túi bạc lên triều làm tang vật.'+fx(c,{fav:-10})+toAn(c,R(1,2))}}]}},
+  {l:`Đút lót ngự sử (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2},f:c=>{const _q5=(fee);S().money-=_q5;if(chance(0.5)){ST(c,1);qq.risk=Math.max(0,qq.risk-20);return ('Tờ sớ bị rút lại.'+fx(c,{cor:6}))+fx(c,{quyDa:-_q5})}Q.add(c,{cor:10,crime:2});return ('Ngự sử đem cả túi bạc lên triều làm tang vật.'+fx(c,{fav:-10})+toAn(c,R(1,2)))+fx(c,{quyDa:-_q5})}}]}},
 {id:'qt_xet_an',t:'Công đường xét án',k:K,fixed:1,
  x:c=>{const qq=q(c);const L=Math.min(5,Q.level(c)+(qq.res&&Q.level(c)>=4?1:0));return `${N(c)} bị giải lên công đường. Tội danh đang bị buộc: <b>${Q.CRIME_N[L]}</b>.${Q.framed(c)?` ${N(c)} có thể kêu oan, vì phần lớn tội là bị phe mình kéo theo.`:''}${L>=4?' Án này có thể kéo cả họ theo.':''}`},
  o:c=>{const qq=q(c);const L=Math.min(5,Q.level(c)+(qq.res&&Q.level(c)>=4?1:0));const fee=m(40*Math.max(1,L));const sp=G.spouseOf(c);
   const kin=G.alive().filter(p=>p.id!==c.id&&G.inClan(p)&&G.age(p)>=18&&!G.isHead(p)&&(c.parents.includes(p.id)||p.parents.includes(c.id)||(sp&&sp.id===p.id))).sort((a,b)=>G.age(b)-G.age(a));
   const o=[];
-  o.push({l:`Chạy án (${G.fmtMoney(fee)})`,s:'Có khi được giảm tội, có khi mất tiền oan',vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-1},f:c=>{S().money-=fee;if(chance(0.45))return 'Tiền đến đúng tay. Án được giảm. '+Q.sentence(c,L-1,'sai phạm');return 'Tiền mất mà án vẫn y nguyên. '+Q.sentence(c,L,'sai phạm')}});
+  o.push({l:`Chạy án (${G.fmtMoney(fee)})`,s:'Có khi được giảm tội, có khi mất tiền oan',vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-1},f:c=>{const _q6=(fee);S().money-=_q6;if(chance(0.45))return ('Tiền đến đúng tay. Án được giảm. '+Q.sentence(c,L-1,'sai phạm'))+fx(c,{quyDa:-_q6});return ('Tiền mất mà án vẫn y nguyên. '+Q.sentence(c,L,'sai phạm'))+fx(c,{quyDa:-_q6})}});
   if(Q.framed(c))o.push({l:'Kêu oan, chứng minh mình vô can',r:[{tri:1,eq:0.6},60],ax:{gan:1},y:c=>{ST(c,0);qq.risk=0;Q.join(c,null);return 'Bằng chứng rõ ràng, công đường tha bổng.'+fx(c,{fame:10,fav:5})},n:c=>'Lời kêu oan không ai nghe. '+Q.sentence(c,L,'bị liên lụy')});
   if(qq.ev>0)o.push({l:'Đưa chứng cứ vạch mặt kẻ đứng sau',r:[{tri:0.8,muu:0.8},55],ax:{gan:1,muu:1},y:c=>{qq.ev--;return 'Chứng cứ lật ngược thế cờ. '+Q.sentence(c,L-2,'')+fx(c,{fav:10})},n:c=>{qq.ev--;return 'Chứng cứ bị cho là ngụy tạo. '+Q.sentence(c,L+1,'vu cáo')}});
   if(L>=2)o.push({l:'Khai ra đồng bọn để được giảm tội',s:'Được giảm tội, bị người đời khinh',ax:{thanh:1,rong:-1},f:c=>Q.sentence(c,L-1,'')+fx(c,{fame:-15})});

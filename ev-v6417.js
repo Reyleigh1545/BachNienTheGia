@@ -9,7 +9,7 @@ const crN=s=>{const C=cr();return C?esc(C[s].n):''};
 const kt=()=>V.type();const kN=()=>V.TN[kt()];const emp=()=>esc(V.d().emp);
 const daughter=()=>G.alive().find(p=>G.inClan(p)&&G.inMain(p)&&p.g==='nữ'&&!p.spouse&&!p.away&&G.age(p)>=15&&G.age(p)<=22&&p.mi>=90); /* d9.12 (chủ dự án 24/11): chỉ con gái mị lực từ 90 mới bị gọi tuyển tú */
 const manAt=()=>G.alive().filter(p=>G.inClan(p)&&G.inMain(p)&&p.g==='nam'&&!p.away&&G.age(p)>=16&&G.age(p)<=45&&!G.isHead(p)&&!['quan','quan_ngu','nguy'].includes(p.job)).sort((a,b)=>G.age(a)-G.age(b))[0];
-const deadTxt=r=>r.dead.length?` ${r.dead.map(p=>esc(p.given)).join(', ')} không qua khỏi.`:' Cả nhà may mắn không ai mất mạng.';
+const deadTxt=r=>{if(r.dead.length)return ` ${r.dead.map(p=>esc(p.given)).join(', ')} không qua khỏi.`;const h=S().people.find(p=>p.id===S().head);return ' Cả nhà không ai mất mạng, nhưng một phen hú vía.'+(h?fx(h,{tam:-4}):'')}; /* d.1.5.128: thoát nạn vẫn có dấu thật (kqthat SUONG) */
 const bestTxt=r=>r.best&&r.best.vo>=60?` ${esc(r.best.given)} cầm đao đứng chắn cổng.`:'';
 const L=[];
 /* ===================== Thời thế ===================== */
@@ -18,21 +18,21 @@ L.push(
  x:c=>{const g=daughter();return `Triều đình ban lệnh tuyển tú khắp nơi.${g?` ${N(g)} vừa tuổi cập kê, tên đã có trong sổ của quan huyện.`:' Nhà mình không có con gái hợp tuổi, chỉ nghe người làng than khóc.'}`},
  o:c=>{const g=daughter();if(!g)return [{l:'Thở phào',f:()=>'Nhà mình không phải lo.'}];const v=m(15);return [
   {l:`Dâng ${g.given} vào cung`,ax:{tv:1},f:c=>{g.left='vaocung';g.leftT=S().t;g.flags=g.flags||{};G.later(c,'vp_1',R(3,6),{g:g.id});G.cf(8,'Có con gái vào cung');return `${N(g)} theo xe hoa vào cung. Sống chết, vinh nhục từ nay ở trong tường thành.`+fx(c,{fame:5,tam:-6})}},
-  {l:`Lo lót để được miễn (${FM(v)})`,c:()=>G.money()>=v,vio:'trugian',r:[{khau:0.7,eq:0.6},58],y:c=>{S().money-=v;return 'Tên con gái được gạch khỏi sổ.'+fx(c,{tam:2})},n:c=>{S().money-=v;g.left='vaocung';g.leftT=S().t;g.flags=g.flags||{};G.later(c,'vp_1',R(3,6),{g:g.id});return 'Việc lo lót bị phát giác: tội lừa dối triều đình. Gia sản bị phạt nặng, gia chủ bị giam vài tháng, con gái vẫn bị đưa đi.'+fx(c,{money:-m(40),fame:-10,liem:-4,risk:6,tam:-12})}},
+  {l:`Lo lót để được miễn (${FM(v)})`,c:()=>G.money()>=v,vio:'trugian',r:[{khau:0.7,eq:0.6},58],y:c=>{const _q1=(v);S().money-=_q1;return ('Tên con gái được gạch khỏi sổ.'+fx(c,{tam:2}))+fx(c,{quyDa:-_q1})},n:c=>{const _q2=(v);S().money-=_q2;g.left='vaocung';g.leftT=S().t;g.flags=g.flags||{};G.later(c,'vp_1',R(3,6),{g:g.id});return ('Việc lo lót bị phát giác: tội lừa dối triều đình. Gia sản bị phạt nặng, gia chủ bị giam vài tháng, con gái vẫn bị đưa đi.'+fx(c,{money:-m(40),fame:-10,liem:-4,risk:6,tam:-12}))+fx(c,{quyDa:-_q2})}},
   {l:`Gả vội ${g.given} cho xong`,ax:{rong:-1},f:c=>{const pt=G.tinh.partner(g);G.tinh.marry(g,pt);return `Đám cưới làm trong ba ngày. ${N(g)} về nhà chồng trước khi quan tới.`}},
   {l:'Giấu con đi nơi khác',r:[{tri:0.8,eq:0.6},55],ax:{gan:1},y:c=>'Qua được đợt tuyển.',n:c=>{g.left='vaocung';g.leftT=S().t;g.flags=g.flags||{};G.later(c,'vp_1',R(3,6),{g:g.id});return 'Bị phát giác. Con gái vẫn bị đưa đi, nhà bị phạt nặng vì giấu người khi quan sở tại đã lập sổ.'+fx(c,{money:-m(25),fame:-6,risk:4,tam:-10})}}]}},
 {id:'tt_xay_cung',t:'Xây cung điện mới',k:'Thời thế',fixed:1,
  x:c=>`Vua ${emp()} cho xây cung điện mới. Mỗi nhà phải góp người đi phu hoặc nộp tiền thay.`,
  o:c=>{const p=manAt();const v=m(10);return [
-  {l:`Nộp tiền thay sưu dịch (${FM(v)})`,c:()=>G.money()>=v,f:c=>{S().money-=v;return 'Nộp tiền là xong, khỏi đi phu.'}},
+  {l:`Nộp tiền thay sưu dịch (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q3=(v);S().money-=_q3;return ('Nộp tiền là xong, khỏi đi phu.')+fx(c,{quyDa:-_q3})}},
   ...(p?[{l:`Cho ${p.given} đi làm phu`,f:c=>{p.busyUntil=S().t+12;if(chance(0.1)){G.die(p,'chết nơi công trường xây cung');return `${N(p)} không về nữa.`}return `Một năm khiêng đá. ${N(p)} về nhà gầy rộc.`+fx(p,{suc:-15,tam:-10})}}]:[]),
   {l:'Trốn sưu',r:[{tri:0.6,eq:0.6},55],ax:{gan:1},y:c=>'Quan làm ngơ.',n:c=>'Bị bắt, phạt gấp đôi.'+fx(c,{money:-v*2,tam:-6})}]}},
 {id:'tt_suu_thue',t:'Sưu cao thuế nặng',k:'Thời thế',fixed:1,
  x:c=>`Quốc khố ${V.d().qk<30?'trống rỗng':'thiếu hụt'}, triều đình tăng thuế. Quan huyện đi thu tận nhà.`,
  o:c=>{const v=Math.max(m(5),Math.round(G.tax.base()*0.35)) /* d9.12: tính trên mức thuế chuẩn thật, không theo phần trăm quỹ (mục 9) */;return [
-  {l:`Nộp đủ (${FM(v)})`,f:c=>{S().money-=v;return 'Nộp xong, thắt lưng buộc bụng.'}},
-  {l:'Kêu khó, xin giảm',r:[{eq:1,khau:0.5},55],y:c=>{S().money-=Math.round(v/2);return 'Được giảm một nửa.'},n:c=>{S().money-=v;return 'Quan không nghe.'+fx(c,{tam:-3})}},
-  {l:'Cùng cả làng làm đơn phản đối',r:[{eq:0.8,khau:0.8,fame:0.4},62],ax:{gan:2},y:c=>'Quan sợ dân biến, hoãn thu.'+fx(c,{fame:6}),n:c=>{S().money-=Math.round(v*1.5);return 'Người cầm đầu bị đánh trượng, thuế còn bị phạt thêm.'+fx(c,{suc:-12,tam:-8})}}]}},
+  {l:`Nộp đủ (${FM(v)})`,f:c=>{const _q4=(v);S().money-=_q4;return ('Nộp xong, thắt lưng buộc bụng.')+fx(c,{quyDa:-_q4})}},
+  {l:'Kêu khó, xin giảm',r:[{eq:1,khau:0.5},55],y:c=>{const _q5=(Math.round(v/2));S().money-=_q5;return ('Được giảm một nửa.')+fx(c,{quyDa:-_q5})},n:c=>{const _q6=(v);S().money-=_q6;return ('Quan không nghe.'+fx(c,{tam:-3}))+fx(c,{quyDa:-_q6})}},
+  {l:'Cùng cả làng làm đơn phản đối',r:[{eq:0.8,khau:0.8,fame:0.4},62],ax:{gan:2},y:c=>'Quan sợ dân biến, hoãn thu.'+fx(c,{fame:6}),n:c=>{const _q7=(Math.round(v*1.5));S().money-=_q7;return ('Người cầm đầu bị đánh trượng, thuế còn bị phạt thêm.'+fx(c,{suc:-12,tam:-8}))+fx(c,{quyDa:-_q7})}}]}},
 {id:'tt_dai_xa',t:'Đại xá thiên hạ',k:'Thời thế',fixed:1,
  x:c=>`Vua ${emp()} ban lệnh đại xá thiên hạ. Tù nhân được tha, người bị lưu đày được về, lệnh cấm thi được bỏ.`,
  o:c=>[{l:'Làm lễ tạ ơn',f:c=>{let n=0;G.alive().forEach(p=>{if(G.inClan(p)&&p.away&&p.away.type==='luuday'){p.away=null;n++}if(p.flags&&p.flags.noExam>S().t)p.flags.noExam=S().t});S().noExamClan=0;return n?`${n} người nhà bị đày được trở về.`+fx(c,{tam:8}):'Nhà mình không có ai bị tội, nhưng cũng mừng chung.'}}]},
@@ -49,8 +49,8 @@ L.push(
 {id:'tt_dan_bien',t:'Dân biến',k:'Thời thế',fixed:1,
  x:c=>`Đói kém, quan tham. Dân mấy huyện quanh vùng nổi lên, kéo nhau đi phá kho lương.`,
  o:c=>{const v=m(12);return [
-  {l:`Mở kho phát chẩn (${FM(v)})`,c:()=>G.money()>=v,ax:{rong:2},f:c=>{S().money-=v;return 'Dân đi qua làng mình mà không phá nhà nào.'+fx(c,{cfame:8})}},
-  {l:`Góp lương cho quan quân (${FM(v)})`,c:()=>G.money()>=v,f:c=>{S().money-=v;G.alive().filter(p=>G.inClan(p)&&p.job==='quan').forEach(p=>Q.add(p,{fav:4}));return 'Quan quân dẹp được loạn, nhớ công nhà mình.'+fx(c,{fame:3})}},
+  {l:`Mở kho phát chẩn (${FM(v)})`,c:()=>G.money()>=v,ax:{rong:2},f:c=>{const _q8=(v);S().money-=_q8;return ('Dân đi qua làng mình mà không phá nhà nào.'+fx(c,{cfame:8}))+fx(c,{quyDa:-_q8})}},
+  {l:`Góp lương cho quan quân (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q9=(v);S().money-=_q9;G.alive().filter(p=>G.inClan(p)&&p.job==='quan').forEach(p=>Q.add(p,{fav:4}));return ('Quan quân dẹp được loạn, nhớ công nhà mình.'+fx(c,{fame:3}))+fx(c,{quyDa:-_q9})}},
   {l:'Đóng cửa giữ nhà',ax:{gan:1},f:c=>{if(chance(0.4)){const r=G.ch.raid(1);return 'Dân loạn tràn vào làng.'+bestTxt(r)+deadTxt(r)}return 'Dân loạn đi qua, may mà không ghé.'}}]}}
 );
 /* ===================== Khủng hoảng kế vị ===================== */
@@ -69,7 +69,7 @@ L.push(
 {id:'tc_chieu_binh',t:'Thân vương chiêu binh',k:'Tranh ngôi',fixed:1,
  x:c=>{const p=vuongOf();const land=p&&p.land&&G.provN?G.provN(p.land):'';return `Có tin ${crN('b')} bí mật chiêu binh mãi mã${land?' ở đất phong '+land:' ở đất phong'}. ${p&&p.td==='nghi'?'Triều đình vốn đã nghi ông ấy từ trước.':''}`},
  o:c=>{const C=cr();if(!C)return NO;const v=m(30);return C.ours==='b'?[
-  {l:`Góp tiền nuôi quân (${FM(v)})`,c:()=>G.money()>=v,ax:{tv:1},f:c=>{S().money-=v;C.b.pow+=8;C.act++;crLog('gopquan');const p=vuongOf();if(p)p.rel=Math.min(100,(p.rel||0)+20);return 'Thân vương ghi nhớ nhà mình. Số quân ở đất phong thêm đáng kể.'}},
+  {l:`Góp tiền nuôi quân (${FM(v)})`,c:()=>G.money()>=v,ax:{tv:1},f:c=>{const _q10=(v);S().money-=_q10;C.b.pow+=8;C.act++;crLog('gopquan');const p=vuongOf();if(p)p.rel=Math.min(100,(p.rel||0)+20);return ('Thân vương ghi nhớ nhà mình. Số quân ở đất phong thêm đáng kể.')+fx(c,{quyDa:-_q10})}},
   {l:'Chỉ góp lời, không góp tiền',f:c=>{crLog('goploi');return 'Giữ một chân ngoài cuộc.'}}]:[
   {l:'Tâu lên vua',ax:{gan:1,ht:1},r:[{tri:0.7,eq:0.6,fame:0.4},60],y:c=>{C.b.pow-=12;if(C.ours==='a')C.act++;crLog('tau');const p=vuongOf();if(p){p.td='phan';p.rel=Math.max(-100,(p.rel||0)-30)}G.alive().filter(q=>G.inClan(q)&&q.job==='quan').forEach(q=>Q.add(q,{fav:5}));return 'Vua giận, sai người tra xét đất phong. Quân của thân vương bị tản bớt, ông ấy ghi tên người tâu vào sổ hận.'+fx(c,{fame:6})},n:c=>{C.b.pow+=4;crLog('tau_hut');const p=vuongOf();if(p)p.rel=Math.max(-100,(p.rel||0)-15);return 'Lời tâu bị coi là vu cáo: vua tin thân vương hơn. Thân vương biết ai là người tâu.'+fx(c,{risk:12,fame:-4})}},
   {l:'Làm ngơ',ax:{diem:1},f:c=>{crLog('lamngo');return 'Chuyện của nhà trời, nhà mình không dính vào.'}}]}},
@@ -120,7 +120,7 @@ L.push(
  x:(c,d)=>`Phủ của người đứng đầu phe ${Q.facN(d.f||q(c).f||'quyen')} bị khám. Danh sách môn sinh bị thu, trong đó có tên ${N(c)}.`,
  o:c=>{const v=m(25);return [{l:'Chủ động tự thú trước',ax:{thanh:1},f:c=>Q.sentence(c,1,'là môn sinh phe bị thanh trừng')},
   {l:'Đốt hết thư từ cũ',ax:{muu:1},f:c=>{if(chance(0.4))return 'Lửa chưa tắt thì lính đã tới.'+fx(c,{risk:20,cor:3});return 'Không còn dấu vết.'+fx(c,{risk:-5})}},
-  {l:`Nhờ người xóa tên (${FM(v)})`,c:()=>G.money()>=v,vio:'trugian',f:c=>{S().money-=v;if(chance(0.6))return 'Tên mình biến khỏi danh sách.'+fx(c,{risk:-15,cor:6});return 'Người nhận tiền bị bắt, khai cả mình ra.'+fx(c,{risk:25,cor:10})}}]}},
+  {l:`Nhờ người xóa tên (${FM(v)})`,c:()=>G.money()>=v,vio:'trugian',f:c=>{const _q11=(v);S().money-=_q11;if(chance(0.6))return ('Tên mình biến khỏi danh sách.'+fx(c,{risk:-15,cor:6}))+fx(c,{quyDa:-_q11});return ('Người nhận tiền bị bắt, khai cả mình ra.'+fx(c,{risk:25,cor:10}))+fx(c,{quyDa:-_q11})}}]}},
 {id:'qt4_dong_minh_quay',t:'Đồng minh cũ quay lưng',k:'Quan trường',fixed:1,
  x:c=>`Một người từng thân với ${N(c)} trong phe nay ra làm chứng, khai những chuyện cũ để tự cứu mình.`,
  o:c=>[{l:'Phản tố hắn vu khống',r:[{eq:0.8,tri:0.8},60],ax:{gan:1},y:c=>'Lời khai của hắn bị bác.'+fx(c,{risk:-10}),n:c=>'Phản tố không thành.'+fx(c,{risk:15})},
@@ -200,9 +200,9 @@ L.push(
 {id:'ch_giac_den',t:'Giặc tràn qua làng',k:'Binh lửa',fixed:1,
  x:c=>`Giặc tràn qua làng. Lửa cháy rực một góc trời, tiếng kêu khóc khắp nơi.`,
  o:c=>{const v=m(20);return [
-  {l:'Cả nhà chạy vào rừng lánh nạn',ax:{diem:1},f:c=>{S().money-=Math.round(Math.max(0,G.money())*0.1);const r=G.ch.raid(1);return 'Bỏ lại nhà cửa, cả nhà chạy vào rừng.'+deadTxt(r)}},
+  {l:'Cả nhà chạy vào rừng lánh nạn',ax:{diem:1},f:c=>{const _q12=(Math.round(Math.max(0,G.money())*0.1));S().money-=_q12;const r=G.ch.raid(1);return ('Bỏ lại nhà cửa, cả nhà chạy vào rừng.'+deadTxt(r))+fx(c,{quyDa:-_q12})}},
   {l:'Đóng cổng cố thủ',ax:{gan:1},f:c=>{const r=G.ch.raid(2);return 'Cổng đóng then cài, người nhà cầm gậy gộc giữ cổng.'+bestTxt(r)+deadTxt(r)}},
-  {l:`Nộp tiền mua bình an (${FM(v)})`,c:()=>G.money()>=v,f:c=>{S().money-=v;if(chance(0.8))return 'Giặc nhận tiền, đi qua.';const r=G.ch.raid(1);return 'Giặc nhận tiền rồi vẫn phá.'+deadTxt(r)}},
+  {l:`Nộp tiền mua bình an (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q13=(v);S().money-=_q13;if(chance(0.8))return ('Giặc nhận tiền, đi qua.')+fx(c,{quyDa:-_q13});const r=G.ch.raid(1);return ('Giặc nhận tiền rồi vẫn phá.'+deadTxt(r))+fx(c,{quyDa:-_q13})}},
   {l:'Đem người nhà ra đánh',r:[{vo:1,gan:0.6},65],ax:{gan:2},y:c=>'Giặc bị đánh lui, cả làng nhờ nhà mình.'+fx(c,{cfame:6,fame:8}),n:c=>{const r=G.ch.raid(3);return 'Thua trận, giặc trả thù.'+deadTxt(r)}}]}},
 {id:'ch_cuop_luong',t:'Quân cướp lương',k:'Binh lửa',fixed:1,
  x:c=>`Một toán quân không rõ của phe nào đến cướp lương trong làng.`,
@@ -211,12 +211,12 @@ L.push(
   {l:'Chống lại',ax:{gan:1},f:c=>{const r=G.ch.raid(1);return 'Hai bên xô xát.'+bestTxt(r)+deadTxt(r)}}]},
 {id:'ch_lang_chay',t:'Làng bị đốt',k:'Binh lửa',fixed:1,
  x:c=>`Đêm qua giặc đốt làng. Nhà mình cũng bị lửa bén.`,
- o:c=>{const H=S().hh[G.mainHH()];const v=m(15);return [{l:`Dựng lại ngay (${FM(v)})`,c:()=>G.money()>=v,f:c=>{S().money-=v;return 'Nhà được sửa lại.'}},{l:'Ở tạm chỗ còn lại',f:c=>{if(H&&H.home>0){H.home--;return 'Nhà thấp đi một bậc.'+fx(c,{tam:-8})}return 'Nhà vốn đã lụp xụp.'}}]}},
+ o:c=>{const H=S().hh[G.mainHH()];const v=m(15);return [{l:`Dựng lại ngay (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q14=(v);S().money-=_q14;return ('Nhà được sửa lại.')+fx(c,{quyDa:-_q14})}},{l:'Ở tạm chỗ còn lại',f:c=>{if(H&&H.home>0){H.home--;return 'Nhà thấp đi một bậc.'+fx(c,{tam:-8})}return 'Nhà vốn đã lụp xụp.'}}]}},
 {id:'ch_bat_phu',t:'Bắt phu ra trận',k:'Binh lửa',fixed:1,
  x:c=>{const p=manAt();return p?`Quan quân đến bắt phu. ${N(p)} có tên trong sổ.`:'Quan quân đi bắt phu trong làng, nhà mình không có ai hợp tuổi.'},
  o:c=>{const p=manAt();if(!p)return [{l:'Thở phào',f:()=>''}];const v=m(12);return [
   {l:`Để ${p.given} đi`,f:c=>{G.setJob(p,'quan_ngu');p.merit=0;p.enlistT=S().t;p.away={type:'army'};return `${N(p)} khoác áo lính lên đường.`+fx(p,{tam:-10})}},
-  {l:`Nộp tiền chuộc (${FM(v)})`,c:()=>G.money()>=v,f:c=>{S().money-=v;return 'Tên được gạch khỏi sổ.'}},
+  {l:`Nộp tiền chuộc (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q15=(v);S().money-=_q15;return ('Tên được gạch khỏi sổ.')+fx(c,{quyDa:-_q15})}},
   {l:'Cho trốn đi',r:[{tri:0.6,eq:0.6},55],ax:{gan:1},y:c=>'Trốn thoát.',n:c=>{G.setJob(p,'quan_ngu');p.merit=0;p.enlistT=S().t;p.away={type:'army'};return 'Bị bắt lại, còn bị đánh.'+fx(p,{suc:-10})}}]}},
 {id:'ch_cuu_nguoi',t:'Cứu người giữa binh lửa',k:'Binh lửa',fixed:1,
  x:c=>{const p=G.alive().filter(p=>G.inClan(p)&&G.inMain(p)&&!p.away&&G.age(p)>=16&&G.age(p)<60).sort((a,b)=>b.vo-a.vo)[0];return `Hàng xóm kêu cứu, giặc đang lùng sục nhà bên.${p?` ${N(p)} là người võ giỏi nhất nhà.`:''}`},
@@ -225,7 +225,7 @@ L.push(
   {l:'Đóng cửa, lo cho nhà mình',ax:{rong:-1},f:c=>'Tiếng kêu cứu tắt dần.'+fx(c,{tam:-6})}]:[{l:'Đóng cửa',f:()=>''}]}},
 {id:'ch_tan_quan',t:'Tàn quân ghé làng',k:'Binh lửa',fixed:1,
  x:c=>`Một toán tàn quân thua trận dạt về, xin ăn.`,
- o:c=>{const v=m(3);return [{l:`Cho ăn (${FM(v)})`,c:()=>G.money()>=v,ax:{rong:1},f:c=>{S().money-=v;return 'Họ ăn rồi đi, không quấy phá.'+fx(c,{fame:2})}},
+ o:c=>{const v=m(3);return [{l:`Cho ăn (${FM(v)})`,c:()=>G.money()>=v,ax:{rong:1},f:c=>{const _q16=(v);S().money-=_q16;return ('Họ ăn rồi đi, không quấy phá.'+fx(c,{fame:2}))+fx(c,{quyDa:-_q16})}},
   {l:'Đuổi đi',ax:{rong:-1},f:c=>{if(chance(0.3)){const r=G.ch.raid(1);return 'Chúng quay lại cướp.'+deadTxt(r)}return 'Chúng đi.'}},
   {l:'Báo quan',f:c=>'Quan quân đến dồn chúng đi nơi khác.'}]}}
 );

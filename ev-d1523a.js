@@ -42,9 +42,9 @@ const ag=p=>G.age(p);
     return `Một mối rất xứng cho ${esc(c.given)}: ${esc(G.nameOf(p))}, con gái nhà gia giáo, đẹp người đẹp nết. Nhưng nhà gái đòi sính lễ gấp đôi lệ thường.`};
   /* cưới đúng cô gái đã nêu tên (G.mkSpouse nhận người thứ ba) */
   const good=sp=>{if(!sp||sp.inLaw!==true)return sp;['tri','mi','eq'].forEach(k=>{sp[k]=Math.max(sp[k],R(58,78))});return sp};
-  e.o=function(c,d){const f=m(30);const take=(cc,cost)=>{const p=cc.flags&&cc.flags.lvP;G.S().money-=cost;const sp=G.mkSpouse(cc,false,p||undefined);if(cc.flags)delete cc.flags.lvP;return good(sp)};
-    return [{l:`Chịu, lo đủ sính lễ (${FM(f)})`,c:()=>G.money()>=f,f:cc=>{take(cc,f);return 'Cưới được người vợ hiền.'+fx(cc,{tam:6,cfame:2})}},
-      {l:'Mặc cả',r:[{eq:1,khau:0.6},55],y:cc=>{take(cc,Math.round(f*0.6));return 'Hai nhà nhường nhau một bước, đám cưới thành.'+fx(cc,{tam:4})},n:cc=>{if(cc.flags)delete cc.flags.lvP;return 'Nhà gái phật ý, mối hỏng.'+fx(cc,{tam:-4})}},
+  e.o=function(c,d){const f=m(30);const take=(cc,cost)=>{const p=cc.flags&&cc.flags.lvP;const _q1=(cost);G.S().money-=_q1;const sp=G.mkSpouse(cc,false,p||undefined);if(cc.flags)delete cc.flags.lvP;good(sp);return fx(cc,{quyDa:-_q1})}; /* d.1.5.128: trả dòng công quỹ cho nơi gọi nối vào */
+    return [{l:`Chịu, lo đủ sính lễ (${FM(f)})`,c:()=>G.money()>=f,f:cc=>{const t=take(cc,f);return 'Cưới được người vợ hiền.'+fx(cc,{tam:6,cfame:2})+t}},
+      {l:'Mặc cả',r:[{eq:1,khau:0.6},55],y:cc=>{const t=take(cc,Math.round(f*0.6));return 'Hai nhà nhường nhau một bước, đám cưới thành.'+fx(cc,{tam:4})+t},n:cc=>{if(cc.flags)delete cc.flags.lvP;return 'Nhà gái phật ý, mối hỏng.'+fx(cc,{tam:-4})}},
       {l:'Thôi, tìm mối khác',f:cc=>{if(cc.flags)delete cc.flags.lvP;return 'Tiếc nhưng đành.'}}]}}}
 
 /* 6. mung_tho "Lễ mừng thọ": chỉ vào các tuổi tròn chục (60, 70, 80, 90), hai lựa chọn ghi giá, có tiền mới chọn được (ảnh 18:26: "tròn 71 tuổi", lựa chọn không ghi giá) */

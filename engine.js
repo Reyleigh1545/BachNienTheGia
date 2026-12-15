@@ -281,6 +281,8 @@ function fx(c,d){
     {const tn=MMCTX&&MMCTX.tune&&MMCTX.tune[k];if(tn&&typeof v==='number'&&v>0){if(tn.mul)v=Math.round(v*tn.mul);if(tn.min)v=Math.max(v,tn.min)}} /* d9.12: bảng TUNE (ev-d912.js): nhân hoặc sàn cho khoản NHẬN của từng sự kiện, theo số HIỂN THỊ chủ dự án yêu cầu */
     if(CHN){const tt=mmTier();if(v>0&&k==='money')v=Math.round(v*MM_THU[tt]/MM_NHE[tt]);else if(v>0&&(k==='fame'||k==='cfame'))v=Math.round(v*(1+0.3*tt));else if(v<0&&k==='hpMax')v=Math.max(v,-3);else if(v<0&&k==='suc')v=Math.max(v,-30)}if(['over','lethal','habit','unhabit','trait','untrait','ax','sk'].includes(k)||!v)continue;
     if(k==='money'){const lb=isHead(c)||(age(c)<16&&inMain(c))?'Công quỹ':!inMain(c)&&S.hh[c.hh]?'Quỹ hộ':v>0?'Tiền riêng':'Tiền';const a0=S.money;if(v>0)gain(c,v);else charge(c,-v);FXMN+=S.money-a0;out.push([lb,v,'$'])}
+    else if(k==='quy'){/* d.1.5.128: công quỹ nhà chính, đúng số, không nhân thưởng kỳ ngộ hay thang bậc */S.money+=v;FXMN+=v;out.push(['Công quỹ',v,'$'])}
+    else if(k==='quyDa'){/* d.1.5.128: khoản công quỹ sự kiện đã trừ tại chỗ (S().money-=) để giữ thứ tự với hàm đọc tiền ở giữa; fx chỉ ghi dòng */FXMN+=v;out.push(['Công quỹ',v,'$'])}
     else if(k==='purse'){c.purse+=v;out.push(['Túi riêng',v,'$'])}
     else if(k==='fame'){const o=c.fame;c.fame+=v;cf(v*0.3,v>=0?'Thành viên được tiếng tốt':'Thành viên mang tiếng xấu');out.push(['Danh vọng',Math.round(c.fame-o)])}
     else if(k==='qh'){/* d9.12: dòng quan hệ: qh:['Tên',n] hoặc [['Tên',n],...]; sổ thật do G.rg/G.tie ghi */if(Array.isArray(v))(Array.isArray(v[0])?v:[v]).forEach(q=>{if(q&&q[1])out.push(['Quan hệ với '+q[0],Math.round(q[1])])})}

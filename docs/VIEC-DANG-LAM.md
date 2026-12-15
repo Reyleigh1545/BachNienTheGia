@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Tiền trừ thẳng đổi sang fx (d.1.5.128, Tin 76, 77), chưa chơi tay.** 139 chỗ ở 29 tệp, đổi bằng script (giữ thứ tự trừ, nối `fx(c,{quyDa})` vào mọi `return` sau đó); sửa tay `take` ở `ev-d1523a.js` (hàm phụ, nơi gọi bỏ giá trị trả về). Test: `tools/test-quy.js` chạy 28/62 sự kiện, 42 lần so tiền, không lệch; kqthat 130 nhánh không lỗi. 34 sự kiện còn lại (`rg_*`, `br_*`, `tl2_*`, `kinh_*`…) cần dựng họ khác, chi họ, đoàn người mới tới khoản tiền: chỉ kiểm cú pháp và phạm vi `fx`.
+
 **Mạch sự kiện (d.1.5.127, Tin 76, 77).** Đo trên trang: 1.298 sự kiện ngẫu nhiên, 18 thiếu meta (16 `vqn_*`, `vpv_1`, `tl_thong_gia_chê` vì id có chữ có dấu), 2 sai mạch (`t_q_thu_nha`, `f633_gieng`); đã vá, `addmeta.js` thêm `vqn`, `vpv` và nhận id có dấu. Phân loại con (subdomain) vẫn thô, chỉ dùng ở trang admin.
 
 **Phái đã tan không nhận người (d.1.5.125, Tin 76, 77), chưa chơi tay.** Bốn đường nhập phái bỏ phái tàn dư; sửa kèm `sectFor` ở `ev-v6710f.js` bốc ngẫu nhiên riêng ở lời kể và lựa chọn (mời phái A, nhập phái B). Test `tools/test-phaitan.js`.
@@ -35,7 +37,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 **Bản đồ vẽ lại bằng canvas (d.1.5.122, Tin 75), chưa chơi tay.** Bỏ lớp SVG 3.560 phần tử; nền và nét vẽ vào canvas đệm, dấu và nhãn vẽ mỗi khung. Đo bằng Chrome không GPU: kéo trung bình 16 ms, không khung nào quá 33 ms; phóng có 2 khung chậm (khoảng 90 ms) khi vượt vùng đệm. Test `tools/do-ban-do.js`, `tools/test-wmap.js`, `tools/test-wmap2.js` qua hết. Mất: dấu không còn nhận tiêu điểm Tab từng cái (thay bằng phím trên cả bản đồ). Còn lại của Tin 75: hòa ước nhiều điều khoản (.123), bộ máy điều nhịp (.124).
 
-**Năm lỗi từ bốn ảnh họ Đồng (d.1.5.116, Tin 72), chưa chơi tay.** Engine tự thêm dòng Công quỹ khi sự kiện trừ tiền thẳng (khoảng 139 chỗ ở 26 file, chưa đổi từng chỗ sang `fx`); `tki_vu_2` nhớ đúng người cứu; Lời thách thức ở thành, của quan; lũ, châu chấu, hạn ở thành; thương đoàn cách 5 năm. Test: `tools/test-tin72.js` (mới), test-tin70, test-qtv2, test-trongtam, tự chơi 15 năm không có dòng Công quỹ trùng, check-all.
+**Năm lỗi từ bốn ảnh họ Đồng (d.1.5.116, Tin 72), chưa chơi tay.** Engine tự thêm dòng Công quỹ khi sự kiện trừ tiền thẳng (139 chỗ ở 29 file; đã đổi hết sang `fx` ở d.1.5.128); `tki_vu_2` nhớ đúng người cứu; Lời thách thức ở thành, của quan; lũ, châu chấu, hạn ở thành; thương đoàn cách 5 năm. Test: `tools/test-tin72.js` (mới), test-tin70, test-qtv2, test-trongtam, tự chơi 15 năm không có dòng Công quỹ trùng, check-all.
 
 **Mười lỗi từ save họ Đồng năm 30 (d.1.5.116, Tin 70), chưa chơi tay.** Sửa: việc hẹn tới hạn kiểm lại điều kiện sự kiện (cưới hai lần); thuế binh có hồi chiêu, nhà quyền quý không gặp lính về thu; `qg_c` không nói đã ngồi ghế; nhận ghế mới có ngay hộp Việc của chức; Yết bảng khoa cử, võ cử vào nhật ký; thánh ân, sai phạm ghi tăng giảm; con nhà quyền quý không làm thuê; `qtv_dan`, `qtv_thue`, `qtv_an`, `qtv_kinh2`, `qtv_kinh4`, `qtv_kinh9`, `qtv_kinh11` chỉ ghế địa phương; danh hiệu không ghi trùng nhật ký. Không sửa: NPC mồ côi "Đồng Lệ Đoan" là bà con xa nên mang họ nhà là đúng; chữ "bé" cho đứa trẻ 14–15 tuổi giữ. Test: `tools/test-tin70.js` (mới), `test-qtv2`, `test-trongtam`, check-all.
 
