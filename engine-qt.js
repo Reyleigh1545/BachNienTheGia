@@ -138,9 +138,10 @@ function deBat(c,sup){const tb=E().bacOf(c)+1;const g=ghe(c,tb,{nhuong:1});const
   const canVua=(g.T.r||0)>=4;const pV=canVua?vuaXet(g.k,c):1;
   /* d.1.5.98 (Tin 41, mục 11 "thế gia chưa tham gia tranh ghế" khi đề bạt): ghế bậc trên đang trống thì một thế gia cùng nước có thể đưa người tranh (ứng viên chốt theo ghế, seatCands);
      thế gia thân với nhà (quan hệ từ 40) thì nhường; còn lại so tài với người được đề bạt, thua thì người của thế gia ngồi ghế thật (rivalNote), mình chờ năm sau, vẫn giữ một lần vượt */
-  {const st=X.EC.offState(g.k);if(st&&st.vac&&!st.holder){const cd=(X.EC.seatCands(g.k,st)||[]).filter(z=>z.house)[0];const hs=cd&&X.EC.house?X.EC.house(cd.house):null;
+  /* d.1.5.117 (Tin 43, chủ dự án chọn "Cho chen cả hai"): thế gia chen cả ghế trống lẫn ghế người cũ cáo lão hay nhường lại; thắng ghế người cũ thì người cũ rời ghế trước rồi người của thế gia ngồi vào */
+  {const st=X.EC.offState(g.k);const trong=st&&st.vac&&!st.holder;const huu=st&&!st.vac&&!st.holder&&!g.trong;if(trong||huu){const cd=(X.EC.seatCands(g.k,st)||[]).filter(z=>z.house)[0];const hs=cd&&X.EC.house?X.EC.house(cd.house):null;
     if(cd&&hs&&(hs.rel||0)<40){const ta=X.EC.myAb(c)+(sup?5:0);const pT=clamp(cd.ab/(cd.ab+ta)-((hs.rel||0)/400),0.1,0.8);
-      if(chance(pT)){const t=X.EC.rivalNote(c,g.k);qk(c).v=Math.max(0,qk(c).v-1);log(`${supT} đề bạt ${nameOf(c)} lên ${E().seatName(g.k)}, nhưng ${String(t).replace(/<[^>]+>/g,'').trim()}`,'hi');return}}}}
+      if(chance(pT)){if(huu){const cu=st.n;const gia=(st.age||50)>=60;st.vac=true;log(`${cu} ${gia?'cáo lão':'nhường ghế, được điều sang nha môn khác'}, ghế ${E().seatName(g.k)} để trống.`,'gd')}const t=X.EC.rivalNote(c,g.k);qk(c).v=Math.max(0,qk(c).v-1);log(`${supT} đề bạt ${nameOf(c)} lên ${E().seatName(g.k)}, nhưng ${String(t).replace(/<[^>]+>/g,'').trim()}`,'hi');return}}}}
   const d={key:g.k,sup:sup&&sup.np?sup.np.id:null,supN:sup?sup.n:'',supG:sup?E().seatName(sup.key):'',kc:kc&&kc.np?kc.np.id:null,kcN:kc?kc.n:'',vua:canVua?vuaTen():'',okK:chance(pK),okV:chance(pV),xa:g.xa};
   if(!d.okK||!d.okV){qk(c).v=Math.max(0,qk(c).v-1);log(`${supT} đề bạt ${nameOf(c)} lên ${E().seatName(g.k)}, nhưng ${!d.okK?'Khảo công ty '+(d.kcN||'bộ Lại')+' gạt đi':vuaTen()+' chưa phê'}.`,'hi');
     if(E().isCtrl(c))enqueue('ev',c.id,{ev:'qt_debat',data:d});return}

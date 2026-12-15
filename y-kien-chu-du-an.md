@@ -1544,3 +1544,4 @@ Chưa sửa gì, chờ chủ dự án bảo.
 
 > làm tiếp các việc trên đi
 
+*Việc 3 (15/12, nhánh v7.0.0-d.1.5.117):* thế gia chen cả ghế người cũ cáo lão hay nhường lại khi đề bạt; thắng thì người cũ rời ghế, người thế gia ngồi vào. Test: test-thegia-cao-lao (mới), test-qtv3 ba lần, check-all; chưa chơi tay.
