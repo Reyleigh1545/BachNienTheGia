@@ -92,8 +92,8 @@ return [
     {l:'Từ chối quà, bảo để dành cho con',ax:{rong:3},f:c=>'Tiếng thơm càng lan.'+fx(c,{cfame:6})}]},
 {id:'v61_ta_dien_xin_giam',t:'Tá điền xin giảm tô',fixed:1,k:'Ruộng đất',
  x:c=>`Năm nay thiên tai, tá điền mất mùa, kéo nhau đến xin giảm tô.`,
- o:[{l:'Miễn tô năm nay',ax:{rong:4},f:c=>{S().money-=Math.round(G.D.CROPS.lua.y*(S().farm.fld||0)*0.2*G.mk('lua'));return 'Tá điền khóc vì mừng. Công quỹ hụt một khoản.'+fx(c,{cfame:8,on:3})}},
-    {l:'Giảm một nửa',f:c=>{S().money-=Math.round(G.D.CROPS.lua.y*(S().farm.fld||0)*0.1*G.mk('lua'));return 'Hai bên cùng chịu.'+fx(c,{cfame:3})}},
+ o:[{l:'Miễn tô năm nay',ax:{rong:4},f:c=>{const _q1=(Math.round(G.D.CROPS.lua.y*(S().farm.fld||0)*0.2*G.mk('lua')));S().money-=_q1;return ('Tá điền khóc vì mừng. Công quỹ hụt một khoản.'+fx(c,{cfame:8,on:3}))+fx(c,{quyDa:-_q1})}},
+    {l:'Giảm một nửa',f:c=>{const _q2=(Math.round(G.D.CROPS.lua.y*(S().farm.fld||0)*0.1*G.mk('lua')));S().money-=_q2;return ('Hai bên cùng chịu.'+fx(c,{cfame:3}))+fx(c,{quyDa:-_q2})}},
     {l:'Tô vẫn là tô',ax:{rong:-3},f:c=>'Tá điền ngậm ngùi về bán nốt đồ đạc nộp tô.'+fx(c,{cfame:-5,on:-2})}]},
 /* ============ TIỀN RIÊNG, CỦA CHUNG ============ */
 {id:'v61_tien_rieng_mat',t:'Mất túi tiền riêng',age:[16,80],c:c=>!G.isHead(c)&&c.purse>=m(2),w:0.6,cd:60,k:'Tiền riêng',
@@ -124,7 +124,7 @@ return [
 {id:'v61_chi_xin_hoc',t:'Cháu chi phái xin về học',age:[25,80],c:c=>G.isHead(c)&&alive().some(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55),w:0.6,cd:60,k:'Gia tộc',
  x:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);return `Chi phái nhà nghèo, nhưng cháu ${esc(k.given)} sáng dạ khác thường. Cha mẹ cháu xin cho về nhà chính học cùng anh em.`},
  o:[{l:'Nhận về, công quỹ lo học',f:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);k.hh=G.mainHH();G.addRel(k,c,12);return `${esc(k.given)} dọn về nhà chính.`+fx(c,{on:3,cfame:2})}},
-    {l:'Gửi ít tiền cho tự học ở nhà',c:()=>G.money()>=m(3),f:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);G.hhOf(k).money+=m(3);S().money-=m(3);return 'Chi phái cảm tạ.'+fx(c,{on:1})}},
+    {l:'Gửi ít tiền cho tự học ở nhà',c:()=>G.money()>=m(3),f:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);G.hhOf(k).money+=m(3);const _q3=(m(3));S().money-=_q3;return ('Chi phái cảm tạ.'+fx(c,{on:1}))+fx(c,{quyDa:-_q3})}},
     {l:'Từ chối, nhà chính cũng chật',f:c=>'Chi phái buồn lòng.'+fx(c,{on:-2})}]},
 /* ============ NỘI TRỢ ============ */
 {id:'v61_noi_khong_cam',t:'Không cam lòng bếp núc',age:[18,45],c:c=>c.job==='noi'&&(c.tri>=70||ax(c,'tv')>=65),w:1.2,cd:48,k:'Gia đình',

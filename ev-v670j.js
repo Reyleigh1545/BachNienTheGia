@@ -7,14 +7,15 @@ const S=()=>G.S();const m=v=>G.mm(v);const FM=v=>G.fmtMoney(v);const N=c=>esc(c.
 const GJ=o=>Object.assign({tags:{},k:'Giang hồ',job:['hiep'],age:[16,70],pcd:60,cd:24,w:1.1,ms:1},o);
 const rk=c=>(c.flags&&c.flags.gh)||0;
 const sects=()=>(S().wr&&S().wr.sects)||[];
+const phaiSong=s=>!!s&&!(window.BN_WPC&&!window.BN_WPC.song(s)); /* d.1.5.125: phái đã tan (world-phaichien.js, 10 năm tàn dư) không nhận người */
 const sectOf=c=>{const id=c.flags&&c.flags.ghs;return sects().find(s=>s.id===id)||null};
 const rival=c=>{const mine=c.flags&&c.flags.ghs;const o=sects().filter(s=>s.id!==mine);return o.length?pick(o):{n:'một môn phái lạ',al:'trung',boss:'một chưởng môn',pow:50}};
 const AL={chinh:'chính phái',ta:'tà phái',trung:'phái trung lập'};
 const lvUp=(c,to)=>{const d=to-(c.lv||0);return d>0?{lv:d}:{}};
 const L=[
-GJ({id:'gh_nhap_mon',t:'Nhập môn phái',c:c=>rk(c)===0&&sects().length>0&&!(c.flags.ghs),once:1,age:[16,45],
- x:c=>{const a=sects().filter(s=>s.al!=='ta'),b=sects().find(s=>s.al==='ta');return `${N(c)} lang bạt đã lâu, nay nghe nói ${a.length?esc(a[0].n)+(a[1]?' và '+esc(a[1].n):''):'vài môn phái'} đang thu nhận môn sinh${b?`, còn ${esc(b.n)} thì mời chào bằng cách riêng`:''}. Đi mãi một mình thì võ nghệ cũng chỉ đến thế.`},
- o:c=>{const ch=sects().filter(s=>s.al==='chinh'),tr=sects().filter(s=>s.al==='trung'),ta=sects().filter(s=>s.al==='ta');const out=[];
+GJ({id:'gh_nhap_mon',t:'Nhập môn phái',c:c=>rk(c)===0&&sects().some(phaiSong)&&!(c.flags.ghs),once:1,age:[16,45],
+ x:c=>{const a=sects().filter(s=>s.al!=='ta'&&phaiSong(s)),b=sects().find(s=>s.al==='ta'&&phaiSong(s));return `${N(c)} lang bạt đã lâu, nay nghe nói ${a.length?esc(a[0].n)+(a[1]?' và '+esc(a[1].n):''):'vài môn phái'} đang thu nhận môn sinh${b?`, còn ${esc(b.n)} thì mời chào bằng cách riêng`:''}. Đi mãi một mình thì võ nghệ cũng chỉ đến thế.`},
+ o:c=>{const ch=sects().filter(s=>s.al==='chinh'&&phaiSong(s)),tr=sects().filter(s=>s.al==='trung'&&phaiSong(s)),ta=sects().filter(s=>s.al==='ta'&&phaiSong(s));const out=[];
   if(ch.length){const s=ch[0];out.push({l:`Bái vào ${s.n}`,r:[{vo:1,eq:0.5},70],y:c=>{c.flags.gh=1;c.flags.ghs=s.id;return `${esc(s.n)} nhận ${N(c)} làm môn sinh. Danh môn chính phái, quy củ nghiêm, nhưng đường đi rõ ràng.`+fx(c,{vo:2,fame:4,tam:6})},n:c=>`Chưởng môn thử tay ba hiệp rồi lắc đầu. ${N(c)} ra về.`+fx(c,{tam:-5})})}
   if(tr.length){const s=tr[0];out.push({l:`Vào ${s.n}`,f:c=>{c.flags.gh=1;c.flags.ghs=s.id;return `${esc(s.n)} không hỏi nhiều, miễn có tay nghề. ${N(c)} thành môn sinh.`+fx(c,{vo:1,tam:4})}})}
   if(ta.length){const s=ta[0];out.push({l:`Theo ${s.n}`,f:c=>{c.flags.gh=1;c.flags.ghs=s.id;return `${esc(s.n)} dạy những chiêu hiểm, đổi lại đòi sự trung thành tuyệt đối. Tiếng tăm không đẹp.`+fx(c,{vo:3,fame:-6,liem:-4})}})}

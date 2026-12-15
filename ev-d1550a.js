@@ -116,7 +116,7 @@ const goc=[];window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);
    {l:'Cáo lui, xin giữ nguyên chức cũ',ax:{tiet:2},f:cc=>{const v=D(d);if(v)v.vua.nghi=cl(v.vua.nghi-10,0,95);return 'Người biết đủ thì vua không nghi.'+fx(cc,{liem:6,eq:3,tam:5})}}]),
  ev('vq_thanh_trung','Ngôi đổi, người cũ bị hỏi tội',(c,d)=>(D(d)&&the(d,D(d).vua,'quốc vương '+D(d).ten,6),`Người ${N(c)} theo là ${esc(d.tu)} đã thua. ${esc(d.moi)} lên ngôi, và danh sách người của phủ cũ đã nằm trên án thư.`),
   (c,d)=>[{l:'Dâng biểu tạ tội, xin giáng chức',f:cc=>{if((cc.lv||0)>0)cc.lv--;cc.flags.noPromoUntil=S().t+48;return 'Được tha, nhưng từ nay luôn có người để mắt.'+fx(cc,{fame:-10,tam:-10})}},
-   {l:`Dốc của nhà chạy chọt (${FM(m(40))})`,c:()=>g.money()>=m(40),r:[{_g:1,khau:0.6,eq:0.6},55],y:cc=>{S().money-=m(40);return 'Tên được gạch khỏi danh sách.'+fx(cc,{liem:-6,tam:-3})},n:cc=>{S().money-=m(40);g.quitOffice&&g.quitOffice(cc);return 'Tiền mất mà vẫn bị cách chức.'+fx(cc,{fame:-14,tam:-14})}},
+   {l:`Dốc của nhà chạy chọt (${FM(m(40))})`,c:()=>g.money()>=m(40),r:[{_g:1,khau:0.6,eq:0.6},55],y:cc=>{const _q1=(m(40));S().money-=_q1;return ('Tên được gạch khỏi danh sách.'+fx(cc,{liem:-6,tam:-3}))+fx(cc,{quyDa:-_q1})},n:cc=>{const _q2=(m(40));S().money-=_q2;g.quitOffice&&g.quitOffice(cc);return ('Tiền mất mà vẫn bị cách chức.'+fx(cc,{fame:-14,tam:-14}))+fx(cc,{quyDa:-_q2})}},
    {l:'Cáo quan về quê ngay trong đêm',f:cc=>{g.quitOffice&&g.quitOffice(cc);return 'Treo ấn mà đi, còn giữ được cả nhà.'+fx(cc,{tam:-8,liem:3})}}]),
  ev('vq_yen_vuong','Yến trong vương cung',(c,d)=>{const v=D(d);if(!v)return '';the(d,v.vua,'quốc vương '+v.ten,6);const q=v.quy[0];return `Vua ${v.ten}, ${esc(v.vua.n)}, mở yến. ${N(c)} được xếp ngồi gần ${esc(q.n)}, ${esc(q.tuoc)}. Rượu qua ba tuần, vua hỏi ${N(c)} nghĩ gì về việc ngoài biên.`},
   (c,d)=>{const v=D(d);return [
@@ -125,7 +125,7 @@ const goc=[];window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);
    {l:`Xin phép nhường lời cho ${v?v.quy[0].n:'bậc trên'}`,ax:{tiet:1},f:cc=>{if(v)v.phe[0].the=cl(v.phe[0].the+4,0,100);return 'Bậc trên hài lòng.'+fx(cc,{eq:3,fame:1})}}]}),
  ev('vq_the_gia_moi','Thế gia gửi thiếp',(c,d)=>{const v=D(d);const g2=v&&v.gia[d.gi||0];if(g2)the(d,g2.chu,'gia chủ '+g2.sur+' Gia',5);return g2?`${esc(g2.sur)} Gia, một thế gia của ${v.ten} ở ${window.D.PROV[g2.p].n}, gửi thiếp mời. Gia chủ ${esc(g2.chu.n)} muốn biết nhà mình đứng ở đâu giữa các phe.`:''},
   (c,d)=>{const v=D(d);const g2=v&&v.gia[d.gi||0];if(!g2)return [{l:'Thôi',f:()=>''}];const lv=m(10);return [
-   {l:`Mang lễ đến, kết thân (${FM(lv)})`,c:()=>g.money()>=lv,f:cc=>{S().money-=lv;g2.the=cl(g2.the+3,0,100);S().vqThan=S().vqThan||{};S().vqThan[d.nat+g2.sur]=(S().vqThan[d.nat+g2.sur]||0)+1;return 'Hai nhà qua lại, đường làm ăn và đường quan đều rộng hơn một chút.'+fx(cc,{cfame:6,fame:5})}},
+   {l:`Mang lễ đến, kết thân (${FM(lv)})`,c:()=>g.money()>=lv,f:cc=>{const _q3=(lv);S().money-=_q3;g2.the=cl(g2.the+3,0,100);S().vqThan=S().vqThan||{};S().vqThan[d.nat+g2.sur]=(S().vqThan[d.nat+g2.sur]||0)+1;return ('Hai nhà qua lại, đường làm ăn và đường quan đều rộng hơn một chút.'+fx(cc,{cfame:6,fame:5}))+fx(cc,{quyDa:-_q3})}},
    {l:'Đến chơi mà không hứa theo phe nào',r:[{_g:1,eq:0.7,khau:0.5},55],y:cc=>fx(cc,{eq:2,cfame:3}),n:cc=>'Người ta cho là nhà mình khinh họ.'+fx(cc,{cfame:-4,tam:-3})},
    {l:'Cáo bận, không đi',f:cc=>fx(cc,{tam:1,cfame:-2})}]})
  ];

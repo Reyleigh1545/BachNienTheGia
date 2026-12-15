@@ -1,6 +1,7 @@
 // smoke run: node smoke.js <file:///...admin.html> <years>
 const {spawn}=require('child_process');const url=process.argv[2],years=+process.argv[3]||20;
-const prof=__dirname+'/../prof'+(process.env.PN||'');const port=9333;
+/* d.1.5.126: hồ sơ và cổng riêng mỗi lần chạy; chờ trang nạp thật thay vì chờ cứng 2,5 giây (check-all hay báo lỗi giả "BNTG is not defined", "setup: false") */
+const prof=__dirname+'/../prof'+(process.env.PN||'')+'-'+process.pid;const port=+process.env.PORT||(9400+Math.floor(Math.random()*500));
 const CHROME=process.env.CHROME||[ 'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium' ].find(p=>require('fs').existsSync(p))||'chrome'; /* d9.10: đặt biến môi trường CHROME nếu Chrome ở nơi khác */
 const ch=spawn(CHROME,['--headless=new','--disable-gpu','--no-first-run','--user-data-dir='+prof,'--remote-debugging-port='+port,'--allow-file-access-from-files',...(process.env.WS?['--window-size='+process.env.WS]:[]),'about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -14,12 +15,15 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const send=(method,params={})=>new Promise(r=>{const i=++id;wait[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
  const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.result?.exceptionDetails)return 'THROW '+(r.result.exceptionDetails.exception?.description||r.result.exceptionDetails.text).slice(0,400);if(r.result?.result?.value===undefined)return 'RAW '+JSON.stringify(r).slice(0,600);return r.result.result.value};
  await send('Runtime.enable');await send('Log.enable');await send('Page.enable');
- await send('Page.navigate',{url});await sleep(2500);
+ const doi=async(e,ms)=>{const t0=Date.now();while(Date.now()-t0<ms){if((await ev(e))===true)return true;await sleep(200)}return false};
+ await send('Page.navigate',{url});await doi(`typeof BNTG==='object'&&!!document.querySelector('[data-m="new"]')`,30000);
  console.log('boot:',await ev(`(()=>{const b=document.querySelector('[data-m="new"]');if(b)b.click();return !!b})()`));
- await sleep(500);
+ await doi(`!!document.querySelector('#modal [data-go], #modal .choices button, #modal [data-slot]')`,10000);
  console.log('modal:',await ev(`(document.querySelector('#modal')||{}).innerText?.slice(0,200)`));console.log('setup:',await ev(`(()=>{let b=document.querySelector('#modal [data-go]');if(!b){const all=[...document.querySelectorAll('#modal .choices button, #modal [data-slot]')];const x=all.find(y=>/trống/i.test(y.innerText))||all[0];if(x)x.click();{const y=document.querySelector('#modal [data-y]');if(y)y.click()}b=document.querySelector('#modal [data-go]')}if(b)b.click();return !!b})()`));
- await sleep(800);
+ await doi(`!!(window.BNTG&&BNTG.S&&BNTG.S())`,15000);
  console.log('state:',await ev(`(()=>{const S=BNTG.S();return S?('t='+S.t+' people='+S.people.length+' head='+S.head):'no S'})()`));
  console.log(await ev(require('fs').readFileSync(process.argv[3],'utf8')));
  console.log('errors:',errs.length);errs.slice(0,25).forEach(e=>console.log(' ',e));
- ws.close();ch.kill();process.exit(0)})().catch(e=>{console.error(e);ch.kill();process.exit(1)});
+ ws.close();xong(0)})().catch(e=>{console.error(e);xong(1)});
+/* tắt Chrome rồi xóa hồ sơ của lần chạy này */
+function xong(code){try{ch.kill()}catch(e){}let n=0;const xoa=()=>{try{require('fs').rmSync(prof,{recursive:true,force:true});process.exit(code)}catch(e){if(++n>20)process.exit(code);setTimeout(xoa,250)}};setTimeout(xoa,300)}

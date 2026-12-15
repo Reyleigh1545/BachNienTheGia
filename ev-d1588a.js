@@ -11,17 +11,24 @@ const ten=k=>esc(G.seatName?G.seatName(k):k);
 const tra=(t,v)=>`<span class="fx"><span class="${v>=0?'up':'down'}">${t} ${v>=0?'+':'−'}${Math.abs(v)}</span></span>`;
 /* d.1.5.96: cách làm của quan đổi thật lòng dân, trật tự khu ghế đóng */
 const vung=(c,dl,dt)=>{try{const W=G.seatWh&&G.seatWh(c.seat);if(!W||!W.local)return '';const kt=G.kt&&G.kt.ensure?G.kt.ensure():S().kt;const k=kt&&kt.k&&kt.k[W.p];if(!k)return '';k.long=Math.max(0,Math.min(100,(k.long||50)+dl));k.trat=Math.max(0,Math.min(100,(k.trat||50)+dt));return tra('Lòng dân trong vùng',dl)+tra('Trật tự trong vùng',dt)}catch(e){return ''}};
+/* d.1.5.115: một câu kết quả cho mỗi hướng trọng tâm */
+const KQ={de:'Mùa khô năm ấy đê được đắp cao, mương được nạo vét.',nong:'Phu dịch giảm, nhà nông có thêm ngày ra đồng.',an_dan:'Lính tuần đêm khắp các ngả, trộm cắp vãn hẳn.',kien:'Công đường mở từ sáng tới tối, đơn kiện không còn dồn đống.',
+ du:'Ngạch thuế thu đủ và sớm; dân thì kêu khó.',khoan:'Nhà nghèo được giãn hạn, nhà giàu phải nộp trước.',so:'Thức khuya rà sổ, lòi ra nhiều đinh và ruộng khai thiếu.',cho:'Thuế chợ nhẹ đi, thuyền buôn ghé bến đông hơn.',
+ tra:'Mỗi án đều tra tới gốc, chậm mà ít oan.',nhanh:'Án xử trong ngày, rương án tồn vơi dần.',tuan:'Đêm nào cũng dẫn lính đi tuần, mấy ổ trộm bị bắt.',nguc:'Ngục được sửa lại, mấy người giam lâu được xét lại án.',
+ thi:'Học trò học ngày học đêm, kỳ thi tới nhiều người đỗ.',ngheo:'Lớp mở thêm buổi tối cho con nhà nghèo, chỉ lấy học phí tượng trưng.',sach:'Soạn xong một tập bài giảng, học trò chép truyền tay.',giao:'Danh sĩ trong vùng về giảng, văn nhân kéo tới đàm đạo.',
+ hac:'Sổ hặc dày lên, nhiều nha môn bắt đầu dè chừng.',gian:'Sớ can gián dâng lên, triều đình bàn tán.',hoa:'Chỉ hặc việc lớn, các nha môn dễ thở hơn.',dan:'Cổng nha mở nhận đơn kêu oan, đơn tới mỗi ngày.',
+ han:'Giấy tờ không trễ hạn một ngày nào.',gon:'Bỏ bớt mấy lệ giấy tờ thừa, việc trong nha chạy nhanh hơn.',giao_kinh:'Đi lại thăm hỏi các nha môn, việc nhờ đâu được đó.',kem:'Kèm mấy thư lại mới, họ làm việc ra dáng hơn.',
+ le:'Việc giao hết cho nha lại; lễ vào đều, dân bị hạch sách.'};
 return [
 QT({id:'qt_viec',t:'Việc của chức',
  x:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q())return `${N(c)} lo việc quan như mọi năm.`;const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const v=Q().viec(Tm);const q=Q().qk(c);const h=q.h[q.h.length-1];
   /* d.1.5.113 (Tin 63: lời kể dài dòng): còn hai câu; cấp trên đã có thẻ chân dung ở đầu hộp */
-  return `${N(c)}, ${ten(c.seat)}: ${v[0]}. Chỉ tiêu năm nay ${Q().chiTieu(Tm)} điểm${h?` (năm rồi ${h.sc}, ${['không đạt','đạt','vượt'][h.gr]})`:''}; cách làm chọn hôm nay giữ ba năm.`},
- o:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q())return [{l:'Thôi',f:()=>''}];const v=Q().viec(Tm);const n=T(d);const b=Q().bong(c);const bieu=b*3;
-  const L=[{l:v[1],f:cc=>{cc.flags.qtE=cc.flags.qtCach=1;return 'Vất vả, nhưng việc chạy đều, công khảo cao.'+vung(cc,3,2)+fx(cc,{tam:-3,suc:-2,m:1})}},
-   {l:'Làm đúng phận, việc nào ra việc nấy',f:cc=>{cc.flags.qtE=cc.flags.qtCach=0;return 'Không ai khen, không ai trách.'+fx(cc,{tam:1})}},
-   {l:'Buông cho nha lại, nhận lễ của kẻ cầu cạnh',f:cc=>{cc.flags.qtE=cc.flags.qtCach=-1;return 'Lễ vào đều, dân bị nha lại hạch sách.'+vung(cc,-3,-2)+fx(cc,{purse:b*2,liem:-4})}}];
-  if(n)L.push({l:`Biếu ${esc(n.n)} (${FM(bieu)})`,c:()=>(c.purse||0)>=bieu||G.money()>=bieu,f:cc=>{cc.flags.qtE=cc.flags.qtCach=0;const tui=(cc.purse||0)>=bieu;const r=G.tie.rel(n,10,'được biếu lễ');return `${esc(n.n)} nhận lễ, cười nói vui vẻ.`+fx(cc,Object.assign(tui?{purse:-bieu}:{money:-bieu},{liem:-2,qh:r}))}});
-  return L}}),
+  return `${N(c)}, ${ten(c.seat)}: ${v[0]}. Chỉ tiêu năm nay ${Q().chiTieu(Tm)} điểm${h?` (năm rồi ${h.sc}, ${['không đạt','đạt','vượt'][h.gr]})`:''}; việc trọng tâm chọn hôm nay giữ ba năm.`},
+ /* d.1.5.115 (Tin 69): chọn việc trọng tâm theo loại ghế (bảng TRONG ở engine-qt.js), không còn thang tận tâm, đúng phận, buông, biếu */
+ o:(c,d)=>{const Tm=ghe(c);if(!Tm||!Q()||!Q().trongDS)return [{l:'Thôi',f:()=>''}];
+  return Q().trongDS(Tm,c).map(F=>({l:F.l,f:cc=>{cc.flags.qtCach=F.k;cc.flags.qtE=Q().trongE(cc,F);const a=Q().trongAp(cc,F);const me=Object.assign({},a.me);
+   if(me.qhSup){const [sp,v]=me.qhSup;me.qh=G.tie.rel(sp,v,'cách làm việc của cấp dưới');delete me.qhSup}
+   return (KQ[F.k+'_'+Tm.tag]||KQ[F.k]||'')+a.dong.map(([t,v])=>tra(t,v)).join('')+fx(cc,me)}}))}}),
 QT({id:'qt_debat',t:'Đề bạt',
  x:(c,d)=>{const n=d.sup&&G.tie.get(d.sup);if(n)d.npc=n.id;const Tm=G.seatTm(d.key);
   /* d.1.5.113 (Tin 63): rút còn một, hai câu */

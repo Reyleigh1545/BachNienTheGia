@@ -4,6 +4,7 @@ const {R,pick,chance,fx,esc}=G;
 const S=()=>G.S();const m=v=>G.mm(v);const N=c=>esc(c.given);
 const rk=c=>(c.flags&&c.flags.gh)||0;
 const sects=()=>(S().wr&&S().wr.sects)||[];
+const phaiSong=s=>!!s&&!(window.BN_WPC&&!window.BN_WPC.song(s)); /* d.1.5.125: phái đã tan (world-phaichien.js, 10 năm tàn dư) không nhận người */
 const sectOf=c=>{const id=c.flags&&c.flags.ghs;return sects().find(s=>s.id===id)||null};
 const GJ=o=>Object.assign({tags:{},k:'Giang hồ',job:['hiep'],age:[16,70],pcd:60,cd:36,w:1,ms:1},o);
 return [
@@ -12,7 +13,7 @@ GJ({id:'gh_len_de_tu',t:'Thử thách lên đệ tử',c:c=>rk(c)===1&&c.lv>=1&&
  o:c=>[{l:'Dự đủ ba ải',r:[{vo:1,suc:0.5,tri:0.4},55],y:c=>{c.flags.gh=2;return 'Qua được cả ba ải, được chưởng môn đích thân trao áo đệ tử.'+fx(c,{vo:R(2,4),fame:R(4,8),tam:6})},n:c=>'Gãy ở ải thứ hai, phải dưỡng thương lâu ngày. Phải đợi khóa sau.'+fx(c,{suc:-R(8,15),tam:-4})},
   {l:'Xin hoãn, luyện thêm vài năm',f:c=>'Chưởng môn gật đầu, ghi tên vào khóa sau.'+fx(c,{vo:1})}]}),
 GJ({id:'gh_phai_chien',t:'Hai phái khai chiến',fixed:1,
- x:(c,d)=>{const s=sectOf(c);const w=S().wr&&S().wr.gwar;const o=w&&s?sects().find(z=>z.id===(w.a===s.id?w.b:w.a)):null;return s&&o?`${esc(s.n)} và ${esc(o.n)} đang giao tranh vì địa bàn. Chưởng môn gọi mọi đệ tử, ai cũng phải chọn đứng đâu.`:'Cuộc giao tranh đã lắng, không còn ai nhắc.'},
+ x:(c,d)=>{const s=sectOf(c);const w=S().wr&&S().wr.gwar;const o=w&&s?sects().find(z=>z.id===(w.a===s.id?w.b:w.a)):null;return s&&o?`${esc(s.n)} và ${esc(o.n)} đang giao tranh ${window.BN_WPC?esc(window.BN_WPC.lyTxt(w)):'vì địa bàn'}. Chưởng môn gọi mọi đệ tử, ai cũng phải chọn đứng đâu.`:'Cuộc giao tranh đã lắng, không còn ai nhắc.'},
  o:(c,d)=>{const s=sectOf(c);const w=S().wr&&S().wr.gwar;if(!s||!w||(w.a!==s.id&&w.b!==s.id))return [{l:'Thôi',f:()=>''}];const me=w.a===s.id?'da':'db';return [
   {l:'Ra trận cùng môn phái',r:[{vo:1,suc:0.6},rk(c)>=3?60:48],y:c=>{w[me]++;return 'Phái mình thắng một trận quan trọng, tên ngươi được nhắc nhiều.'+fx(c,{vo:R(1,3),fame:R(4,8),merit:2,suc:-R(3,8)})},n:c=>{w[me]--;return 'Phái mình thua, ngươi trốn thoát với vết thương nặng.'+fx(c,{suc:-R(12,24),tam:-6})}},
   {l:'Đứng ra hòa giải hai bên',r:[{eq:1,tri:0.6},40],y:c=>{w.len=Math.max(w.yrs+1,w.len-1);return 'Hai bên chịu ngồi lại sớm hơn, bớt đổ máu. Giang hồ trọng người này.'+fx(c,{fame:R(6,12),eq:2,tam:5})},n:c=>'Không bên nào nghe, ngươi bị cả hai nghi ngờ.'+fx(c,{fame:-3,tam:-4})},
@@ -28,7 +29,7 @@ GJ({id:'gh_chien_ket',t:'Kết cuộc cuộc chiến phái',fixed:1,
   {l:'Nhận phần thưởng, nhắc anh em giữ lễ',f:c=>'Phái thắng nhưng không kiêu. Địa bàn yên ổn, tiếng ngươi vang xa.'+fx(c,{fame:R(6,12),tam:5})},
   {l:'Xin mở rộng địa bàn, tranh thêm một mảnh',r:[{vo:1,muu:0.4},50],y:c=>{s.pow=Math.min(100,(s.pow||50)+4);return 'Thắng thêm một trận nhỏ, địa bàn rộng thêm. Phái nhớ công ngươi.'+fx(c,{fame:R(5,10),merit:2,suc:-R(3,8)})},n:c=>{s.pow=Math.max(5,(s.pow||50)-3);return 'Tham quá bị phản đòn, mất vài huynh đệ. Ngươi bị trách.'+fx(c,{fame:-4,suc:-R(8,14),tam:-5})}}]:[
   {l:'Ở lại gánh vác, giữ lấy môn phái',f:c=>{s.pow=Math.min(100,(s.pow||50)+2);return 'Mấy năm khó khăn, nhưng phái còn đó. Anh em nhớ người ở lại.'+fx(c,{fame:R(4,8),eq:1,tam:-3})}},
-  {l:'Xin chuyển sang phái khác',f:c=>{c.flags.gh=1;const L=sects().filter(z=>z.id!==s.id);if(L.length){c.flags.ghs=pick(L).id}delete c.flags.ghc;return 'Ngươi cúi chào chưởng môn cũ rồi đi. Làm lại từ môn sinh ở nơi mới.'+fx(c,{fame:-3,tam:-4})}}]}}),
+  {l:'Xin chuyển sang phái khác',c:()=>sects().some(z=>z.id!==s.id&&phaiSong(z)),f:c=>{c.flags.gh=1;const L=sects().filter(z=>z.id!==s.id&&phaiSong(z));if(L.length){c.flags.ghs=pick(L).id}delete c.flags.ghc;return 'Ngươi cúi chào chưởng môn cũ rồi đi. Làm lại từ môn sinh ở nơi mới.'+fx(c,{fame:-3,tam:-4})}}]}}),
 GJ({id:'gh_bk_kiem',t:'Quyển kiếm phổ cũ',c:c=>rk(c)>=1&&!(c.flags.bk&&c.flags.bk.kiem),pcd:120,
  x:c=>`Trong rương đồ của một sư huynh quá cố, ${N(c)} tìm thấy quyển kiếm phổ nhiều trang đã mủn. Chiêu thức khác hẳn những gì môn phái dạy.`,
  o:c=>[{l:'Lén luyện, giấu không nói',r:[{vo:1,tri:0.5},55],y:c=>{c.flags.bk=Object.assign(c.flags.bk||{},{kiem:1});return 'Mấy tháng đêm luyện, kiếm pháp tinh tiến thấy rõ.'+fx(c,{vo:R(3,5)})},n:c=>'Luyện sai đường, kinh mạch rối loạn.'+fx(c,{suc:-R(8,16),tam:-4})},

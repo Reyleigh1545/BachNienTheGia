@@ -215,7 +215,7 @@ A({id:'nong_tra_no',t:'Đến hạn trả nợ ruộng',
 /* ================= BUÔN BÁN ================= */
 {id:'buon_hang_hiem',t:'Hàng hiếm về bến',job:['tieunhi','hangrong','chu'],
  x:c=>{const g=pick(['huong','to','gom']);c.flags.hh=g;return `Một thuyền buôn cập bến với lô ${G.GOODS[g].n.toLowerCase()} giá rẻ hơn chợ ba phần.`},
- o:[{l:'Mua về kho',c:()=>G.money()>=m(20),f:c=>{const g=c.flags.hh;const q=Math.floor(m(20)/(G.GOODS[g].p*0.7));S().money-=m(20);toKho(g,q);return `Nhập ${q} ${G.GOODS[g].u} vào kho. Xem trang Kho để bán hoặc chở đi xa.`}},
+ o:[{l:'Mua về kho',c:()=>G.money()>=m(20),f:c=>{const g=c.flags.hh;const q=Math.floor(m(20)/(G.GOODS[g].p*0.7));const _q1=(m(20));S().money-=_q1;toKho(g,q);return (`Nhập ${q} ${G.GOODS[g].u} vào kho. Xem trang Kho để bán hoặc chở đi xa.`)+fx(c,{quyDa:-_q1})}},
     {l:'Bỏ qua',f:c=>''}]},
 {id:'buon_lua_dao',t:'Lừa đảo',job:['tieunhi','hangrong','chu'],
  x:'Một khách lạ đặt mua lô hàng lớn, trả trước bằng ngân phiếu của một tiền trang lạ.',

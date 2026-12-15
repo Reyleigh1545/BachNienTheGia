@@ -124,3 +124,11 @@ details.wm-leg:not([open]){display:block}
 .wm-legc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px}
 .wm-leg .lg.mk{border-radius:50%;border:2.5px solid #c0301a;background:none}
 @media (max-width:860px){.wmbox{grid-template-columns:1fr}.wm-side{order:2;height:auto;max-height:60vh}.wmbox .wm{height:clamp(360px,62vh,700px)}}
+/* d.1.5.122 (Tin 75): bản đồ vẽ bằng canvas cỡ khung nhìn; vòng đỏ chỗ đang chọn là thẻ div nổi */
+.wm-cv{position:absolute;left:0;top:0;display:block}
+.wm-mk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}
+.wm-mk i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;box-sizing:border-box}
+.wm-mk .mk1{border:3px solid #c0301a}
+.wm-mk .mk2{border:2px solid #c0301a;animation:wmnhay 1.4s ease-out infinite}
+.wm-mk.khu .mk1{border-style:dashed}
+.wm:focus-visible{outline:2px solid #8f2614;outline-offset:2px}

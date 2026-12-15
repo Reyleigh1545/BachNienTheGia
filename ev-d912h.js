@@ -17,7 +17,7 @@ E({id:'y_trung_nhan',t:'Ý trung nhân',age:[16,32],c:c=>!G.married(c)&&c.spouse
  x:(c,d)=>{const {p,n}=prospect(c,d);return `Ở ${pick(['bến nước','hội chùa','chợ phiên','nhà một người bạn'])}, ${N(c)} gặp ${nm(n)}, một ${p.g==='nữ'?'cô gái':'chàng trai'} khiến tim đập loạn nhịp. Có thể nhìn kỹ: tuổi, nghề, tài năng của người ấy ở thẻ trên.`},
  o:(c,d)=>[
   {l:'Mạnh dạn ngỏ lời',r:[{mi:1,eq:0.8},50],y:c=>{marry(c,d,true);return `Hai người nên duyên vợ chồng! ${nm(T(d))} gật đầu ngay trong buổi gặp.`},n:c=>`Bị từ chối, buồn mấy tháng. ${nm(T(d))} nói chưa nghĩ chuyện chồng vợ.`+fx(c,{tam:-10})},
-  pay('Nhờ người làm mai',15,{r:[{mi:0.6,fame:0.5},42],y:c=>{G.S().money-=m(15);marry(c,d,false);return `Bà mối đi lại hai nhà, hôn sự thành.`},n:c=>`Nhà bên kia chê gia cảnh, bà mối về tay trắng.`+fx(c,{money:-m(15),tam:-6})}),
+  pay('Nhờ người làm mai',15,{r:[{mi:0.6,fame:0.5},42],y:c=>{const _q1=(m(15));G.S().money-=_q1;marry(c,d,false);return (`Bà mối đi lại hai nhà, hôn sự thành.`)+fx(c,{quyDa:-_q1})},n:c=>`Nhà bên kia chê gia cảnh, bà mối về tay trắng.`+fx(c,{money:-m(15),tam:-6})}),
   {l:'Chỉ dám nhìn từ xa, hẹn gặp lại',f:c=>{G.tie.later(T(d),c,'tie_ban_nho',R(6,18),{});return `Mình đứng nhìn theo ${nm(T(d))} rất lâu rồi về, lòng cứ rạo rực.`+fx(c,{tam:-2,eq:1})}}]}),
 /* ============ Con không ưng mối nhà chọn ============ */
 E({id:'hn_ep_gia',t:'Con không ưng mối nhà chọn',k:'Hôn nhân',w:0.5,cd:96,age:[16,26],c:c=>!c.spouse&&!c.away&&G.inMain(c)&&G.axv(c,'dl')>=60,

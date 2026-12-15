@@ -1487,3 +1487,130 @@ Không phải lỗi: "Ông Thục San" là họ Ông; "Lang băm cạnh tranh" r
 *Kết quả (14/12, cùng nhánh d.1.5.114):* thêm bốn mặt gốc (nam_16, nam_17, nu_16, nu_17; nam_16 lần đầu da quá đen, nam_17 mũi đỏ như chú hề, vẽ lại). Vẽ đủ bộ nam_16 (28 ảnh), nu_16 (21), nu_17 (21; 10 ảnh nghề ra tóc đen trên mặt bà cụ, vẽ lại bằng lời tả ép tóc bạc). Luật mới: nu_17 chỉ cho người từ 50 tuổi. Còn lại cho ngày mai: bộ nam_17 và thân phận hiếm cho ba khuôn mới. 26 khuôn, 727 ảnh. Soi bằng mắt; chưa xem trong game.
 
 **Tin 67 (14/12):** "push lên đi"
+
+**Tin 68 (14/12):** "sao quan văn bát phẩm lại  có bổng thấp hơn văn cửu phẩm vậy"
+*Trả lời (14/12):* chỗ thấy là "Ô Thu nhập trên thẻ"; cách xử "Giữ nguyên". Đã ghi thành luật trong CLAUDE.md, không đổi mã.
+
+**Tin 69 (14/12):** "hiện tại việc chức quan thực sự là cũng có rồi đấy, nhưng lựa chọn cứ bị giống nhau, cứ làm hết sức hoặc làm theo bổn phận hoặc mặc kệ hoặc đi đút lót, chẳng có phương án giải quyết khác nhau cho từng việc khác nhau gì cả"
+*Trả lời hộp (14/12):* phạm vi "Cả hai" (hộp Việc của chức và 96 việc ghế, chia hai đợt); kiểu chọn "Cách giải khác nhau" (3–4 cách hợp riêng từng việc, dựa vào tài khác nhau, được mất khác loại; nhận lễ hay lờ đi chỉ ở việc hợp); hộp chức "Chọn việc trọng tâm" (mỗi loại ghế 3–4 hướng riêng, tiền lễ chỉ hiện khi liêm thấp). Làm ở nhánh v7.0.0-d.1.5.115.
+*Kết quả đợt 1 (14/12, nhánh v7.0.0-d.1.5.115):* hộp Việc của chức đổi thành chọn việc trọng tâm (4 hướng mỗi loại ghế, tác dụng khác loại lên khu thật, cấp trên, sức, danh vọng; kéo việc ghế hợp hướng ra nhiều hơn; hướng nhận lễ chỉ khi liêm dưới 40). 42 việc ghế coi dân, thuế, án, học viết lại thành 3–4 cách giải khác nhau; 6 việc vốn đã khác giữ nguyên. Sửa kèm hai lỗi cũ: tháng 0 coi như chưa chọn hướng; "Một bà cụ" bị đổi thành "Một ông ông". Test máy: 205 lựa chọn ở 63 việc và từng hướng của 6 loại ghế không lỗi; chưa chơi tay. Đợt 2 (giám sát, giấy tờ, Thái y, võ) làm tiếp.
+*Kết quả đợt 2 (14/12):* việc giám sát, giấy tờ, Thái y, võ: thay hay thêm 16 lựa chọn ở 16 việc (dò lén, đối chất, dâng kế, chiêu hàng, thuê người, đối chiếu sổ làng…); hướng giám sát, giấy tờ kéo việc hợp hướng. Test máy: test-qtv2, test-qtv3, test-trongtam, check-all không lỗi; chưa chơi tay. Chưa push.
+
+## Tin 70 (14/12)
+
+> đọc file mới trong folder test result
+
+*Kết quả kiểm (14/12):* file mới nhất là save `bach-nien-the-gia_ho-Đồng_nam-30.json` (21:31). Save chơi trên bản cũ, không phải d.1.5.115: hướng việc của chức trong save là số 1, kiểu cũ. Nhà có 7 người sống, gia chủ Trọng Phương 48 tuổi, Tiến sĩ, Tri châu Thủy Phong tòng ngũ phẩm, Hầu tước; công quỹ khoảng 1.053 bạc. Lỗi tìm thấy:
+1. Cưới hai lần: Thiên Quảng cưới Mạnh Hồng Quế qua bà mối tháng 10 năm 29, bốn tháng sau chuỗi tình duyên cũ `tinh_hoi_xuan_b` vẫn ra, chọn "đi hỏi cưới" thì hiện "Đám cưới đơn sơ mà vui", trừ 360 đồng mà không cưới ai. Gốc: việc hẹn lúc tới hạn không kiểm lại điều kiện `c` của sự kiện (`engine.js` chỗ xử `S.sched`, chỉ kiểm ghế và nghề); `marry` không báo khi người đã có vợ.
+2. Thuế binh hai tháng liền: `w63_thue_luong` ra tháng 8 và tháng 9 năm 30, mỗi lần 3 bạc 600, chưa kể engine đã thu "Thuế binh năm nay" tháng 3. Lời kể "quan huyện sai lính về thu, cả xóm xì xào" cho nhà Hầu tước có quan ngũ phẩm ở kinh.
+3. Thắng ghế mà không có ghế: `qg_c` "Hai người cùng nhắm một ghế", chọn "cùng xin" thắng thì ghi "Mình được chọn", nhưng ghế không đổi, chỉ cộng thánh ân.
+4. Hộp Việc của chức đến trễ một năm sau đề bạt: tháng 3 năm 29 lên Tri châu nhưng hộp không ra, tháng 3 năm 30 mới ra, vì đề bạt được nhận sau khi kỳ khảo công đã chạy.
+5. Việc trạm dịch ra cho quan ở bộ: `qtv_kinh2` "Quan khách đòi tiếp đãi, sổ chi trạm" ra cho Chủ sự bộ Lễ. Nhiều việc ghế có cảnh làng, trạm, ngục không khóa ghế địa phương: `qtv_kinh2`, `qtv_kinh4`, `qtv_kinh9`, `qtv_an5`, `qtv_hoc8`…
+6. Kết quả võ cử không vào nhật ký: Trung Lân thi bốn năm liền, nhật ký chỉ ghi điểm ba vòng, câu đỗ trượt chỉ ở hộp Yết bảng.
+7. Dòng "Sai phạm", "Thánh ân" trong nhật ký không có số hay dấu (`engine.js` dòng 299 chỉ đẩy dấu, nhật ký mất dấu).
+8. NPC mồ côi nhà giúp nuôi mang họ nhà: "Đồng Lệ Đoan" không có trên gia phả, dễ tưởng người nhà; hộp `np_tre_chon_nghe` gọi "bé còn nhỏ" khi cô đã 15 tuổi.
+9. Con Hầu tước làm thuê: Trung Lân, rồi Thiên Quảng "hết tiền theo đọc sách, chuyển sang làm thuê cho nhà giàu" trong khi công quỹ hơn ngàn bạc, cha là Hầu tước có quan. Luật d.1.5.112 chỉ cho công quỹ trả người chưa có nghề, hai người này có nghề. Cần chủ dự án quyết.
+10. Nhật ký trùng: "Hai nhà nhờ phân xử… Từ nay người đời gọi là Thấu tình đạt lý" rồi thêm dòng "được người đời công nhận là Thấu tình đạt lý".
+Chưa sửa gì, chờ chủ dự án bảo.
+*Chủ dự án chọn (hộp):* "Sửa hết trên nhánh mới"; con nhà quan có nghề hết tiền đọc sách: "Không làm thuê, chuyển nghỉ ngơi".
+*Kết quả sửa (14/12, nhánh v7.0.0-d.1.5.116):* sửa 8 lỗi và lỗi 9 theo lựa chọn chủ dự án; lỗi 8 không phải lỗi (đứa trẻ là bà con xa trong họ nên mang họ Đồng; chữ "bé" cho trẻ 14 tuổi là chủ ý). Test máy: test-tin70 (mới), test-qtv2, test-trongtam, check-all, khởi động index.html không lỗi; chưa chơi tay. Chưa push.
+
+## Tin 71 (14/12)
+
+> thêm lỗi lúc xuất bản lưu ấy, nút xong không bấm được, bấm không có tác dụng gì
+
+*Kết quả kiểm và sửa (14/12, nhánh v7.0.0-d.1.5.116):* nút Xong gọi lại menu game, nhưng menu tự thoát khi còn hộp đang mở, mà hộp Xuất bản lưu chưa đóng nên bấm không có gì xảy ra. Nút Thôi của hộp Bỏ gia tộc bị cùng lỗi. Sửa: đóng hộp trước rồi mới mở menu. Test máy trên index.html: Menu → Xuất → Xong về Menu; Bỏ gia tộc → Thôi về Menu. Chưa chơi tay.
+
+## Tin 72 (14/12)
+
+> mày đã xem cả các ảnh chưa
+
+*Kết quả kiểm (14/12):* lúc trước chưa xem ảnh, chỉ đọc save. Bốn ảnh 19:43 đến 20:23, đối chiếu save họ Đồng năm 30:
+1. Ảnh 20:18 "Món nợ giấu ông nội": chọn "Đưa bạc, không lấy giấy" bị trừ 2 bạc 700 đồng nhưng hộp chỉ hiện Tâm trạng +2. Hàm `mon` trong ev-d1555a.js trừ tiền thẳng (20 chỗ). Rà cả kho: khoảng 119 chỗ khác ở 25 file trừ `money-=` mà kết quả không có dòng Công quỹ.
+2. Cùng ảnh: người kéo Vũ Minh Khải khỏi thuyền là Bảo Đoan 17 tuổi; Bảo Đoan đi lính nên mạch chuyển sang gia chủ, nhưng lời kể vẫn nói Khải "chỉ nghĩ ra người từng kéo hắn khỏi thuyền" như thể gia chủ đã cứu.
+3. Ảnh 20:05 "Lời thách thức": gia chủ 33 tuổi đang làm quan, nhà ở Thiên Kinh, bị thách thi cày trong phường.
+4. Ảnh 20:23 "Lũ lụt": nhà ở kinh thành, không có ruộng khai hoang, lời kể vẫn nói nước tràn vào ruộng vườn và lựa chọn mang theo thóc giống.
+5. Ảnh 19:43 "Thương đoàn ghé qua": gia chủ gặp hộp này 9 lần trong 28 năm (19 đến 47 tuổi), lần nào cũng chọn đãi một bữa.
+*Trả lời qua hộp (15/12):* sửa hết trên .116; lỗi 1 engine tự thêm dòng Công quỹ; lỗi 3 bỏ thi cày, gánh nặng ở thành thị, quan chỉ gặp thách đối câu đối; lỗi 5 thương đoàn gặp lại cách ít nhất 5 năm.
+*Kết quả sửa (15/12, nhánh v7.0.0-d.1.5.116):* sửa đủ 5 lỗi theo lựa chọn. Test máy: test-tin72 (mới), test-tin70, test-qtv2, test-trongtam, tự chơi 15 năm không có dòng Công quỹ trùng, check-all; chưa chơi tay. Chưa push.
+
+## Tin 73 (15/12)
+
+> còn gì đang làm dở với chưa làm không
+
+*Kết quả kiểm (15/12):* không có việc nào đang làm dở trong mã; nhánh .116 đã commit sạch. Còn: ba nhánh chưa push (.114 một commit, .115, .116); hầu hết phần từ d.1.5.84 tới .116 chưa chơi tay; việc đã chọn chưa làm theo docs/VIEC-DANG-LAM.md: chiến tranh phái cách C, mộ dân khai hoang cách B, thế gia chen ghế người cáo lão, hộp ơn oán việc ghế riêng, 208 sự kiện cũ nhắc làng khi ở thành, ba giai đoạn gia tộc (hoãn), sổ sự kiện thế giới chung (để sau).
+
+## Tin 74 (15/12)
+
+> làm tiếp các việc trên đi
+
+*Việc 3 (15/12, nhánh v7.0.0-d.1.5.117):* thế gia chen cả ghế người cũ cáo lão hay nhường lại khi đề bạt; thắng thì người cũ rời ghế, người thế gia ngồi vào. Test: test-thegia-cao-lao (mới), test-qtv3 ba lần, check-all; chưa chơi tay.
+*Việc 4 (15/12, nhánh v7.0.0-d.1.5.118):* ơn oán việc ghế có hộp riêng np_qtv_on, np_qtv_oan nhắc đúng năm, ghế, tên việc, cách xử; tìm đúng người đã xử. Test: test-qtv-onoan (mới), test-qtv2, test-tin72, tự chơi 15 năm, check-all; chưa chơi tay.
+*Việc 5 (15/12, nhánh v7.0.0-d.1.5.119):* đo lại 208 sự kiện còn 35 ở thành; chặn 11 chuyện không thể có ở thành, đổi lời phần còn lại; còn 5 sự kiện cố ý (quân doanh, nha môn, quê cũ). Trấn còn 15 chuyện ruộng ven trấn. Test: do-lang-thanh (mới), test-tin72, check-all; chưa chơi tay.
+*Việc 2 (15/12, nhánh v7.0.0-d.1.5.120):* mộ dân khai hoang cách B. Khu có quan giỏi, quốc khố dư tự mộ dân, ruộng tăng dần (15 năm: 10/62 khu, tăng trung bình 2,2%). Người nhà làm quan địa phương gặp việc ghế Mộ dân khai hoang: mở kho khu, dâng sớ, bỏ tiền riêng, để yên; mở kho có rủi ro lưu dân làm loạn. Test: test-modan (mới), autoplay 15 năm, check-all; chưa chơi tay.
+*Việc 1 (15/12, nhánh v7.0.0-d.1.5.121):* chiến tranh phái cách C. Chiến tranh chỉ nổ vì kinh tế (tranh vùng thu phí, phái cạn kho lấn phái giàu, tà phái ép dân, minh chủ hiệu triệu); đệ tử hai phái thành đoàn đi trên bản đồ, đụng trận, người chết thật; thắng lấy vùng thu phí và nửa kho, thua mất người, có thể tan phái. Minh chủ người nhà có 4 việc riêng (xử tranh chấp, triệu tập võ lâm, thu lễ, đánh tà phái); người nhà trong phái gặp hộp giáp trận; đoàn qua khu nhà có hộp. Test: test-phaichien (mới), test-giangho, autoplay 20 năm, check-all; chưa chơi tay.
+
+## Tin 75 (15/12)
+
+> cái phái này có độ nặng cao vậy còn chiến tranh giữa các nước thì sao, đã đủ nặng chưa. Thêm nữa, tao muốn có thêm các engine để xử lí các chức năng khác nhau của game, để game không bị quá cố định theo một mạch duy nhất. Bên cạnh đó, bản đồ vẫn khá lag, tao muốn nó mượt mà hơn, mượt như những trang khác, tìm cách giải quết cho tao
+
+*Kết quả kiểm (15/12):*
+- **Chiến tranh giữa các nước:** phần đánh đã nặng hơn phái (nguyên cớ kinh tế và triều chính, căng thẳng leo thang ba nấc, đạo quân thật đi đường, dã chiến, vây thành tốn cổng tường lương, đất đổi chủ, quốc khố và lương hao, người nhà theo quân chọn vai, thành nhà bị vây, trưng thu). Còn mỏng ở **ngoại giao và hậu chiến**: chưa có liên minh nước thứ ba tham chiến, hòa ước chỉ có cắt đất (chưa có cống nạp, bồi thường, hòa thân, con tin), chưa có tù binh, gián điệp, thủy chiến, nội loạn tách nước, cấm thương; sĩ khí chỉ có ở thành bị vây, chưa có mỏi mệt chiến tranh cả nước.
+- **"Mạch duy nhất":** mọi chuyện đời thường đi qua một hàm `pickEvent` (engine.js): mỗi tháng mỗi người tung xúc xắc, rút một sự kiện từ kho chung theo trọng số. Các bộ máy đã có (kinh tế, quan trường, giang hồ, NPC, quân, đoàn người, phái) chủ yếu chạy theo năm rồi đẩy hộp vào hàng đợi; chưa có bộ máy nào điều nhịp chung (lúc yên, lúc dồn dập) hay để các mạch đời sống (buôn bán, nội bộ họ, láng giềng, tin đồn) tự sinh chuyện theo trạng thái.
+- **Bản đồ lag** (`tools/do-ban-do.js`, Chrome headless không GPU): trang bản đồ 3.603 nút, SVG 3.560 phần tử (573 path, 692 chữ có viền), 371 KB; mở trang 296 ms; kéo trung bình 19 ms một khung, 95% dưới 39 ms, chậm nhất 134 ms; phóng 16 ms; tháng trôi một lượt chậm thêm khoảng 90 ms. Gốc: cả lớp SVG khổng lồ (3.600 × 2.025 nhân hệ số phóng) phải vẽ lại khi phóng và khi kéo tới vùng mới; 692 chữ viền và lớp lãnh thổ `mix-blend-mode: multiply` rất tốn; mọi dấu đều nằm trong DOM kể cả ngoài khung nhìn. Trang khác mượt vì chỉ có vài trăm nút chữ.
+*Chủ dự án chọn qua hộp (15/12):* chiến tranh nước làm **hòa ước nhiều điều khoản**; bộ máy mới làm **bộ máy điều nhịp**; bản đồ **vẽ lại bằng canvas**; thứ tự **bản đồ, chiến tranh, bộ máy**, mỗi việc một nhánh.
+*Kết quả bản đồ (d.1.5.122):* vẽ lại bằng một canvas cỡ khung nhìn. Trang bản đồ còn 43 nút DOM (trước 3.603). Kéo trung bình 16 ms mỗi khung, không khung nào quá 33 ms (trước 19 ms, chậm nhất 134 ms); phóng trung bình 19 ms, 2 khung chậm khoảng 90 ms khi vượt vùng đệm. Bấm dấu, bấm đất trống, vòng đỏ, nhãn không chồng, sơ đồ thành, dời nhà đều qua test. Chưa chơi tay; đo trên máy không GPU nên máy thật sẽ nhanh hơn.
+*Kết quả hòa ước (d.1.5.123):* hết chiến tranh ký hòa ước theo thế thắng: đền tạ lỗi, bồi thường bạc góp ba năm, nộp lương, cống hằng năm, con tin, hòa thân; bạc lương chuyển thật giữa hai quốc khố; Đại Nguyễn thua thì con tin, công chúa là người thật trong hoàng tộc. Nộp thiếu thành nợ, nợ nhiều thì căng thẳng tăng và thành nguyên cớ chiến tranh mới, con tin có thể bị giết. Người nhà làm quan ở kinh có thể đi sứ đổi điều khoản; nhà khá giả bị xin góp bạc khi nước thua. Test qua hết, chưa chơi tay.
+*Kết quả bộ máy điều nhịp (d.1.5.124):* đo nhịp hộp sáu tháng gần nhất; yên thì tăng chuyện và ưu tiên chuyện mở mạch mới, dồn dập thì cho nghỉ; mỗi lần rút chuyện đời thường chọn mạch trước, mạch lâu chưa có được ưu tiên. so 30 năm cùng một ván, bấm ngẫu nhiên mọi hộp: chuỗi tháng trống dài nhất 14 xuống 7, tháng dồn từ 4 hộp 8 xuống 1, độ đa dạng mạch 2,22 lên 2,85 bit, mạch nhiều nhất 34% xuống 25%, tổng hộp 7,8 xuống 6,5 mỗi năm. Chưa chơi tay.
+
+## Tin 76 (15/12)
+
+> còn việc gì đang dở hoặc chưa làm nữa không
+
+*Kết quả kiểm (15/12), đọc `docs/VIEC-DANG-LAM.md` và các nhánh:*
+- **Chưa push:** một commit của .114, các nhánh .115 tới .124. Chưa gộp `main` (main mới tới v6.7.10-d9.7).
+- **Chờ chơi tay:** mọi nhánh từ d.1.5.100 tới .124 đều chưa chơi tay (bảng "Đã chơi tay hay chưa").
+- **Dở trong phần đã làm:** phái đã tan vẫn xin nhập được (.121); khoảng 139 chỗ trừ tiền thẳng ở 26 file chưa đổi sang `fx` (engine đã tự thêm dòng Công quỹ, .116); `events-meta.js` phân loại chưa đúng, thiếu sự kiện mới, bộ máy điều nhịp chia mạch dựa vào đó; con số hòa ước, điều nhịp, mộ dân là ước lượng chưa cân bằng; bản đồ chưa thử trên điện thoại thật; ở mức thu nhỏ nhất dấu Nhà mình có thể che thành gần đó.
+- **Chiến tranh nước còn thiếu:** liên minh thật, tù binh, gián điệp, thủy chiến, mỏi mệt vì chiến tranh, ly khai.
+- **Chưa làm, chờ chủ dự án duyệt hay đã hoãn:** đề xuất thế giới của Tin 42 mục 2 (mùa, khí hậu theo vùng, trạm, dịch trạm, sông chở hàng, mỏ, danh sơn, vùng hiểm, phiên chợ, buôn lậu…); ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59, hoãn); sổ sự kiện thế giới chung (Tin 45, để sau); giang hồ còn thiếu (con người giang hồ chưa thật sự đi cùng trên bản đồ); thành trì cấp trấn, làng chưa tách riêng.
+- **Kỹ thuật:** `tools/run.js` hay khởi động hụt Chrome (chờ cứng 2,5 giây), làm check-all báo lỗi giả, phải chạy lại.
+
+## Tin 77 (15/12)
+
+> làm từng cái một đi, cần tao quyết gì thì cứ hỏi từng cái một
+
+*Cách làm:* làm lần lượt danh sách Tin 76, mỗi việc một nhánh; việc cần chủ dự án quyết thì hỏi từng câu bằng hộp.
+*Việc 1 (d.1.5.125):* phái đã tan không nhận người ở bốn đường nhập phái; sửa kèm lời mời của phái A mà nhập phái B (`sectFor`). Test qua, chưa chơi tay.
+*Việc 2 (d.1.5.126):* `tools/run.js` dùng hồ sơ và cổng riêng mỗi lần chạy, chờ trang nạp thật (tối đa 30 giây) thay vì chờ cứng 2,5 giây, tự xóa hồ sơ. Thử 6 lần khởi động liền được cả 6 (4–5 giây mỗi lần), check-all hai lần không báo lỗi giả.
+*Việc 3 (d.1.5.127):* `events-meta.js` không hỏng như ghi chú cũ: trong 1.298 sự kiện ngẫu nhiên chỉ 18 thiếu mạch, 2 sai mạch; đã vá, `addmeta.js` tự bắt về sau.
+*Việc 4 (d.1.5.128, chủ dự án chọn "Đổi hết sang fx"):* 139 chỗ trừ tiền thẳng đổi sang `fx` (khóa `quy`, `quyDa`), số tiền và thứ tự giữ nguyên; check-all chặn chỗ mới. Test 42 lần so tiền ở 28 sự kiện không lệch; 34 sự kiện cần dựng họ khác, chi họ chỉ kiểm cú pháp. Sửa kèm lời suông cũ ở `ch_giac_den` (giặc qua mà không ai chết thì không có hệ quả): nay gia chủ tâm trạng −4. Chưa chơi tay.
+*Chủ dự án chọn qua hộp (15/12):* chiến tranh giữa các nước làm cả bốn mảng: mỏi mệt chiến tranh, liên minh thật, tù binh và gián điệp, thủy chiến và ly khai; mỗi mảng một nhánh.
+*Mảng 1 (d.1.5.129):* mỏi mệt chiến tranh xong (`world-moi.js`, ba hộp `mm_*`); sửa kèm `ketCuc` để bên mỏi xin hòa là bên cắt đất. Test qua; tự chạy 30 năm ba ván mỏi lên 36–77. Chưa chơi tay.
+*Mảng 2 (d.1.5.130):* liên minh thật xong (`world-lienminh.js`, `lm_su_ket`, `lm_vien_binh`). Bản đầu làm chiến tranh gần như biến mất; đo kỹ thì phần lớn là bẫy đo (lượt sau trên cùng trang lệch), sau khi giảm răn đe và đo mỗi chế độ một trang: tắt 11, bật 13 cuộc chiến trong 5 ván 50 năm. Chưa chơi tay.
+*Mảng 3 (d.1.5.131):* tù binh và gián điệp xong (`world-tubinh.js`, `world-giandiep.js`, sáu hộp `tbb_*`, `gdi_*`). Người nhà đi lính có thể bị bắt sống thay vì tử trận, gia chủ chuộc hay chờ đổi tù; mạng gián điệp giữa các nước thù cộng sức trong chiến tranh; người nhà ở biên có thể bắt gián điệp hay bị mời làm tai mắt, làm thật thì có thể thành án Thông địch. Test `tools/test-tubinh.js` qua. Chưa chơi tay.
+
+## Tin 78 (15/12)
+
+> push lên đi
+
+> làm tiếp đi
+
+*Kết quả (15/12):* đã đẩy 18 nhánh `.114` tới `.131` lên GitHub, kiểm khớp từng nhánh với remote; chưa gộp `main`. Làm tiếp mảng 4 thủy chiến và ly khai ở nhánh `.132`.
+
+*Chủ dự án chọn qua hộp (15/12):* ly khai làm kiểu "Vùng cát cứ (Recommended)": thiên hạ vẫn chín nước.
+*Mảng 4 (d.1.5.132):* thủy chiến và vùng cát cứ xong (`world-thuy.js`, `world-lykhai.js`, sáu hộp `thc_*`, `lk_*`). Sửa kèm lỗi cũ: cộng quan hệ với quan đang giữ ghế có lúc làm lựa chọn mất hết kết quả. Test `tools/test-thuylk.js` qua, đo 5 ván 50 năm không lỗi. Chưa chơi tay.
+*Đo lại điều nhịp (d.1.5.133):* số cũ đo sai cách; đo lại thì bật bộ máy ra nhiều hộp hơn, ít tháng trống hơn, mạch đa dạng hơn, nhưng không giảm tháng dồn. Trong lúc đo phát hiện và sửa lỗi có thật từ trước: chuyển tab hay tắt màn hình lúc hộp đang mở rồi nạp lại thì mất hộp ấy; mất hộp tang gia chủ là mất kế vị, mất hộp tang người cuối là ván treo. Test `tools/test-luuhop.js` qua, mã cũ rớt cả sáu mục. Chưa chơi tay.
+
+## Tin 79 (15/12)
+
+> tiếp đi
+
+*Chủ dự án chọn qua hộp (15/12):* luật người đang ghét nhà được làm thân thêm từ 5 điểm lại thành đối thủ: "Bỏ hẳn luật này". Đã bỏ ở d.1.5.134, chỉ oán tích đủ 30 mới thành đối thủ.
+*Đo điều nhịp đủ 24 lượt (15/12):* bật bộ máy thì chuỗi tháng trống dài nhất 13 xuống 9, hộp mỗi năm 5,6 lên 7,1; đa dạng mạch gần như không đổi, tháng dồn không giảm.
+*Chủ dự án chọn qua hộp (15/12):* việc kế: "Dừng để chơi thử (Recommended)". Không thêm cơ chế mới, chờ save và ảnh từ bản .134.
+
+## Tin 80 (15/12)
+
+> mày giúp tao tạo thêm avatar trước đã rồi push 1 thể lên Git
+
+*Kết quả (15/12, d.1.5.135):* thêm ba khuôn nam_17, nam_18, nu_18 và bù ảnh nhà sư, đạo sĩ, ăn mày, hoàng bào còn thiếu: 102 ảnh mới, tổng 29 khuôn, 829 ảnh; đã soi từng tấm, vẽ lại các tấm hỏng. Push `.132` tới `.135`, không gộp `main`.

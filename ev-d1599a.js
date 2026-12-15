@@ -7,7 +7,7 @@ window.EVF.push(G=>{
 const {R,fx,esc}=G;const S=()=>G.S();const N=c=>esc(c.given);const W=()=>G.wphai||window.BN_WPHAI;const H=()=>G.gh;
 const tra=(ten,v)=>`<span class="fx"><span class="${v>=0?'up':'down'}">${ten} ${v>=0?'+':'−'}${Math.abs(v)}</span></span>`;
 const sc=c=>H()&&H().sectOf?H().sectOf(c):null;const trong=c=>!!c.away&&c.job==='hiep'&&(c.flags.gh||0)>=1&&!!sc(c)&&!!W();
-const rel=(n,v,why)=>{if(!n)return {};try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}};
+const rel=(n,v,why)=>{if(!n)return {};try{if(Math.abs(v)>=10&&G.qtvNho)G.qtvNho(n,v)}catch(e){} /* d.1.5.118: ghi việc ghế vào NPC để hộp ơn oán nhắc đúng việc cũ */try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}};
 const F=(...a)=>Object.assign({},...a);
 const dt=(c,d)=>{const s=sc(c);return s&&d.dt!=null?W().lay(s,d.dt):null};
 const voD=(c,d,v)=>{const s=sc(c);if(!s||!d||!v)return '';W().sua(s,d.i,{dv:v});return tra('Võ của '+d.n,v)};

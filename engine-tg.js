@@ -80,7 +80,7 @@ function nam(){const kt=ensure();if(!kt)return;const s=S();const W=s.w;kt.nam++;
   const phaiO=p=>(s.wr&&s.wr.sects||[]).filter(sc=>sc.p===p).reduce((a,sc)=>a+(sc.al==='ta'?-0.3:1)*(sc.pow||40),0);
   /* 1. sản xuất, thuế, ăn */
   for(const p in KK){const x=KK[p];const n=natOf(p);const o=N(n);x.sx=sanLuong(p,x);x.hang=Math.round(hangHoa(p,x));
-    const h=hieuThu(n,x);x.thue=Math.round(x.sx*o.thue*h);o.luong+=x.thue;o._thu=(o._thu||0)+x.thue*GIA_LUA+x.hang*o.thue*0.6*h;
+    const h=hieuThu(n,x);x.thue=Math.round(x.sx*o.thue*h);const pn=window.BN_LK?window.BN_LK.phan(p):1; /* d.1.5.132: vùng cát cứ giữ lại thuế, tự trị nộp nửa */o.luong+=Math.round(x.thue*pn);o._thu=(o._thu||0)+(x.thue*GIA_LUA+x.hang*o.thue*0.6*h)*pn;
     x.can=x.dan*AN;x.kho=Math.round(x.kho*0.8+x.sx-x.thue)} /* lương để lâu hư hao 20% một năm */
   /* 2. buôn lương giữa khu kề nhau trong cùng nước, khu yên thì buôn được nhiều hơn */
   for(let vong=0;vong<2;vong++)for(const p in KK){const x=KK[p];for(const q of ke(p)){if(giac(p)||giac(q))continue;const ngoai=natOf(q)!==natOf(p);if(ngoai&&(W.wars||[]).some(w=>[w.a,w.b].includes(natOf(p))&&[w.a,w.b].includes(natOf(q))))continue;const y=KK[q];
@@ -183,16 +183,17 @@ function noiLoan(tin){const s=S();const T=window.BN_TL;if(!T||!s.fz)return;const
 function monPhai(){const s=S();const KK=s.kt.k;const sects=(s.wr&&s.wr.sects)||[];
   for(const sc of sects){const x=KK[sc.p];if(!x)continue;const ds=sc.ds||100;
     /* phí bảo hộ: các làng quanh núi nộp theo dân và độ giàu; khu kề nộp một phần nếu phái đủ mạnh. Tà phái thu bằng cách ép, làm dân nghèo đi */
-    const vung=[sc.p].concat((sc.pow||0)>=60?ke(sc.p).filter(q=>natOf(q)===natOf(sc.p)):[]).concat((sc.pd||[]).filter(q=>KK[q])); /* d.1.5.87: phân đà của phái người chơi lập thu như khu kề */
+    const vung=[sc.p].concat((sc.pow||0)>=60?ke(sc.p).filter(q=>natOf(q)===natOf(sc.p)):[]).concat((sc.pd||[]).filter(q=>KK[q])).concat((sc.ter||[]).filter(q=>KK[q])); /* d.1.5.87: phân đà của phái người chơi lập thu như khu kề; d.1.5.121: vùng thu phí giành được sau chiến tranh phái (sc.ter) */
+    const ter=new Set(sc.ter||[]);const tan=sc.tan!=null&&s.t-sc.tan<120;const biChiem=sects.some(z=>z!==sc&&(z.ter||[]).includes(sc.p)); /* phái tan còn tàn dư thu ít; nơi gốc bị phái khác chiếm thì thu nửa */
     const phan=q=>{const L=sects.filter(z=>z.p===q);const t=L.reduce((a,z)=>a+(z.pow||40),0)||1;return (sc.pow||40)/t};
-    let phi=0;vung.forEach((q,i)=>{const y=KK[q];phi+=y.dan*(sc.al==='chinh'?0.0016:0.0012)*(y.thinh/50)*(i===0?phan(q):0.25)*(0.5+0.5*y.trat/100);if(sc.al==='ta')y.thinh=cl(y.thinh-0.6,0,100)});
+    let phi=0;[...new Set(vung)].forEach((q,i)=>{const y=KK[q];phi+=y.dan*(sc.al==='chinh'?0.0016:0.0012)*(y.thinh/50)*(i===0?phan(q)*(biChiem?0.5:1):ter.has(q)?0.5:0.25)*(0.5+0.5*y.trat/100)*(tan?0.2:1);if(sc.al==='ta')y.thinh=cl(y.thinh-0.6,0,100)});
     /* sản nghiệp: chính phái ruộng chùa, tiêu cục, dược đường; trung lập buôn bán; tà phái buôn lậu, sòng bạc */
     const nghiep=ds*({chinh:1.0,trung:1.4,ta:1.3}[sc.al]||1.2)*(0.6+0.4*x.thinh/100);
     const nuoi=ds*4; /* bạc mỗi đệ tử mỗi năm: ăn mặc, binh khí, thuốc */
     const bongPC=(G().gh&&G().gh.bongNam)?G().gh.bongNam(sc):0; /* bổng người nhà mình trong phái, bạc */
     const kho=(sc.kho||0)/1000+phi+nghiep-nuoi-bongPC;sc.thu=Math.round(phi+nghiep);sc.chi=Math.round(nuoi+bongPC);
     /* đệ tử: kho dư thì thu thêm từ dân khu, kho âm thì đệ tử bỏ đi */
-    let dsMoi=ds;if(sc.dsMax&&ds>=sc.dsMax){}else if(kho>nuoi*0.5)dsMoi=Math.round(ds+Math.min(ds*0.08,x.dan*0.0001,(kho-nuoi*0.5)/8));else if(kho<0)dsMoi=Math.round(ds*0.9);
+    let dsMoi=ds;if(tan&&kho>=0){}else if(sc.dsMax&&ds>=sc.dsMax){}else if(kho>nuoi*0.5)dsMoi=Math.round(ds+Math.min(ds*0.08,x.dan*0.0001,(kho-nuoi*0.5)/8));else if(kho<0)dsMoi=Math.round(ds*0.9);
     /* kho dư quá ba năm nuôi thì phái xây cất, mua dược liệu, đúc binh khí (tiêu đi, sức phái nhích lên chút) */
     let kho2=kho;if(kho2>nuoi*3){kho2=nuoi*3+(kho2-nuoi*3)*0.5;sc._xay=1}
     sc.ds=Math.max(15,sc.dsMax?Math.min(sc.dsMax,dsMoi):dsMoi);sc.kho=Math.round(Math.max(-nuoi*0.5,kho2)*1000);
@@ -259,7 +260,7 @@ function moTaNuoc(n){const o=N(n);if(!o)return '';const th=(o.thu||1);const kho=
   return `Quốc khố ${kho>=1.5?'dồi dào':kho>=0.6?'đủ dùng':kho>=0?'eo hẹp':'cạn, nợ lương lính'} · quân ${danTxt(o.quan).replace('khoảng ','khoảng ')} · thuế ${o.thue>=0.18?'nặng':o.thue>=0.12?'vừa':'nhẹ'}`}
 
 /* thuế suất nước đang ở so với mức thường 10% */
-function thueMul(){const h=nha();const o=h&&N(natOf(h));return o?cl(o.thue/0.1,0.6,2.2):1}
+function thueMul(){const h=nha();const o=h&&N(natOf(h));return o?cl(o.thue/0.1*(window.BN_LK?window.BN_LK.thueNha():1),0.6,2.2):1}
 /* số lính trấn giữ thật ở một khu */
 function tranSo(p){const x=K(p);return x?Math.round(tranKhu(p)*x.dan/1000):0}
 /* ---------- tổng số để test và admin ---------- */

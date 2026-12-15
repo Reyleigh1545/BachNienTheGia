@@ -14,7 +14,7 @@ for(const p in window.D.PROV){try{window.BN_WTIN.biet(p);window.BN_WTIN.banTin(p
 /* trang Thế giới */
 const b=document.querySelector('[data-page="bando"]');ok(b,'không có nút Thế giới');if(b)b.click();await sl(300);
 const vp=document.getElementById('wmap');ok(vp,'không có #wmap');
-if(vp){const r=vp.getBoundingClientRect();out.push('khung '+Math.round(r.width)+'x'+Math.round(r.height)+' · lớp '+vp.className+' · số ký hiệu '+vp.querySelectorAll('[data-wm]').length);
+if(vp){const r=vp.getBoundingClientRect();out.push('khung '+Math.round(r.width)+'x'+Math.round(r.height)+' · lớp '+vp.className+' · số ký hiệu '+BN_WMAP.dbg.canh().m.filter(m=>m.key).length);
   const tB=performance.now();window.BN_WMAP.dungBien();out.push('biên giới (đã đệm) '+Math.round(performance.now()-tB)+'ms');
   /* phóng */
   vp.dispatchEvent(new WheelEvent('wheel',{deltaY:-600,clientX:r.left+r.width/2,clientY:r.top+r.height/2,bubbles:true,cancelable:true}));await sl(80);
@@ -26,7 +26,7 @@ if(vp){const r=vp.getBoundingClientRect();out.push('khung '+Math.round(r.width)+
   out.push('ô nhà: '+window.BN_WMAP.info({k:'nha',id:''}).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,160));
   const p0=W.poi.find(z=>z.k==='ai');if(p0)out.push('ô ải: '+window.BN_WMAP.info({k:'poi',id:p0.id}).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,140));
   /* bấm thật lên một ký hiệu kinh đang hiện */
-  const el=vp.querySelector('.st.kinh[data-wm]');if(el){const rr=el.getBoundingClientRect();const x=rr.left+rr.width/2,y=rr.top+rr.height/2;
+  const el=BN_WMAP.dbg.canh().m.find(m=>m.kinh);if(el){const rr=vp.getBoundingClientRect(),V=BN_WMAP.view;const x=rr.left+el.x*V.s+V.x,y=rr.top+el.y*V.s+V.y;
     vp.dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y,bubbles:true,pointerId:1}));vp.dispatchEvent(new PointerEvent('pointerup',{clientX:x,clientY:y,bubbles:true,pointerId:1}));await sl(80);
     const tip=document.querySelector('#wmside .wm-cur');out.push('bấm kinh: cột trái '+(tip?'hiện':'ẩn')+' · '+(tip?tip.textContent.slice(0,60):''))}
   /* sơ đồ thành */
@@ -45,7 +45,7 @@ return out.join('\n')})().catch(e=>'CRASH '+e.stack);
 try{ad.closeModal()}catch(e){}
 document.querySelector('[data-page="bando"]').click();await sl(300);const vp=document.getElementById('wmap');const r=vp.getBoundingClientRect();
 for(let i=0;i<4;i++){vp.dispatchEvent(new WheelEvent('wheel',{deltaY:-400,clientX:r.left+r.width/2,clientY:r.top+r.height/2,bubbles:true,cancelable:true}));await sl(80)}
-await sl(1500);out.push('phóng s='+BN_WMAP.view.s.toFixed(2)+' · ô cao đã tải '+vp.querySelectorAll('.wm-o.ok').length+'/'+vp.querySelectorAll('.wm-o').length);
+await sl(1500);out.push('phóng s='+BN_WMAP.view.s.toFixed(2)+' · ô cao đã tải '+BN_WMAP.dbg.oCao().join('/'));
 const s=G.S();const st=W.stOf[s.loc.p].find(z=>z.id!==(W.stFor(s.loc.p,s.loc.t,s.loc.v)||{}).id);const h=BN_WMAP.info({k:'st',id:st.id});if(!/Dời nhà tới đây/.test(h))loi.push('thiếu nút dời nhà');
 const d=BN_WSO.dauNp();out.push('trưởng nơi ở: '+(d?d.n+' (NPC '+d.id+')':'không'));if(!d)loi.push('không tạo được NPC trưởng làng');
 const d2=BN_WSO.dauNoi(W.stFor(s.loc.p,s.loc.t,s.loc.v));if(d&&d2.np!==d.id)loi.push('dauNoi không trỏ NPC');
@@ -53,7 +53,7 @@ const e=G.tie.ensure(s.people.find(p=>p.id===s.head),{nghe:'lý trưởng',vai:[
 /* ép thiên tai và căng thẳng để vẽ thử */
 s.w.dis.push({id:999,k:'lu',r:s.region||'trung',provs:[s.loc.p],since:s.t,until:s.t+6,sev:2,warned:0});if(s.w.ph)s.w.ph[0]=2;
 document.querySelector('[data-page="bando"]').click();await sl(200);const v2=document.getElementById('wmap');
-out.push('thiên tai '+v2.querySelectorAll('.thientai').length+' · căng thẳng '+v2.querySelectorAll('.cangthang').length+' · khu chọn '+v2.querySelectorAll('.khuchon').length);
+{const C=BN_WMAP.dbg.canh();out.push('thiên tai '+C.ci.filter(c=>c.k==='thientai').length+' · căng thẳng '+C.ln.filter(l=>l.k==='cangthang').length+' · khu chọn '+(C.khuchon?1:0))}
 /* bấm nút dời nhà mở hộp */
 BN_WMAP.chon({k:'st',id:st.id});document.querySelector('[data-page="bando"]').click();await sl(200);const b=document.querySelector('#wmside [data-wmgo^="doi:"]');if(b){b.click();await sl(150);out.push('hộp dời: '+((document.querySelector('#modal')||{}).innerText||'').replace(/\s+/g,' ').slice(0,120))}else loi.push('không thấy nút dời trên ô');
 out.push('LỖI 2: '+(loi.length?loi.join(' | '):'không'));window.__p2r=out.join(String.fromCharCode(10));return ''})().catch(e=>{window.__p2r='CRASH2 '+e.stack});
@@ -88,7 +88,7 @@ for(const id of ['wq_vay_thanh','wq_trung_thu','wq_giac_qua','wq_sua_thanh']){co
     o.forEach(op=>{try{const kq=op.f?op.f(hd):(op.y(hd)+' / '+op.n(hd));if(!kq)loi.push(id+' trả rỗng');}catch(e){loi.push(id+' '+op.l+': '+e.message)}})}catch(e){loi.push(id+': '+e.message)}}
 /* bản đồ */
 document.querySelector('[data-page="bando"]').click();await sl(300);const vp=document.getElementById('wmap');
-out.push('bản đồ: lãnh thổ '+vp.querySelectorAll('.lanh').length+' nước · trại '+vp.querySelectorAll('.trai').length+' · đạo quân '+vp.querySelectorAll('.dq').length+' · đường hành quân '+vp.querySelectorAll('.hanhquan').length+' · vòng vây '+vp.querySelectorAll('.vaythanh').length);
+{const C=BN_WMAP.dbg.canh();out.push('bản đồ: lãnh thổ '+BN_WMAP.dbg.soNuoc()+' nước · trại '+C.m.filter(m=>m.trai).length+' · đạo quân '+C.m.filter(m=>m.cc.includes('dq')).length+' · đường hành quân '+C.ln.filter(l=>l.k==='hanhquan').length+' · vòng vây '+C.ci.filter(c=>c.k==='vaythanh').length)}
 const t0=tr[0];if(t0){const h=BN_WMAP.info({k:'tr',id:t0.p});out.push('ô trại: '+h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,140))}
 const a1=BN_WQ.dao()[0];if(a1){const h=BN_WMAP.info({k:'dq',id:a1.id});out.push('ô đạo quân: '+h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,180))}
 out.push('LỖI 3: '+(loi.length?loi.join(' | '):'không'));window.__p3=out.join('\n');return ''})().catch(e=>{window.__p3='CRASH3 '+e.stack});

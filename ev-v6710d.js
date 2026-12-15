@@ -24,7 +24,7 @@ V({id:'bd_tim_thay',cyc:[40,70],t:'Tấm bản đồ trong hòm cũ',tier:[1,6],
   {l:'Họp cả nhà, cùng bàn',f:c=>{G.later(c,'bd_buoc2',R(12,24),{kin:1});return 'Cả họ góp ý, nhiều người hào hứng, cũng có người nói chớ dại.'+fx(c,{fame:2,tam:4})}},
   {l:'Đốt đi cho khỏi phiền',f:c=>'Tấm da cháy thành tro. Mọi chuyện chấm dứt.'+fx(c,{tam:-1})}]}),
 BD('bd_buoc2','Dấu vết bản đồ',(c,d)=>`${d.kin?'Cả nhà đã bàn nhiều, ':'Một mình theo dõi, '}${N(c)} nhận ra bản đồ chỉ về một ngọn đồi hoang cách đây nửa ngày đường. Có người đã hỏi dò về tấm da, ý không phải người nhà.`,(c,d)=>{const v=m(10);return [
-  {l:`Thuê người thăm dò trước (${FM(v)})`,c:()=>G.money()>=v,f:c=>{S().money-=v;G.later(c,'bd_buoc3',R(8,18),{kin:d.kin,tp:1});return 'Người thăm dò về báo: nền đá cũ có thật, có dấu người đào. Đối thủ đang tới gần.'+fx(c,{tam:2})}},
+  {l:`Thuê người thăm dò trước (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q1=(v);S().money-=_q1;G.later(c,'bd_buoc3',R(8,18),{kin:d.kin,tp:1});return ('Người thăm dò về báo: nền đá cũ có thật, có dấu người đào. Đối thủ đang tới gần.'+fx(c,{tam:2}))+fx(c,{quyDa:-_q1})}},
   {l:'Tự mình đi, mang theo vài người tin cậy',f:c=>{G.later(c,'bd_buoc3',R(8,18),{kin:d.kin,tp:0});return 'Cả nhóm đi một chuyến kín, vẽ lại được vài mốc.'+fx(c,{suc:-R(2,5),tam:2})}},
   {l:'Bỏ ngang, thấy nhiều rắc rối quá',f:c=>'Tấm da lại nằm đáy hòm. Ngày sau còn ai nhớ?'+fx(c,{tam:-1})}]}),
 BD('bd_buoc3','Kẻ tranh kho',(c,d)=>`Có một nhà lớn trong vùng cũng nghe tin về kho, cử người theo dõi nhà ${N(c)}. ${d.tp?'Nhờ người thăm dò, nhà mình đi trước một bước.':'Họ đã bám theo sát gót.'}`,(c,d)=>[

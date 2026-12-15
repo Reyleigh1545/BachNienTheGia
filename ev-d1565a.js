@@ -13,12 +13,12 @@ const nho=c=>({l:'Thôi',f:()=>''});
 return [
 E('dt_ruou','Bữa rượu sau canh gác',(c,d)=>{const n=ai(c,d);return n?`Đổi gác xong, ${esc(n.n)} xách về một vò rượu nhạt, rủ cả đội ngồi quanh bếp lửa trong ${esc(G.dt.choO(c))}. Chuyện quê, chuyện trận, chuyện người đã khuất.`:'Đêm doanh trại lặng.'},
  (c,d)=>{const n=ai(c,d);if(!n)return [nho()];const v=m(3);return [
-  {l:`Góp tiền mua thêm rượu thịt (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{S().money-=v;rel(n,10,cc);G.dt.dongDoi(cc).forEach(z=>z!==n&&rel(z,5,cc));return 'Bữa rượu kéo tới khuya. Từ hôm ấy cả đội coi nhau như anh em.'+fx(cc,{tam:12,eq:1})}},
+  {l:`Góp tiền mua thêm rượu thịt (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{const _q1=(v);S().money-=_q1;rel(n,10,cc);G.dt.dongDoi(cc).forEach(z=>z!==n&&rel(z,5,cc));return ('Bữa rượu kéo tới khuya. Từ hôm ấy cả đội coi nhau như anh em.'+fx(cc,{tam:12,eq:1}))+fx(cc,{quyDa:-_q1})}},
   {l:'Ngồi cùng, nghe nhiều nói ít',f:cc=>{rel(n,5,cc);return 'Nghe người ta kể cũng thấy lòng nhẹ đi.'+fx(cc,{tam:7})}},
   {l:'Ra bãi tập một mình',ax:{cc:1},f:cc=>{rel(n,-3,cc);return 'Trăng sáng, đường quyền đi trơn hơn mọi khi.'+fx(cc,{vo:2,tam:-2})}}]}),
 E('dt_dong_doi_xin','Đồng đội gặp khó',(c,d)=>{const n=ai(c,d);return n?`${esc(n.n)} nhận thư, ngồi thừ cả buổi. Mẹ ở quê ốm nặng, lương mấy tháng đã gửi hết mà vẫn thiếu thuốc.`:'Doanh trại yên.'},
  (c,d)=>{const n=ai(c,d);if(!n)return [nho()];const v=m(8);return [
-  {l:`Dốc túi giúp (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{S().money-=v;rel(n,22,cc);G.tie.on&&G.tie.on(n,2,cc);return `${esc(n.n)} không nói gì, chỉ nắm tay thật lâu.`+fx(cc,{tam:5,fame:3,ax:{rong:2}})}},
+  {l:`Dốc túi giúp (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{const _q2=(v);S().money-=_q2;rel(n,22,cc);G.tie.on&&G.tie.on(n,2,cc);return (`${esc(n.n)} không nói gì, chỉ nắm tay thật lâu.`+fx(cc,{tam:5,fame:3,ax:{rong:2}}))+fx(cc,{quyDa:-_q2})}},
   {l:'Đứng ra xin cấp trên ứng lương cho bạn',r:[{eq:1,fame:0.3},48],y:cc=>{rel(n,15,cc);const tq=G.dt.thuongQuan(cc);rel(tq,3,cc);return 'Thượng quan chuẩn cho ứng hai tháng lương.'+fx(cc,{eq:1,tam:4})},n:cc=>{rel(n,4,cc);const tq=G.dt.thuongQuan(cc);rel(tq,-5,cc);return 'Thượng quan gạt đi: quân có phép của quân.'+fx(cc,{tam:-4})}},
   {l:'Lời an ủi là đủ',f:cc=>{rel(n,-4,cc);return `${esc(n.n)} gật đầu, quay đi.`+fx(cc,{tam:-2})}}]}),
 E('dt_tuong_goi','Thượng quan gọi riêng',(c,d)=>{const n=ai(c,d,'tq');return n?`${esc(n.n)} cho gọi ${N(c)} vào trướng, hỏi chuyện luyện quân và ý mình về việc phòng giữ đoạn ải này.`:'Trong trướng vắng.'},
@@ -30,18 +30,18 @@ E('dt_thu_nha','Phiên thư đến doanh trại',(c,d)=>{const n=ai(c,d);return 
  (c,d)=>{const n=ai(c,d);if(G.dt.coThu(c))return [
   {l:'Ngồi viết thư hồi âm thật dài',f:cc=>'Viết xong thì đèn cũng cạn dầu, lòng nhẹ hẳn, sáng ra mắt thâm quầng.'+fx(cc,{tam:10,suc:-1})},
   {l:'Đọc xong cất kỹ vào ngực áo',f:cc=>'Lá thư được đọc đi đọc lại nhiều đêm.'+fx(cc,{tam:6})}];
-  return [{l:'Rủ người cùng cảnh đi ăn bát mì ngoài đồn',c:()=>!!n&&G.money()>=m(1),f:cc=>{S().money-=m(1);rel(n,12,cc);return 'Hai kẻ không nhà ngồi tới lúc quán dọn hàng.'+fx(cc,{tam:8})}},
+  return [{l:'Rủ người cùng cảnh đi ăn bát mì ngoài đồn',c:()=>!!n&&G.money()>=m(1),f:cc=>{const _q3=(m(1));S().money-=_q3;rel(n,12,cc);return ('Hai kẻ không nhà ngồi tới lúc quán dọn hàng.'+fx(cc,{tam:8}))+fx(cc,{quyDa:-_q3})}},
   {l:'Đem binh thư ra đọc cho qua buổi',f:cc=>'Chữ nghĩa lấp được chỗ trống một lúc.'+fx(cc,{tri:2,tam:-1})},
   {l:'Nằm quay mặt vào vách',f:cc=>'Đêm ấy dài hơn mọi đêm, nhưng thân xác được nghỉ.'+fx(cc,{tam:-5,suc:2})}]}),
 E('dt_nghi_ngoi','Mấy ngày được nghỉ',c=>`Phiên đổi quân tới, đội của ${N(c)} được nghỉ năm ngày. Ngoài đồn có phiên chợ, sau đồn có suối, trong doanh có bãi tập vắng người.`,
  (c,d)=>{const n=ai(c,d);const v=m(2);return [
   {l:'Ngủ cho đã, tắm suối, ăn cho lại sức',f:cc=>'Năm ngày sau người nhẹ hẳn.'+fx(cc,{suc:12,tam:8})},
-  {l:`Kéo cả đội ra chợ ngoài đồn (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{S().money-=v;G.dt.dongDoi(cc).forEach(z=>rel(z,6,cc));return 'Xem hát, ăn hàng, cười nói cả buổi.'+fx(cc,{tam:12,suc:3})}},
+  {l:`Kéo cả đội ra chợ ngoài đồn (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{const _q4=(v);S().money-=_q4;G.dt.dongDoi(cc).forEach(z=>rel(z,6,cc));return ('Xem hát, ăn hàng, cười nói cả buổi.'+fx(cc,{tam:12,suc:3}))+fx(cc,{quyDa:-_q4})}},
   {l:'Tranh thủ luyện võ khi bãi trống',ax:{cc:2},f:cc=>'Mồ hôi đổ thật nhiều, tay chân dẻo hơn.'+fx(cc,{vo:3,suc:-2,tam:-3})}]}),
 E('dt_duong_thuong','Vết thương chưa lành',c=>`Quân y bắt mạch cho ${N(c)} rồi lắc đầu: sức đã kiệt, vết cũ chưa liền. Ra trận nữa lúc này khác nào đem mạng đánh cược.`,
  c=>{const v=m(8);return [
   {l:'Xin lui về hậu quân dưỡng thương',f:cc=>{cc.flags.nghiTran=S().t+6;return 'Sáu tháng không phải ra trận. Công trạng chậm lại, giữ được mạng.'+fx(cc,{suc:22,tam:4,merit:-3})}},
-  {l:`Mời danh y trong vùng vào doanh (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{S().money-=v;cc.flags.nghiTran=S().t+3;return 'Thuốc tốt, ba tháng là đi lại như thường.'+fx(cc,{suc:35,tam:4})}},
+  {l:`Mời danh y trong vùng vào doanh (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{const _q5=(v);S().money-=_q5;cc.flags.nghiTran=S().t+3;return ('Thuốc tốt, ba tháng là đi lại như thường.'+fx(cc,{suc:35,tam:4}))+fx(cc,{quyDa:-_q5})}},
   {l:'Cắn răng bám đội',ax:{gan:2},f:cc=>'Đồng đội nhìn mà nể, còn thân thể thì kêu từng đêm.'+fx(cc,{suc:6,merit:R(3,6),fame:2,tam:-5})}]})];
 });
 })();
