@@ -18,14 +18,17 @@ function w_startWar(i){const S=X.S;
   [a,d].forEach(n=>Object.keys(PROV).filter(p=>PROV[p].nat===n).forEach(p=>{w_shock(p,'sat',1.25);w_shock(p,'ngua',1.25);w_shock(p,'lua',1.12)}));
   return w}
 function w_endWar(w,why){const S=X.S;
+  const snap=window.BN_HU?window.BN_HU.truoc(w):null; /* d.1.5.123 (Tin 75): chụp thế trận trước khi trả đất để ký hòa ước */
   const kq=window.BN_CT?window.BN_CT.ketCuc(w):''; /* d.1.5.54: đã tuyên chiến thì bản đồ phải đổi */
   const W=S.w;W.wars=W.wars.filter(x=>x!==w);W.ph[w.i]=0;W.last=W.last||{};W.last[w.i]=S.t;W.ten[w.i]=clamp(BORDER[w.i][2]+R(5,14),0,100);
-  w_news(`Hòa ước: ${w_warName(w)} đã kết thúc${why?', '+why:''}.${kq?' '+kq+'.':''}`,w_rel(w.a,w.b))}
+  let hu='';if(window.BN_HU)try{hu=window.BN_HU.ky(w,snap,why)}catch(e){console.error(e)} /* d.1.5.123: hòa ước nhiều điều khoản (world-hoauoc.js) */
+  w_news(`Hòa ước: ${w_warName(w)} đã kết thúc${why?', '+why:''}.${kq?' '+kq+'.':''}${hu?' '+hu+'.':''}`,w_rel(w.a,w.b))}
 /* d.1.5.47 (chủ dự án 27/11: "chiến tranh xuất hiện cũng tùy ý"): căng thẳng biên giới phải có nguyên nhân đọc được; vừa hòa ước thì năm năm không gây chiến lại */
 function w_cause(i,mo){const S=X.S,W=S.w,b=BORDER[i];const L=[];let p=0;const pair=[b[0],b[1]];
   const d=(W.dis||[]).find(x=>disActive(x)&&x.provs.some(q=>q===b[4]||q===b[5]||pair.includes(PROV[q].nat)&&PROV[q].r===PROV[b[4]].r));
   if(d){p+=0.9;L.push(`${DIS[d.k].n.toLowerCase()} làm vùng biên khốn đốn, người đói tràn qua cướp`)}
-  {const KT=window.BNTG&&window.BNTG.kt;const ly=KT&&KT.lyDo(b[0],b[1],[b[4],b[5]]);if(ly){p+=ly.p;L.push(...ly.L)}} /* d.1.5.85: đói ở biên, láng giềng yếu mà mình giàu; hai bên cùng cạn khố thì ngại đánh */
+  {const KT=window.BNTG&&window.BNTG.kt;const ly=KT&&KT.lyDo(b[0],b[1],[b[4],b[5]]);if(ly){p+=ly.p;L.push(...ly.L)}}
+  {const hu=window.BN_HU&&window.BN_HU.lyDo(pair);if(hu){p+=hu.p;if(hu.why)L.push(hu.why)}} /* d.1.5.123: nộp thiếu theo hòa ước thì dễ đánh; đang giữ con tin, có hòa thân thì ngại đánh */ /* d.1.5.85: đói ở biên, láng giềng yếu mà mình giàu; hai bên cùng cạn khố thì ngại đánh */
   if(pair.some(n=>n==='lang_bo'||n==='hac_ma')&&mo>=8&&mo<=11){p+=0.5;L.push('mùa thu ngựa béo, kỵ binh thảo nguyên xuống cướp phá')}
   const dy=S.dyn;if(dy&&pair.includes('trieu')){if((dy.loan||0)>=45){p+=0.8;L.push('trong nước rối ren, bên kia thừa cơ dò biên phòng')}else if(dy.k&&(dy.k.tai<40||dy.k.uy<40)){p+=0.6;L.push('vua yếu thế, bên kia coi thường biên phòng')}}
   const last=(W.last||{})[i];const nam=last==null?null:(S.t-last)/12;if(nam!=null&&nam>=8&&nam<=25){p+=0.5;L.push('mối thù từ cuộc chiến trước chưa nguôi')}
