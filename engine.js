@@ -498,13 +498,16 @@ function advance(){
   /* v6.4.1.2: nhà đông thì mỗi người ít gặp chuyện hơn, và cả nhà mỗi năm chỉ có chừng ấy hộp sự kiện đời thường (kỳ ngộ không tính) */
   const yr0=Math.floor(S.t/12);if(!S.evY||S.evY.y!==yr0)S.evY={y:yr0,n:0};
   const nHome=home().length;const crowd=Math.sqrt(15/Math.max(15,nHome));const evCap=Math.round(12+Math.min(12,nHome*0.3));
+  const NH=ENGX.fn.nhipThang?ENGX.fn.nhipThang():null; /* d.1.5.124 (Tin 75): bộ máy điều nhịp (engine-nhip.js): yên quá thì tăng, dồn dập thì cho nghỉ */
   for(const p of alive()){
     const a=age(p);const baby=a<5;if(baby&&S.t-p.born<2)continue;if(p.away&&['trade','odo','sep','luuday'].includes(p.away.type))continue;if((p.busyUntil||0)>S.t)continue;
     let pr=(baby?0.052:0.075+p.duyen/100*0.05)*crowd*(a>=16?1.1:1); /* d9.12.63: bù phần sự kiện không ghi tuổi đã bị chặn với người dưới 16 */if(a<16&&!baby)pr*=0.55;if(isHead(p))pr*=1.3;if(p.away&&p.away.type!=='army')pr*=1.3;
     if(S.evY.n>=evCap)pr*=isHead(p)?0.3:0;
+    if(NH){pr*=NH.mul;if(NH.mo&&isHead(p))pr=Math.max(pr,0.5)}
     if(chance(pr)){const ev=pickEvent(p,false,baby);if(ev){enqueue('ev',p.id,ev);S.evY.n++}}
     if(baby)continue;
     let pk=(0.006+p.duyen/100*0.014)*(a<16?0.5:1)*(p.focus==='du'?1.6:1)*(isHead(p)?1.2:1)*0.85; /* d9.12.63: chủ dự án 24/11 báo kỳ ngộ ra liên tục, sự kiện thường ít hơn: số kỳ ngộ đủ điều kiện tăng nhiều (thêm hơn 60 cái) nên cùng một xác suất bốc lại ra nhiều hơn; hạ 15% (đo: 0,7 xuống còn khoảng 64 kỳ ngộ mỗi 60 năm, bản main 108, nên chọn 0,85) */
+    if(NH)pk*=NH.ky;
     if(chance(pk)){const ev=pickEvent(p,true);if(ev)enqueue('ev',p.id,ev)}
   }
   viceTick();
@@ -1055,9 +1058,11 @@ function pickEvent(c,ky,baby){
       if(T.dom&&T.dom.includes(dm))w*=T.boost||1.4;if(T.quiet&&(e.ky||dm==='encounter'||dm==='jianghu'||dm==='dynasty'))w*=T.quiet}
     return w};
   const wt=e=>{const last=S.evLast[e.id];const rec=last==null?1:clamp((S.t-last)/(e.rep||(e.ky?240:96)),0.12,1);
-    return arcW(e)*(e.w||1)*(ILLEV.has(e.id)?healthMul(c):1)*({0:1.4,1:1,2:0.85,3:0.7}[e.lv]||1)*(e.td&&noble(c)?0.03:1)*(e.good?(c.duyen>60?1.6:1.2):1)*(c.seen[e.id]?1:2)*rec*(e.opener&&(S.pace||[]).filter(t=>t>S.t-12).length>=3?0.25:1)/(1+(S.evn[e.id]||0)*0.3)};
-  const tot=pool.reduce((a,e)=>a+wt(e),0);let r=Math.random()*tot;let ev=pool[0];
-  for(const e of pool){r-=wt(e);if(r<=0){ev=e;break}}
+    return arcW(e)*(e.w||1)*(ILLEV.has(e.id)?healthMul(c):1)*({0:1.4,1:1,2:0.85,3:0.7}[e.lv]||1)*(e.td&&noble(c)?0.03:1)*(e.good?(c.duyen>60?1.6:1.2):1)*(c.seen[e.id]?1:2)*rec*(e.opener&&(S.pace||[]).filter(t=>t>S.t-12).length>=3?0.25:1)/(1+(S.evn[e.id]||0)*0.3)*(ENGX.fn.nhipW?ENGX.fn.nhipW(e):1)};
+  /* d.1.5.124: bộ máy điều nhịp chọn mạch trước (gia đạo, kinh tế, quan trường…), rồi mới rút trong mạch */
+  let pool2=pool;if(ENGX.fn.nhipMach)try{pool2=ENGX.fn.nhipMach(pool,c,wt,ky)||pool}catch(e){console.error(e)}
+  const tot=pool2.reduce((a,e)=>a+wt(e),0);let r=Math.random()*tot;let ev=pool2[0];
+  for(const e of pool2){r-=wt(e);if(r<=0){ev=e;break}}
   /* v6.4.1.3: chưa ghi nhận ở đây. Chỉ ghi lịch sử và thời gian hồi khi hộp thật sự mở (commitEv trong showPopup) */
   const data={};
   if(ev.pair){const os=alive().filter(o=>o.id!==c.id&&!o.away&&ev.pair(o,c));data.oid=pick(os).id}
@@ -1066,7 +1071,7 @@ function pickEvent(c,ky,baby){
 }
 function commitEv(c,ev){S.evn=S.evn||{};if(ev.fixed||ev.arc){S.pace=(S.pace||[]).filter(t=>t>S.t-12);S.pace.push(S.t)} /* d9.12 ARC.budget: ghi nhịp bước chuỗi */
   {const th=EVTH[ev.id];if(th){c.th=c.th||{};c.th[th]=S.t}}
-  S.evLast=S.evLast||{};c.seen[ev.id]=S.t;S.evLast[ev.id]=S.t;S.cool[ev.id]=S.t+(ev.fixed||ev.arc||ev.ky?(ev.cd??(ev.ky?24:10)):Math.max(36,ev.cd??36));S.evn[ev.id]=(S.evn[ev.id]||0)+1;kyMark(ev)}
+  S.evLast=S.evLast||{};c.seen[ev.id]=S.t;S.evLast[ev.id]=S.t;S.cool[ev.id]=S.t+(ev.fixed||ev.arc||ev.ky?(ev.cd??(ev.ky?24:10)):Math.max(36,ev.cd??36));S.evn[ev.id]=(S.evn[ev.id]||0)+1;kyMark(ev);if(ENGX.fn.nhipGhi)try{ENGX.fn.nhipGhi(c,ev)}catch(e){}}
 /* v6.4.1.3 (admin): đếm số hộp theo năm, giữ 12 năm gần nhất */
 function stt(k,v){if(DRY||!S)return;const y=Math.floor(S.t/12);S.stat=S.stat||[];let o=S.stat[S.stat.length-1];
   if(!o||o.y!==y){o={y,pick:0,show:0,drop:0,auto:0,big:0,other:0,evm:0,m0:S.money};S.stat.push(o);if(S.stat.length>12)S.stat.shift()}
@@ -1257,6 +1262,7 @@ function showPopup(it,c){
         if(window.BN_TIERBLOCK&&window.BN_TIERBLOCK.has(it.ev)&&tierIdx()<2){skip();return} /* thường dân không bị họ khác cầu cạnh, không diện kiến quốc công, phiên vương */
         if(window.BN_DISPUTE&&window.BN_DISPUTE.has(it.ev)&&!traders().length){skip();return}
         if(ASKIDS.has(it.ev)&&!askOk(d.npc&&G.tie.get(d.npc))){skip();return}}
+      if(d.lo&&!d._force&&window.BN_WLO&&!window.BN_WLO.cua(d.lo)){skip();return} /* d.1.5.124: hộp gắn một đoàn người (world-lo.js) mà đoàn đã tới nơi, tan trước khi hộp mở thì bỏ (wlo_pchien đọc đoàn không còn làm treo hộp) */
       if(ev.job&&!d._force&&!jobMatch(ev,c)){skip();return} /* d9.12.68: nghề đổi giữa lúc xếp hàng và lúc hiện hộp */
       {const rc=FIXCD[it.ev];if(rc&&!d._force){const k1='fcd|'+it.ev,k2=k1+'|'+c.id;if((S.cool[k1]||-1e9)>S.t||(S.cool[k2]||-1e9)>S.t){if(d.npc&&(d._dly||0)<4)later(c,it.ev,12,Object.assign({},d,{_dly:(d._dly||0)+1}));skip();return}S.cool[k1]=S.t+rc[0];S.cool[k2]=S.t+rc[1]}} /* d9.12.69: chống lặp cho việc cố định hay lặp (save họ Công Tôn: tie_an_nhan_tra 10 lần, 2 lần cùng tháng; w63_duong_xa cách 3 tháng; tc_cuop_duong cách 4 tháng): [tháng giữa hai lần trong cả nhà, tháng trên cùng một người] */
       if(it.ev==='bat_linh'&&(c.away||c.job==='quan_ngu')){skip();return}

@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Bộ máy điều nhịp (d.1.5.124, Tin 75), chưa chơi tay.** `engine-nhip.js`, nối vào vòng tháng, `pickEvent`, `commitEv` ở `engine.js`. Đo: so 30 năm cùng một ván, bấm ngẫu nhiên mọi hộp: chuỗi tháng trống dài nhất 14 xuống 7, tháng dồn từ 4 hộp 8 xuống 1, độ đa dạng mạch 2,22 lên 2,85 bit, mạch nhiều nhất 34% xuống 25%, tổng hộp 7,8 xuống 6,5 mỗi năm. Tổng hộp giảm nhẹ vì tháng dồn bị bớt; nếu chủ dự án thấy ít chuyện thì nâng mức hợp cỡ nhà trong `thang()`. Mạch dựa vào `events-meta.js` vốn phân loại chưa đúng. Cùng nhánh: sửa hộp `wlo_pchien` đọc đoàn đệ tử đã tan (lỗi từ .121, test tự chơi bắt được); engine bỏ mọi hộp gắn đoàn người đã đi khỏi.
+
 **Hòa ước nhiều điều khoản (d.1.5.123, Tin 75), chưa chơi tay.** `world-hoauoc.js`, `ev-d15123a.js`, test `tools/test-hoauoc.js` qua hết, gồm một cuộc chiến thật tự kết thúc. Chưa làm của phần chiến tranh nước: liên minh thật, tù binh, gián điệp, thủy chiến, mỏi mệt vì chiến tranh, ly khai. Con số bồi thường, cống là ước lượng, chưa cân bằng.
 
 **Bản đồ vẽ lại bằng canvas (d.1.5.122, Tin 75), chưa chơi tay.** Bỏ lớp SVG 3.560 phần tử; nền và nét vẽ vào canvas đệm, dấu và nhãn vẽ mỗi khung. Đo bằng Chrome không GPU: kéo trung bình 16 ms, không khung nào quá 33 ms; phóng có 2 khung chậm (khoảng 90 ms) khi vượt vùng đệm. Test `tools/do-ban-do.js`, `tools/test-wmap.js`, `tools/test-wmap2.js` qua hết. Mất: dấu không còn nhận tiêu điểm Tab từng cái (thay bằng phím trên cả bản đồ). Còn lại của Tin 75: hòa ước nhiều điều khoản (.123), bộ máy điều nhịp (.124).

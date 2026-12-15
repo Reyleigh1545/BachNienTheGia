@@ -72,7 +72,7 @@ MC({id:'pcm_ta',t:'Tà phái ép dân',c:(c,d)=>lord(c)&&!!(d&&song(by(d.s)))&&!
   {l:'Tránh mặt, không ra trận',f:cc=>'Đồng môn nhìn bằng con mắt khác.'+fx(cc,{tam:2})+srel(s,-10)+cpAdd(cc,-3)}]}},
 /* ---------- đoàn xuất chiến đi qua khu nhà ---------- */
 {id:'wlo_pchien',t:'Đệ tử phái kéo quân qua',k:'Đường xa',fixed:1,tags:{},c:(c,d)=>!!(window.BN_WLO&&d&&window.BN_WLO.cua(d.lo)),
- x:(c,d)=>{const o=window.BN_WLO.cua(d.lo);const s=by(o.sect),t=by(o.dich);const n=window.BN_WLO.npOf(o,c);if(n)d.npc=n.id;return `Chừng ${o.ng} đệ tử ${esc(s?s.n:'một phái')} mang binh khí đi ngang khu nhà mình, kéo tới ${tenP(o.muc)} đánh ${esc(t?t.n:'phái địch')}. Người dẫn đầu là ${esc(n?n.n:'một đệ tử chân truyền')}.`},
+ x:(c,d)=>{const o=window.BN_WLO.cua(d.lo);if(!o)return 'Đoàn đệ tử đã đi qua.';const s=by(o.sect),t=by(o.dich);const n=window.BN_WLO.npOf(o,c);if(n)d.npc=n.id;return `Chừng ${o.ng} đệ tử ${esc(s?s.n:'một phái')} mang binh khí đi ngang khu nhà mình, kéo tới ${tenP(o.muc)} đánh ${esc(t?t.n:'phái địch')}. Người dẫn đầu là ${esc(n?n.n:'một đệ tử chân truyền')}.`},
  o:(c,d)=>{const o=window.BN_WLO.cua(d.lo);if(!o)return [{l:'Thôi',f:()=>''}];const s=by(o.sect),t=by(o.dich);const v=m(5);const K=(()=>{try{return G.kt.ensure().k[S().loc.p]}catch(e){return null}})();return [
   {l:`Mang cơm nước, lương khô tiếp tế (${FM(v)})`,c:()=>G.money()>=v,f:cc=>{o.ng+=2;return 'Đệ tử ăn no, có mấy trai tráng trong vùng theo đi.'+tra('Người trong đoàn',2)+fx(cc,{money:-v})+srel(s,8)+srel(t,-6)}},
   {l:'Đóng cổng, giữ người nhà trong nhà',f:cc=>'Đoàn người đi qua trong một đêm.'+fx(cc,{tam:-1})},
