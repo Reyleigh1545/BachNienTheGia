@@ -339,7 +339,7 @@ function income(c){
   const moodF=0.85+0.3*c.tam/100;const hung=0.9+S.hung/500;
   const ti=1+titleInc(c);
   if(c.job==='quan')return offPay(c.lv,c.sg); /* d.1.5.48 (chủ dự án 27/11): bổng cố định theo phẩm, chánh tòng; ghế, thông thạo, tước, thưởng không đổi bổng; chỉ lộc ngoài khác */
-  if(c.job==='quan_ngu')return armyPay(c.lv); /* quân bổng cố định theo cấp */
+  if(c.job==='quan_ngu')return c.flags&&c.flags.tuBinh?0:armyPay(c.lv); /* quân bổng cố định theo cấp; d.1.5.131: tù binh không có bổng */
   if(c.job==='chu')return 0;
   /* v6.4.1.5: tá điền ở chi họ: làm ruộng của chi, ruộng chi không đủ thì đi cày thuê; tiền vào quỹ chi */
   if(c.job==='nong'&&inMain(c)){return Math.round(450*noiThu('nong')*(1+c.m/90)*moodF*(S.disaster?0.6:1)*(typeof BUSY!=='undefined'&&BUSY.includes(month())?1.15:0.8)*(1+incThem(c)))} /* d8: tá điền nhà chính làm thuê lấy công */
@@ -587,7 +587,8 @@ function monthlyPerson(c,a){
   // quân ngũ: rủi ro tử trận
   if(c.job==='quan_ngu'&&!c.away&&inClan(c)&&a>=16&&!(c.flags.oNha&&(c.flags.hamNhan||G.cong&&!G.cong.chienSu()))){c.away={type:'army'};log(`${nameOf(c)} được gọi về doanh trại.`)} /* d.1.5.66: được ban nhà và chọn về ở thì thời bình ở nhà */
   /* d9.6: bỏ ép chiến công theo cấp (chủ dự án 22/11): mọi lính bắt đầu từ 0, chiến công chỉ do lập công mà có */
-  if(c.job==='quan_ngu'&&c.away){const risk=(S.war?0.0028:0.0006)*(thanHas('vothan')?0.7:1)*(1.6-(c.vo+c.suc)/200)*(1-c.duyen/250)*(1-Math.min(0.25,c.lv*0.04));if(chance(risk)){const tt=Math.round(ARMY[c.lv][1]*10);S.money+=tt;cf(1+c.lv,'Con em tử trận vì nước');log(`Triều đình gửi ${money(tt)} tiền tuất về nhà ${nameOf(c)}.`);die(c,S.war?'tử trận nơi sa trường':'tử nạn trong quân');return}
+  if(c.job==='quan_ngu'&&c.away&&c.flags.tuBinh){} /* d.1.5.131: tù binh do world-tubinh.js lo mỗi tháng */
+  else if(c.job==='quan_ngu'&&c.away){const risk=(S.war?0.0028:0.0006)*(thanHas('vothan')?0.7:1)*(1.6-(c.vo+c.suc)/200)*(1-c.duyen/250)*(1-Math.min(0.25,c.lv*0.04));if(chance(risk)){if(S.war&&window.BN_TB&&window.BN_TB.bat(c))return; /* d.1.5.131: 40 phần trăm lần tử trận lúc chiến sự thành bị bắt sống */const tt=Math.round(ARMY[c.lv][1]*10);S.money+=tt;cf(1+c.lv,'Con em tử trận vì nước');log(`Triều đình gửi ${money(tt)} tiền tuất về nhà ${nameOf(c)}.`);die(c,S.war?'tử trận nơi sa trường':'tử nạn trong quân');return}
     {const alert=!S.war&&S.w&&S.w.ph&&Object.values(S.w.ph).some(v=>v>=2);
      const vm=clamp((c.vo-20)/45,0.5,1.8),rk=1+c.lv*0.12;
      const hit=S.war?chance(0.18)?R(3,9):0:alert?chance(0.14)?R(2,5):0:chance(0.12)?R(1,4):0;
@@ -603,6 +604,7 @@ function moodTarget(c,a){
   let t=52+L[2]+(h.life-EXPECT[tierIdx()])*3+HOMES[h.home].tam;
   const doanh=!!(G.dt&&G.dt.linh(c)); /* d.1.5.65: người ở doanh trại không tính theo nhà và mức sống ở quê */
   if(doanh)t=G.dt.tamNen(c)+JOBS[c.job].stress;
+  if(c.flags&&c.flags.tuBinh)t-=18; /* d.1.5.131: trong ngục giặc */
   if(a>=6)t+=FOCUS[c.focus].tam;
   if(c._love)t+=3;
   if(married(c))t+=5;if(kidsOf(c).some(k=>inClan(k)))t+=3;
@@ -1049,7 +1051,7 @@ const noble=c=>(c.tuoc||0)>0||(spouseOf(c)&&(spouseOf(c).tuoc||0)>0)||S.royal;
 function pickEvent(c,ky,baby){
   /* v6.4.1.3: người ở doanh trại chỉ gặp chuyện quân ngũ, không gặp chuyện nhà */
   const army=!!(c.away&&c.away.type==='army');
-  const ok=EVENTS.filter(e=>(ky==null||!!e.ky===ky)&&(!baby||e.baby)&&(!army||e.job)&&eligible(e,c));if(!ok.length)return null;
+  const ok=EVENTS.filter(e=>(ky==null||!!e.ky===ky)&&(!baby||e.baby)&&(!army||e.job)&&(!c.flags.tuBinh||e.tb)&&eligible(e,c)); /* d.1.5.131: tù binh chỉ gặp chuyện trong ngục */if(!ok.length)return null;
   const jobEv=ok.filter(e=>e.job);
   const pool=jobEv.length&&chance(c.away?1:Math.min(0.45,0.11*jobEv.length))?jobEv:ok;
   S.evn=S.evn||{};S.evLast=S.evLast||{};
@@ -2172,7 +2174,7 @@ function jhPopup(c){
   M.querySelector('[data-x]').onclick=closeModal;
 }
 function marriedMonths(c){const x=(S.led||[]).slice().reverse().find(e=>e.k==='cuoi'&&e.a&&e.a.includes(c.id));return x?S.t-x.t:999} /* d9.12: số tháng đã cưới theo sổ; không có sổ (hôn nhân lúc mở ván) coi là lâu */
-function awayText(c){const a=c.away;if(!a)return '';return a.type==='luuday'?'đang bị lưu đày nơi biên viễn':a.type==='army'?'đang ở doanh trại':a.type==='jh'?'đang bôn ba giang hồ':a.type==='odo'?(a.why||'đang đi đường xa'):a.type==='sep'?'đang ly thân':a.type==='mourn'?'đang chịu tang':a.type==='trade'?'đang đi buôn':a.type==='follow'?(a.p?`đang theo ${(P(a.of)&&P(a.of).given)||'người thân'} nhậm chức ở ${provN(a.p)}`:`đang theo ${(P(a.of)&&P(a.of).given)||'người thân'} ở trại gia binh`):'đang đi xa'}
+function awayText(c){const a=c.away;if(!a)return '';if(c.flags&&c.flags.tuBinh&&window.BN_TB)return 'đang bị giam trong ngục '+window.BN_TB.tenN(c.flags.tuBinh.n); /* d.1.5.131 */return a.type==='luuday'?'đang bị lưu đày nơi biên viễn':a.type==='army'?'đang ở doanh trại':a.type==='jh'?'đang bôn ba giang hồ':a.type==='odo'?(a.why||'đang đi đường xa'):a.type==='sep'?'đang ly thân':a.type==='mourn'?'đang chịu tang':a.type==='trade'?'đang đi buôn':a.type==='follow'?(a.p?`đang theo ${(P(a.of)&&P(a.of).given)||'người thân'} nhậm chức ở ${provN(a.p)}`:`đang theo ${(P(a.of)&&P(a.of).given)||'người thân'} ở trại gia binh`):'đang đi xa'}
 
 /* ================= học hành ================= */
 /* v6.3.4: con gái đi học tùy nếp nhà, không tùy mỗi chuyện nhà giàu hay có quan
@@ -3943,8 +3945,8 @@ function lqSync(){
     else if(k.school==='doanh')k.school='nha'})}
 function lqYear(){lqSync();
   /* d.1.5.65 (chủ dự án 28/11): hôn sự chỉ do người lớn trong họ lo, có hộp và được từ chối; đã định hôn hoặc có người trong lòng thì kỳ này chắc chắn được phép */
-  alive().forEach(c=>{if(c.job==='quan_ngu'&&c.away&&c.away.type==='army'&&inClan(c)&&!c.inLaw&&age(c)>=18&&!spouseOf(c)&&!c.flags.dinhhon&&(c.flags.honHoi||0)<=S.t&&G.dt&&G.dt.nguoiLonHo(c).length&&chance(0.2))G.dt.dinhHon(c)});
-  alive().forEach(c=>{if(c.job==='quan_ngu'&&c.away&&c.away.type==='army'&&inClan(c)&&age(c)>=17){const cho=!spouseOf(c)&&(!!c.flags.dinhhon||!!(c.tinh&&c.tinh.pt&&!c.tinh.don&&c.tinh.st>=1));if(cho||chance(S.war?0.15:0.35))enqueue('ev',S.head,{ev:'lq_phep',data:{who:c.id}})}})}
+  alive().forEach(c=>{if(c.job==='quan_ngu'&&c.away&&c.away.type==='army'&&!c.flags.tuBinh&&inClan(c)&&!c.inLaw&&age(c)>=18&&!spouseOf(c)&&!c.flags.dinhhon&&(c.flags.honHoi||0)<=S.t&&G.dt&&G.dt.nguoiLonHo(c).length&&chance(0.2))G.dt.dinhHon(c)});
+  alive().forEach(c=>{if(c.job==='quan_ngu'&&c.away&&c.away.type==='army'&&!c.flags.tuBinh&&inClan(c)&&age(c)>=17){const cho=!spouseOf(c)&&(!!c.flags.dinhhon||!!(c.tinh&&c.tinh.pt&&!c.tinh.don&&c.tinh.st>=1));if(cho||chance(S.war?0.15:0.35))enqueue('ev',S.head,{ev:'lq_phep',data:{who:c.id}})}})}
 /* ================= v6.4.1.6: tình duyên ================= */
 /* Sự kiện mở đầu một mối tình chỉ đến với người 18 đến 25 tuổi, có tài (một chỉ số chính từ 70, hoặc danh vọng cá nhân từ mốc đầu, hoặc đã đỗ đạt)
    và có đức (trung bình hiếu thuận, thật thà, rộng lượng, tiết chế từ 60). Tính cách quyết định ai dễ rung động: hòa đồng, buông thả thì dễ; cô độc, tiết chế thì khó. */
@@ -4491,7 +4493,7 @@ function navHTML(){
 /* ================= gia phả ================= */
 function nodeHTML(p,old){
   const cls=['node',p.g==='nữ'?'fem':'mal'];if(old)cls.push('old');if(p.dead!=null)cls.push('dead');if(p.left)cls.push('left');if(p.id===S.head)cls.push('head');
-  const badge=p.preg?'<span class="badge preg">thai</span>':p.away?`<span class="badge away">${p.away.type==='army'?'lính':p.away.type==='jh'?'giang hồ':p.away.type==='mourn'?'cư tang':p.away.type==='follow'?'theo quan':'đi buôn'}</span>`:p.tuoc?`<span class="badge">${TUOC[p.tuoc]}</span>`:p.exam?'<span class="badge">ứng thí</span>':p.hh!==mainHH()&&inClan(p)?'<span class="badge away">ở riêng</span>':'';
+  const badge=p.preg?'<span class="badge preg">thai</span>':p.away?`<span class="badge away">${p.flags&&p.flags.tuBinh?'tù binh':p.away.type==='army'?'lính':p.away.type==='jh'?'giang hồ':p.away.type==='mourn'?'cư tang':p.away.type==='follow'?'theo quan':'đi buôn'}</span>`:p.tuoc?`<span class="badge">${TUOC[p.tuoc]}</span>`:p.exam?'<span class="badge">ứng thí</span>':p.hh!==mainHH()&&inClan(p)?'<span class="badge away">ở riêng</span>':'';
   const a=age(p);
   if(true){ /* 7.0.0-d.1.5.16: thẻ Gia phả kiểu ui2 cho cả giao diện cũ (lớp body.gp2 trong ui2.css). 7.0.0-d.1.5.5 phần C: thẻ gia phả cùng kiểu thẻ chân dung ở hộp sự kiện: cùng bề rộng, tuổi, ảnh, tên, nghề, thu nhập mỗi tháng */
     const ci=cardInfo(p);const showInc=p.dead==null&&inClan(p)&&a>=16;

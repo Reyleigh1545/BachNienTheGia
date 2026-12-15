@@ -25,7 +25,9 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
-**Chiến tranh nước, bốn mảng (chủ dự án chọn 15/12), mỗi mảng một nhánh.** Xong: mỏi mệt chiến tranh (d.1.5.129, chưa chơi tay; con số ước lượng: tăng 1 mỗi tháng, ngưỡng 30, buộc hòa từ 75), liên minh thật (d.1.5.130, chưa chơi tay; bản đầu răn đe quá tay, đo lại sau khi giảm). Còn: tù binh và gián điệp, thủy chiến và ly khai.
+**Chiến tranh nước, bốn mảng (chủ dự án chọn 15/12), mỗi mảng một nhánh.** Xong: mỏi mệt chiến tranh (d.1.5.129, chưa chơi tay; con số ước lượng: tăng 1 mỗi tháng, ngưỡng 30, buộc hòa từ 75), liên minh thật (d.1.5.130, chưa chơi tay; bản đầu răn đe quá tay, đo lại sau khi giảm). tù binh và gián điệp (d.1.5.131, chưa chơi tay; con số ước lượng: 40 phần trăm lần tử trận thành bị bắt, chuộc 30 + 15 mỗi cấp theo `mm`, gián điệp thật lộ 12 phần trăm mỗi năm). Còn: thủy chiến và ly khai.
+
+**Tù binh chưa đo trong ván thật:** tự chạy 40 năm có một người nhà đi lính mà chưa lần nào bị bắt (lính hiếm tử trận); muốn thấy phải cho người nhà đi lính lúc nước nhà đánh lâu.
 
 **Bẫy đo (phát hiện ở d.1.5.130):** chạy hai chế độ nối nhau trên cùng một trang (`ad.setS(structuredClone(goc))` rồi tự chạy) thì lượt sau lệch (cùng trang, lượt sau luôn ít chiến tranh hơn, bất kể bật hay tắt): có trạng thái ngoài `S` sót lại. So sánh bật tắt phải mỗi chế độ một trang. `tools/test-nhip.js` (d.1.5.124) so tắt rồi bật trên cùng trang nên số đo điều nhịp cần đo lại.
 

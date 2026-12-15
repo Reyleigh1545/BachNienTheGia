@@ -162,7 +162,7 @@ function viecNam(c){if(E().isCtrl(c)){const f=c.flags;const moi=f.qtVS!==c.seat|
     return} /* d.1.5.113 (Tin 63): không ghi dòng riêng, cách làm ghi chung dòng khảo công */
   const l=c.liem==null?50:c.liem;c.flags.qtE=l>=70&&chance(0.6)?1:l<35&&chance(0.5)?-1:0;if(c.flags.qtE<0){c.purse=(c.purse||0)+bong(c)*2;c.liem=clamp(l-2,0,100)}}
 /* ---------- quan võ ---------- */
-function voXet(c){const ARMY=E().ARMY;const nx=ARMY[c.lv+1];if(!nx)return;const tq=G().dt&&G().dt.thuongQuan?G().dt.thuongQuan(c):null;
+function voXet(c){if(c.flags&&c.flags.tuBinh)return; /* d.1.5.131 */const ARMY=E().ARMY;const nx=ARMY[c.lv+1];if(!nx)return;const tq=G().dt&&G().dt.thuongQuan?G().dt.thuongQuan(c):null;
   const p=clamp((dauCap(c)?0.1:0)+0.35+((c.merit||0)/nx[2]-1)*0.5+((c.vo||0)-50)/200+(tq?(tq.rel||0)/200:0),0.08,0.9);const ten=tq?`Thượng quan ${tq.n}`:'Thượng quan';
   if(!chance(p)){c.flags.noPromoUntil=S().t+R(10,18);log(`${ten} xét công ${nameOf(c)} chưa đủ để lên ${nx[0]}, gác lại.`,'hi');return}
   const jump=c.lv+2<ARMY.length&&c.merit>=ARMY[c.lv+2][2]*1.3&&c.vo>=80&&chance(0.3)?2:1;

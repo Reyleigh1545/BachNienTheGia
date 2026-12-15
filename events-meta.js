@@ -147,3 +147,5 @@ Object.assign(window.EVMETA,{"t_q_thu_nha":["military","barracks","random","comm
 Object.assign(window.EVMETA,{"mm_dan_oan":["world","war","random","common","any","any"],"mm_dao_ngu":["world","war","random","common","any","any"],"mm_trieu_nghi":["government","official_duty","random","common","official","any"]});
 /* thêm tự động bởi tools/addmeta.js */
 Object.assign(window.EVMETA,{"lm_su_ket":["government","official_duty","random","common","official","any"],"lm_vien_binh":["government","official_duty","random","common","official","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"tbb_giam":["world","war","random","common","any","any"],"tbb_chieu_du":["world","war","random","common","any","any"],"tbb_chuoc":["world","war","random","common","any","any"],"gdi_hai_mang":["world","war","random","common","any","any"],"gdi_bat_gian":["world","war","random","common","any","any"],"gdi_moi_chao":["world","war","random","common","any","any"]});
