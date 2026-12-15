@@ -8,8 +8,9 @@ const {R,pick,chance,fx,esc}=G;
 const S=()=>G.S();const m=v=>G.mm(v);const FM=v=>G.fmtMoney(v);const N=c=>esc(c.given);
 const rk=c=>(c.flags&&c.flags.gh)||0;
 const sects=()=>(S().wr&&S().wr.sects)||[];
+const phaiSong=s=>!!s&&!(window.BN_WPC&&!window.BN_WPC.song(s)); /* d.1.5.125: phái đã tan (world-phaichien.js, 10 năm tàn dư) không nhận người */
 const sectOf=c=>{const id=c.flags&&c.flags.ghs;return sects().find(s=>s.id===id)||null};
-const sectFor=(c,al)=>{const L=sects().filter(s=>s.al===al);return L.length?pick(L):{n:'một môn phái lạ',al,boss:'một chưởng môn',pow:50,st:'quyền cước',id:'x'}};
+const sectFor=(c,al)=>{let L=sects().filter(s=>s.al===al&&phaiSong(s));if(!L.length)L=sects().filter(s=>s.al===al);let h=S().t;for(const ch of String(c&&c.id||''))h=(h*31+ch.charCodeAt(0))>>>0;return L.length?L[h%L.length]:{n:'một môn phái lạ',al,boss:'một chưởng môn',pow:50,st:'quyền cước',id:'x'}};
 const sectById=id=>sects().find(s=>s.id===id)||null;
 const boss=s=>esc((s&&s.boss)||'chưởng môn');
 const pay=(l,v,o)=>Object.assign({l:`${l} (${FM(m(v))})`,c:()=>G.money()>=m(v)},o);
@@ -42,7 +43,7 @@ GH({id:'gj_03',t:'Người đàn bà bị truy đuổi',age:[20,60],w:0.5,pcd:30
   {l:'Chỉ nhận lệnh bài, trả lại kiếm phổ',f:c=>{S().lenhbai=S().lenhbai||[];S().lenhbai.push({s:s.id,t:S().t,nm:s.n});s.pow=Math.min(100,(s.pow||50)+3);S().gjFriend=s.id;return `Chưởng môn nhìn rất lâu rồi gật đầu: "Biết giữ phận, đáng quý." Ông trao lệnh bài nhập môn và nói sẽ nhớ cái đức này.`+fx(c,{fame:R(14,22),eq:1,tam:6})}}]:[
   {l:'Nhận món quà nhỏ, giữ tình',f:c=>{S().lenhbai=S().lenhbai||[];S().lenhbai.push({s:s.id,t:S().t,nm:s.n});S().gjFriend=s.id;return `Món quà là một **lệnh bài nhập môn** của ${esc(s.n)} cùng ít bạc. Không có kiếm phổ vì ông bảo chưa tiện, nhưng lệnh bài vẫn còn nguyên giá trị: một người con cháu cầm tới sơn môn sẽ được nhận không qua chọn lọc.`+fx(c,{money:m(R(5,10)),fame:R(4,8),tam:3})}}]}},
 /* ================= lệnh bài nhập môn ================= */
-{id:'gj_lenh_bai',t:'Lệnh bài nhập môn',k:'Giang hồ',head:1,age:[30,80],w:1.2,pcd:36,cd:24,tags:{},c:c=>!!(S().lenhbai&&S().lenhbai.length)&&G.kinList(c,p=>G.age(p)>=16&&G.age(p)<=35&&p.job!=='hiep'&&p.job!=='quan'&&p.job!=='quan_ngu').length>0,
+{id:'gj_lenh_bai',t:'Lệnh bài nhập môn',k:'Giang hồ',head:1,age:[30,80],w:1.2,pcd:36,cd:24,tags:{},c:c=>!!(S().lenhbai&&S().lenhbai.length)&&phaiSong(sects().find(z=>z.id===S().lenhbai[0].s))&&G.kinList(c,p=>G.age(p)>=16&&G.age(p)<=35&&p.job!=='hiep'&&p.job!=='quan'&&p.job!=='quan_ngu').length>0,
  x:c=>{const t=S().lenhbai[0];return `Chiếc lệnh bài của ${esc(t.nm||'một môn phái')} vẫn nằm trong hộp gỗ ở bàn thờ. Người nhà có đứa đến tuổi rèn võ, ${N(c)} nghĩ đã đến lúc dùng suất nhập môn ấy, nhưng đây là lệnh bài một lần: dùng cho ai là dùng hết.`},
  o:c=>{const t=S().lenhbai&&S().lenhbai[0];return [
   {l:'Trao lệnh bài cho một người con cháu',c:c=>!!t&&G.kinList(c,p=>G.age(p)>=16&&G.age(p)<=35&&p.job!=='hiep'&&p.job!=='quan'&&p.job!=='quan_ngu').length>0,go:(c,d)=>G.pickKin(c,{eyebrow:'Lệnh bài nhập môn',title:'Cho ai vào '+(t?t.nm:'môn phái'),text:'Người được chọn sẽ rời nhà, lên sơn môn làm môn sinh, tập võ và gánh bổn phận của phái; bỏ nghề hiện tại. Không phải qua chọn lọc, nhưng cũng phải tự thân vượt qua đường dài. Chọn người nào?',filter:p=>G.age(p)>=16&&G.age(p)<=35&&p.job!=='hiep'&&p.job!=='quan'&&p.job!=='quan_ngu',cb:w=>{const s=sectById(t.s)||sectFor(c,'chinh');S().lenhbai.shift();G.setJob(w,'hiep');w.away={type:'jh'};w.flags.gh=1;w.flags.ghs=s.id;w.purse=(w.purse||0)+m(5);return `${esc(w.given)} cầm lệnh bài lên sơn môn ${esc(s.n)}, được nhận làm môn sinh ngay giữa sân. Nhà thêm một người trong giang hồ, có chỗ dựa vững.`+fx(c,{fame:3,tam:-2})+fx(w,{vo:R(2,4),tam:5})}})},

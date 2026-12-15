@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Phái đã tan không nhận người (d.1.5.125, Tin 76, 77), chưa chơi tay.** Bốn đường nhập phái bỏ phái tàn dư; sửa kèm `sectFor` ở `ev-v6710f.js` bốc ngẫu nhiên riêng ở lời kể và lựa chọn (mời phái A, nhập phái B). Test `tools/test-phaitan.js`.
+
 **Bộ máy điều nhịp (d.1.5.124, Tin 75), chưa chơi tay.** `engine-nhip.js`, nối vào vòng tháng, `pickEvent`, `commitEv` ở `engine.js`. Đo: so 30 năm cùng một ván, bấm ngẫu nhiên mọi hộp: chuỗi tháng trống dài nhất 14 xuống 7, tháng dồn từ 4 hộp 8 xuống 1, độ đa dạng mạch 2,22 lên 2,85 bit, mạch nhiều nhất 34% xuống 25%, tổng hộp 7,8 xuống 6,5 mỗi năm. Tổng hộp giảm nhẹ vì tháng dồn bị bớt; nếu chủ dự án thấy ít chuyện thì nâng mức hợp cỡ nhà trong `thang()`. Mạch dựa vào `events-meta.js` vốn phân loại chưa đúng. Cùng nhánh: sửa hộp `wlo_pchien` đọc đoàn đệ tử đã tan (lỗi từ .121, test tự chơi bắt được); engine bỏ mọi hộp gắn đoàn người đã đi khỏi.
 
 **Hòa ước nhiều điều khoản (d.1.5.123, Tin 75), chưa chơi tay.** `world-hoauoc.js`, `ev-d15123a.js`, test `tools/test-hoauoc.js` qua hết, gồm một cuộc chiến thật tự kết thúc. Chưa làm của phần chiến tranh nước: liên minh thật, tù binh, gián điệp, thủy chiến, mỏi mệt vì chiến tranh, ly khai. Con số bồi thường, cống là ước lượng, chưa cân bằng.
@@ -58,7 +60,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 **Tin 45 (9/12), để sau:** sổ sự kiện thế giới chung (ý chủ dự án nêu ngày 8/12): **chỉ bắt đầu khi bốn việc đầu của Tin 45 đã xong** và các nhánh trước đã được chơi tay; làm sớm sẽ lại thành một khối lớn chưa chơi tay.
 
 **Chủ dự án đã chọn qua hộp (9/12, sau Tin 43), chưa làm, mỗi việc một nhánh:**
-1. ~~Chiến tranh giữa các phái **cách C (nặng)**~~ xong ở d.1.5.121 (`world-phaichien.js`, `ev-d15121a.js`, chưa chơi tay; phái đã tan vẫn có thể được người nhà xin nhập, chưa chặn): nổ ra vì kinh tế phái (tranh vùng thu phí bảo hộ, phái cạn kho lấn phái giàu, tà phái ép dân); thắng lấy vùng thu phí, thua mất đệ tử và kho, có thể tan phái; minh chủ có việc riêng (xử tranh chấp, triệu tập võ lâm, thu lễ các phái, đánh tà phái); người nhà trong phái gặp hộp; đệ tử hai phái thành đoàn đi trên bản đồ, đụng trận như đạo quân.
+1. ~~Chiến tranh giữa các phái **cách C (nặng)**~~ xong ở d.1.5.121 (`world-phaichien.js`, `ev-d15121a.js`, chưa chơi tay; chặn xin nhập phái đã tan ở d.1.5.125): nổ ra vì kinh tế phái (tranh vùng thu phí bảo hộ, phái cạn kho lấn phái giàu, tà phái ép dân); thắng lấy vùng thu phí, thua mất đệ tử và kho, có thể tan phái; minh chủ có việc riêng (xử tranh chấp, triệu tập võ lâm, thu lễ các phái, đánh tà phái); người nhà trong phái gặp hộp; đệ tử hai phái thành đoàn đi trên bản đồ, đụng trận như đạo quân.
 2. ~~Mộ dân khai hoang **cách B**~~ xong ở d.1.5.120 (`world-mo.js`, `ev-d15120a.js`, chưa chơi tay): quan giỏi, triều đình có tiền tự mộ dân, ruộng khu tăng dần; thêm việc ghế cho người nhà làm quan địa phương (lấy kho khu mộ dân, được lòng dân và trật tự, rủi ro lưu dân làm loạn).
 3. ~~48 việc hẹn quá 12 tháng (evlint R24): **tất cả truyền lại** cho con cháu như chuỗi dài.~~ Xong ở d.1.5.102: hẹn từ 13 tháng mang dấu `dai`, `passLong` truyền như chuỗi dài; test `tools/test-hendai.js`. Chưa chơi tay.
 4. ~~Thế gia **chen cả ghế trống lẫn ghế người cũ cáo lão nhường lại** khi đề bạt.~~ Xong ở d.1.5.117 (`deBat` trong `engine-qt.js`), test `tools/test-thegia-cao-lao.js`. Chưa chơi tay.

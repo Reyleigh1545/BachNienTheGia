@@ -1562,3 +1562,22 @@ Chưa sửa gì, chờ chủ dự án bảo.
 *Kết quả bản đồ (d.1.5.122):* vẽ lại bằng một canvas cỡ khung nhìn. Trang bản đồ còn 43 nút DOM (trước 3.603). Kéo trung bình 16 ms mỗi khung, không khung nào quá 33 ms (trước 19 ms, chậm nhất 134 ms); phóng trung bình 19 ms, 2 khung chậm khoảng 90 ms khi vượt vùng đệm. Bấm dấu, bấm đất trống, vòng đỏ, nhãn không chồng, sơ đồ thành, dời nhà đều qua test. Chưa chơi tay; đo trên máy không GPU nên máy thật sẽ nhanh hơn.
 *Kết quả hòa ước (d.1.5.123):* hết chiến tranh ký hòa ước theo thế thắng: đền tạ lỗi, bồi thường bạc góp ba năm, nộp lương, cống hằng năm, con tin, hòa thân; bạc lương chuyển thật giữa hai quốc khố; Đại Nguyễn thua thì con tin, công chúa là người thật trong hoàng tộc. Nộp thiếu thành nợ, nợ nhiều thì căng thẳng tăng và thành nguyên cớ chiến tranh mới, con tin có thể bị giết. Người nhà làm quan ở kinh có thể đi sứ đổi điều khoản; nhà khá giả bị xin góp bạc khi nước thua. Test qua hết, chưa chơi tay.
 *Kết quả bộ máy điều nhịp (d.1.5.124):* đo nhịp hộp sáu tháng gần nhất; yên thì tăng chuyện và ưu tiên chuyện mở mạch mới, dồn dập thì cho nghỉ; mỗi lần rút chuyện đời thường chọn mạch trước, mạch lâu chưa có được ưu tiên. so 30 năm cùng một ván, bấm ngẫu nhiên mọi hộp: chuỗi tháng trống dài nhất 14 xuống 7, tháng dồn từ 4 hộp 8 xuống 1, độ đa dạng mạch 2,22 lên 2,85 bit, mạch nhiều nhất 34% xuống 25%, tổng hộp 7,8 xuống 6,5 mỗi năm. Chưa chơi tay.
+
+## Tin 76 (15/12)
+
+> còn việc gì đang dở hoặc chưa làm nữa không
+
+*Kết quả kiểm (15/12), đọc `docs/VIEC-DANG-LAM.md` và các nhánh:*
+- **Chưa push:** một commit của .114, các nhánh .115 tới .124. Chưa gộp `main` (main mới tới v6.7.10-d9.7).
+- **Chờ chơi tay:** mọi nhánh từ d.1.5.100 tới .124 đều chưa chơi tay (bảng "Đã chơi tay hay chưa").
+- **Dở trong phần đã làm:** phái đã tan vẫn xin nhập được (.121); khoảng 139 chỗ trừ tiền thẳng ở 26 file chưa đổi sang `fx` (engine đã tự thêm dòng Công quỹ, .116); `events-meta.js` phân loại chưa đúng, thiếu sự kiện mới, bộ máy điều nhịp chia mạch dựa vào đó; con số hòa ước, điều nhịp, mộ dân là ước lượng chưa cân bằng; bản đồ chưa thử trên điện thoại thật; ở mức thu nhỏ nhất dấu Nhà mình có thể che thành gần đó.
+- **Chiến tranh nước còn thiếu:** liên minh thật, tù binh, gián điệp, thủy chiến, mỏi mệt vì chiến tranh, ly khai.
+- **Chưa làm, chờ chủ dự án duyệt hay đã hoãn:** đề xuất thế giới của Tin 42 mục 2 (mùa, khí hậu theo vùng, trạm, dịch trạm, sông chở hàng, mỏ, danh sơn, vùng hiểm, phiên chợ, buôn lậu…); ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59, hoãn); sổ sự kiện thế giới chung (Tin 45, để sau); giang hồ còn thiếu (con người giang hồ chưa thật sự đi cùng trên bản đồ); thành trì cấp trấn, làng chưa tách riêng.
+- **Kỹ thuật:** `tools/run.js` hay khởi động hụt Chrome (chờ cứng 2,5 giây), làm check-all báo lỗi giả, phải chạy lại.
+
+## Tin 77 (15/12)
+
+> làm từng cái một đi, cần tao quyết gì thì cứ hỏi từng cái một
+
+*Cách làm:* làm lần lượt danh sách Tin 76, mỗi việc một nhánh; việc cần chủ dự án quyết thì hỏi từng câu bằng hộp.
+*Việc 1 (d.1.5.125):* phái đã tan không nhận người ở bốn đường nhập phái; sửa kèm lời mời của phái A mà nhập phái B (`sectFor`). Test qua, chưa chơi tay.
