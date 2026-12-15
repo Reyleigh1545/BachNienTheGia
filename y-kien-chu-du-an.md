@@ -1582,3 +1582,4 @@ Chưa sửa gì, chờ chủ dự án bảo.
 *Cách làm:* làm lần lượt danh sách Tin 76, mỗi việc một nhánh; việc cần chủ dự án quyết thì hỏi từng câu bằng hộp.
 *Việc 1 (d.1.5.125):* phái đã tan không nhận người ở bốn đường nhập phái; sửa kèm lời mời của phái A mà nhập phái B (`sectFor`). Test qua, chưa chơi tay.
 *Việc 2 (d.1.5.126):* `tools/run.js` dùng hồ sơ và cổng riêng mỗi lần chạy, chờ trang nạp thật (tối đa 30 giây) thay vì chờ cứng 2,5 giây, tự xóa hồ sơ. Thử 6 lần khởi động liền được cả 6 (4–5 giây mỗi lần), check-all hai lần không báo lỗi giả.
+*Việc 3 (d.1.5.127):* `events-meta.js` không hỏng như ghi chú cũ: trong 1.298 sự kiện ngẫu nhiên chỉ 18 thiếu mạch, 2 sai mạch; đã vá, `addmeta.js` tự bắt về sau.

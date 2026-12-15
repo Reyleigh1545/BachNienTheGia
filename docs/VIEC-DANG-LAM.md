@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Mạch sự kiện (d.1.5.127, Tin 76, 77).** Đo trên trang: 1.298 sự kiện ngẫu nhiên, 18 thiếu meta (16 `vqn_*`, `vpv_1`, `tl_thong_gia_chê` vì id có chữ có dấu), 2 sai mạch (`t_q_thu_nha`, `f633_gieng`); đã vá, `addmeta.js` thêm `vqn`, `vpv` và nhận id có dấu. Phân loại con (subdomain) vẫn thô, chỉ dùng ở trang admin.
+
 **Phái đã tan không nhận người (d.1.5.125, Tin 76, 77), chưa chơi tay.** Bốn đường nhập phái bỏ phái tàn dư; sửa kèm `sectFor` ở `ev-v6710f.js` bốc ngẫu nhiên riêng ở lời kể và lựa chọn (mời phái A, nhập phái B). Test `tools/test-phaitan.js`.
 
 **Bộ máy điều nhịp (d.1.5.124, Tin 75), chưa chơi tay.** `engine-nhip.js`, nối vào vòng tháng, `pickEvent`, `commitEv` ở `engine.js`. Đo: so 30 năm cùng một ván, bấm ngẫu nhiên mọi hộp: chuỗi tháng trống dài nhất 14 xuống 7, tháng dồn từ 4 hộp 8 xuống 1, độ đa dạng mạch 2,22 lên 2,85 bit, mạch nhiều nhất 34% xuống 25%, tổng hộp 7,8 xuống 6,5 mỗi năm. Tổng hộp giảm nhẹ vì tháng dồn bị bớt; nếu chủ dự án thấy ít chuyện thì nâng mức hợp cỡ nhà trong `thang()`. Mạch dựa vào `events-meta.js` vốn phân loại chưa đúng. Cùng nhánh: sửa hộp `wlo_pchien` đọc đoàn đệ tử đã tan (lỗi từ .121, test tự chơi bắt được); engine bỏ mọi hộp gắn đoàn người đã đi khỏi.
