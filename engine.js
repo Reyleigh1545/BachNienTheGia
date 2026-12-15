@@ -32,7 +32,11 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return fa
 const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 function meta(){try{return JSON.parse(lsGet(KEY_META))||{slots:{}}}catch(e){return {slots:{}}}}
 function slotInfo(st){const a=st.people.filter(p=>p.dead==null&&!p.left).length;return {surname:st.surname,year:Math.floor(st.t/12)+1,n:a,at:Date.now(),over:!!st.over,tier:st.tierSeen||0,region:st.region}}
-function save(){if(DRY||!S)return;const n=S.slot||1;let txt=BNSER.enc(S,VERLBL());if(!lsSet(slotKey(n),txt)){ /* d.1.5.24: hết chỗ lưu thì bớt nhật ký kiểm thử (S.evl) và thư nhà cũ rồi lưu lại, không im lặng mất bản lưu */
+/* d.1.5.133: hộp đang mở đã rời hàng chờ; chuyển tab hay tắt màn hình thì game tự lưu, nạp lại là mất hộp ấy (mất hộp tang gia chủ là mất luôn kế vị, mất hộp tang người cuối là ván treo).
+   HOPMO giữ việc đang hiện mà người chơi chưa chọn; lúc lưu thì trả nó về đầu hàng chờ. Chọn xong, tự quyết xong hay mở hộp kế tiếp thì thôi giữ. Chỉ các loại không đổi gì lúc mới hiện. */
+let HOPMO=null;const HOPGIU=['ev','death','heir','birth','wed'];
+function save(){const h=HOPMO;if(S&&!DRY&&h&&h.S===S&&h.n===1&&!S.over&&modalOpen()){S.queue.unshift(h.it);try{saveNow()}finally{const i=S.queue.indexOf(h.it);if(i>=0)S.queue.splice(i,1)}return}saveNow()}
+function saveNow(){if(DRY||!S)return;const n=S.slot||1;let txt=BNSER.enc(S,VERLBL());if(!lsSet(slotKey(n),txt)){ /* d.1.5.24: hết chỗ lưu thì bớt nhật ký kiểm thử (S.evl) và thư nhà cũ rồi lưu lại, không im lặng mất bản lưu */
     const ev0=S.evl;S.evl=(ev0||[]).slice(-600);txt=BNSER.enc(S,VERLBL());if(!lsSet(slotKey(n),txt)){S.evl=ev0;S._saveFail=(S._saveFail||0)+1;try{console.error('Không lưu được ô '+n+': bộ nhớ trình duyệt đầy')}catch(e){}return}}const m=meta();m.slots[n]=slotInfo(S);m.last=n;lsSet(KEY_META,JSON.stringify(m))}
 function load(n){try{const t=lsGet(slotKey(n));return t?BNSER.dec(t):null}catch(e){try{console.error('Đọc ô '+n+' lỗi: '+e.message)}catch(er){}return null}}
 function VERLBL(){try{const e=document.querySelector('.verlbl');return e?e.textContent.trim():''}catch(er){return ''}}
@@ -447,7 +451,8 @@ function newGame(o){
 
 /* ================= vòng tháng ================= */
 function advance(){
-  if(!alive().length)return;
+  if(!alive().length){if(!S.over&&!DRY&&!modalOpen()&&!S.queue.length)gameOver();return} /* d.1.5.133: không còn ai mà hộp tang cuối đã mất thì vẫn khép ván, không đứng im */
+  {const h=head();if((!h||h.dead!=null)&&!DRY&&!modalOpen()&&!S.queue.some(q=>q.kind==='heir'||q.kind==='death')&&alive().some(inClan)){S.lastHead=S.lastHead||S.head;enqueue('heir',alive().find(inClan).id,null,true);return}} /* gia chủ đã mất mà chưa chọn người kế */
   S.t++;const mo=month();
   marketTick();
   for(const c of alive()){
@@ -1084,9 +1089,9 @@ function stt(k,v){if(DRY||!S)return;const y=Math.floor(S.t/12);S.stat=S.stat||[]
 /* ================= popup ================= */
 const O=document.getElementById('overlay'),M=document.getElementById('modal');
 const modalOpen=()=>!O.hidden;
-function openModal(html,arc,cls){if(DRY)return;dropPeek();if(html.startsWith('<div class="evband"'))cls=(cls?cls+' ':'')+'ev1';const si=html.indexOf('<!--/side-->');const two=si>=0;if(two)html=html.slice(0,si)+'<div class="mmain">'+html.slice(si+12)+'</div>';M.className='modal'+(arc?' arc':'')+(two?' two':'')+(cls?' '+cls:'');M.innerHTML=html;O.hidden=false;M.scrollTop=0;const f=M.querySelector('button:not(:disabled)');if(f)f.focus({preventScroll:true})}
+function openModal(html,arc,cls){if(DRY)return;dropPeek();if(HOPMO&&++HOPMO.n>1)HOPMO=null;if(html.startsWith('<div class="evband"'))cls=(cls?cls+' ':'')+'ev1';const si=html.indexOf('<!--/side-->');const two=si>=0;if(two)html=html.slice(0,si)+'<div class="mmain">'+html.slice(si+12)+'</div>';M.className='modal'+(arc?' arc':'')+(two?' two':'')+(cls?' '+cls:'');M.innerHTML=html;O.hidden=false;M.scrollTop=0;const f=M.querySelector('button:not(:disabled)');if(f)f.focus({preventScroll:true})}
 function dropPeek(){try{const x=document.getElementById('npov');if(x)x.remove()}catch(e){}} /* d.1.5.38: popup thông tin sơ bộ không được sống sót qua hộp mới hoặc khi đóng hộp */
-function closeModal(){if(DRY)return;dropPeek();O.hidden=true;M.innerHTML='';render();setTimeout(nextPopup,0)}
+function closeModal(){if(DRY)return;HOPMO=null;dropPeek();O.hidden=true;M.innerHTML='';render();setTimeout(nextPopup,0)}
 function nextPopup(){
   if(DRY||modalOpen()||!S||S.over)return;
   while(S.queue.length){
@@ -1146,7 +1151,7 @@ function choicePopup(c,eyebrow,title,text,opts,arc,data,evId){
   if(window.BN_LOI){title=window.BN_LOI(title);text=window.BN_LOI(text)} /* d.1.5.53: ở tiểu quốc vua chỉ xưng vương */
   if(DRY)return;
   data=data||{};
-  if(AUTO_C&&AUTO_C===c){AUTO_C=null;const uq=AUTO_UQ;AUTO_UQ=null;if(autoChoice(c,title,opts,data,uq))return}
+  if(AUTO_C&&AUTO_C===c){AUTO_C=null;const uq=AUTO_UQ;AUTO_UQ=null;if(autoChoice(c,title,opts,data,uq)){HOPMO=null;return}}
   AUTO_C=null;AUTO_UQ=null;
   if(evId&&farBad(c)){const keep=opts.filter(o=>!FAR_RE.test(String(o.l||'')+' '+String(o.s||'')));if(keep.length)opts=keep}
   const ok=opts.filter(o=>{try{return (!o.c||o.c(c,data))&&(!evId||optOk(c,o))}catch(e){return false}});
@@ -1172,7 +1177,7 @@ function choicePopup(c,eyebrow,title,text,opts,arc,data,evId){
 `,arc,(U2()?'':'ev1 ')+(ky?'ky':''));
   M.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{data.hp=b.dataset.hp;choicePopup(c,eyebrow,title,text,opts,arc,data,evId)});
   M.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.ch;const o=ok[i];let r;popOpt(c,o);if(evId)optTook(c,o);
+    HOPMO=null;const i=+b.dataset.ch;const o=ok[i];let r;popOpt(c,o);if(evId)optTook(c,o);
     if(o.go){const truoc=M.innerHTML;o.go(c,data);if(M.innerHTML===truoc){closeModal();setTimeout(nextPopup,0)}return} /* d.1.5.54: bước sau không mở được hộp mới (nhà đã dời đi, không còn người đứng ra) thì đóng hộp, không kẹt */
     const m0=S.money;const fm0=FXMN;const rs0=relSnap();const fl0=FXLEAD;FXLEAD=c;curEvSet(evId,title,o.l,c.id); /* d.1.5.112: dòng của người thứ hai ghi tên */
     try{
@@ -1249,6 +1254,7 @@ function askOk(n){return !!(n&&n.ok!==0&&(n.rel||0)>=40&&n.sa!=null&&S.t-n.sa<=6
 /* người trong nhà đang làm ăn buôn bán (chủ cơ sở, buôn gánh, tiểu nhị, người trông cơ sở) */
 function traders(){return alive().filter(p=>inClan(p)&&age(p)>=16&&!p.away&&(['chu','hangrong','tieunhi'].includes(p.job)||(S.biz||[]).some(b=>b.owner===p.id||b.mgr===p.id)))}
 function showPopup(it,c){
+  HOPMO=HOPGIU.includes(it.kind)?{it,n:0,S}:null;
   const logE=popLog(it,c);
   const skip=()=>{if(logE&&S&&S.evl){const i=S.evl.lastIndexOf(logE);if(i>=0)S.evl.splice(i,1)}setTimeout(nextPopup,0)}; /* d.1.5.24 (chủ dự án 25/11: 'tao không hề chọn bỏ qua'): việc bị chặn trước khi hiện hộp không phải popup, xóa khỏi nhật ký thay vì gán nhầm '(bỏ qua)' cho dòng khác */
   /* v6.4.1.5: hộp mốc chỉ số, mốc thông thạo của người ngoài quyền điều khiển cũng tự quyết */
@@ -4159,7 +4165,7 @@ let CUREV=null;const curEvSet=(id,t,l,cid)=>{CUREV=id?{id,t,l,cid}:null};
 function qtvNho(n,v){const e=CUREV;if(!n||!e||!/^qtv_/.test(e.id||''))return;const c=P(e.cid);if(!c)return;n.qtv={id:e.id,t:String(e.t||'').replace(/<[^>]*>/g,''),l:String(e.l||'').replace(/<[^>]*>/g,''),who:c.id,ghe:c.seat?seatName(c.seat):'',at:S.t,k:v>0?'on':'oan'}}
 /* d.1.5.116 (Tin 72, ảnh 20:18: "Đưa bạc" trừ 2 bạc 700 mà hộp chỉ hiện Tâm trạng): sự kiện trừ, cộng công quỹ thẳng bằng S.money mà không qua fx thì thêm dòng Công quỹ cho đủ (luật 0.12) */
 function tienAn(m0,fm0,r){const lech=Math.round((S.money-m0)-(FXMN-fm0));if(!lech)return '';if(FXMN===fm0&&/Công quỹ/.test(r||''))return '';return `<span class="fx"><span class="${lech>0?'up':'down'}">Công quỹ ${lech>0?'+':'−'}${money(Math.abs(lech))}</span></span>`}
-function runOpt(c,o,p,d){let r;const m0=S.money;const fm0=FXMN;const fl0=FXLEAD;FXLEAD=c;try{
+function runOpt(c,o,p,d){HOPMO=null;let r;const m0=S.money;const fm0=FXMN;const fl0=FXLEAD;FXLEAD=c;try{
   try{if(o.r){const x=Math.random();if(x<p)r=(o.yy&&x<p*0.18)?'<b>Đại thành công!</b> '+o.yy(c,d):o.y(c,d);else r=(o.nn&&x>1-(1-p)*0.2)?'<b>Thảm bại!</b> '+o.nn(c,d):o.n(c,d)}else r=o.f(c,d)}
   catch(e){console.error(e);r='Mọi chuyện trôi qua.'}
   }finally{FXLEAD=fl0}

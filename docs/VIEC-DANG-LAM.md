@@ -31,7 +31,9 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 **Tù binh chưa đo trong ván thật:** tự chạy 40 năm có một người nhà đi lính mà chưa lần nào bị bắt (lính hiếm tử trận); muốn thấy phải cho người nhà đi lính lúc nước nhà đánh lâu.
 
-**Bẫy đo (phát hiện ở d.1.5.130):** chạy hai chế độ nối nhau trên cùng một trang (`ad.setS(structuredClone(goc))` rồi tự chạy) thì lượt sau lệch (cùng trang, lượt sau luôn ít chiến tranh hơn, bất kể bật hay tắt): có trạng thái ngoài `S` sót lại. So sánh bật tắt phải mỗi chế độ một trang. `tools/test-nhip.js` (d.1.5.124) so tắt rồi bật trên cùng trang nên số đo điều nhịp cần đo lại.
+**Bẫy đo (phát hiện ở d.1.5.130):** chạy hai chế độ nối nhau trên cùng một trang (`ad.setS(structuredClone(goc))` rồi tự chạy) thì lượt sau lệch (cùng trang, lượt sau luôn ít chiến tranh hơn, bất kể bật hay tắt): có trạng thái ngoài `S` sót lại. So sánh bật tắt phải mỗi chế độ một trang. `tools/test-nhip.js` (d.1.5.124) so tắt rồi bật trên cùng trang nên số cũ sai; từ d.1.5.133 mỗi lần chạy một chế độ (`admin.html#nhip=tat` hay `#nhip=bat`).
+
+**Điều nhịp còn nợ số đo (d.1.5.133):** bot cũ đóng ngang hộp tang, kế vị nên nhiều ván chạy không có gia chủ; đã sửa bot, nhưng đợt đo lại 24 lượt bị dừng vì máy thiếu bộ nhớ, mới có 3 tắt và 2 bật. Khi máy rảnh thì chạy lại.
 
 **Tiền trừ thẳng đổi sang fx (d.1.5.128, Tin 76, 77), chưa chơi tay.** 139 chỗ ở 29 tệp, đổi bằng script (giữ thứ tự trừ, nối `fx(c,{quyDa})` vào mọi `return` sau đó); sửa tay `take` ở `ev-d1523a.js` (hàm phụ, nơi gọi bỏ giá trị trả về). Test: `tools/test-quy.js` chạy 28/62 sự kiện, 42 lần so tiền, không lệch; kqthat 130 nhánh không lỗi. 34 sự kiện còn lại (`rg_*`, `br_*`, `tl2_*`, `kinh_*`…) cần dựng họ khác, chi họ, đoàn người mới tới khoản tiền: chỉ kiểm cú pháp và phạm vi `fx`.
 
@@ -39,7 +41,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 **Phái đã tan không nhận người (d.1.5.125, Tin 76, 77), chưa chơi tay.** Bốn đường nhập phái bỏ phái tàn dư; sửa kèm `sectFor` ở `ev-v6710f.js` bốc ngẫu nhiên riêng ở lời kể và lựa chọn (mời phái A, nhập phái B). Test `tools/test-phaitan.js`.
 
-**Bộ máy điều nhịp (d.1.5.124, Tin 75), chưa chơi tay.** `engine-nhip.js`, nối vào vòng tháng, `pickEvent`, `commitEv` ở `engine.js`. Đo: so 30 năm cùng một ván, bấm ngẫu nhiên mọi hộp: chuỗi tháng trống dài nhất 14 xuống 7, tháng dồn từ 4 hộp 8 xuống 1, độ đa dạng mạch 2,22 lên 2,85 bit, mạch nhiều nhất 34% xuống 25%, tổng hộp 7,8 xuống 6,5 mỗi năm. Tổng hộp giảm nhẹ vì tháng dồn bị bớt; nếu chủ dự án thấy ít chuyện thì nâng mức hợp cỡ nhà trong `thang()`. Mạch dựa vào `events-meta.js` vốn phân loại chưa đúng. Cùng nhánh: sửa hộp `wlo_pchien` đọc đoàn đệ tử đã tan (lỗi từ .121, test tự chơi bắt được); engine bỏ mọi hộp gắn đoàn người đã đi khỏi.
+**Bộ máy điều nhịp (d.1.5.124, Tin 75), chưa chơi tay.** `engine-nhip.js`, nối vào vòng tháng, `pickEvent`, `commitEv` ở `engine.js`. Đo: đo lại ở d.1.5.133, ván 30 năm, mỗi lượt một trang mới, trung bình 10 lượt tắt và 12 lượt bật: hộp mỗi năm 3,8 lên 5,3, chuỗi tháng trống dài nhất 17 xuống 14, độ đa dạng mạch 2,06 lên 2,52 bit, mạch nhiều nhất 41% xuống 32%, tháng dồn từ 4 hộp 0,5 và 1,3, chưa thấy giảm như số cũ ghi; bot của đợt này còn bỏ qua hộp tang và kế vị, đã sửa bot nhưng chưa đo lại đủ. Mức hợp cỡ nhà chỉnh trong `thang()` nếu chủ dự án thấy nhiều hay ít chuyện quá. Mạch dựa vào `events-meta.js` vốn phân loại chưa đúng. Cùng nhánh: sửa hộp `wlo_pchien` đọc đoàn đệ tử đã tan (lỗi từ .121, test tự chơi bắt được); engine bỏ mọi hộp gắn đoàn người đã đi khỏi.
 
 **Hòa ước nhiều điều khoản (d.1.5.123, Tin 75), chưa chơi tay.** `world-hoauoc.js`, `ev-d15123a.js`, test `tools/test-hoauoc.js` qua hết, gồm một cuộc chiến thật tự kết thúc. Các phần còn lại của chiến tranh nước đã làm ở d.1.5.129 tới .132. Con số bồi thường, cống là ước lượng, chưa cân bằng.
 

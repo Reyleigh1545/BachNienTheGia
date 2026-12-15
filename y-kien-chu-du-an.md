@@ -1599,3 +1599,4 @@ Chưa sửa gì, chờ chủ dự án bảo.
 
 *Chủ dự án chọn qua hộp (15/12):* ly khai làm kiểu "Vùng cát cứ (Recommended)": thiên hạ vẫn chín nước.
 *Mảng 4 (d.1.5.132):* thủy chiến và vùng cát cứ xong (`world-thuy.js`, `world-lykhai.js`, sáu hộp `thc_*`, `lk_*`). Sửa kèm lỗi cũ: cộng quan hệ với quan đang giữ ghế có lúc làm lựa chọn mất hết kết quả. Test `tools/test-thuylk.js` qua, đo 5 ván 50 năm không lỗi. Chưa chơi tay.
+*Đo lại điều nhịp (d.1.5.133):* số cũ đo sai cách; đo lại thì bật bộ máy ra nhiều hộp hơn, ít tháng trống hơn, mạch đa dạng hơn, nhưng không giảm tháng dồn. Trong lúc đo phát hiện và sửa lỗi có thật từ trước: chuyển tab hay tắt màn hình lúc hộp đang mở rồi nạp lại thì mất hộp ấy; mất hộp tang gia chủ là mất kế vị, mất hộp tang người cuối là ván treo. Test `tools/test-luuhop.js` qua, mã cũ rớt cả sáu mục. Chưa chơi tay.
