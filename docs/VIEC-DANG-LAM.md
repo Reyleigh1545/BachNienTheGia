@@ -26,9 +26,14 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 | Bản đồ canvas, hòa ước, bộ máy điều nhịp, trừ tiền qua `fx` | d.1.5.122 đến .124, .128 | có | chưa |
 | Mỏi mệt chiến tranh, liên minh, tù binh, gián điệp | d.1.5.129 đến .131 | có | chưa |
 | Thủy chiến, vùng cát cứ; lưu lúc hộp đang mở; bỏ luật làm thân thành đối thủ | d.1.5.132 đến .134 | có | chưa |
-| Ba khuôn ảnh đại diện mới, thân phận hiếm còn thiếu | d.1.5.135 | có | chưa |
+| Ba khuôn ảnh đại diện mới, thân phận hiếm còn thiếu | d.1.5.135 | có | chủ dự án chơi 2 năm ngày 15/12 (Tin 81), bản đồ được khen |
+| Giữ hộp ngẫu nhiên khi tải lại, tên bản đồ không bị che | d.1.5.136 | chưa | chưa |
 
 ## Việc mở (mới nhất trước)
+
+**Nhịp hộp đầu ván (Tin 81), chờ chủ dự án chọn cách:** đo 24 ván, ba năm đầu: 15 ván có từ 5 tháng trống liền, tháng 1 trung bình 0,89 hộp (mỗi năm có hộp nhắc gia quy rơi đúng tháng 1), các tháng khác 0,33 đến 0,65.
+
+**Sức khỏe sau Nhiễm dịch (Tin 81):** 400 lần thử không lệch; nghi do hồi sức những tháng sau (nghỉ ngơi +10,9 trong 6 tháng). Cần ảnh hoặc save nếu gặp lại.
 
 **Tạm dừng thêm cơ chế mới (chủ dự án chọn qua hộp 15/12, Tin 79):** chờ chủ dự án chơi thử bản d.1.5.134 rồi soi save, ảnh và sửa. Các đề xuất thế giới của Tin 42 (mùa và khí hậu, mỏ và tài nguyên, càng xa kinh càng lỏng…) để sau.
 

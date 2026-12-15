@@ -1614,3 +1614,18 @@ Chưa sửa gì, chờ chủ dự án bảo.
 > mày giúp tao tạo thêm avatar trước đã rồi push 1 thể lên Git
 
 *Kết quả (15/12, d.1.5.135):* thêm ba khuôn nam_17, nam_18, nu_18 và bù ảnh nhà sư, đạo sĩ, ăn mày, hoàng bào còn thiếu: 102 ảnh mới, tổng 29 khuôn, 829 ảnh; đã soi từng tấm, vẽ lại các tấm hỏng. Push `.132` tới `.135`, không gộp `main`.
+
+## Tin 81 (15/12)
+
+> Mình chơi thử bản .135 được 2 năm trong game: chạy ổn, không có lỗi nào hiện lên màn hình, nhưng hộp sự kiện ngẫu nhiên vẫn mất khi tải lại trang.
+>
+> • Mất hộp khi tải lại: thử 2 lần thì mất cả 2. Hộp cố định như hôn lễ thì vẫn còn, nên bản .133 mới giữ được loại hộp này.
+> • Nhịp hộp: tháng 8 tới tháng 12 năm 1 không có hộp nào, rồi đầu năm 2 và năm 3 ra liền 2 đến 3 hộp.
+> • Nhiễm dịch: hộp ghi sức khỏe −31 nhưng thẻ người chỉ giảm 20.
+> • Bản đồ mới: chạy tốt, nhìn đẹp, chỉ vài tên địa danh bị hình núi che.
+
+*Kết quả kiểm (15/12, d.1.5.136):*
+- **Mất hộp khi tải lại: đúng lỗi, đã sửa.** Hộp ngẫu nhiên lúc hiện đã ghi hồi chiêu, nạp lại thì chính hồi chiêu ấy chặn nó. Tải lại trang thật: .135 còn 1/6 hộp, .136 còn 8/8. Test cũ của .133 dùng cờ ép nên không lộ.
+- **Nhịp hộp: đúng như báo, chưa sửa, chờ chọn cách.** 24 ván ba năm đầu: 15 ván có từ 5 tháng trống liền; tháng 1 dồn nhất vì hộp nhắc gia quy mỗi năm.
+- **Nhiễm dịch: chưa tái hiện được.** 400 lần chọn, số ghi khớp số trừ thật. Hồi sức tự nhiên khoảng 4 đến 13 điểm trong 6 tháng tùy việc rảnh, có thể là phần chênh nếu xem thẻ sau vài tháng.
+- **Tên bản đồ bị che: đúng lỗi, đã sửa.** Dấu của nơi vẽ sau đè lên tên nơi vẽ trước; nay vẽ tên sau cùng, tên vướng dấu thì lật lên trên.

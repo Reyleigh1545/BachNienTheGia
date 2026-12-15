@@ -33,9 +33,10 @@ const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 function meta(){try{return JSON.parse(lsGet(KEY_META))||{slots:{}}}catch(e){return {slots:{}}}}
 function slotInfo(st){const a=st.people.filter(p=>p.dead==null&&!p.left).length;return {surname:st.surname,year:Math.floor(st.t/12)+1,n:a,at:Date.now(),over:!!st.over,tier:st.tierSeen||0,region:st.region}}
 /* d.1.5.133: hộp đang mở đã rời hàng chờ; chuyển tab hay tắt màn hình thì game tự lưu, nạp lại là mất hộp ấy (mất hộp tang gia chủ là mất luôn kế vị, mất hộp tang người cuối là ván treo).
-   HOPMO giữ việc đang hiện mà người chơi chưa chọn; lúc lưu thì trả nó về đầu hàng chờ. Chọn xong, tự quyết xong hay mở hộp kế tiếp thì thôi giữ. Chỉ các loại không đổi gì lúc mới hiện. */
+   HOPMO giữ việc đang hiện mà người chơi chưa chọn; lúc lưu thì trả nó về đầu hàng chờ. Chọn xong, tự quyết xong hay mở hộp kế tiếp thì thôi giữ. Chỉ các loại không đổi gì lúc mới hiện.
+   d.1.5.136 (Tin 81): hộp trả về mang dấu hien; lúc nạp lại showPopup không xét lại hồi chiêu, điều kiện, vì lần hiện đầu đã ghi hồi chiêu rồi nên chính nó chặn nó. */
 let HOPMO=null;const HOPGIU=['ev','death','heir','birth','wed'];
-function save(){const h=HOPMO;if(S&&!DRY&&h&&h.S===S&&h.n===1&&!S.over&&modalOpen()){S.queue.unshift(h.it);try{saveNow()}finally{const i=S.queue.indexOf(h.it);if(i>=0)S.queue.splice(i,1)}return}saveNow()}
+function save(){const h=HOPMO;if(S&&!DRY&&h&&h.S===S&&h.n===1&&!S.over&&modalOpen()){S.queue.unshift(h.it);h.it.hien=1;try{saveNow()}finally{delete h.it.hien;const i=S.queue.indexOf(h.it);if(i>=0)S.queue.splice(i,1)}return}saveNow()}
 function saveNow(){if(DRY||!S)return;const n=S.slot||1;let txt=BNSER.enc(S,VERLBL());if(!lsSet(slotKey(n),txt)){ /* d.1.5.24: hết chỗ lưu thì bớt nhật ký kiểm thử (S.evl) và thư nhà cũ rồi lưu lại, không im lặng mất bản lưu */
     const ev0=S.evl;S.evl=(ev0||[]).slice(-600);txt=BNSER.enc(S,VERLBL());if(!lsSet(slotKey(n),txt)){S.evl=ev0;S._saveFail=(S._saveFail||0)+1;try{console.error('Không lưu được ô '+n+': bộ nhớ trình duyệt đầy')}catch(e){}return}}const m=meta();m.slots[n]=slotInfo(S);m.last=n;lsSet(KEY_META,JSON.stringify(m))}
 function load(n){try{const t=lsGet(slotKey(n));return t?BNSER.dec(t):null}catch(e){try{console.error('Đọc ô '+n+' lỗi: '+e.message)}catch(er){}return null}}
@@ -1175,7 +1176,7 @@ function choicePopup(c,eyebrow,title,text,opts,arc,data,evId){
    ${kidCase&&helpers.length>1?`<div class="helper"><span>Người ra mặt</span><div class="seg">${helpers.map(p=>`<button class="btn" data-hp="${p.id}" aria-pressed="${p.id===data.hp}">${esc(p.given)} <small>${KIN_N[kin(c,p)]||''}</small></button>`).join('')}</div></div>`:kidCase&&hp&&hp.id!==c.id?`<div class="helper"><span>Người ra mặt: <b>${esc(hp.given)}</b></span></div>`:''}
    <div class="choices">${ok.map((o,i)=>`<button class="btn${U2()?'':' evch'}" data-ch="${i}">${U2()?'':`<span class="chno">${i+1}</span>`}<span class="chl"><strong>${esc(o.l)}${o.h&&hp&&hp.id!==c.id?` <small class="muted">· ${esc(hp.given)}</small>`:''}</strong></span>${o.price?(U2()?`<small>${esc(o.price)}</small>`:`<span class="chpr">${esc(o.price)}</span>`):''}${evId&&!isHead(c)&&vioOf(o)?`<small class="down">Phạm gia quy: ${esc(RULES[vioOf(o)].n)}</small>`:''}${pvTxt(pv[i])}${AD&&AD.odds?`<small class="adodds">${probs[i]!=null?`Tỉ lệ thành ${Math.round(probs[i]*100)}%`:'Không gieo xúc xắc'}</small>`:''}</button>`).join('')}</div>
 `,arc,(U2()?'':'ev1 ')+(ky?'ky':''));
-  M.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{data.hp=b.dataset.hp;choicePopup(c,eyebrow,title,text,opts,arc,data,evId)});
+  M.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{data.hp=b.dataset.hp;if(HOPMO&&HOPMO.n===1)HOPMO.n=0;/* d.1.5.136: đổi người ra mặt là vẽ lại cùng một hộp */choicePopup(c,eyebrow,title,text,opts,arc,data,evId)});
   M.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{
     HOPMO=null;const i=+b.dataset.ch;const o=ok[i];let r;popOpt(c,o);if(evId)optTook(c,o);
     if(o.go){const truoc=M.innerHTML;o.go(c,data);if(M.innerHTML===truoc){closeModal();setTimeout(nextPopup,0)}return} /* d.1.5.54: bước sau không mở được hộp mới (nhà đã dời đi, không còn người đứng ra) thì đóng hộp, không kẹt */
@@ -1240,7 +1241,7 @@ function infoPopup(c,eyebrow,title,text,after,other){
   M.querySelector('[data-ok]').onclick=()=>{if(after)after();if(S&&!S.over)closeModal()};
 }
 /* v6.7.0-d7.5: nhật ký popup cho kiểm thử: mỗi popup được gọi ra ghi [tháng, id người, loại, id sự kiện, lựa chọn, tuổi, nghề, giới, tự quyết, id người thứ hai]; lựa chọn điền sau khi chọn. Người chơi không thấy. */
-function popLog(it,c){if(DRY||!S||!c)return;S.evl=S.evl||[];const d=it.data||{};const o2=d.oid||d.who||d.xg||d.oth||null;
+function popLog(it,c,lai){if(DRY||!S||!c)return;S.evl=S.evl||[];if(lai)for(let i=S.evl.length-1,n=0;i>=0&&n<40;i--,n++){const e=S.evl[i];if(e[1]===c.id&&e[2]===it.kind&&e[3]===(it.ev||'')&&e[4]==null)return e} /* d.1.5.136: hộp hiện lại sau khi nạp, dùng dòng đã ghi */const d=it.data||{};const o2=d.oid||d.who||d.xg||d.oth||null;
   const le=[S.t,c.id,it.kind,it.ev||'',null,age(c),c.job||'',c.g==='nữ'?'f':'m',isCtrl(c)?0:1,o2];S.evl.push(le);
   if(S.evl.length>9000)S.evl.splice(0,1000);return le} /* d.1.5.24: trả về dòng vừa ghi để việc bị bỏ qua (không hiện hộp) thì xóa đúng dòng ấy */
 function popSkip(c){if(DRY||!S||!S.evl||!c)return;for(let i=S.evl.length-1,n=0;i>=0&&n<40;i--,n++){const e=S.evl[i];if(e[1]===c.id&&e[4]==null){e[4]='(bỏ qua)';return}}}
@@ -1255,42 +1256,43 @@ function askOk(n){return !!(n&&n.ok!==0&&(n.rel||0)>=40&&n.sa!=null&&S.t-n.sa<=6
 function traders(){return alive().filter(p=>inClan(p)&&age(p)>=16&&!p.away&&(['chu','hangrong','tieunhi'].includes(p.job)||(S.biz||[]).some(b=>b.owner===p.id||b.mgr===p.id)))}
 function showPopup(it,c){
   HOPMO=HOPGIU.includes(it.kind)?{it,n:0,S}:null;
-  const logE=popLog(it,c);
+  const lai=!!it.hien;delete it.hien;
+  const logE=popLog(it,c,lai);
   const skip=()=>{if(logE&&S&&S.evl){const i=S.evl.lastIndexOf(logE);if(i>=0)S.evl.splice(i,1)}setTimeout(nextPopup,0)}; /* d.1.5.24 (chủ dự án 25/11: 'tao không hề chọn bỏ qua'): việc bị chặn trước khi hiện hộp không phải popup, xóa khỏi nhật ký thay vì gán nhầm '(bỏ qua)' cho dòng khác */
   /* v6.4.1.5: hộp mốc chỉ số, mốc thông thạo của người ngoài quyền điều khiển cũng tự quyết */
   AUTO_C=(['ms','mm','preg','sick','retire','job','job18','law'].includes(it.kind)&&!isCtrl(c))?c:null;
   AUTO_UQ=null;if(!AUTO_C&&['preg','sick'].includes(it.kind)&&ENGX.fn.uqMuc){const mu=ENGX.fn.uqMuc('benh');if(mu!=='hoi'){AUTO_C=c;AUTO_UQ={uq:mu,max:Math.max(1,S.money)*0.1}}} /* d.1.5.107: nhóm Bệnh, thai sản đã ủy quyền */ /* v6.6.0: người ngoài quyền điều khiển tự quyết cả chuyện thai sản, bệnh, hưu, nghề */
   if(it.kind==='ev'&&it.data&&it.data.xg){const p=P(it.data.xg);if(p&&p.outSp){if(it.ev==='v62_xg_bi_bat_nat'){p.outSp.coi=1;p.outSp.nhin=1}if(it.ev==='v62_xg_ly_hon_ve')p.outSp.back=1}}
   switch(it.kind){
-    case 'ev':{const ev=EVMAP[it.ev];if(!ev){skip();return}const d=it.data||{};
+    case 'ev':{const ev=EVMAP[it.ev];if(!ev){skip();return}const d=it.data||{};const ep=d._force||lai; /* d.1.5.136: bị ép, hay hiện lại sau khi nạp: đã qua mọi cửa xét ở lần hiện đầu */
       /* d.1.5.59: đang đi đường thì chuyện gắn với nha môn, phố phường, làng xóm đợi tới nơi mới xảy ra */
-      if(S.journey&&!c.away&&!d._force&&HOAN_DI.test(it.ev)){later(c,it.ev,S.journey.left+1,d);skip();return}
-      if(d.npc&&!d._force&&!/^np_(qua_doi|bao_an|bao_thu)|nho_on|gio|tang/.test(it.ev)){try{const nn=G.tie.get(d.npc);if(nn&&(nn.ok===0||nn.dead!=null)){skip();return}}catch(er){}} /* d.1.5.22 (chủ dự án 25/11: người đã mất vẫn tham gia sự kiện): NPC chết giữa lúc xếp hàng và lúc hiện hộp thì bỏ sự kiện */
+      if(S.journey&&!c.away&&!ep&&HOAN_DI.test(it.ev)){later(c,it.ev,S.journey.left+1,d);skip();return}
+      if(d.npc&&!ep&&!/^np_(qua_doi|bao_an|bao_thu)|nho_on|gio|tang/.test(it.ev)){try{const nn=G.tie.get(d.npc);if(nn&&(nn.ok===0||nn.dead!=null)){skip();return}}catch(er){}} /* d.1.5.22 (chủ dự án 25/11: người đã mất vẫn tham gia sự kiện): NPC chết giữa lúc xếp hàng và lúc hiện hộp thì bỏ sự kiện */
       if(window.BN_TRIEU&&window.D.curNat()!=='trieu'&&(window.BN_TRIEU.has(it.ev)||/^pm_/.test(it.ev))){skip();return} /* d.1.5.50: chuyện riêng của Đại Nguyễn */
       if(window.BN_DIA&&!window.BN_DIA.ok(it.ev,c)){skip();return} /* d.1.5.47: sai thành, sai khu vực thì bỏ, kể cả việc đã hẹn */
-      if(!d._force){if(window.BN_OFF&&window.BN_OFF.has(it.ev)){skip();return} /* d.1.5.43 */
+      if(!ep){if(window.BN_OFF&&window.BN_OFF.has(it.ev)){skip();return} /* d.1.5.43 */
         if(window.BN_TIERBLOCK&&window.BN_TIERBLOCK.has(it.ev)&&tierIdx()<2){skip();return} /* thường dân không bị họ khác cầu cạnh, không diện kiến quốc công, phiên vương */
         if(window.BN_DISPUTE&&window.BN_DISPUTE.has(it.ev)&&!traders().length){skip();return}
         if(ASKIDS.has(it.ev)&&!askOk(d.npc&&G.tie.get(d.npc))){skip();return}}
-      if(d.lo&&!d._force&&window.BN_WLO&&!window.BN_WLO.cua(d.lo)){skip();return} /* d.1.5.124: hộp gắn một đoàn người (world-lo.js) mà đoàn đã tới nơi, tan trước khi hộp mở thì bỏ (wlo_pchien đọc đoàn không còn làm treo hộp) */
-      if(ev.job&&!d._force&&!jobMatch(ev,c)){skip();return} /* d9.12.68: nghề đổi giữa lúc xếp hàng và lúc hiện hộp */
-      {const rc=FIXCD[it.ev];if(rc&&!d._force){const k1='fcd|'+it.ev,k2=k1+'|'+c.id;if((S.cool[k1]||-1e9)>S.t||(S.cool[k2]||-1e9)>S.t){if(d.npc&&(d._dly||0)<4)later(c,it.ev,12,Object.assign({},d,{_dly:(d._dly||0)+1}));skip();return}S.cool[k1]=S.t+rc[0];S.cool[k2]=S.t+rc[1]}} /* d9.12.69: chống lặp cho việc cố định hay lặp (save họ Công Tôn: tie_an_nhan_tra 10 lần, 2 lần cùng tháng; w63_duong_xa cách 3 tháng; tc_cuop_duong cách 4 tháng): [tháng giữa hai lần trong cả nhà, tháng trên cùng một người] */
+      if(d.lo&&!ep&&window.BN_WLO&&!window.BN_WLO.cua(d.lo)){skip();return} /* d.1.5.124: hộp gắn một đoàn người (world-lo.js) mà đoàn đã tới nơi, tan trước khi hộp mở thì bỏ (wlo_pchien đọc đoàn không còn làm treo hộp) */
+      if(ev.job&&!ep&&!jobMatch(ev,c)){skip();return} /* d9.12.68: nghề đổi giữa lúc xếp hàng và lúc hiện hộp */
+      {const rc=FIXCD[it.ev];if(rc&&!ep){const k1='fcd|'+it.ev,k2=k1+'|'+c.id;if((S.cool[k1]||-1e9)>S.t||(S.cool[k2]||-1e9)>S.t){if(d.npc&&(d._dly||0)<4)later(c,it.ev,12,Object.assign({},d,{_dly:(d._dly||0)+1}));skip();return}S.cool[k1]=S.t+rc[0];S.cool[k2]=S.t+rc[1]}} /* d9.12.69: chống lặp cho việc cố định hay lặp (save họ Công Tôn: tie_an_nhan_tra 10 lần, 2 lần cùng tháng; w63_duong_xa cách 3 tháng; tc_cuop_duong cách 4 tháng): [tháng giữa hai lần trong cả nhà, tháng trên cùng một người] */
       if(it.ev==='bat_linh'&&(c.away||c.job==='quan_ngu')){skip();return}
       if(/^tc_/.test(it.ev)&&!(S.dyn&&S.dyn.cr)){skip();return}
       /* v6.7.0-d5.1: sự kiện cố định do hệ thống khác gọi thẳng (nhà chật, thời thế, sứ giả...) cũng phải cách nhau mười năm; bước nối tiếp trong chuỗi (có dữ liệu kèm theo) thì không bị chặn */
-      if(ev.fixed&&!ev.arc&&!it.rnd&&!d._force&&/^(gt_|hg_n_|hg_a_|tt_|v62_|v6_)/.test(it.ev)&&Object.keys(d).length===0){const kk='fx|'+it.ev;if((S.cool[kk]||-1e9)>S.t){skip();return}S.cool[kk]=S.t+120}
+      if(ev.fixed&&!ev.arc&&!it.rnd&&!ep&&/^(gt_|hg_n_|hg_a_|tt_|v62_|v6_)/.test(it.ev)&&Object.keys(d).length===0){const kk='fx|'+it.ev;if((S.cool[kk]||-1e9)>S.t){skip();return}S.cool[kk]=S.t+120}
       /* quan hệ với họ khác: cùng một họ thì mười năm, nói chung thì hai năm rưỡi giữa hai lần */
-      if(ev.fixed&&!ev.arc&&!it.rnd&&!d._force&&/^(rg_|w63_ho_|hg_n_|hg_a_)/.test(it.ev)&&!/tra_no|tra_han|khat|lai_|_tra/.test(it.ev)){const k1='fx|'+it.ev+'|'+JSON.stringify(d),k2='fx|'+it.ev;if((S.cool[k1]||-1e9)>S.t||(S.cool[k2]||-1e9)>S.t){skip();return}S.cool[k1]=S.t+120;S.cool[k2]=S.t+30} /* v6.7.0-d4: bước tranh ngôi chỉ mở khi khủng hoảng còn đó */
+      if(ev.fixed&&!ev.arc&&!it.rnd&&!ep&&/^(rg_|w63_ho_|hg_n_|hg_a_)/.test(it.ev)&&!/tra_no|tra_han|khat|lai_|_tra/.test(it.ev)){const k1='fx|'+it.ev+'|'+JSON.stringify(d),k2='fx|'+it.ev;if((S.cool[k1]||-1e9)>S.t||(S.cool[k2]||-1e9)>S.t){skip();return}S.cool[k1]=S.t+120;S.cool[k2]=S.t+30} /* v6.7.0-d4: bước tranh ngôi chỉ mở khi khủng hoảng còn đó */
       if(ev.ct&&(ctRank(c,ev.ct[0])>=ev.ct[1]||c.away||c.dead!=null)){skip();return}
       if(d.oid){const o=P(d.oid);if(!o||!inClan(o)){skip();return}}
       if(d.xg){const o=P(d.xg);if(!o||o.dead!=null||!o.left){skip();return}}
       if(d.who){const o=P(d.who);if(!o||!inClan(o)){skip();return}}
-      try{if(!d._force&&ev.c&&!ev.c(c,d)&&!ev.arc&&!ev.fixed){skip();return}}catch(e){skip();return}
+      try{if(!ep&&ev.c&&!ev.c(c,d)&&!ev.arc&&!ev.fixed){skip();return}}catch(e){skip();return}
       /* v6.4.1.3: sự kiện bốc ngẫu nhiên được xét lại đủ điều kiện lúc mở hộp; không còn hợp lệ thì bỏ, không tốn thời gian hồi */
       gonNghe(); /* d.1.5.73 */
-      if(G.dt&&!d._force){const kq=G.dt.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}}
-      if(G.gh&&!d._force){const kq=G.gh.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}} /* d.1.5.84: người đi giang hồ không gặp chuyện ở quê */ /* d.1.5.65: chuyện ở quê không tới tay người ở doanh trại; có người lớn ở nhà thì chuyển cho họ */
-      if(it.rnd&&!d._force){let okE=false;try{okE=eligible(ev,c)}catch(e){}if(!okE||(c.away&&c.away.type==='army'&&!ev.job)){stt('drop');skip();return}commitEv(c,ev)}
+      if(G.dt&&!ep){const kq=G.dt.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}}
+      if(G.gh&&!ep){const kq=G.gh.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}} /* d.1.5.84: người đi giang hồ không gặp chuyện ở quê */ /* d.1.5.65: chuyện ở quê không tới tay người ở doanh trại; có người lớn ở nhà thì chuyển cho họ */
+      if(it.rnd&&!ep){let okE=false;try{okE=eligible(ev,c)}catch(e){}if(!okE||(c.away&&c.away.type==='army'&&!ev.job)){stt('drop');skip();return}commitEv(c,ev)}
       const txt=typeof ev.x==='function'?ev.x(c,d):ev.x;
       const opts=typeof ev.o==='function'?ev.o(c,d):ev.o;
       const ttl=typeof ev.t==='function'?ev.t(c,d):ev.t;
@@ -1300,7 +1302,7 @@ function showPopup(it,c){
       /* v6.4.1.3: người chơi không điều khiển người này thì người ấy tự quyết theo tính cách */
       if(!d._force&&!isCtrl(c)&&autoEv(c,ev,d,ttl,txt,opts))return;
       if(!d._force&&ENGX.fn.uqGiao&&ENGX.fn.uqGiao(c,ev,it,d,ttl,txt,opts))return; /* d.1.5.107: việc gia chủ đã ủy quyền theo chính sách */
-      stt('show');if(window.BN_ADMIN){S.evc=S.evc||{};S.evc[it.ev]=(S.evc[it.ev]||0)+1;S.evp=S.evp||{};const kk=c.id+'|'+it.ev;S.evp[kk]=(S.evp[kk]||0)+1;if(Array.isArray(opts)&&opts.length<=1){S.ev1=S.ev1||{};S.ev1[it.ev]=1}}
+      if(!lai)stt('show');if(window.BN_ADMIN&&!lai){S.evc=S.evc||{};S.evc[it.ev]=(S.evc[it.ev]||0)+1;S.evp=S.evp||{};const kk=c.id+'|'+it.ev;S.evp[kk]=(S.evp[kk]||0)+1;if(Array.isArray(opts)&&opts.length<=1){S.ev1=S.ev1||{};S.ev1[it.ev]=1}}
       choicePopup(c,ev.k||(ev.arc?'Cốt truyện':ev.ky?'Kỳ ngộ':'Sự kiện'),ttl,txt,opts,ev.arc,d,ev.id);break}
     case 'vio':return vioPopup(c,it);
     case 'letter':return letterPopup(c);
