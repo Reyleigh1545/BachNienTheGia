@@ -80,7 +80,7 @@ function nam(){const kt=ensure();if(!kt)return;const s=S();const W=s.w;kt.nam++;
   const phaiO=p=>(s.wr&&s.wr.sects||[]).filter(sc=>sc.p===p).reduce((a,sc)=>a+(sc.al==='ta'?-0.3:1)*(sc.pow||40),0);
   /* 1. sản xuất, thuế, ăn */
   for(const p in KK){const x=KK[p];const n=natOf(p);const o=N(n);x.sx=sanLuong(p,x);x.hang=Math.round(hangHoa(p,x));
-    const h=hieuThu(n,x);x.thue=Math.round(x.sx*o.thue*h);o.luong+=x.thue;o._thu=(o._thu||0)+x.thue*GIA_LUA+x.hang*o.thue*0.6*h;
+    const h=hieuThu(n,x);x.thue=Math.round(x.sx*o.thue*h);const pn=window.BN_LK?window.BN_LK.phan(p):1; /* d.1.5.132: vùng cát cứ giữ lại thuế, tự trị nộp nửa */o.luong+=Math.round(x.thue*pn);o._thu=(o._thu||0)+(x.thue*GIA_LUA+x.hang*o.thue*0.6*h)*pn;
     x.can=x.dan*AN;x.kho=Math.round(x.kho*0.8+x.sx-x.thue)} /* lương để lâu hư hao 20% một năm */
   /* 2. buôn lương giữa khu kề nhau trong cùng nước, khu yên thì buôn được nhiều hơn */
   for(let vong=0;vong<2;vong++)for(const p in KK){const x=KK[p];for(const q of ke(p)){if(giac(p)||giac(q))continue;const ngoai=natOf(q)!==natOf(p);if(ngoai&&(W.wars||[]).some(w=>[w.a,w.b].includes(natOf(p))&&[w.a,w.b].includes(natOf(q))))continue;const y=KK[q];
@@ -260,7 +260,7 @@ function moTaNuoc(n){const o=N(n);if(!o)return '';const th=(o.thu||1);const kho=
   return `Quốc khố ${kho>=1.5?'dồi dào':kho>=0.6?'đủ dùng':kho>=0?'eo hẹp':'cạn, nợ lương lính'} · quân ${danTxt(o.quan).replace('khoảng ','khoảng ')} · thuế ${o.thue>=0.18?'nặng':o.thue>=0.12?'vừa':'nhẹ'}`}
 
 /* thuế suất nước đang ở so với mức thường 10% */
-function thueMul(){const h=nha();const o=h&&N(natOf(h));return o?cl(o.thue/0.1,0.6,2.2):1}
+function thueMul(){const h=nha();const o=h&&N(natOf(h));return o?cl(o.thue/0.1*(window.BN_LK?window.BN_LK.thueNha():1),0.6,2.2):1}
 /* số lính trấn giữ thật ở một khu */
 function tranSo(p){const x=K(p);return x?Math.round(tranKhu(p)*x.dan/1000):0}
 /* ---------- tổng số để test và admin ---------- */

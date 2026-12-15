@@ -42,7 +42,7 @@ function suc(n,w,muc,thu){const k=vuaCua(n);const so=khu(n).length;const goc=GOC
   v-=Math.min(12,khu(n).filter(p=>P[p].natGoc!==n).length*1.5);
   ((S().w&&S().w.cong)||[]).forEach(z=>{if(S().t<z.den){if(z.cho===n)v+=4;if(z.tu===n)v-=4}}); /* nước đang nộp cống thì yếu đi, nước nhận thì mạnh lên */
   const W=S().w;if(muc&&(W.dis||[]).some(d=>S().t>=d.since&&S().t<d.until&&d.provs.includes(muc))&&thu)v-=8;
-  if(w&&w.gop)v+=cl(w.gop[n]||0,-25,25);if(w&&window.BN_LM)v+=window.BN_LM.vien(w,n); /* d.1.5.130: đồng minh đem quân giúp */if(w&&window.BN_GD)v+=window.BN_GD.intel(w,n); /* d.1.5.131: tai mắt hơn bên kia */v+=theLucGiup(muc,thu);if(G&&G.kt)v+=G.kt.suc(n,muc,thu); /* d.1.5.85: quân số, lương, lòng dân, thành của khu bị đánh */return v}
+  if(w&&w.gop)v+=cl(w.gop[n]||0,-25,25);if(w&&window.BN_LM)v+=window.BN_LM.vien(w,n); /* d.1.5.130: đồng minh đem quân giúp */if(w&&window.BN_GD)v+=window.BN_GD.intel(w,n); /* d.1.5.131: tai mắt hơn bên kia */if(w&&window.BN_THUY)v+=window.BN_THUY.suc(w,n);if(window.BN_LK)v+=window.BN_LK.suc(n); /* d.1.5.132: làm chủ mặt biển; có vùng cát cứ thì yếu đi */v+=theLucGiup(muc,thu);if(G&&G.kt)v+=G.kt.suc(n,muc,thu); /* d.1.5.85: quân số, lương, lòng dân, thành của khu bị đánh */return v}
 /* ---------- mở chiến: phần lớn chỉ là xung đột biên giới, phần còn lại là tuyên chiến ---------- */
 function no(i){const W=S().w,b=D.BORDER[i];const tt=tienTuyen(i);if(!tt){W.ten[i]=b[2];W.ph[i]=0;return 'bo'}
   const cs=H.w_cause(i,(S().t%12)+1);if((!G.kt||G.kt.danhDuoc(b[0])||G.kt.danhDuoc(b[1]))&&G.chance(cl(0.34+cs.p*0.18,0.34,0.7)*(S().t<240?0.35:1)))return 'chien'; /* d.1.5.85: cả hai bên cạn khố thì không tuyên chiến được */ /* d.1.5.58: hai mươi năm đầu thiên hạ còn yên, hiếm khi tuyên chiến */

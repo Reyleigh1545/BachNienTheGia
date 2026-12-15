@@ -1588,3 +1588,14 @@ Chưa sửa gì, chờ chủ dự án bảo.
 *Mảng 1 (d.1.5.129):* mỏi mệt chiến tranh xong (`world-moi.js`, ba hộp `mm_*`); sửa kèm `ketCuc` để bên mỏi xin hòa là bên cắt đất. Test qua; tự chạy 30 năm ba ván mỏi lên 36–77. Chưa chơi tay.
 *Mảng 2 (d.1.5.130):* liên minh thật xong (`world-lienminh.js`, `lm_su_ket`, `lm_vien_binh`). Bản đầu làm chiến tranh gần như biến mất; đo kỹ thì phần lớn là bẫy đo (lượt sau trên cùng trang lệch), sau khi giảm răn đe và đo mỗi chế độ một trang: tắt 11, bật 13 cuộc chiến trong 5 ván 50 năm. Chưa chơi tay.
 *Mảng 3 (d.1.5.131):* tù binh và gián điệp xong (`world-tubinh.js`, `world-giandiep.js`, sáu hộp `tbb_*`, `gdi_*`). Người nhà đi lính có thể bị bắt sống thay vì tử trận, gia chủ chuộc hay chờ đổi tù; mạng gián điệp giữa các nước thù cộng sức trong chiến tranh; người nhà ở biên có thể bắt gián điệp hay bị mời làm tai mắt, làm thật thì có thể thành án Thông địch. Test `tools/test-tubinh.js` qua. Chưa chơi tay.
+
+## Tin 78 (15/12)
+
+> push lên đi
+
+> làm tiếp đi
+
+*Kết quả (15/12):* đã đẩy 18 nhánh `.114` tới `.131` lên GitHub, kiểm khớp từng nhánh với remote; chưa gộp `main`. Làm tiếp mảng 4 thủy chiến và ly khai ở nhánh `.132`.
+
+*Chủ dự án chọn qua hộp (15/12):* ly khai làm kiểu "Vùng cát cứ (Recommended)": thiên hạ vẫn chín nước.
+*Mảng 4 (d.1.5.132):* thủy chiến và vùng cát cứ xong (`world-thuy.js`, `world-lykhai.js`, sáu hộp `thc_*`, `lk_*`). Sửa kèm lỗi cũ: cộng quan hệ với quan đang giữ ghế có lúc làm lựa chọn mất hết kết quả. Test `tools/test-thuylk.js` qua, đo 5 ván 50 năm không lỗi. Chưa chơi tay.
