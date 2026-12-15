@@ -9,7 +9,7 @@
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 - `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`: bản đầy đủ trước khi rút gọn. **Mỗi luật dưới đây chỉ một dòng; cần chi tiết (con số phụ, tên hàm, lý do) thì tìm tên luật trong bản lưu trữ.**
 
-**Phiên bản:** `v7.0.0-d.1.5.119` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.119` (sự kiện cũ nhắc làng khi ở thành, Tin 42 và 74), tách từ `.118` (ơn oán việc ghế có hộp riêng), tách từ `.117` (thế gia chen ghế người cáo lão), tách từ `.116` (10 lỗi từ save họ Đồng năm 30, Tin 70; nút Xong, Tin 71; 5 lỗi từ ảnh, Tin 72), tách từ `.115` (việc quan có cách giải khác nhau, Tin 69); cả hai chưa push. Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
+**Phiên bản:** `v7.0.0-d.1.5.120` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh hiện tại: `v7.0.0-d.1.5.120` (mộ dân khai hoang cách B, Tin 43 và 74), tách từ `.119` (sự kiện cũ nhắc làng khi ở thành), tách từ `.118` (ơn oán việc ghế có hộp riêng), tách từ `.117` (thế gia chen ghế người cáo lão), tách từ `.116` (10 lỗi từ save họ Đồng năm 30, Tin 70; nút Xong, Tin 71; 5 lỗi từ ảnh, Tin 72), tách từ `.115` (việc quan có cách giải khác nhau, Tin 69); cả hai chưa push. Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.113`. `main` mới gộp tới `v6.7.10-d9.7`.
 
 ---
 
@@ -228,6 +228,7 @@ Game trình duyệt, JavaScript thuần, không build. Mô phỏng một gia t�
 - Mỗi khu có dân, đất có hạn, mùa màng, kho, của cải, trật tự, lòng dân; đói sinh lưu dân, cướp, dịch (lây khu kề); mỗi nước có quốc khố, kho lương, quân, thuế theo tính vua; chiến tranh tốn bạc lương, cạn thì bãi binh; ổ cướp lớn lên từ trật tự kém và lưu dân.
 - Nhà người chơi chịu giá lúa theo kho khu, thu nhập theo độ thịnh, thuế theo nước; gặp hộp góp tay khi khu đói, dịch, thủy lợi kém, giặc đói. Người chơi chỉ thấy lời tả, không bảng số.
 - Quan địa phương giỏi tăng trật tự, thủy lợi; tham làm ngược lại.
+- **Mộ dân khai hoang** (d.1.5.120, cách B, `world-mo.js`): mỗi năm khu có quan địa phương tài trung bình từ 68, quốc khố dư, trật tự từ 40 và còn đất hoang thì ruộng khu tăng 0,8–2%, quốc khố trả 3 bạc mỗi mẫu, lưu dân trong khu có chỗ làm ăn; đo 15 năm: 10/62 khu, ruộng tăng trung bình 2,2%. Người nhà làm quan ghế địa phương có khu còn đất hoang gặp `mdk_mo_dan` (cách 4 năm): mở kho khu mộ lưu dân (lòng dân, trật tự, công khảo, rủi ro lưu dân làm loạn), dâng sớ xin bạc, bỏ tiền riêng, để yên; 8–14 tháng sau `mdk_ket` cộng ruộng thật vào khu.
 
 **Giang hồ**
 - Ai võ từ 80 cũng đi giang hồ được (Lãng khách); danh xưng thay bậc: Hiệp sĩ (võ 120, danh 175), Đại hiệp (võ 150, danh 600), Võ lâm minh chủ chỉ khi giữ ngôi.

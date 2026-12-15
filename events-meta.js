@@ -133,3 +133,5 @@ Object.assign(window.EVMETA,{"qtv_y":["government","career","random","common","a
 Object.assign(window.EVMETA,{"wph_dong_mon":["jianghu","sect","random","common","any","any"],"wph_tu_tran":["jianghu","sect","random","common","any","any"],"wph_phan_mon":["jianghu","sect","random","common","any","any"],"wph_mon_do":["jianghu","sect","random","common","any","any"]});
 /* thêm tự động bởi tools/addmeta.js */
 Object.assign(window.EVMETA,{"np_qtv_on":["society","npc_life","random","common","any","any"],"np_qtv_oan":["society","npc_life","random","common","any","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"mdk_mo_dan":["government","career","random","common","any","any"],"mdk_ket":["government","career","random","common","any","any"]});
