@@ -145,3 +145,5 @@ Object.assign(window.EVMETA,{"vqn_bac_hoi_ngua":["life","local","random","common
 Object.assign(window.EVMETA,{"t_q_thu_nha":["military","barracks","random","common","any","any"],"f633_gieng":["life","daily_life","random","common","any","any"]});
 /* thêm tự động bởi tools/addmeta.js */
 Object.assign(window.EVMETA,{"mm_dan_oan":["world","war","random","common","any","any"],"mm_dao_ngu":["world","war","random","common","any","any"],"mm_trieu_nghi":["government","official_duty","random","common","official","any"]});
+/* thêm tự động bởi tools/addmeta.js */
+Object.assign(window.EVMETA,{"lm_su_ket":["government","official_duty","random","common","official","any"],"lm_vien_binh":["government","official_duty","random","common","official","any"]});

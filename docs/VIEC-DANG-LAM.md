@@ -25,7 +25,9 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
-**Chiến tranh nước, bốn mảng (chủ dự án chọn 15/12), mỗi mảng một nhánh.** Xong: mỏi mệt chiến tranh (d.1.5.129, chưa chơi tay; con số ước lượng: tăng 1 mỗi tháng, ngưỡng 30, buộc hòa từ 75). Còn: liên minh thật, tù binh và gián điệp, thủy chiến và ly khai.
+**Chiến tranh nước, bốn mảng (chủ dự án chọn 15/12), mỗi mảng một nhánh.** Xong: mỏi mệt chiến tranh (d.1.5.129, chưa chơi tay; con số ước lượng: tăng 1 mỗi tháng, ngưỡng 30, buộc hòa từ 75), liên minh thật (d.1.5.130, chưa chơi tay; bản đầu răn đe quá tay, đo lại sau khi giảm). Còn: tù binh và gián điệp, thủy chiến và ly khai.
+
+**Bẫy đo (phát hiện ở d.1.5.130):** chạy hai chế độ nối nhau trên cùng một trang (`ad.setS(structuredClone(goc))` rồi tự chạy) thì lượt sau lệch (cùng trang, lượt sau luôn ít chiến tranh hơn, bất kể bật hay tắt): có trạng thái ngoài `S` sót lại. So sánh bật tắt phải mỗi chế độ một trang. `tools/test-nhip.js` (d.1.5.124) so tắt rồi bật trên cùng trang nên số đo điều nhịp cần đo lại.
 
 **Tiền trừ thẳng đổi sang fx (d.1.5.128, Tin 76, 77), chưa chơi tay.** 139 chỗ ở 29 tệp, đổi bằng script (giữ thứ tự trừ, nối `fx(c,{quyDa})` vào mọi `return` sau đó); sửa tay `take` ở `ev-d1523a.js` (hàm phụ, nơi gọi bỏ giá trị trả về). Test: `tools/test-quy.js` chạy 28/62 sự kiện, 42 lần so tiền, không lệch; kqthat 130 nhánh không lỗi. 34 sự kiện còn lại (`rg_*`, `br_*`, `tl2_*`, `kinh_*`…) cần dựng họ khác, chi họ, đoàn người mới tới khoản tiền: chỉ kiểm cú pháp và phạm vi `fx`.
 

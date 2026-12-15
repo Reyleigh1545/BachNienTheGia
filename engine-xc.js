@@ -21,7 +21,8 @@ function w_endWar(w,why){const S=X.S;
   const snap=window.BN_HU?window.BN_HU.truoc(w):null; /* d.1.5.123 (Tin 75): chụp thế trận trước khi trả đất để ký hòa ước */
   const kq=window.BN_CT?window.BN_CT.ketCuc(w):''; /* d.1.5.54: đã tuyên chiến thì bản đồ phải đổi */
   const W=S.w;W.wars=W.wars.filter(x=>x!==w);W.ph[w.i]=0;W.last=W.last||{};W.last[w.i]=S.t;W.ten[w.i]=clamp(BORDER[w.i][2]+R(5,14),0,100);
-  let hu='';if(window.BN_HU)try{hu=window.BN_HU.ky(w,snap,why)}catch(e){console.error(e)} /* d.1.5.123: hòa ước nhiều điều khoản (world-hoauoc.js) */
+  let hu='';if(window.BN_HU)try{hu=window.BN_HU.ky(w,snap,why)}catch(e){console.error(e)}
+  if(window.BN_LM)try{const hh=(W.hu||[]).slice(-1)[0];window.BN_LM.ket(w,hh&&hh.t===S.t?hh:null)}catch(e){console.error(e)} /* d.1.5.130 */ /* d.1.5.123: hòa ước nhiều điều khoản (world-hoauoc.js) */
   w_news(`Hòa ước: ${w_warName(w)} đã kết thúc${why?', '+why:''}.${kq?' '+kq+'.':''}${hu?' '+hu+'.':''}`,w_rel(w.a,w.b))}
 /* d.1.5.47 (chủ dự án 27/11: "chiến tranh xuất hiện cũng tùy ý"): căng thẳng biên giới phải có nguyên nhân đọc được; vừa hòa ước thì năm năm không gây chiến lại */
 function w_cause(i,mo){const S=X.S,W=S.w,b=BORDER[i];const L=[];let p=0;const pair=[b[0],b[1]];
@@ -29,7 +30,8 @@ function w_cause(i,mo){const S=X.S,W=S.w,b=BORDER[i];const L=[];let p=0;const pa
   if(d){p+=0.9;L.push(`${DIS[d.k].n.toLowerCase()} làm vùng biên khốn đốn, người đói tràn qua cướp`)}
   {const KT=window.BNTG&&window.BNTG.kt;const ly=KT&&KT.lyDo(b[0],b[1],[b[4],b[5]]);if(ly){p+=ly.p;L.push(...ly.L)}}
   {const hu=window.BN_HU&&window.BN_HU.lyDo(pair);if(hu){p+=hu.p;if(hu.why)L.push(hu.why)}} /* d.1.5.123: nộp thiếu theo hòa ước thì dễ đánh; đang giữ con tin, có hòa thân thì ngại đánh */ /* d.1.5.85: đói ở biên, láng giềng yếu mà mình giàu; hai bên cùng cạn khố thì ngại đánh */
-  {const ng=window.BN_MOI?window.BN_MOI.ngai(pair):0;if(ng)p+=ng} /* d.1.5.129: một bên còn mỏi mệt chiến tranh thì ngại đánh */
+  {const ng=window.BN_MOI?window.BN_MOI.ngai(pair):0;if(ng)p+=ng}
+  {const lm=window.BN_LM&&window.BN_LM.lyDo(pair);if(lm){p+=lm.p;if(lm.why)L.push(lm.why)}} /* d.1.5.130: đồng minh răn đe; bội minh ước thành nguyên cớ */ /* d.1.5.129: một bên còn mỏi mệt chiến tranh thì ngại đánh */
   if(pair.some(n=>n==='lang_bo'||n==='hac_ma')&&mo>=8&&mo<=11){p+=0.5;L.push('mùa thu ngựa béo, kỵ binh thảo nguyên xuống cướp phá')}
   const dy=S.dyn;if(dy&&pair.includes('trieu')){if((dy.loan||0)>=45){p+=0.8;L.push('trong nước rối ren, bên kia thừa cơ dò biên phòng')}else if(dy.k&&(dy.k.tai<40||dy.k.uy<40)){p+=0.6;L.push('vua yếu thế, bên kia coi thường biên phòng')}}
   const last=(W.last||{})[i];const nam=last==null?null:(S.t-last)/12;if(nam!=null&&nam>=8&&nam<=25){p+=0.5;L.push('mối thù từ cuộc chiến trước chưa nguôi')}
@@ -162,13 +164,14 @@ function w_provPanel(p){const S=X.S;
    </div>${blk&&p!==h?`<p class="note" style="margin-top:6px">${esc(blk)}</p>`:''}`}
 function w_situation(){const S=X.S;
   const W=S.w;
-  const wars=W.wars.map(w=>`<li><b>${esc(w_warName(w))}</b> · mặt trận ${esc(PROV[w.front[0]].n)} và ${esc(PROV[w.front[1]].n)} · còn khoảng ${Math.max(0,w.until-S.t)} tháng${w.a===homeNat()||w.b===homeNat()?' · <span class="down">nước nhà tham chiến</span>':''}${window.BN_CT?window.BN_CT.moTa(w):''}</li>`).join('');
+  const wars=W.wars.map(w=>`<li><b>${esc(w_warName(w))}</b> · mặt trận ${esc(PROV[w.front[0]].n)} và ${esc(PROV[w.front[1]].n)} · còn khoảng ${Math.max(0,w.until-S.t)} tháng${w.a===homeNat()||w.b===homeNat()?' · <span class="down">nước nhà tham chiến</span>':''}${window.BN_CT?window.BN_CT.moTa(w):''}${window.BN_LM?esc(window.BN_LM.moTa(w)):''}</li>`).join('');
   const tens=BORDER.map((b,i)=>({i,t:W.ten[i],ph:W.ph[i]||0,rel:w_rel(b[0],b[1])})).filter(x=>!W.wars.some(w=>w.i===x.i)).sort((a,b)=>(b.rel-a.rel)||(b.t-a.t)).slice(0,6);
   const dis=W.dis.filter(d=>S.t<d.until).map(d=>`<li>${DIS[d.k].n} ở ${esc(REGIONS[d.r].n)}: ${d.provs.map(p=>esc(PROV[p].n)).join(', ')} · mức ${['','nhẹ','vừa','nặng'][d.sev]}${S.t<d.since?' · <b>sắp tới</b>':''}${d.provs.includes(S.loc.p)?' · <span class="down">nơi nhà mình ở</span>':''}</li>`).join('');
   return `<span class="eyebrow">Tình hình thiên hạ</span><h2>Thế giới</h2>
    <p class="kvline"><b>Chiến tranh</b></p>${wars?`<ul class="plain">${wars}</ul>`:'<p class="kvline muted">Hiện chưa có cuộc chiến nào.</p>'}
    <p class="kvline" style="margin-top:8px"><b>Căng thẳng giữa các nước</b></p>
    <div class="tens">${tens.map(x=>`<div class="tenrow ${x.rel?'rel':''}"><span>${esc(pairName63(x.i))}${x.rel?' ★':''}</span><span class="tbar"><i style="width:${Math.round(x.t)}%" class="ph${x.ph}"></i></span><span class="muted">${w_label(x.t)}</span></div>`).join('')}</div>
+   ${window.BN_LM?window.BN_LM.bang():''}
    ${window.BN_CT?window.BN_CT.cuongVuc():''}
    <p class="kvline" style="margin-top:8px"><b>Thiên tai</b></p>${dis?`<ul class="plain">${dis}</ul>`:'<p class="kvline muted">Trời yên biển lặng.</p>'}
    <p class="kvline" style="margin-top:8px"><b>Tin truyền tới</b></p>${W.news.length?`<ul class="plain">${W.news.slice(0,8).map(n=>`<li class="${n.rel?'':'muted'}"><small>${dateStr(n.t)}</small> ${esc(n.m)}</li>`).join('')}</ul>`:'<p class="kvline muted">Chưa có tin gì.</p>'}`}
@@ -211,7 +214,7 @@ function w_wed(id){const S=X.S;
 function w63Month(mo){const EVMAP=X.EVMAP;const S=X.S;
   if(!S.w)w_ensure(S);
   if(window.BNTG&&window.BNTG.kt){window.BNTG.kt.chienThang();if(mo===10)window.BNTG.kt.nam()} /* d.1.5.85: kinh tế thế giới (engine-tg.js) */
-  w_tension(mo);if(window.BN_MOI)try{window.BN_MOI.thang()}catch(e){console.error(e)} /* d.1.5.129: mỏi mệt chiến tranh (world-moi.js) */w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month();if(window.BN_WLO)try{window.BN_WLO.month()}catch(e){console.error(e)}if(window.BN_WPC)try{window.BN_WPC.month()}catch(e){console.error(e)} /* d.1.5.121: đoàn đệ tử hai phái đụng trận */if(window.BN_WPHAI)try{window.BN_WPHAI.month()}catch(e){console.error(e)} /* d.1.5.99: đệ tử phái là người thật */ /* d.1.5.97 đợt 3: đoàn người có lộ trình */ /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
+  w_tension(mo);if(window.BN_MOI)try{window.BN_MOI.thang()}catch(e){console.error(e)} /* d.1.5.129: mỏi mệt chiến tranh (world-moi.js) */if(window.BN_LM)try{window.BN_LM.thang()}catch(e){console.error(e)} /* d.1.5.130: liên minh (world-lienminh.js) */w_dis(mo);w_home();if(window.BN_TK)window.BN_TK.month(); /* d.1.5.55: chuyện Thiên Kinh */if(window.BN_BIET)window.BN_BIET.month();if(window.BN_WTIN)window.BN_WTIN.month();if(window.BN_WQ)window.BN_WQ.month();if(window.BN_WLO)try{window.BN_WLO.month()}catch(e){console.error(e)}if(window.BN_WPC)try{window.BN_WPC.month()}catch(e){console.error(e)} /* d.1.5.121: đoàn đệ tử hai phái đụng trận */if(window.BN_WPHAI)try{window.BN_WPHAI.month()}catch(e){console.error(e)} /* d.1.5.99: đệ tử phái là người thật */ /* d.1.5.97 đợt 3: đoàn người có lộ trình */ /* d.1.5.94 đợt 2: đạo quân hành quân, vây thành */ /* d.1.5.94: chụp số liệu khu cho tin trễ */
   if(S.t%12===0)w_clansYear();
   if(S.war&&mo%3===0){const lv=Math.round(expenses().total*0.1);if(lv>0){S.money-=lv;if(mo===3)log(`Thuế binh năm nay: ${money(lv*4)}.`)}}
   /* d.1.5.116 (Tin 70, save họ Đồng năm 30: thuế binh tháng 8 rồi tháng 9): việc chiến sự có hồi chiêu ở FIXCD; nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không bị lính huyện về thu thuế binh tận xóm (đã chịu thuế binh theo quý ở trên) */
