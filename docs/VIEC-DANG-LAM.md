@@ -31,7 +31,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
-**Nhịp hộp đầu ván (Tin 81), chờ chủ dự án chọn cách:** đo 24 ván, ba năm đầu: 15 ván có từ 5 tháng trống liền, tháng 1 trung bình 0,89 hộp (mỗi năm có hộp nhắc gia quy rơi đúng tháng 1), các tháng khác 0,33 đến 0,65.
+**Nhịp hộp đầu ván (Tin 81), chủ dự án chọn "Giữ nguyên, chơi thêm" 15/12, đừng sửa khi chưa được bảo:** đo 24 ván, ba năm đầu: 15 ván có từ 5 tháng trống liền, tháng 1 trung bình 0,89 hộp (mỗi năm có hộp nhắc gia quy rơi đúng tháng 1), các tháng khác 0,33 đến 0,65.
 
 **Sức khỏe sau Nhiễm dịch (Tin 81):** 400 lần thử không lệch; nghi do hồi sức những tháng sau (nghỉ ngơi +10,9 trong 6 tháng). Cần ảnh hoặc save nếu gặp lại.
 

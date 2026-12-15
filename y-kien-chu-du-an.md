@@ -1629,3 +1629,4 @@ Chưa sửa gì, chờ chủ dự án bảo.
 - **Nhịp hộp: đúng như báo, chưa sửa, chờ chọn cách.** 24 ván ba năm đầu: 15 ván có từ 5 tháng trống liền; tháng 1 dồn nhất vì hộp nhắc gia quy mỗi năm.
 - **Nhiễm dịch: chưa tái hiện được.** 400 lần chọn, số ghi khớp số trừ thật. Hồi sức tự nhiên khoảng 4 đến 13 điểm trong 6 tháng tùy việc rảnh, có thể là phần chênh nếu xem thẻ sau vài tháng.
 - **Tên bản đồ bị che: đúng lỗi, đã sửa.** Dấu của nơi vẽ sau đè lên tên nơi vẽ trước; nay vẽ tên sau cùng, tên vướng dấu thì lật lên trên.
+- *Chủ dự án chọn qua hộp (15/12):* nhịp hộp: "Giữ nguyên, chơi thêm".
