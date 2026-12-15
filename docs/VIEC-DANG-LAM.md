@@ -25,6 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 ## Việc mở (mới nhất trước)
 
+**Chiến tranh nước, bốn mảng (chủ dự án chọn 15/12), mỗi mảng một nhánh.** Xong: mỏi mệt chiến tranh (d.1.5.129, chưa chơi tay; con số ước lượng: tăng 1 mỗi tháng, ngưỡng 30, buộc hòa từ 75). Còn: liên minh thật, tù binh và gián điệp, thủy chiến và ly khai.
+
 **Tiền trừ thẳng đổi sang fx (d.1.5.128, Tin 76, 77), chưa chơi tay.** 139 chỗ ở 29 tệp, đổi bằng script (giữ thứ tự trừ, nối `fx(c,{quyDa})` vào mọi `return` sau đó); sửa tay `take` ở `ev-d1523a.js` (hàm phụ, nơi gọi bỏ giá trị trả về). Test: `tools/test-quy.js` chạy 28/62 sự kiện, 42 lần so tiền, không lệch; kqthat 130 nhánh không lỗi. 34 sự kiện còn lại (`rg_*`, `br_*`, `tl2_*`, `kinh_*`…) cần dựng họ khác, chi họ, đoàn người mới tới khoản tiền: chỉ kiểm cú pháp và phạm vi `fx`.
 
 **Mạch sự kiện (d.1.5.127, Tin 76, 77).** Đo trên trang: 1.298 sự kiện ngẫu nhiên, 18 thiếu meta (16 `vqn_*`, `vpv_1`, `tl_thong_gia_chê` vì id có chữ có dấu), 2 sai mạch (`t_q_thu_nha`, `f633_gieng`); đã vá, `addmeta.js` thêm `vqn`, `vpv` và nhận id có dấu. Phân loại con (subdomain) vẫn thô, chỉ dùng ở trang admin.

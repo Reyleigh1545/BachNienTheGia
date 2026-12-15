@@ -101,9 +101,10 @@ function doiChu(p,sang){const s=S(),W=s.w;const tu=P[p].nat;if(tu===sang||!conDu
 function ketCuc(w){const W=S().w;const out=[];const doc=Object.keys(w.chiem||{}).map(p=>({p,sang:w.chiem[p]})).sort(()=>Math.random()-0.5);
   /* hai mươi năm đầu mỗi bên giữ tối đa một khu một cuộc, sau đó hai. Chuyển dần từng khu để đất bên được luôn liền nhau */
   const toiDa=S().t<240?1:2;const dem={};for(let vong=0;vong<3;vong++)for(const x of doc){if((dem[x.sang]||0)>=toiDa||P[x.p].nat===x.sang)continue;if(doiChu(x.p,x.sang)){dem[x.sang]=(dem[x.sang]||0)+1;out.push(`${tenP(x.p)} về ${tenN(x.sang)}`)}}
-  if(!out.length){const sa=suc(w.a,w,null,false)+(w.diem||0)*6+R(-12,12),sb=suc(w.b,w,null,false)+R(-12,12);
-    for(const [thang,thua] of sa>=sb?[[w.a,w.b],[w.b,w.a]]:[[w.b,w.a],[w.a,w.b]]){const L=bien(thang,thua).map(z=>z[1]).filter(p=>conDuoc(p,thua,thang));if(!L.length)continue;const dau=L.filter(p=>(w.front||[]).includes(p));const p=pk(dau.length?dau:L);if(doiChu(p,thang)){out.push(`${tenN(thua)} cắt ${tenP(p)} cho ${tenN(thang)} để cầu hòa`);break}}}
-  if(!out.length){const thang=(w.diem||0)>=0?w.a:w.b,thua=thang===w.a?w.b:w.a;out.push(`${tenN(thua)} không còn đất để cắt, phải nộp cống cho ${tenN(thang)} mười năm`);W.cong=W.cong||[];W.cong.push({tu:thua,cho:thang,den:S().t+120})}
+  if(!out.length){const sa=suc(w.a,w,null,false)+(w.diem||0)*6+R(-12,12)-(w.moiThua===w.a?40:0),sb=suc(w.b,w,null,false)+R(-12,12)-(w.moiThua===w.b?40:0); /* d.1.5.129: bên mỏi mệt buộc giảng hòa là bên phải cắt đất */
+    const mt=w.moiThua===w.a||w.moiThua===w.b?w.moiThua:null; /* d.1.5.129: bên mỏi xin hòa thì chỉ bên ấy cắt đất, không đảo chiều */
+    for(const [thang,thua] of mt?[[mt===w.a?w.b:w.a,mt]]:sa>=sb?[[w.a,w.b],[w.b,w.a]]:[[w.b,w.a],[w.a,w.b]]){const L=bien(thang,thua).map(z=>z[1]).filter(p=>conDuoc(p,thua,thang));if(!L.length)continue;const dau=L.filter(p=>(w.front||[]).includes(p));const p=pk(dau.length?dau:L);if(doiChu(p,thang)){out.push(`${tenN(thua)} cắt ${tenP(p)} cho ${tenN(thang)} để cầu hòa`);break}}}
+  if(!out.length){const thang=w.moiThua===w.a?w.b:w.moiThua===w.b?w.a:(w.diem||0)>=0?w.a:w.b,thua=thang===w.a?w.b:w.a;out.push(`${tenN(thua)} không còn đất để cắt, phải nộp cống cho ${tenN(thang)} mười năm`);W.cong=W.cong||[];W.cong.push({tu:thua,cho:thang,den:S().t+120})}
   w.chiem={};return out.join('; ')}
 /* ---------- mỗi tháng ---------- */
 function month(){const s=S();if(!s||!s.w||!H)return;const W=s.w;

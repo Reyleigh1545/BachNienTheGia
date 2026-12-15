@@ -24,7 +24,7 @@ function truoc(w){const ch=w.chiem||{};let na=0,nb=0;for(const p in ch){if(ch[p]
 /* đất thật sự đổi chủ sau ketCuc: bên nhận đất là bên thắng hòa ước */
 function datDoi(w,sn){let ga=0,gb=0;for(const p in (sn.chu||{})){const n=P()[p].nat;if(n===sn.chu[p])continue;if(n===w.a)ga++;else if(n===w.b)gb++}return ga-gb}
 /* thế thắng: 0 ngang ngửa, 1 hơn, 2 hơn rõ, 3 đè bẹp */
-function the(w,sn,why){const dd=datDoi(w,sn);const kiet=[w.a,w.b].find(n=>why&&why.indexOf(tenN(n))>=0&&/cạn lương|không còn sức/.test(why));
+function the(w,sn,why){const dd=datDoi(w,sn);const kiet=[w.a,w.b].find(n=>why&&why.indexOf(tenN(n))>=0&&/cạn lương|không còn sức|dân oán/.test(why));
   let d=(sn.na-sn.nb)*1.4+cl((sn.sa-sn.sb)/25,-1.5,1.5)+sn.diem*0.5+R(-10,10)/10;if(kiet)d+=kiet===w.a?-2:2;
   if(dd)d+=dd*1.2;let thang=d>=0?w.a:w.b;if(dd>0)thang=w.a;else if(dd<0)thang=w.b;const thua=thang===w.a?w.b:w.a;const m=Math.abs(d)*(dd&&(d>=0)!==(dd>0)?0.3:1);const lv=m<1.2?0:m<2.6?1:m<4.2?2:3;return {thang,thua,lv}}
 function famD(){const s=S();return s.dyn&&s.dyn.fam}
