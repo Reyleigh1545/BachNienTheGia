@@ -1533,3 +1533,14 @@ Chưa sửa gì, chờ chủ dự án bảo.
 5. Ảnh 19:43 "Thương đoàn ghé qua": gia chủ gặp hộp này 9 lần trong 28 năm (19 đến 47 tuổi), lần nào cũng chọn đãi một bữa.
 *Trả lời qua hộp (15/12):* sửa hết trên .116; lỗi 1 engine tự thêm dòng Công quỹ; lỗi 3 bỏ thi cày, gánh nặng ở thành thị, quan chỉ gặp thách đối câu đối; lỗi 5 thương đoàn gặp lại cách ít nhất 5 năm.
 *Kết quả sửa (15/12, nhánh v7.0.0-d.1.5.116):* sửa đủ 5 lỗi theo lựa chọn. Test máy: test-tin72 (mới), test-tin70, test-qtv2, test-trongtam, tự chơi 15 năm không có dòng Công quỹ trùng, check-all; chưa chơi tay. Chưa push.
+
+## Tin 73 (15/12)
+
+> còn gì đang làm dở với chưa làm không
+
+*Kết quả kiểm (15/12):* không có việc nào đang làm dở trong mã; nhánh .116 đã commit sạch. Còn: ba nhánh chưa push (.114 một commit, .115, .116); hầu hết phần từ d.1.5.84 tới .116 chưa chơi tay; việc đã chọn chưa làm theo docs/VIEC-DANG-LAM.md: chiến tranh phái cách C, mộ dân khai hoang cách B, thế gia chen ghế người cáo lão, hộp ơn oán việc ghế riêng, 208 sự kiện cũ nhắc làng khi ở thành, ba giai đoạn gia tộc (hoãn), sổ sự kiện thế giới chung (để sau).
+
+## Tin 74 (15/12)
+
+> làm tiếp các việc trên đi
+
