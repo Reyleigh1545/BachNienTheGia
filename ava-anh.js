@@ -64,9 +64,12 @@ const NU_GIA42=['nu_15'];
 const NU_GIA50=['nu_17'];
 /* d.1.5.80: nam_13 mặt hằn nếp, chỉ cho người từ 38 tuổi */
 const NAM_GIA=['nam_13'];
-const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x)&&!(a<38&&NAM_GIA.includes(x)));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}
-  if(c.g!=='nữ'&&a>=18&&a<38&&NAM_GIA.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x)&&!NAM_GIA.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}
-  if(c.g==='nữ'&&((a>=28&&NU_TRE.includes(k))||(a<48&&a>=18&&NU_GIA.includes(k))||(a<42&&a>=18&&NU_GIA42.includes(k))||(a<50&&a>=18&&NU_GIA50.includes(k)))){const L=BO.nu.filter(x=>!NU_TRE.includes(x)&&!NU_GIA.includes(x)&&!NU_GIA42.includes(x)&&!NU_GIA50.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}return k}
+/* d.1.5.135: nam_17 ông béo tóc bạc hói trán, chỉ cho người từ 48 tuổi; nu_18 tết tóc cài hoa, chỉ cho người dưới 40 tuổi */
+const NAM_GIA48=['nam_17'],NU_TRE40=['nu_18'];
+const namHop=(x,a)=>!(a<38&&NAM_GIA.includes(x))&&!(a<48&&NAM_GIA48.includes(x));
+const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x)&&namHop(x,a));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}
+  if(c.g!=='nữ'&&a>=18&&!namHop(k,a)){const L=BO.nam.filter(x=>!MEM.includes(x)&&!NAM_GIA.includes(x)&&!NAM_GIA48.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}
+  if(c.g==='nữ'&&((a>=28&&NU_TRE.includes(k))||(a>=40&&NU_TRE40.includes(k))||(a<48&&a>=18&&NU_GIA.includes(k))||(a<42&&a>=18&&NU_GIA42.includes(k))||(a<50&&a>=18&&NU_GIA50.includes(k)))){const L=BO.nu.filter(x=>!NU_TRE.includes(x)&&!(a>=40&&NU_TRE40.includes(x))&&!NU_GIA.includes(x)&&!NU_GIA42.includes(x)&&!NU_GIA50.includes(x));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}return k}
 function svg(c,size,a,S,giau){if(TAT)return null;const z=chon(c,a,S,giau);if(!z)return null;const k=z[0],v=z[1];const s=size||40;const id='anh'+(++so);const mat=c.dead!=null||c.left;
   return `<svg class="ava anh" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" data-av="${k}/${v}"${mat?' style="filter:grayscale(1);opacity:.75"':''}><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath><circle cx="32" cy="32" r="32" fill="#f4efdf"/><image href="av/${k}/${v}.webp" x="0" y="0" width="64" height="64" clip-path="url(#${id})"/><circle cx="32" cy="32" r="31" fill="none" stroke="${mat?'#b5b8b0':c.g==='nữ'?'#d99aa4':'#7fa8cf'}" stroke-width="2"/></svg>`}
 window.BN_ANH={svg,khuon,kieu,chon,trangPhuc,trangPhucNgoai,BO};

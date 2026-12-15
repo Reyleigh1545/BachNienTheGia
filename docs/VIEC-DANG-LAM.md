@@ -25,7 +25,8 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 | Việc quan có cách giải khác nhau, ơn oán việc ghế, mộ dân, chiến tranh phái | d.1.5.115 đến .121, .125 | có | chưa |
 | Bản đồ canvas, hòa ước, bộ máy điều nhịp, trừ tiền qua `fx` | d.1.5.122 đến .124, .128 | có | chưa |
 | Mỏi mệt chiến tranh, liên minh, tù binh, gián điệp | d.1.5.129 đến .131 | có | chưa |
-| Thủy chiến, vùng cát cứ; lưu lúc hộp đang mở; bỏ luật làm thân thành đối thủ | d.1.5.132 đến .134 | chưa | chưa |
+| Thủy chiến, vùng cát cứ; lưu lúc hộp đang mở; bỏ luật làm thân thành đối thủ | d.1.5.132 đến .134 | có | chưa |
+| Ba khuôn ảnh đại diện mới, thân phận hiếm còn thiếu | d.1.5.135 | có | chưa |
 
 ## Việc mở (mới nhất trước)
 

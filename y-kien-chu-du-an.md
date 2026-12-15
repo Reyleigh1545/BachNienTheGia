@@ -1608,3 +1608,9 @@ Chưa sửa gì, chờ chủ dự án bảo.
 *Chủ dự án chọn qua hộp (15/12):* luật người đang ghét nhà được làm thân thêm từ 5 điểm lại thành đối thủ: "Bỏ hẳn luật này". Đã bỏ ở d.1.5.134, chỉ oán tích đủ 30 mới thành đối thủ.
 *Đo điều nhịp đủ 24 lượt (15/12):* bật bộ máy thì chuỗi tháng trống dài nhất 13 xuống 9, hộp mỗi năm 5,6 lên 7,1; đa dạng mạch gần như không đổi, tháng dồn không giảm.
 *Chủ dự án chọn qua hộp (15/12):* việc kế: "Dừng để chơi thử (Recommended)". Không thêm cơ chế mới, chờ save và ảnh từ bản .134.
+
+## Tin 80 (15/12)
+
+> mày giúp tao tạo thêm avatar trước đã rồi push 1 thể lên Git
+
+*Kết quả (15/12, d.1.5.135):* thêm ba khuôn nam_17, nam_18, nu_18 và bù ảnh nhà sư, đạo sĩ, ăn mày, hoàng bào còn thiếu: 102 ảnh mới, tổng 29 khuôn, 829 ảnh; đã soi từng tấm, vẽ lại các tấm hỏng. Push `.132` tới `.135`, không gộp `main`.
