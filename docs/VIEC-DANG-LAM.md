@@ -59,7 +59,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 5. ~~Ơn oán việc ghế: **viết hộp riêng** nhắc đúng việc cũ khi NPC quay lại.~~ Xong ở d.1.5.118 (`ev-d15118a.js`, `hookQtv` trong `engine-npc.js`), test `tools/test-qtv-onoan.js`. Chưa chơi tay.
 6. Giao diện: giữ giao diện cũ (xong, không làm gì).
 
-**Tin 42 (9/12) còn mở:** mục 2 (mọi đề xuất thế giới ở "Đề xuất thêm của tao" bên dưới), mục 3 (208 sự kiện cũ nhắc làng khi nhà ở thành: viết lời kể và lựa chọn riêng cho làng, trấn, thành).
+**Tin 42 (9/12) còn mở:** mục 2 (mọi đề xuất thế giới ở "Đề xuất thêm của tao" bên dưới), ~~mục 3 (208 sự kiện cũ nhắc làng khi nhà ở thành)~~ xong ở d.1.5.119: đo lại còn 35, chặn 11 chuyện không thể có ở thành, đổi lời phần còn lại; công cụ `tools/do-lang-thanh.js`. Chưa chơi tay.
 
 **Ghi chú "chưa làm" trong mục 10 cũ** (nay ở cuối `y-kien-chu-du-an.md`) là trạng thái lúc viết; nhiều việc đã làm ở bản sau. Trước khi làm việc nào trong đó, đối chiếu mã và luật.
 
