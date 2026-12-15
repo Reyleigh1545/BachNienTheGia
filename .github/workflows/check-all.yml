@@ -1,0 +1,25 @@
+# Kiểm tự động cho mỗi PR (15/12/2026). Chạy đúng phần nhanh của tools/check-all.js:
+# node --check, id trùng, cờ chỉ đặt không đọc, evlint R27/R28. Không cần cài gì, không cần Chrome.
+# Phần kqthat và troi (cần Chrome headless qua tools/run.js) vẫn chạy tay trước commit (CLAUDE.md quy tắc 9).
+name: check-all
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: node tools/check-all.js --nhanh
+        run: node tools/check-all.js --nhanh
