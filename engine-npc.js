@@ -74,8 +74,10 @@ function seatYear(n,a){if(n.seat&&G.npSeatLost(n)){n.seat=null;n.cond='vừa m�
 function hook(n,ev,extra,opt){const s=S();opt=opt||{};if(nage(n)<18&&KIDBLOCK.includes(ev))return false;s.np.nc=s.np.nc||{y:-1,c:0};const y=Math.floor(s.t/12);if(s.np.nc.y!==y){s.np.nc={y,c:0}}
   if(((s.evLast&&s.evLast[ev])||-999)>s.t-6&&!opt.force)return false; /* d9.12.63: cùng id không ra hai lần trong 6 tháng */
   if(s.np.nc.c>=1&&!opt.force)return false; /* một việc của NPC mỗi năm là đủ: bot 60 năm với tối đa 2 cho 20 đến 29 sự kiện mỗi loại, quá dày */if(!X.EVMAP[ev])return false;if((n.hookT||-999)>s.t-24&&!opt.force)return false;
-  const h=alive().filter(p=>inClan(p)&&!p.away&&age(p)>=16);const head=h.find(p=>p.id===s.head);const tgt=reach(n)||(opt.force?(head||h[0]||null):null);if(!tgt)return false;
+  const h=alive().filter(p=>inClan(p)&&!p.away&&age(p)>=16);const head=h.find(p=>p.id===s.head);let tgt=null;if(opt.tgt){const p=G.P(opt.tgt);if(p&&p.dead==null&&inClan(p)&&age(p)>=16)tgt=p}tgt=tgt||reach(n)||(opt.force?(head||h[0]||null):null);if(!tgt)return false;
   enqueue('ev',tgt.id,{ev,data:Object.assign({npc:n.id},extra||{})});n.hookT=s.t;s.np.nc.c++;return true}
+/* d.1.5.118 (Tin 43, 74): NPC mang ơn hay oán từ một việc ghế thì quay lại bằng hộp riêng nhắc đúng việc ấy, tìm đúng người đã xử nếu còn */
+function hookQtv(n,k,ev){const q=n.qtv;if(!q||q.da||q.k!==k||S().t-(q.at||0)>40*12)return false;const ok=hook(n,ev,{},{tgt:q.who});if(ok)q.da=1;return ok}
 /* ---------- một năm sống của NPC ---------- */
 function setNghe(n,t){n.cond=t} /* tình cảnh hiện tại; n.nghe giữ nguyên lai lịch gốc */
 function die(n){const s=S();n.ok=0;n.dead=s.t;pastAdd(n,'Qua đời');if(n.seat)G.npFreeSeat(n,'qua đời');
@@ -133,8 +135,8 @@ function npcYear(){const s=S();if(!s||!s.np||!s.np.l)return;
     else if(k==='giau_co'&&(n.tier||0)<6){n.tier=(n.tier||0)+1;n.sk.ql=Math.min(98,n.sk.ql+4);pastAdd(n,'Làm ăn phát đạt');setNghe(n,'người nay làm ăn phát đạt');done=true;if(n.rel>=15&&chance(0.7))hook(n,'np_thanh_dat',{goal:k})}
     else if(k==='danh_tieng'){pastAdd(n,'Nổi danh trong vùng');setNghe(n,'người nay nổi danh trong vùng');done=true;if(n.rel>=15&&chance(0.7))hook(n,'np_thanh_dat',{goal:k})}
     else if(k==='lo_gia_dinh'&&!n.fam.spouse){n.fam.spouse=true;pastAdd(n,'Lập gia đình');done=true;if(n.rel>=15)hook(n,'np_cuoi_hoi',{})}
-    else if(k==='bao_an'&&(n.on||0)>=5){done=true;if(!hook(n,'np_bao_an',{}))G2.p=60}
-    else if(k==='bao_thu'&&(n.oan||0)>=15){done=true;if(!hook(n,'np_bao_thu',{}))G2.p=60}
+    else if(k==='bao_an'&&(n.on||0)>=5){done=true;if(!hookQtv(n,'on','np_qtv_on')&&!hook(n,'np_bao_an',{}))G2.p=60}
+    else if(k==='bao_thu'&&(n.oan||0)>=15){done=true;if(!hookQtv(n,'oan','np_qtv_oan')&&!hook(n,'np_bao_thu',{}))G2.p=60}
     else if(k==='binh_yen'||k==='tu_hanh'){if(!(n.vai||[]).includes('an_si')&&k==='tu_hanh'){n.vai.push('an_si');n.vaiTxt=n.vai.map(v=>G.tie.VAI[v]||v).join(', ');pastAdd(n,'Về ở ẩn');setNghe(n,'người đã về ở ẩn, tránh chuyện đời')}done=true}
     if(done){n.goal=pickGoal(n)}else G2.p=60}
   worldYear();famGoalYear()}
@@ -153,6 +155,6 @@ function famGoalYear(){const s=S();let req=0;alive().filter(c=>inClan(c)&&!c.inL
   if(g.y>=2&&!g.asked&&chance(0.05)&&req<1&&X.EVMAP.gd_y_nguyen&&!c.away){g.asked=1;req++;const hd=alive().find(p=>p.id===s.head);if(hd&&hd.id!==c.id)enqueue('ev',hd.id,{ev:'gd_y_nguyen',data:{who:c.id,gk:g.k}})}})}
 function pastAddFam(c,x){c.pastX=c.pastX||[];c.pastX.push({t:S().t,x});if(c.pastX.length>6)c.pastX.shift()}
 function goalAff(c,l){try{if(!c||!c.goal||!l)return 0;const f=FG[c.goal.k];return f&&f.aff.test(String(l).replace(/<[^>]*>/g,''))?0.6:0}catch(e){return 0}}
-G.npc={deepen,ax,desc,pickGoal,hook,reach,adult:n=>{if(!n.adult&&nage(n)>=18)becomeAdult(n,nage(n))},die,AXL,FG,goalTxt:k=>FG[k]?FG[k].n:k};
+G.npc={deepen,ax,desc,pickGoal,hook,hookQtv,reach,adult:n=>{if(!n.adult&&nage(n)>=18)becomeAdult(n,nage(n))},die,AXL,FG,goalTxt:k=>FG[k]?FG[k].n:k};
 X.yearly.push(npcYear);Object.assign(X.fn,{npcYear,deepen,goalAff,famGoalYear});
 });

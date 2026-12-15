@@ -1545,3 +1545,4 @@ Chưa sửa gì, chờ chủ dự án bảo.
 > làm tiếp các việc trên đi
 
 *Việc 3 (15/12, nhánh v7.0.0-d.1.5.117):* thế gia chen cả ghế người cũ cáo lão hay nhường lại khi đề bạt; thắng thì người cũ rời ghế, người thế gia ngồi vào. Test: test-thegia-cao-lao (mới), test-qtv3 ba lần, check-all; chưa chơi tay.
+*Việc 4 (15/12, nhánh v7.0.0-d.1.5.118):* ơn oán việc ghế có hộp riêng np_qtv_on, np_qtv_oan nhắc đúng năm, ghế, tên việc, cách xử; tìm đúng người đã xử. Test: test-qtv-onoan (mới), test-qtv2, test-tin72, tự chơi 15 năm, check-all; chưa chơi tay.

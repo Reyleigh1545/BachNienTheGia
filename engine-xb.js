@@ -315,7 +315,7 @@ function autoEv(c,ev,d,ttl,txt,opts,uq){const S=X.S;
   if(uq&&ENGX.fn.uqCost&&ENGX.fn.uqCost(c,o,d)>=uq.max)return false; /* d.1.5.107: việc giao mà cách định chọn tốn từ một phần mười công quỹ thì vẫn hỏi gia chủ */
   popOpt(c,o);optTook(c,o);
   const m0=S.money,f0=S.fame;
-  let r=runOpt(c,o,probs[i],d);if(S.over)return true;
+  const B=window.BNTG;if(B&&B.curEvSet)B.curEvSet(ev&&ev.id,ttl,o.l,c.id);let r;try{r=runOpt(c,o,probs[i],d)}finally{if(B&&B.curEvSet)B.curEvSet(null)}if(S.over)return true;
   ruleHit(c,o,false);
   log(`${nameOf(c)} · ${ttl} · ${uq?'việc đã giao':'tự quyết'}:${r}`,/class="down"/.test(r)&&!/class="up"/.test(r)?'hi':'');
   const big=ev.ky||ev.arc||c.dead!=null||!inClan(c)||Math.abs(S.money-m0)>=Math.max(mm(20),Math.abs(m0)*0.1)||Math.abs(S.fame-f0)>=Math.max(15,S.fame*0.01);

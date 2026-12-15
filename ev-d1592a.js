@@ -14,7 +14,7 @@ const khu=c=>{const W=G.seatWh&&G.seatWh(c.seat);if(!W||!W.local)return null;con
 const cong=(c,v)=>{c.flags.qtB=Math.max(-15,Math.min(15,(c.flags.qtB||0)+v));return tra('Công khảo năm nay',v)};
 /* đổi lòng dân, trật tự thật của khu nơi ghế đóng */
 const vung=(c,dl,dt)=>{const K=khu(c);if(!K)return '';let o='';if(dl){K.k.long=Math.max(0,Math.min(100,(K.k.long||50)+dl));o+=tra('Lòng dân trong vùng',dl)}if(dt){K.k.trat=Math.max(0,Math.min(100,(K.k.trat||50)+dt));o+=tra('Trật tự trong vùng',dt)}return o};
-const rel=(n,v,why)=>{if(!n)return {};try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}}; /* d.1.5.115: ghi ơn oán như ev-d1596a */
+const rel=(n,v,why)=>{if(!n)return {};try{if(Math.abs(v)>=10&&G.qtvNho)G.qtvNho(n,v)}catch(e){} /* d.1.5.118: ghi việc ghế vào NPC để hộp ơn oán nhắc đúng việc cũ */try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}}; /* d.1.5.115: ghi ơn oán như ev-d1596a */
 const FM=v=>G.fmtMoney(v);const ng=d=>d.npc?G.tie.get(d.npc):null;const tui=(c,v)=>(c.purse||0)>=v;
 /* d.1.5.115 (Tin 69): thủy lợi khu, trả tiền việc quan (túi riêng trước, thiếu thì công quỹ), cấp trên thật */
 const thuy=(c,v)=>{const K=khu(c);if(!K||!v)return '';K.k.thuy=Math.max(0,Math.min(100,(K.k.thuy==null?50:K.k.thuy)+v));return tra('Thủy lợi trong vùng',v)};

@@ -15,7 +15,7 @@ const on=(c,v)=>{try{const q=G.qtOf(c);q.fav=Math.max(0,Math.min(100,(q.fav==nul
 const lq=(c,v)=>{c.flags.qtam=Math.max(0,Math.min(100,(c.flags.qtam==null?55:c.flags.qtam)+v));return tra('Lòng quân',v)};
 const npc=(c,d,o)=>{if(d.npc){const n=G.tie.get(d.npc);if(n)return n}const n=G.tie.ensure(c,Object.assign({key:o.key+'_'+S().t,rel:R(-5,10)},o));d.npc=n.id;return n};
 const ng=d=>d.npc&&G.tie.get(d.npc);
-const rel=(n,v,why)=>{if(!n)return {};try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}};
+const rel=(n,v,why)=>{if(!n)return {};try{if(Math.abs(v)>=10&&G.qtvNho)G.qtvNho(n,v)}catch(e){} /* d.1.5.118: ghi việc ghế vào NPC để hộp ơn oán nhắc đúng việc cũ */try{if(v>=10&&G.tie.on)G.tie.on(n,Math.round(v/4));if(v<=-10&&G.tie.oan)G.tie.oan(n,Math.round(-v/2))}catch(e){}return {qh:G.tie.rel(n,v,why)}};
 const F=(...a)=>Object.assign({},...a);
 const bong=c=>{try{return (G.kc&&G.kc.bong&&G.kc.bong(c))||300}catch(e){return 300}};
 const tui=(c,thang)=>Math.max(60,Math.round(bong(c)*thang));

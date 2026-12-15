@@ -56,7 +56,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 2. Mộ dân khai hoang **cách B**: quan giỏi, triều đình có tiền tự mộ dân, ruộng khu tăng dần; thêm việc ghế cho người nhà làm quan địa phương (lấy kho khu mộ dân, được lòng dân và trật tự, rủi ro lưu dân làm loạn).
 3. ~~48 việc hẹn quá 12 tháng (evlint R24): **tất cả truyền lại** cho con cháu như chuỗi dài.~~ Xong ở d.1.5.102: hẹn từ 13 tháng mang dấu `dai`, `passLong` truyền như chuỗi dài; test `tools/test-hendai.js`. Chưa chơi tay.
 4. ~~Thế gia **chen cả ghế trống lẫn ghế người cũ cáo lão nhường lại** khi đề bạt.~~ Xong ở d.1.5.117 (`deBat` trong `engine-qt.js`), test `tools/test-thegia-cao-lao.js`. Chưa chơi tay.
-5. Ơn oán việc ghế: **viết hộp riêng** nhắc đúng việc cũ khi NPC quay lại.
+5. ~~Ơn oán việc ghế: **viết hộp riêng** nhắc đúng việc cũ khi NPC quay lại.~~ Xong ở d.1.5.118 (`ev-d15118a.js`, `hookQtv` trong `engine-npc.js`), test `tools/test-qtv-onoan.js`. Chưa chơi tay.
 6. Giao diện: giữ giao diện cũ (xong, không làm gì).
 
 **Tin 42 (9/12) còn mở:** mục 2 (mọi đề xuất thế giới ở "Đề xuất thêm của tao" bên dưới), mục 3 (208 sự kiện cũ nhắc làng khi nhà ở thành: viết lời kể và lựa chọn riêng cho làng, trấn, thành).

@@ -1165,13 +1165,13 @@ function choicePopup(c,eyebrow,title,text,opts,arc,data,evId){
   M.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.ch;const o=ok[i];let r;popOpt(c,o);if(evId)optTook(c,o);
     if(o.go){const truoc=M.innerHTML;o.go(c,data);if(M.innerHTML===truoc){closeModal();setTimeout(nextPopup,0)}return} /* d.1.5.54: bước sau không mở được hộp mới (nhà đã dời đi, không còn người đứng ra) thì đóng hộp, không kẹt */
-    const m0=S.money;const fm0=FXMN;const rs0=relSnap();const fl0=FXLEAD;FXLEAD=c; /* d.1.5.112: dòng của người thứ hai ghi tên */
+    const m0=S.money;const fm0=FXMN;const rs0=relSnap();const fl0=FXLEAD;FXLEAD=c;curEvSet(evId,title,o.l,c.id); /* d.1.5.112: dòng của người thứ hai ghi tên */
     try{
       if(o.r){const p=probs[i];const x=AD&&AD.rollX?AD.rollX(p,o):Math.random();
         if(x<p){r=(o.yy&&x<p*0.18)?'<b>Đại thành công!</b> '+o.yy(c,data):o.y(c,data)}
         else{r=(o.nn&&x>1-(1-p)*0.2)?'<b>Thảm bại!</b> '+o.nn(c,data):o.n(c,data)}}
       else r=o.f(c,data);
-    }catch(e){console.error(e);r='Mọi chuyện trôi qua.'}finally{FXLEAD=fl0}
+    }catch(e){console.error(e);r='Mọi chuyện trôi qua.'}finally{FXLEAD=fl0;curEvSet(null)}
     if(S.over)return;
     if(evId){stt('evm',S.money-m0);ruleHit(c,o,true)}
     r=withLead(c,o,r);r+=tienAn(m0,fm0,r);ledEv(c,evId,o,data);r+=relDiffTxt(rs0,r);r+=arcTouch(c,evId);
@@ -4144,6 +4144,9 @@ const AUTO_K={bold:2.4,vio:{phat:1.5,truc:3,tu:6}};
 function autoPick(...a){return ENGX.fn.autoPick(...a)}
 /* d.1.5.112 (save họ Quách: "Tâm trạng +2 EQ +1 Tâm trạng +5", +5 là của chồng): người đang gặp sự kiện; fx của người khác thì ghi tên người ấy trước các dòng */
 let FXLEAD=null;
+/* d.1.5.118 (Tin 43, 74: ơn oán việc ghế có hộp riêng): sự kiện đang chạy, để việc ghế ghi vào NPC đúng tên việc, ghế, cách xử */
+let CUREV=null;const curEvSet=(id,t,l,cid)=>{CUREV=id?{id,t,l,cid}:null};
+function qtvNho(n,v){const e=CUREV;if(!n||!e||!/^qtv_/.test(e.id||''))return;const c=P(e.cid);if(!c)return;n.qtv={id:e.id,t:String(e.t||'').replace(/<[^>]*>/g,''),l:String(e.l||'').replace(/<[^>]*>/g,''),who:c.id,ghe:c.seat?seatName(c.seat):'',at:S.t,k:v>0?'on':'oan'}}
 /* d.1.5.116 (Tin 72, ảnh 20:18: "Đưa bạc" trừ 2 bạc 700 mà hộp chỉ hiện Tâm trạng): sự kiện trừ, cộng công quỹ thẳng bằng S.money mà không qua fx thì thêm dòng Công quỹ cho đủ (luật 0.12) */
 function tienAn(m0,fm0,r){const lech=Math.round((S.money-m0)-(FXMN-fm0));if(!lech)return '';if(FXMN===fm0&&/Công quỹ/.test(r||''))return '';return `<span class="fx"><span class="${lech>0?'up':'down'}">Công quỹ ${lech>0?'+':'−'}${money(Math.abs(lech))}</span></span>`}
 function runOpt(c,o,p,d){let r;const m0=S.money;const fm0=FXMN;const fl0=FXLEAD;FXLEAD=c;try{
@@ -5790,6 +5793,7 @@ G._adm.tool={
   head:c=>{becomeHead(c);return ''},
   quanXa,mainHH:()=>mainHH(),whereP:c=>whereP(c),noiGhe:c=>noiGhe(c)
 };
+Object.assign(G,{qtvNho,curEvSet,qtOf:c=>qtOf(c)});
 window.BNTG=G;
 buildEvents();
 
