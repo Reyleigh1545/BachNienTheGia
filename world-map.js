@@ -136,7 +136,7 @@ function lopSvg(selP){const W=WD();const L=[];const s=S();
       if(a.pha==='vay'){const st=WD().stById[a.st];if(st){L.push(`<circle cx="${f1(st.x)}" cy="${f1(st.y)}" r="20" class="vaythanh"/>`);L.push(g(st.x,st.y+20,'l0 tai','dq:'+a.id,'','Đang bị vây','ltai'))}}
       L.push(g(a.x,a.y,'l0 dq','dq:'+a.id,SYM.dao.replace('NATCOL',(window.D.NAT[a.nat]||{}).col||'#555'),'Quân '+tenN(a.nat),'lt'))})}catch(e){console.error(e)}}
   /* d.1.5.97 (Tin 39, đợt 3): đoàn người có lộ trình ở khu nhà và khu kề; tào vận nước mình khi nhà có quan */
-  if(window.BN_WLO&&s){try{window.BN_WLO.ds().forEach(o=>{if(o.con.length>1&&o.loai==='tao')L.push(`<path d="M${o.con.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" class="hanhquan lo"/>`);L.push(g(o.x,o.y,'l1 lo','lo:'+o.id,SYM['lo_'+o.loai]||SYM.nguoi,o.n,'lt'))})}catch(e){console.error(e)}}
+  if(window.BN_WLO&&s){try{window.BN_WLO.ds().forEach(o=>{if(o.con.length>1&&o.loai==='tao')L.push(`<path d="M${o.con.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" class="hanhquan lo"/>`);L.push(g(o.x,o.y,'l1 lo','lo:'+o.id,SYM['lo_'+(o.loai==='pchien'?'phai':o.loai)]||SYM.nguoi,o.n,'lt'))})}catch(e){console.error(e)}}
   /* lộ trình tới khu đang chọn */
   L.push(`<path d="" class="lotrinh"/>`); /* d.1.5.108: lộ trình tới khu đang chọn điền ở bind (khuChon) */
   if(s&&s.journey){const j=s.journey;const di=j.di||[];let d='';for(let i=1;i<di.length;i++)d+='M'+W.road(di[i-1],di[i]).map(p=>f1(p[0])+' '+f1(p[1])).join('L');L.push(`<path d="${d}" class="lotrinh di"/>`)}
@@ -202,7 +202,7 @@ function infoDao(id){const a=window.BN_WQ&&window.BN_WQ.dao().find(z=>z.id===id)
   return h+`<div class="wm-btn"><button data-wmgo="khu:${esc(a.muc)}">Xem khu đích</button></div>`}
 function infoLo(id){const o=window.BN_WLO&&window.BN_WLO.ds().find(z=>z.id===id);if(!o)return '';const x=o.o;let h=`<h4>${esc(o.n)}</h4><div class="wm-sub">Từ ${esc(tenP(o.tu))} đi ${esc(tenP(o.muc))}</div>`;
   if(x.loai==='buon')h+=dong('Hàng',esc(x.hang))+dong('Số xe',x.xe);if(x.loai==='quan'){const T=window.D.OFFICES[x.key.split('|')[0]];h+=dong('Đi nhậm',esc(T?T.n:''))}if(x.loai==='su')h+=dong('Sứ nước',esc(tenN(x.nuoc)));
-  if(x.loai==='cuop'||x.loai==='phai'){const f=window.BN_TL&&window.BN_TL.lay(x.fz);if(f)h+=dong('Thuộc',esc(f.n));h+=dong('Số người',x.ng)}if(x.loai==='phai'&&x.viec)h+=dong('Việc',esc(x.viec));
+  if(x.loai==='cuop'||x.loai==='phai'||x.loai==='pchien'){const f=window.BN_TL&&window.BN_TL.lay(x.fz);if(f)h+=dong('Thuộc',esc(f.n));h+=dong('Số người',x.ng)}if((x.loai==='phai'||x.loai==='pchien')&&x.viec)h+=dong('Việc',esc(x.viec));
   if(x.loai==='tao')h+=dong('Lương chở',x.thoc.toLocaleString('vi-VN')+' thạch')+(x.mat?dong('Đã bị cướp',x.mat.toLocaleString('vi-VN')+' thạch'):'');
   if(x.np&&X.EC.G&&X.EC.G.np){const n=X.EC.G.np.get(x.np);if(n)h+=dong('Người cầm đầu',esc(n.n))}return h+`<div class="wm-btn"><button data-wmgo="khu:${esc(o.muc)}">Xem nơi đến</button></div>`}
 function infoPoi(id){const q=WD().poi.find(z=>z.id===id);if(!q)return '';const KIND={ai:'Cửa ải',ben:'Bến đò',mo:'Mỏ',son:'Núi'};

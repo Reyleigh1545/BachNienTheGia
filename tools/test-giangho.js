@@ -39,7 +39,7 @@ async function xuLy(chon,maxN=30){const S=G.S();const log=[];let g=0;while((S.qu
  // minh chủ NPC mất → hộp bầu
  const m0=H.mcInfo();const mf=m0&&m0.f;if(mf){const k=mf.duoi[0];mf.duoi=mf.duoi.slice(1);k.bac=0;mf.chu=k}
  S.queue=[];H.nam();const q2=S.queue.map(x=>x.ev||(x.data&&x.data.ev)).join(',');Math.random=()=>0.001;L=await xuLy((id,b)=>0);Math.random=R0;
- out.push('C2. minh chủ '+(m0?m0.n:'?')+' mất: hàng đợi ['+q2+'] → '+L.map(x=>x[0]+': '+x[1]+' ⟶ ['+x[2]+'] '+x[3]).join(' || ')+'\n  sau: isLord='+H.isLord(h)+' danh xưng '+H.ten(h)+' lv'+h.lv+' S.gh.lord='+(S.gh.lord===h.id)+' chỗ ở '+H.cho(h)+' tháng '+H.net(h)+' gh_minh_chu_viec đủ='+ad.eligible(ad.EVMAP().gh_minh_chu_viec,h));
+ out.push('C2. minh chủ '+(m0?m0.n:'?')+' mất: hàng đợi ['+q2+'] → '+L.map(x=>x[0]+': '+x[1]+' ⟶ ['+x[2]+'] '+x[3]).join(' || ')+'\n  sau: isLord='+H.isLord(h)+' danh xưng '+H.ten(h)+' lv'+h.lv+' S.gh.lord='+(S.gh.lord===h.id)+' chỗ ở '+H.cho(h)+' tháng '+H.net(h)+' pcm_hop đủ='+ad.eligible(ad.EVMAP().pcm_hop,h));
  // thẻ hồ sơ
  out.push('  thẻ: '+H.card(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));
  // minh chủ người chơi rời võ lâm → bầu NPC

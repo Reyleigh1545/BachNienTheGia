@@ -21,11 +21,12 @@ function ghYear(){const S=X.S;const W=S.wr;if(!W||!W.sects||W.sects.length<2)ret
       if(lose.p&&lose.p!==win.p&&!(win.ter||[]).includes(lose.p)){win.ter=(win.ter||[]).concat([lose.p]).concat(lose.ter||[]);lose.ter=[];if(W.heat&&W.hot&&W.hot.includes(lose.p))W.heat[lose.p]=Math.min(100,(W.heat[lose.p]||0)+3);if(W.heat&&W.hot&&W.hot.includes(win.p))W.heat[win.p]=Math.max(0,(W.heat[win.p]||0)-2);log(`${win.n} chiếm thêm địa bàn của ${lose.n} ở ${provN(lose.p)}.`,'hi')}
 
       log(`Cuộc chiến giữa ${win.n} và ${lose.n} kết thúc: ${win.n} thắng thế.`,'gd');
-      if(lose.pow<=12){ /* d9.12: phái thua nặng thì tan; đệ tử mất phái và mất bí kíp của phái */
+      if(window.BN_WPC)try{window.BN_WPC.ket(win,lose,w)}catch(e){console.error(e)} /* d.1.5.121: thắng lấy vùng thu phí, thua mất đệ tử và kho, có thể tan phái */
+      if(lose.pow<=12||lose.tan===S.t){ /* d9.12: phái thua nặng thì tan; đệ tử mất phái và mất bí kíp của phái */
         alive().filter(p=>inClan(p)&&p.flags&&p.flags.ghs===lose.id).forEach(p=>{const bk=p.flags.bk;const keys=bk?Object.keys(bk).filter(k=>bk[k]):[];let lostTxt='';if(keys.length&&chance(0.7)){const k=pick(keys);bk[k]=0;lostTxt=' Bí kíp của phái thất lạc theo.'}p.flags.ghs=null;p.flags.gh=0;log(`${nameOf(p)} mất phái vì ${lose.n} tan rã.${lostTxt}`,'hi')});
         lose.pow=Math.max(lose.pow,15);log(`${lose.n} gần như tan rã sau cuộc chiến, đệ tử tản mác.`,'hi')}
       alive().filter(p=>inClan(p)&&p.flags&&p.flags.ghs&&(p.flags.ghs===win.id||p.flags.ghs===lose.id)&&(p.flags.gh||0)>=1).forEach(p=>later(p,'gh_chien_ket',R(1,8),{s:p.flags.ghs,win:p.flags.ghs===win.id?1:0}))}}
-  else if(S.t-(W.gwarEnd||-999)>=60&&chance(0.05+((W.tl||[]).some(f=>f.st==='noi')?0.04:0))){const L=shuf(W.sects.slice());const a=L[0],b=L.find(s=>s!==a);if(a&&b){W.gwar={a:a.id,b:b.id,t:S.t,len:R(2,4),yrs:0,da:0,db:0};log(`Giang hồ dậy sóng: ${a.n} và ${b.n} khai chiến.`,'hi');
+  else if(!window.BN_WPC&&S.t-(W.gwarEnd||-999)>=60&&chance(0.05+((W.tl||[]).some(f=>f.st==='noi')?0.04:0))){const L=shuf(W.sects.slice());const a=L[0],b=L.find(s=>s!==a);if(a&&b){W.gwar={a:a.id,b:b.id,t:S.t,len:R(2,4),yrs:0,da:0,db:0};log(`Giang hồ dậy sóng: ${a.n} và ${b.n} khai chiến.`,'hi');
     alive().filter(p=>inClan(p)&&p.flags&&(p.flags.ghs===a.id||p.flags.ghs===b.id)&&(p.flags.gh||0)>=1).forEach(p=>later(p,'gh_phai_chien',R(1,10)))}}
   /* đại hội định kỳ mỗi 10 năm cho người đã có tiếng */
   if(S.t>=120&&S.t%120<12&&(W.hoiT||0)<S.t-60){W.hoiT=S.t;alive().filter(p=>inClan(p)&&p.job==='hiep'&&p.lv>=1).forEach(p=>later(p,'gh_hoi_dinh_ky',R(2,10)))}}

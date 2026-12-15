@@ -56,6 +56,11 @@ function khop(sc){ensure(sc);const muon=Math.max(0,Math.round(sc.ds||0));let lec
 function npRoi(d,ly,chet){if(!d[NP])return;try{const n=G().np.get(d[NP]);if(!n)return;n.past=n.past||[];n.past.push({t:S().t,x:ly});if(chet&&G().npc&&G().npc.die)G().npc.die(n)}catch(e){}}
 /* sinh một người có tên từ số đếm vô danh bậc k (không đổi số đếm) */
 function goiTen(sc,k,o){if(vo_danh(sc,k)<=0)return null;const d=moi(sc,k,o);sc.dt.push(d);return d}
+/* d.1.5.121: n đệ tử của phái tử trận (cả năm giao tranh lẫn từng trận của đoàn xuất chiến ở world-phaichien.js); trả số người thật đã mất */
+function tuTran(sc,mat,ly){const w=so();if(!w||!sc)return 0;ensure(sc);khop(sc);const s=S();let da=0;
+  for(let i=0;i<mat&&tong(sc)>3;i++){const r=Math.random();let k=r<0.1?1:r<0.4?2:3;if(sc.dk[k-1]<=0)k=sc.dk[2]>0?3:sc.dk[1]>0?2:1;
+    let d=vo_danh(sc,k)>0&&(k===3||Math.random()<0.7)?goiTen(sc,k):pick(sc.dt.filter(z=>z[K]===k));if(!d)d=goiTen(sc,k);if(!d)continue;
+    w.tu.unshift({t:s.t,n:tenOf(sc,d),k:d[K],sc:sc.id,scN:sc.n});npRoi(d,ly||('Tử trận khi '+sc.n+' giao tranh'),1);bo(sc,d);da++}w.tu=w.tu.slice(0,40);return da}
 function nam(){const w=so();if(!w)return;const s=S();const gw=s.wr&&s.wr.gwar;w.tu=(w.tu||[]).filter(z=>s.t-z.t<36);
   for(const sc of sects()){ensure(sc);khop(sc);const f=fzOf(sc);
     /* ngoại môn có tên mà chưa quen nhà mình thì trả về số đếm */
@@ -80,10 +85,7 @@ function nam(){const w=so();if(!w)return;const s=S();const gw=s.wr&&s.wr.gwar;w.
     /* nội môn có tên: giữ đủ CAP2 người giỏi nhất */
     while(soTen(sc,2)<CAP2&&goiTen(sc,2));
     /* phái đang đánh nhau: mất người thật, nhiều ngoại môn, đôi khi chân truyền; phái đang thua mất thêm */
-    if(gw&&(gw.a===sc.id||gw.b===sc.id)){const thua=(gw.a===sc.id?(gw.da||0)<(gw.db||0):(gw.db||0)<(gw.da||0));const mat=Math.max(1,Math.round(tong(sc)*(0.02+Math.random()*0.04)*(thua?1.5:1)));
-      for(let i=0;i<mat&&tong(sc)>3;i++){const r=Math.random();let k=r<0.1?1:r<0.4?2:3;if(sc.dk[k-1]<=0)k=sc.dk[2]>0?3:sc.dk[1]>0?2:1;
-        let d=vo_danh(sc,k)>0&&(k===3||Math.random()<0.7)?goiTen(sc,k):pick(sc.dt.filter(z=>z[K]===k));if(!d)d=goiTen(sc,k);if(!d)continue;
-        w.tu.unshift({t:s.t,n:tenOf(sc,d),k:d[K],sc:sc.id,scN:sc.n});npRoi(d,'Tử trận khi '+sc.n+' giao tranh',1);bo(sc,d)}w.tu=w.tu.slice(0,40)}
+    if(gw&&(gw.a===sc.id||gw.b===sc.id)){const thua=(gw.a===sc.id?(gw.da||0)<(gw.db||0):(gw.db||0)<(gw.da||0));tuTran(sc,Math.max(1,Math.round(tong(sc)*(0.02+Math.random()*0.04)*(thua?1.5:1))))}
     /* trưởng lão mới sinh ngẫu nhiên (ev-d1551a.js doiNguoi) thì thay bằng chân truyền giỏi nhất của phái */
     if(f&&f.duoi)f.duoi.forEach((z,ix)=>{if(z.dt)return;const best=sc.dt.filter(d=>d[K]===1).sort((a,b)=>b[V]-a[V])[0];if(!best){z.dt='moi';return}
       const ten=tenOf(sc,best);f.duoi[ix]={n:ten,g:best[GD]?'nữ':'nam',age:tuoi(best),bac:z.bac||2,st:{vo:best[V],tri:best[T],mi:R(35,70),eq:R(35,70),suc:R(60,90)},dt:'tu'+best[I],np:best[NP]||undefined};bo(sc,best);
@@ -114,6 +116,6 @@ const bacTxt=k=>BAC[k]||'đệ tử';
 /* dòng tóm tắt cho hồ sơ phái */
 function html(sc,esc){esc=esc||(x=>String(x));ensure(sc);const t=top(sc,4,1).concat(top(sc,3,2)).slice(0,5);
   return `${tong(sc)} đệ tử: ${sc.dk[0]} chân truyền, ${sc.dk[1]} nội môn, ${sc.dk[2]} ngoại môn.`+(t.length?` Nổi bật: ${t.map(d=>esc(d.n)+' ('+BAC[d.k]+', '+d.tuoi+' tuổi)').join('; ')}.`:'')}
-window.BN_WPHAI={month,nam,ensure,khop,top,lay,sua,loc,nha,dongMon,toNpc,bacTxt,html,tenOf,BAC,CAP2,get X(){return X}};
+window.BN_WPHAI={month,nam,tuTran,ensure,khop,top,lay,sua,loc,nha,dongMon,toNpc,bacTxt,html,tenOf,BAC,CAP2,get X(){return X}};
 window.ENGX=window.ENGX||[];window.ENGX.push(x=>{X=x;if(x.EC.G)x.EC.G.wphai=window.BN_WPHAI});
 })();
