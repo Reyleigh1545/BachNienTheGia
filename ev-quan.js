@@ -142,7 +142,7 @@ A({id:'q_ce_b',t:'Bị gài bẫy',c:c=>c.job==='quan',
 A({id:'q_ce_c',t:'Gió đổi chiều',
  x:(c,d)=>d.r==='tra'?'Thượng quan cũ bị kết án. Ghế của hắn đang trống, mọi người nhìn về phía người đã lật đổ hắn.':d.r==='vuot'?'Tài năng của mình được đồng liêu nể phục. Thượng quan thì đang bị điều tra vì một vụ khác.':'Mấy năm sau, thượng quan năm xưa thất thế, bị giáng làm thường dân. Hắn đến xin một chân thư lại.',
  o:(c,d)=>d.r==='thua'||c.job!=='quan'?[{l:'Nhận hắn, lấy ân báo oán',f:c=>'Người đời khen độ lượng.'+fx(c,{fame:R(15,25),eq:2})},{l:'Đuổi đi cho hả giận',f:c=>'Hả giận.'+fx(c,{tam:8})},{l:'Nhận rồi giao việc khổ nhất',f:c=>'Báo thù kiểu quân tử. Hắn làm việc nặng không công, việc nhà chạy hơn.'+fx(c,{tam:6,hung:1})}]
-   :[{l:'Xin thế chỗ hắn',r:[{tri:1,eq:0.6},55],y:c=>'Được thăng chức.'+fx(c,{lv:1,fame:R(15,25),tam:10}),n:c=>'Chỗ trống về tay người khác.'+fx(c,{tam:-4})},{l:'Không tranh, giữ tiếng trong sạch',f:c=>fx(c,{fame:10,liem:3})}]}),
+   :[{l:'Xin thế chỗ hắn',r:[{tri:1,eq:0.6},55],y:c=>'Bộ Lại ghi tên mình lên đầu sổ xét. Kỳ khảo công tới sẽ cân nhắc trước người khác.'+fx(c,{lv:1,fame:R(15,25),tam:10}),n:c=>'Chỗ trống về tay người khác.'+fx(c,{tam:-4})},{l:'Không tranh, giữ tiếng trong sạch',f:c=>fx(c,{fame:10,liem:3})}]}),
 /* đinh ưu xong */
 {id:'q_phuc_chuc',t:'Mãn tang',fixed:1,k:'Quan trường',
  x:c=>`Hai mươi bảy tháng cư tang đã mãn. Triều đình gửi công văn hỏi ${N(c)} có muốn trở lại nhiệm sở.`,

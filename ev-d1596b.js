@@ -26,7 +26,7 @@ QV('dan',{id:'qtv_dan5',t:'Lưu dân xin đất',
   {l:'Cấp lương đi đường, khuyên về quê',f:cc=>'Lưu dân nhận lương rồi đi. Làng sở tại yên lòng.'+cong(cc,1)+vung(cc,1,2)+fx(cc,rel(n,-2,'bị khuyên đi'))},
   {l:'Sai lính dỡ lều, đuổi đi',f:cc=>'Lều bị dỡ. Mấy tháng sau trong vùng có thêm một toán trộm.'+cong(cc,-3)+vung(cc,-3,-4)+fx(cc,rel(n,-20,'bị đuổi'))}]}},{loc:1}),
 QV('dan',{id:'qtv_dan6',t:'Dịch trâu bò',
- x:(c,d)=>{const n=npc(c,d,{key:'qtv_dan6',vai:['thay_thuoc'],nghe:'thầy thuốc thú y trong vùng',g:'nam',age:R(40,65),tier:1,why:'chữa dịch trâu'});
+ x:(c,d)=>{const n=npc(c,d,{key:'qtv_dan6',vai:['thay_thuoc'],nghe:'thầy chữa trâu bò trong vùng',g:'nam',age:R(40,65),tier:1,why:'chữa dịch trâu'});
   return `Trâu bò chết hàng loạt trước mùa cày. ${esc(n.n)}, người chữa trâu, đòi đốt xác, cách ly xóm dịch; dân thì lén xẻ trâu chết đem bán.`},
  o:(c,d)=>{const n=ng(d);const tien=bong(c)*2;return [
   {l:'Nghe thầy, đốt xác, cấm bán thịt trâu chết',r:[{eq:0.6,tri:0.4},55],y:cc=>'Dịch dừng ở ba xóm. Mùa cày năm ấy kịp.'+cong(cc,6)+vung(cc,3,2)+fx(cc,Object.assign({m:1},rel(n,10,'được nghe lời'))),

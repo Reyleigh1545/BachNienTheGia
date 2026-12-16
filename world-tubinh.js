@@ -18,6 +18,7 @@ const tu=c=>!!(c&&c.flags&&c.flags.tuBinh&&c.dead==null);
 const warOf=id=>(S().w&&S().w.wars||[]).find(w=>w.id===id)||null;
 /* ---------- cả nước ---------- */
 function thang(){const s=S();if(!s||!s.w||s.tbTat)return;
+  if(s.w.tuCho){for(const x of s.w.tuCho){const v=Math.min(x.q,x.m);x.q-=v;const o=N(x.n);if(o)o.quan+=v}s.w.tuCho=s.w.tuCho.filter(x=>x.q>0);if(!s.w.tuCho.length)delete s.w.tuCho} /* d.1.5.137 */
   for(const w of s.w.wars||[]){w.tb=w.tb||{};
     for(const [ta,dich] of [[w.a,w.b],[w.b,w.a]]){const o=N(dich);if(!o||o.quan<=0)continue;const n=Math.round(o.quan*0.0004*(0.5+Math.random()));if(!n)continue;o.quan-=n;w.tb[ta]=(w.tb[ta]||0)+n}}
   for(const c of alive())if(tu(c))giam(c)}
@@ -25,8 +26,8 @@ function ket(w,h){const s=S();if(!w||s.tbTat)return;const tb=w.tb||{};const A=tb
   const oa=N(w.a),ob=N(w.b);if(oa)oa.quan+=doi;if(ob)ob.quan+=doi;
   let lai='';
   if(A!==B){const giu=A>B?w.a:w.b,mat=A>B?w.b:w.a,du=Math.abs(A-B);const og=N(giu),om=N(mat);
-    if(h&&h.thang===giu&&om&&og){const tra=Math.min(du,Math.max(0,Math.floor(Math.max(0,om.bac)*0.3/3)));om.bac-=tra*3;og.bac+=tra*3;om.quan+=du;
-      lai=` ${tenN(mat)} nộp ${tra*3} lạng chuộc ${du} quân còn bị ${tenN(giu)} giữ.`}
+    if(h&&h.thang===giu&&om&&og){const tra=Math.min(du,Math.max(0,Math.floor(Math.max(0,om.bac)*0.3/3)));om.bac-=tra*3;og.bac+=tra*3;om.quan+=tra;const con=du-tra;if(con>0)(s.w.tuCho=s.w.tuCho||[]).push({n:mat,g:giu,q:con,m:Math.max(1,Math.ceil(con/24))});
+      lai=tra?` ${tenN(mat)} nộp ${(tra*3).toLocaleString('vi-VN')} lạng chuộc ${tra.toLocaleString('vi-VN')} quân${con>0?`, còn ${con.toLocaleString('vi-VN')} người bị ${tenN(giu)} giữ lại, thả dần trong hai năm`:` còn bị ${tenN(giu)} giữ`}.`:` ${tenN(mat)} không còn bạc chuộc, ${con.toLocaleString('vi-VN')} quân bị ${tenN(giu)} giữ lại, thả dần trong hai năm.`}
     else if(om){om.quan+=du;lai=` ${tenN(giu)} phải thả hết ${du} tù binh không đòi gì.`}}
   if(A||B)news(`Hai bên ${tenN(w.a)} và ${tenN(w.b)} đổi ${doi} tù binh.${lai}`,w.a,w.b);
   const nn=nhaNat();

@@ -6,6 +6,7 @@
 //  5. kqthat cho sự kiện trong các tệp ev-*.js đã đổi so với HEAD (bỏ qua bằng --nhanh): cờ GIA, QH, SUONG, CHENH tiền.
 //  6. troi (lựa chọn trội, Tin 49) cho cùng các sự kiện ấy: sự kiện MỚI có lựa chọn trội thì chặn; sự kiện cũ đã sửa thì nhắc.
 //  7. tiền trừ thẳng trong ev-*.js (S().money-=, S().money+=): d.1.5.128 đã đổi hết sang fx (quy, quyDa); có chỗ mới thì chặn.
+//  8. r:[{…},số+điểm tích lũy] mà không có _g: càng nhiều điểm càng khó, ngược (d.1.5.137).
 // Mục 2 đến 4 so với gốc đã biết (tools/check-all-goc.json): chỉ báo LỖI khi có cái MỚI; cái cũ in thành nhắc.
 // --ghi-goc: ghi lại gốc bằng tình trạng hiện tại (chỉ dùng khi đã duyệt từng cái cũ). --cai-hook: cài .git/hooks/pre-commit gọi tệp này.
 // Thoát mã 1 khi có lỗi mới.
@@ -50,6 +51,9 @@ const evF=fs.readdirSync(D).filter(f=>/^ev-.*\.js$/.test(f));
     const cu=(goc.evlint||{})[k]||[];const mo=ids.filter(i=>!cu.includes(i));tm+=mo.length;mo.forEach(i=>loi.push(`evlint ${k} MỚI: ${i}`))}
   if(!/khối quét/.test(o))loi.push('evlint không chạy được');
   console.log(`4. evlint R27, R28: ${tong} (mới ${tm})`)}
+// 8. độ khó cộng nhầm điểm tích lũy (d.1.5.137, Tin 82): không có _g thì số sau là ĐỘ KHÓ, điểm tốt phải trừ
+{let n=0;for(const f of evF){const s=fs.readFileSync(path.join(D,f),'utf8');const re=/r:\[(\{[^}]*\}),\s*\d+\s*\+\s*(?:Math\.\w+\()?\(?(?:d|f|c\.flags)\.(?:sc|ccvT|rel)\b/g;let m;while((m=re.exec(s))){if(/_g|_p/.test(m[1]))continue;n++;loi.push(`độ khó cộng điểm tích lũy ở ${f}:${s.slice(0,m.index).split('\n').length}`)}}
+  console.log(`8. độ khó cộng nhầm điểm tích lũy: ${n}`)}
 // 7 (chạy trước 5 vì 5 dài)
 {let n=0;for(const f of evF){const s=fs.readFileSync(path.join(D,f),'utf8');const L=s.split('\n');L.forEach((l,i)=>{if(/(?<![\w$.])(?:G\.)?S\(\)\.money\s*[-+]=(?!_q\d)/.test(l)){n++;loi.push(`tiền trừ thẳng ${f}:${i+1}: dùng fx(c,{quy:±v}) để tiền đi qua fx và hiện dòng Công quỹ`)}})}
   console.log(`7. tiền trừ thẳng trong sự kiện: ${n}`)}

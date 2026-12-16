@@ -146,7 +146,7 @@ diemlai|Diêm đại sứ|C8|P|2|thue|tri52 eq50 s2|Thu thuế muối ở ruộn
 thuyly|Thủy lợi sứ|T5|P|1|dan|tri68 eq56 s1.1|Lo đê điều, mương máng cả tỉnh.
 machinh|Mã chính ty|T5|P|1|kinh|tri64 vo40|Nuôi ngựa cho trạm và quân đội.
 tramvan|Trạm vận sứ|C7|P|1|kinh|tri56 eq50 s1.2|Lo trạm dịch, vận chuyển công văn.
-yhocdd|Y học đề điểm|T6|P|1|an|tri66|Coi việc thuốc men và thầy thuốc trong tỉnh.
+yhocdd|Y học đề điểm|T6|P|1|y|tri66|Coi việc thuốc men và thầy thuốc trong tỉnh.
 amduong|Âm dương học chính thuật|C9|P|1|kinh|tri50|Chọn ngày giờ, coi phong thủy cho nha tỉnh.
 thuetinh|Thuế vụ sứ|C5|P|1|thue|tri66 eq62 s1.8|Thu thuế các loại trong tỉnh.
 #Phủ
@@ -156,7 +156,7 @@ thongphan|Thông phán phủ|C6|F|1|an|tri62 eq55 s1.1|Lo hình án, lương th�
 suyquan|Suy quan|C7|F|1|an|tri58 eq50 s1.1|Xét xử án hình trong phủ.
 kinhluichphu|Kinh lịch phủ|C8|F|1|kinh|s1.4|Giữ văn thư của phủ.
 trisu|Tri sự phủ|T9|F|2|kinh|s1.4|Coi hồ sơ, sổ sách của phủ.
-yhocphu|Y học phủ huấn khoa|T9|F|1|an||Dạy nghề thuốc, chữa bệnh cho dân trong phủ.
+yhocphu|Y học phủ huấn khoa|T9|F|1|y||Dạy nghề thuốc, chữa bệnh cho dân trong phủ.
 amduongphu|Âm dương huấn thuật|T9|F|1|kinh||Xem ngày cho dân trong phủ.
 tangcuong|Tăng cương phủ|T9|F|1|kinh||Lo việc chùa chiền trong phủ.
 #Châu
@@ -173,7 +173,7 @@ dichthua|Dịch thừa|T9|H|1|kinh|tri40 eq40 s.8|Coi trạm dịch, đón đưa
 hobac|Hà bạc sở đại sứ|C8|H|1|thue|tri45 eq50 s1.6|Thu thuế bến sông, chợ cá. Béo bở, dễ bị dòm ngó.
 tuankiem|Tuần kiểm ty tuần kiểm|T9|H|1|an|vo45 tri38 s1.3|Giữ bến đò, cửa ải nhỏ trong huyện.
 thuehuyen|Thuế đại sứ|T9|H|1|thue|tri42 eq46 s1.8|Thu thuế chợ, thuế đò trong huyện.
-yhochuyen|Y học huấn khoa huyện|T9|H|1|an|tri44|Chữa bệnh cho dân, coi hiệu thuốc huyện.
+yhochuyen|Y học huấn khoa huyện|T9|H|1|y|tri44|Chữa bệnh cho dân, coi hiệu thuốc huyện.
 #Ải biên giới
 quanai|Quan ải lệnh|C6|A|1|an|tri68 eq56 vo50 s1.5|Coi cửa ải, xét giấy thông hành.
 thongquan|Thông quan phán sự|T7|A|2|an|tri58 eq50 s1.3|Kiểm hàng hóa qua ải.
@@ -260,7 +260,7 @@ D.seatLabel=function(key){
   const parts=String(key).split('|');const T=D.OFFICES[parts[0]];if(!T)return key;
   if(parts.length<3)return T.n;
   const U=UNITS[parts[1]];if(!U)return T.n;
-  const idx=+parts[2];let s=T.n;
+  let s=T.n;
   if(U.t==='K'&&D.unitNat(U.k)!=='trieu')s+=' '+D.NAT[D.unitNat(U.k)].n;
   if(U.t==='B')s+=' '+U.n+(D.unitNat(U.k)!=='trieu'?' '+D.NAT[D.unitNat(U.k)].n:'');
   else if(U.t==='P')s+=' '+U.n;
@@ -269,7 +269,7 @@ D.seatLabel=function(key){
     s+=T.n.toLowerCase().includes(w)?' '+U.n:` ${w} ${U.n}`}
   else if(U.t==='A')s+=T.n.toLowerCase().includes('ải')?' '+U.n:' ải '+U.n;
   else if(U.t==='G')s+=T.n.toLowerCase().includes('cảng')?' '+U.n:' cảng '+U.n;
-  if(T.k>1)s+=` (${idx+1})`;
+  /* d.1.5.137 (Tin 82): nhiều ghế cùng tên không ghi số thứ tự nữa, người ngồi ghế đã có tên riêng */
   return s;
 };
 /* nơi của ghế: {p: tỉnh, u: đơn vị, grp: nhóm dùng để hồi tị} */

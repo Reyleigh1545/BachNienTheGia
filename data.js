@@ -228,7 +228,7 @@ const RULES={
   trongthuong:{n:'Trọng thương',d:'Buôn bán, kinh doanh lãi +8%, danh vọng gia tộc hao dần'},
   thuongvo:{n:'Thượng võ',d:'Võ lực tăng nhanh 15%, chiến công +20%. Trẻ dễ bị thương, nhà bớt yên, chi tiêu +3%'},
   hieudao:{n:'Hiếu đạo làm đầu',d:'Con cháu hiếu thuận hơn, ổn định +3'},
-  tuquyet:{n:'Con cháu tự quyết',d:'Tâm trạng +4, phỏng vấn nghề theo ý mình dễ đỗ hơn, kém hiếu thuận'},
+  tuquyet:{n:'Con cháu tự quyết',d:'Tâm trạng +4, xin việc theo ý mình dễ được nhận hơn, kém hiếu thuận'},
   nuhoc:{n:'Nữ nhi được đi học',d:'Con gái được đến trường như con trai'},
   tichcoc:{n:'Tích cốc phòng cơ',d:'Mỗi vụ giữ lại 10% thóc vào kho'},
   thanhliem:{n:'Gia phong thanh liêm',d:'Quan trong nhà không tham, lộc ngoài -50%'},

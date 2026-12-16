@@ -166,7 +166,7 @@ return [
  x:c=>`Vài con trâu bò bỏ ăn, miệng loét, chảy dãi. Có vẻ là dịch gia súc đang lan trong vùng.`,
  o:c=>[{l:'Cách ly đàn bệnh, đun nước muối rửa chuồng',r:[{ky:0.5,tri:0.3,suc:0.2},DW(0.6,50)],y:c=>'Chặn được dịch, chỉ mất hai con.'+fx(c,{money:-m(2),m:3,tri:1}),n:c=>'Bệnh vẫn lan, mất khá nhiều gia súc.'+fx(c,{money:-m(9),tam:-6})},
     {l:'Bán vội phần khỏe mạnh để giữ vốn',f:c=>'Bán rẻ hơn thường, nhưng giữ lại được ít vốn.'+fx(c,{money:m(3),tam:-3})},
-    {l:'Mời thầy lang thú y trong vùng',s:`Tốn khoảng ${fm(m(3))}`,c:()=>G.money()>=m(3),f:c=>'Thầy kê thuốc, bệnh giảm dần.'+fx(c,{money:-m(3),m:2})}]},
+    {l:'Mời thầy chữa trâu bò trong vùng',s:`Tốn khoảng ${fm(m(3))}`,c:()=>G.money()>=m(3),f:c=>'Thầy kê thuốc, bệnh giảm dần.'+fx(c,{money:-m(3),m:2})}]},
 {id:'chan631_trom_gia_suc',t:'Mất trâu trong đêm',job:CH,pcd:96,cd:30,
  x:c=>`Sáng ra, ${N(c)} thấy chuồng mở toang, mất hai con trâu béo. Dấu chân dẫn về phía bìa rừng.`,
  o:c=>[{l:'Nhờ người làng cùng truy tìm',r:[{vo:0.4,eq:0.4,tri:0.2},DW(0.55,50)],y:c=>'Tìm thấy trâu bị giấu trong hẻm núi, bắt được tên trộm.'+fx(c,{fame:R(2,5),tam:3}),n:c=>'Dấu vết mất ở bờ suối, đành bỏ cuộc.'+fx(c,{money:-m(8),tam:-6})},
@@ -191,7 +191,7 @@ return [
     {l:'Từ chối, không muốn ràng buộc',f:c=>'Một mình một ngựa, nhẹ nhõm, chỉ người kia mất lòng.'+fx(c,{tam:1,eq:-1})}]},
 
 /* ============ NỘI TRỢ ============ */
-{id:'noi631_nuoi_lon',t:'Nuôi một lứa lợn',job:NOI,c:()=>reg()!=='tay',pcd:96,
+{id:'noi631_nuoi_lon',t:'Nuôi một lứa lợn',job:NOI,c:()=>reg()!=='tay'&&G.tierIdx()<4&&!(G.S().loc&&G.S().loc.t===2),pcd:96,
  x:c=>`${N(c)} muốn tận dụng cám gạo và rau thừa để nuôi một lứa lợn, đến Tết bán lấy tiền.`,
  o:c=>[{l:'Nuôi chu đáo, chăm từng bữa',r:[{eq:0.5,ky:0.3,suc:0.2},DW(0.65,50)],y:c=>'Lợn béo tròn, bán dịp Tết được giá. Khoản tiền riêng đáng kể.'+fx(c,{purse:m(R(5,9)),tam:5,m:1}),n:c=>'Lợn bị dịch, chỉ giữ được vài con.'+fx(c,{purse:-m(1),tam:-4})},
     {l:'Nuôi vài con để nhà ăn Tết',f:c=>'Tốn ít cám, Tết nhà có thịt tươi, cả nhà vui.'+fx(c,{purse:-m(1),tam:6})},

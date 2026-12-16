@@ -118,7 +118,7 @@ E({id:'cho_dai',t:'Chó dại',age:[4,80],w:0.3,cd:36,
  x:c=>`Con chó dại sổng xích lao vào cắn ${N(c)}. Bệnh dại không có thuốc chữa nếu phát, nên mỗi quyết định ngay lúc này rất quan trọng.`,
  o:c=>[
   {l:'Rửa vết cắn bằng nước muối, đốt ngay và chạy chữa bằng bài thuốc gia truyền',r:[{suc:1,tri:0.3},55],y:c=>'Không phát bệnh. Vết thương lành sau mấy tuần.'+fx(c,{suc:-8,tam:-1}),n:c=>{G.ill.start(c,'dai',4);return 'Sốt mê sảng mấy tuần, bệnh dại phát: phải chạy chữa ngay.'+fx(c,{suc:-R(20,30),tam:-12})}},
-  pay('Mời thầy lang giỏi nhất vùng đến chữa',15,{r:[{eq:0.3,tri:0.3},80],y:c=>'Thầy lang chữa đúng cách, không phát bệnh.'+fx(c,{money:-m(15),suc:-3,tam:2}),n:c=>{G.ill.start(c,'dai',3);return 'Thầy lang đến muộn, bệnh vẫn phát nhưng nhẹ.'+fx(c,{money:-m(15),suc:-R(15,25),tam:-8})}}),
+  pay('Mời thầy lang giỏi nhất vùng đến chữa',15,{r:[{eq:0.3,tri:0.3},80],y:c=>'Thầy lang chữa đúng cách, không phát bệnh.'+fx(c,{money:-m(15),suc:-3,tam:2}),n:c=>{G.ill.start(c,'dai',3);return 'Thầy lang đến muộn, bệnh dại đã phát. Thầy nói thật: bệnh này mười phần chết bốn năm, phải canh từng đêm.'+fx(c,{money:-m(15),suc:-R(15,25),tam:-8})}}),
   {l:'Nhờ người trói con chó để xem có dại thật không',r:[{vo:0.4,tri:0.4},60],y:c=>'Quan sát vài ngày, hóa ra chó chỉ ốm chứ không dại. Hú vía.'+fx(c,{suc:-4,tam:2,tri:1}),n:c=>{G.ill.start(c,'dai',4);return 'Con chó thật sự dại, mất thời gian quý báu, vết thương đã quá muộn.'+fx(c,{suc:-R(25,35),tam:-12})}},
   {l:'Lên chùa cầu khấn, trông vào phúc phận',f:c=>chance(0.35)?'May mắn, không phát bệnh.'+fx(c,{suc:-8,tam:4}):(G.ill.start(c,'dai',4),'Bệnh dại phát, mê sảng mấy tuần, suýt không qua khỏi.')+fx(c,{suc:-R(25,35),tam:-14})}]}),
 /* ============ Trẻ ngã xuống ao: nhiều cách cứu ============ */

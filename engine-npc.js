@@ -91,7 +91,7 @@ function die(n){const s=S();n.ok=0;n.dead=s.t;pastAdd(n,'Qua đời');if(n.seat)
     const cha=n.st||{}; /* d.1.5.49: NPC từ người giữ ghế chưa có bảng chỉ số */
     kid.st={tri:clamp(Math.round(((cha.tri||50)>100?100+((cha.tri||50)-100)*0.6:(cha.tri||50))+R(-12,12)),10,125),vo:clamp(Math.round(((cha.vo||50)>100?100+((cha.vo||50)-100)*0.6:(cha.vo||50))+R(-12,12)),10,125),mi:clamp(Math.round(((cha.mi||50)>100?100+((cha.mi||50)-100)*0.6:(cha.mi||50))+R(-12,12)),10,125),eq:clamp(Math.round(((cha.eq||50)>100?100+((cha.eq||50)-100)*0.6:(cha.eq||50))+R(-12,12)),10,125)};
     kid.vai=[];const par=n.vai||[];if((n.oan||0)>=15||par.includes('doi_thu'))kid.vai.push('doi_thu');if((n.on||0)>=5||par.includes('an_nhan'))kid.vai.push('an_nhan');if(par.includes('ban_than')||par.includes('ket_nghia'))kid.vai.push('ban_than');if(!kid.vai.length)kid.vai.push('quen');
-    kid.vaiTxt=kid.vai.map(v=>G.tie.VAI[v]||v).join(', ');kid.nghe='con của '+n.n+', người từng '+(n.vaiTxt||'quen biết nhà');kid.job=null;kid.tier=Math.max(0,(n.tier||2)-1);kid.key='con_'+n.id;
+    kid.vaiTxt=kid.vai.map(v=>G.tie.VAI[v]||v).join(', ');kid.nghe='con của '+n.n+', '+(n.vaiTxt||'người quen cũ của nhà');kid.job=null;kid.tier=Math.max(0,(n.tier||2)-1);kid.key='con_'+n.id;
     kid.rel=Math.round((n.rel||0)*0.6);kid.on=Math.round((n.on||0)*0.6);kid.oan=Math.round((n.oan||0)*0.6);kid.ky=[];kid.loc=n.loc;kid.src=n.src;kid.parent=n.id;
     deepen(kid,{why:'là con của '+n.n});if(kid.oan>=15)kid.goal={k:'bao_thu',p:0,t:s.t};else if(kid.on>=5)kid.goal={k:'bao_an',p:0,t:s.t};pastAdd(kid,'Cha là '+n.n+(n.dead!=null?', đã mất':''));
     n.heir=kid.id}

@@ -1630,3 +1630,27 @@ Chưa sửa gì, chờ chủ dự án bảo.
 - **Nhiễm dịch: chưa tái hiện được.** 400 lần chọn, số ghi khớp số trừ thật. Hồi sức tự nhiên khoảng 4 đến 13 điểm trong 6 tháng tùy việc rảnh, có thể là phần chênh nếu xem thẻ sau vài tháng.
 - **Tên bản đồ bị che: đúng lỗi, đã sửa.** Dấu của nơi vẽ sau đè lên tên nơi vẽ trước; nay vẽ tên sau cùng, tên vướng dấu thì lật lên trên.
 - *Chủ dự án chọn qua hộp (15/12):* nhịp hộp: "Giữ nguyên, chơi thêm".
+
+## Tin 82 (16/12)
+
+> Tao mới tải lên 1 file save và 1 bản đánh giá chi tiết quá trình chơi và đánh giá game của một bản save khác
+
+*Kết quả kiểm (16/12, d.1.5.137).* Hai tệp: save họ Nam Cung năm 32 (358 hộp) và bản đánh giá chơi tay họ Biện, họ Yên, họ Lý tới năm 26 trên bản .135.
+
+Lỗi thật, đã sửa:
+- **Thẻ gia phả ghi sai sức khỏe:** chia 1,5 từ thời trần 150. Đây cũng là lời giải của "Nhiễm dịch −31 mà thẻ giảm 20" ở Tin 81, lần trước kiểm chưa ra.
+- **Kỳ vật càng hỏng càng khó** (tự tìm từ save: 17 lần hỏng liền từ năm 5 tới năm 28): điểm tích lũy cộng vào độ khó thay vì trừ. Rà cả kho ra 12 chỗ ngược: kỳ vật, học thuốc, tình duyên, môn phái, bạn quan, phả hệ, hòa giải kiện đất, nhận lỗi với họ khác.
+- Y quan ở tỉnh, phủ, huyện bị giao xử án, bắt trộm; nay làm việc thuốc.
+- Lời kể "Được thăng chức", "Chức về tay" trong khi luật chỉ ghi công khảo.
+- Tên ghế lộ "(1)", "(2)"; nhãn thô "dong_lieu"; người lạ ghi "người quen"; người mang ơn nhà mình ghi "ân nhân".
+- Đi đường vòng tránh cướp rồi tháng sau gặp lại y nguyên.
+- Trường thọ và Đoản mệnh cùng một đứa trẻ; trẻ đi học ghi "Nhàn rỗi"; chuyện con dâu mẹ chồng khi không có mẹ chồng.
+- Tù binh: chuộc một phần mà về hết; nay phần còn lại thả dần hai năm.
+- Kết L6 Tha hương không ai tới được; nay tự bỏ xứ là L6, bị siết nợ là L2.
+- Trình duyệt chết thì mất tới mười một tháng; nay tự lưu khoảng 20 giây một lần khi chạy.
+- Nhật ký hộp của lời xin gia quy ghi nhầm lựa chọn của hộp sau (tự tìm từ save).
+- Chữ: "9.900 lạng" thay vì đồng, "gấp 4.24 lần", hai dấu chấm, "họ Hạng" đầu câu, "quan huyện" ở Thiên Kinh, cha hay mẹ của người mất, garô, gọi loa, thú y, phỏng vấn, bệnh dại "phát nhưng nhẹ". Nhà có phẩm tước không bị bắt sưu xây cung; nhà giàu hay ở thành không nuôi lợn.
+
+Đã sửa từ .136: mất hộp khi tải lại, chọn người ra mặt làm mất bảo vệ hộp, tên trên bản đồ.
+
+Không phải lỗi: "Bù cho người không đủ tiền tự lo" nhảy vì chỉ bù khi túi riêng dưới hai tháng ăn tiêu; lương gia chủ vào quỹ là phần còn lại sau khi gia chủ giữ túi riêng; cử nhân vẫn giữ nghề cũ; thu hoạch từ đất phong; thuốc lá Tây được phép (mục bối cảnh).

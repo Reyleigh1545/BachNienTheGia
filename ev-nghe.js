@@ -112,7 +112,7 @@ return [
     {l:'Giấu bớt thóc',r:[{tri:0.8,eq:0.4},50],y:c=>'Không ai phát hiện.'+fx(c,{money:m(4)}),n:c=>'Bị bắt quả tang, mất ruộng thuê một vụ.'+fx(c,{money:-m(8),fame:-3,tam:-8})}]},
 {id:'n_trau_om',t:'Con trâu ốm',job:['nong'],pcd:60,
  x:'Con trâu cày nằm bỏ cỏ, mũi khô khốc. Mùa cày sắp tới.',
- o:[{l:'Mời thú y',f:c=>fx(c,{money:-m(5)})},
+ o:[{l:'Mời thầy chữa trâu',f:c=>'Thầy cho uống nước lá, xoa bóp hai hôm thì trâu gặm cỏ lại.'+fx(c,{money:-m(5)})},
     {l:'Tự chữa bằng lá',r:[{tri:0.6,m:0.6},40],y:c=>'Trâu khỏe lại.'+fx(c,{m:1}),n:c=>'Trâu chết, phải thuê trâu cày.'+fx(c,{money:-m(12),tam:-6})}]},
 {id:'n_sau_benh',t:'Sâu cuốn lá',job:['nong'],sea:['ha','thu'],
  x:'Sâu bệnh lan khắp cánh đồng, lá lúa cuốn lại vàng úa.',

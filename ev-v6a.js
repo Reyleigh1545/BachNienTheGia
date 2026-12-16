@@ -137,7 +137,7 @@ return [
 {id:'v6_tre_lac',t:'Con đi lạc ở hội',age:[4,10],w:0.6,cd:24,
  x:c=>`Hội ${pick(['đền','chùa','phủ'])} đông nghịt. Quay đi quay lại đã không thấy ${N(c)} đâu.`,
  o:[{l:'Tỏa đi tìm khắp hội',h:1,r:[{suc:0.5,eq:0.5,duyen:0.3},45],y:c=>'Tìm thấy con đang ngồi khóc bên gốc đa.'+fx(c,{tam:-2}),n:c=>'Đến tối mới tìm thấy. Con hoảng sợ, mấy hôm sau còn sốt.'+fx(c,{suc:-6,tam:-8,ax:{gan:-2}})},
-    {l:'Nhờ ban tổ chức hội gọi loa',h:1,r:[{khau:0.6,fame:0.4},40],y:c=>'Một bà cụ dắt con đến.'+fx(c,{tam:1}),n:c=>'Loa gọi mãi không ai trả lời. Tìm thấy khi trời đã tối.'+fx(c,{suc:-3,tam:-6})}]},
+    {l:'Nhờ ban lo hội cho rao mõ',h:1,r:[{khau:0.6,fame:0.4},40],y:c=>'Một bà cụ dắt con đến.'+fx(c,{tam:1}),n:c=>'Mõ rao mãi không ai trả lời. Tìm thấy khi trời đã tối.'+fx(c,{suc:-3,tam:-6})}]},
 {id:'v6_tre_noi_doi',t:'Lời nói dối đầu tiên',age:[5,12],w:0.8,
  x:c=>`${N(c)} nói dối ${pick(['là đã học bài','là không làm vỡ bát','là bạn rủ đi chơi chứ không phải mình'])}. Người lớn biết rõ là nói dối.`,
  o:[{l:'Gọi lại, nói chuyện nghiêm túc',h:1,r:[{eq:0.7,khau:0.5},35],y:c=>'Con nhận lỗi, hiểu ra.'+fx(c,{ax:{thanh:5}}),n:c=>'Con cãi quanh, rồi ấm ức.'+fx(c,{ax:{thanh:-1}})},

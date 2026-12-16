@@ -55,7 +55,7 @@ return [
     {l:'Mời thầy thuốc',c:()=>G.money()>=m(8),f:c=>'Thuốc hay, mau khỏi.'+fx(c,{money:-m(8),suc:-3})}]},
 {id:'ran_can',t:'Rắn cắn',sea:['ha','thu'],age:[8,80],cd:24,w:0.5,c:c=>G.homeLv()<3,
  x:c=>`Đi qua bờ ruộng lúc chạng vạng, ${N(c)} bị rắn cạp nia cắn vào bắp chân.`,
- o:[{l:'Garô, hút nọc, chạy đi tìm thầy',r:[{tri:0.6,suc:1},55],y:c=>'Cứu kịp, chỉ sưng tấy mấy ngày.'+fx(c,{suc:-R(8,14)}),n:c=>'Nọc ngấm, suýt mất mạng.'+fx(c,{suc:-R(25,40),hpMax:-R(3,6),tam:-10})},
+ o:[{l:'Buộc chặt phía trên vết cắn, hút nọc, chạy đi tìm thầy',r:[{tri:0.6,suc:1},55],y:c=>'Cứu kịp, chỉ sưng tấy mấy ngày.'+fx(c,{suc:-R(8,14)}),n:c=>'Nọc ngấm, suýt mất mạng.'+fx(c,{suc:-R(25,40),hpMax:-R(3,6),tam:-10})},
     {l:'Đắp lá theo mẹo dân gian',r:[{suc:1},70],y:c=>'Kỳ lạ thay lại qua khỏi.'+fx(c,{suc:-15}),n:c=>'Chân tím bầm, sốt mê man.'+fx(c,{suc:-R(30,45),hpMax:-R(4,8),tam:-12})}]},
 /* ============ MÙA THU ============ */
 {id:'trung_thu',t:'Rằm tháng Tám',sea:['thu'],age:[4,90],cd:11,pcd:24,

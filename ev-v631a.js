@@ -22,7 +22,7 @@ function tips(kinds){
   if(kinds.includes('gia')){
     const L=V().routes63().filter(r=>r.prov&&Object.keys(r.sell).length&&!r.war);const t=[];
     L.forEach(r=>Object.keys(r.sell).forEach(g=>t.push({r,g,v:r.sell[g]})));t.sort((a,b)=>b.v-a.v);
-    if(t.length){const x=pick(t.slice(0,4));msgs.push(`Ở ${esc(G.D.PROV[x.r.prov].n)}, ${esc(G.GOODS[x.g].n.toLowerCase())} bán giá gấp ${x.v} lần chỗ nhà mình, đường đi chừng ${x.r.mo} tháng.`)}}
+    if(t.length){const x=pick(t.slice(0,4));msgs.push(`Ở ${esc(G.D.PROV[x.r.prov].n)}, ${esc(G.GOODS[x.g].n.toLowerCase())} bán giá gấp ${String(Math.round(x.v*10)/10).replace('.',',')} lần chỗ nhà mình, đường đi chừng ${x.r.mo} tháng.`)}}
   if(kinds.includes('bien')){
     const tens=Object.keys(W.ten).filter(i=>(W.ph[i]||0)>=1);
     if(tens.length){const b=G.D.BORDER[pick(tens)];msgs.push(`${esc(G.D.NAT[b[0]].n)} và ${esc(G.D.NAT[b[1]].n)} đang căng thẳng ở biên giới, đường qua đó nên tránh.`)}}

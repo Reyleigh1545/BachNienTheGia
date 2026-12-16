@@ -126,7 +126,7 @@ return [
     {l:'Đứng dưới đỡ, hướng dẫn con trèo',h:1,r:[{eq:0.5,vo:0.5},25],y:c=>'Con trèo vững, người lớn đứng dưới đỡ. Một buổi chiều vui.'+fx(c,{vo:2,tam:6}),n:c=>'Cành gãy, người lớn đỡ không kịp.'+fx(c,{suc:-R(10,20),hpMax:-1})}]},
 {id:'v63_k_ran_can_tre',t:'Rắn cắn',k:'Con trẻ',age:[6,15],w:1.2,cd:6,pcd:30,sea:['ha','thu'],
  x:c=>`${N(c)} đang chăn trâu thì bỗng kêu thét lên. Một con rắn đang luồn vào bụi cỏ, trên mắt cá chân hằn hai vết răng.`,
- o:[care({l:'Garô chặt, rạch hút máu độc, chạy tìm thầy',h:1,spec:{tri:0.5,eq:0.5},p:0.7,e:38,ok:'Hút kịp máu độc, thầy cho thuốc giải. {n} sốt vài hôm rồi hồi phục.',good:{suc:-8},die:'Chân sưng tím cả lên, nọc độc lan nhanh. {n} đi trong đêm.',cause:'chết vì rắn độc cắn',kill:0.75}),
+ o:[care({l:'Buộc chặt phía trên vết cắn, rạch hút máu độc, chạy tìm thầy',h:1,spec:{tri:0.5,eq:0.5},p:0.7,e:38,ok:'Hút kịp máu độc, thầy cho thuốc giải. {n} sốt vài hôm rồi hồi phục.',good:{suc:-8},die:'Chân sưng tím cả lên, nọc độc lan nhanh. {n} đi trong đêm.',cause:'chết vì rắn độc cắn',kill:0.75}),
     care({l:'Mời thầy lang chuyên chữa rắn cắn',s:'Tốn tiền',cost:7,p:0.93,ok:'Thầy lang đắp thuốc, cho uống nước cây giải độc. {n} qua khỏi.',good:{suc:-5},die:'Thầy lang đến thì độc đã ngấm. {n} không qua khỏi.',cause:'chết vì rắn độc cắn',kill:0.75}),
     care({l:'Đắp lá thuốc, tự chữa tại nhà',p:0.5,ok:'May là rắn không độc nặng, chân sưng mấy hôm rồi xẹp.',good:{suc:-12,hpMax:-1},die:'Chân sưng tím cả lên, nọc độc lan nhanh. {n} đi trong đêm.',cause:'chết vì rắn độc cắn',kill:0.8})]},
 {id:'v63_k_lac_rung',t:'Lạc trong rừng',k:'Con trẻ',age:[7,15],w:1.1,cd:8,pcd:36,
@@ -336,7 +336,7 @@ return [
     const hot=tips.slice(0,4);
     const tens=Object.keys(W.ten).filter(i=>(W.ph[i]||0)>=1);
     const msgs=[];
-    if(hot.length){const t=pick(hot);msgs.push(`Ở ${esc(G.D.PROV[t.r.prov].n)}, ${esc(G.GOODS[t.g].n.toLowerCase())} bán giá gấp ${t.v} lần chỗ nhà mình, đường đi chừng ${t.r.mo} tháng.`)}
+    if(hot.length){const t=pick(hot);msgs.push(`Ở ${esc(G.D.PROV[t.r.prov].n)}, ${esc(G.GOODS[t.g].n.toLowerCase())} bán giá gấp ${String(Math.round(t.v*10)/10).replace('.',',')} lần chỗ nhà mình, đường đi chừng ${t.r.mo} tháng.`)}
     if(tens.length){const i=pick(tens);const b=G.D.BORDER[i];msgs.push(`${esc(G.D.NAT[b[0]].n)} và ${esc(G.D.NAT[b[1]].n)} đang căng thẳng ở biên giới, đừng đi qua đó.`)}
     if(W.dis.length){const d0=pick(W.dis);msgs.push(`Nghe nói ${esc(G.D.DIS[d0.k].n.toLowerCase())} đang hoành hành ở ${esc(d0.provs.map(p=>G.D.PROV[p].n).join(', '))}.`)}
     if(!msgs.length)msgs.push('Nhìn chung các nơi đều yên ổn, giá cả khá đều.');

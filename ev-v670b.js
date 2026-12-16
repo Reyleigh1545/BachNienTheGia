@@ -8,6 +8,8 @@ const rich=v=>()=>G.money()>=m(v);
 const pay=(l,v,o)=>Object.assign({l:`${l} (${FM(m(v))})`,c:rich(v)},o);
 const clan=()=>G.alive().filter(p=>G.inClan(p));
 const mainN=()=>clan().filter(p=>p.hh===G.mainHH()).length;
+/* d.1.5.137 (Tin 82: hộp ra với vợ gia chủ không có mẹ chồng): một cặp con dâu, mẹ chồng thật ở nhà chính, không phải người đứng ra xử */
+const dauMe=c=>{for(const p of clan()){if(p.g!=='nữ'||!p.inLaw||p.hh!==G.mainHH()||p.id===c.id)continue;const ch=G.spouseOf(p);if(!ch||ch.dead!=null)continue;const me=(ch.parents||[]).map(x=>G.P(x)).find(q=>q&&q.g==='nữ'&&q.dead==null&&q.hh===p.hh&&q.id!==c.id);if(me)return [p,me]}return null};
 const brN=()=>Object.keys(S().hh).filter(id=>id!==G.mainHH()&&clan().some(p=>p.hh===id)).length;
 const farmOk=()=>S().farm&&(S().farm.own>0||S().farm.fief>0);
 const TRADE=['tieunhi','tieuphu','hangrong','tieu','chu'];
@@ -72,8 +74,8 @@ DH({id:'dh_17',ms:1,t:'Hai chi cãi nhau',age:[35,90],c:c=>brN()>=2,w:0.7,
  o:c=>[{l:'Mời cả hai chi về nói chuyện',r:[{eq:0.8,khau:0.5},55],y:c=>'Hai chi thôi cãi, hứa luân phiên đứng chủ.'+fx(c,{on:4,cfame:1}),n:c=>'Cuộc họp lại thêm giận.'+fx(c,{on:-4})},
   pay('Nhà chính đứng ra chịu lễ năm nay',30,{f:c=>'Hai chi cảm kích, nhưng lần sau ai cũng trông vào nhà chính.'+fx(c,{money:-m(30),on:2})}),
   {l:'Mặc cho tự giải quyết',f:c=>'Mối bất hòa còn âm ỉ.'+fx(c,{on:-3})}]}),
-DH({id:'dh_18',t:'Con dâu và mẹ chồng',age:[40,90],c:c=>G.alive().some(p=>G.inClan(p)&&p.g==='nữ'&&p.inLaw&&p.hh===G.mainHH()&&G.spouseOf(p)),w:0.6,
- x:c=>`Người con dâu nhà ${N(c)} nghẹn ngào kể chuyện mẹ chồng. Người mẹ chồng thì nói con dâu không biết điều. Hai phía đều có lý của mình.`,
+DH({id:'dh_18',t:'Con dâu và mẹ chồng',age:[40,90],c:c=>!!dauMe(c),w:0.6,
+ x:c=>{const L=dauMe(c);return `${L?esc(L[0].given):'Người con dâu'} nghẹn ngào kể chuyện mẹ chồng. ${L?esc(L[1].given):'Người mẹ chồng'} thì nói con dâu không biết điều. Hai phía đều có lý của mình.`},
  o:c=>[{l:'Nói riêng với từng người',r:[{eq:0.8,khau:0.4},55],y:c=>'Hai bên nghe ra. Căng thẳng tan dần.'+fx(c,{on:3,tam:2}),n:c=>'Bên nào cũng cho là mình bị thiên vị.'+fx(c,{on:-2,tam:-2})},
   {l:'Bảo hai người nhịn nhau',f:c=>'Hai người nhịn, nhưng mặt mày khó chịu mấy tuần.'+fx(c,{on:-1})},
   {l:'Cho vợ chồng người con ra ở riêng',f:c=>'Cả hai bên thở ra. Nhà vắng bớt tiếng, nhưng phải chia cho đôi vợ chồng một khoản ra riêng.'+fx(c,{on:2,tam:1,money:-m(8)})}]}),
