@@ -22,7 +22,7 @@ A({id:'th_b',t:'Ba năm sau',
     {l:'Bỏ qua chuyện cũ, nối lại hôn ước',c:c=>!married(c),f:c=>{G.mkSpouse(c,true,G.mkMatch(c,Object.assign({age:age(c)-1,up:0.6,story:1},c.flags.thS?{surname:c.flags.thS}:{})));delete c.flags.thS;return 'Người đời khen độ lượng.'+fx(c,{fame:R(10,20),tam:6})}},
     {l:'Từ chối khéo, chúc họ yên ổn',f:c=>'Chuyện cũ khép lại nhẹ nhàng.'+fx(c,{fame:R(8,15),eq:2,tam:8})},
     {l:'Bắt họ quỳ xin trước sân như năm xưa',f:c=>'Hả hê một trận. Nhưng có người bảo mình hẹp hòi.'+fx(c,{tam:15,fame:-5})}]
-   :[{l:'Gác chuyện cũ, sống tiếp',f:c=>fx(c,{eq:2,tam:-4})},{l:'Uống rượu giải sầu',f:c=>fx(c,{tam:-8,habit:chance(0.3)?'ruou':undefined})}]}),
+   :[{l:'Gác chuyện cũ, sống tiếp',f:c=>'Lễ vật gửi trả lại, kèm một câu chúc. Đường ai nấy đi.'+fx(c,{eq:2,tam:-4})},{l:'Uống rượu giải sầu',f:c=>'Uống tới khi quán dọn đèn. Sáng dậy đầu nặng, chuyện cũ vẫn còn nguyên đó.'+fx(c,{tam:-8,habit:chance(0.3)?'ruou':undefined})}]}),
 
 /* ========== NGỌC BỘI GIA TRUYỀN: phế vật nghịch tập ========== */
 ST({id:'nb_a',t:'Ngọc bội vỡ trong từ đường',age:[8,16],c:c=>Math.min(c.tri,c.vo)<40,w:0.35,
@@ -48,16 +48,16 @@ A({id:'nb_d',t:'Kẻ thù của sư phụ',k:'Ngọc bội',
 ST({id:'bd_a',t:'Bức tranh cũ ở chợ đồ cổ',age:[16,60],c:c=>!c.away,w:0.45,
  x:'Ở chợ đồ cổ có bức tranh sơn thủy rách nát, chủ hàng bán rẻ như cho.',
  o:[{l:'Mua về',c:()=>G.money()>=m(1),f:c=>'Treo trong thư phòng.'+fx(c,{money:-m(1)})+nx(c,'bd_b',2,8)},
-    {l:'Không mua',f:c=>''}]}),
+    {l:'Không mua',f:c=>'Chủ hàng cuộn tranh lại, hạ thêm nửa giá mà cũng không ai lấy.'}]}),
 A({id:'bd_b',t:'Bí mật trong tranh',k:'Tàng bảo đồ',
  x:'Trời nồm, lớp giấy bồi bong ra, lộ một tấm bản đồ vẽ bằng mực son, đánh dấu một hang núi phía Tây.',
  o:[{l:'Tự mình đi tìm',r:[{tri:0.6,suc:0.4},55],y:c=>'Tìm ra cửa hang.'+nx(c,'bd_c',2,6,{t:'tu'}),n:c=>'Lạc đường, về tay không. Còn bản đồ.'+fx(c,{suc:-8})+nx(c,'bd_b',12,24)},
     {l:'Rủ bạn bè cùng đi',r:[{eq:1},50],y:c=>'Cả nhóm tìm ra hang.'+nx(c,'bd_c',2,6,{t:'ban'}),n:c=>'Bạn bè tham, lén đi trước.'+nx(c,'bd_c',2,4,{t:'phan'})},
-    {l:'Bán bản đồ',f:c=>fx(c,{money:m(R(5,15))})}]}),
+    {l:'Bán bản đồ',f:c=>'Người mua lật xem rất kỹ, trả tiền rồi đi ngay, không mặc cả.'+fx(c,{money:m(R(5,15))})}]}),
 A({id:'bd_c',t:'Hang báu',k:'Tàng bảo đồ',
  x:(c,d)=>d.t==='phan'?'Đến nơi thì thấy bạn bè đã vào trước, đang cãi nhau chia của. Trong hang còn đầy cơ quan.':'Trong hang tối om, xương người rải rác. Cuối hang là mấy rương gỗ mục.',
  o:[{l:'Phá cơ quan, vào sâu',r:[{tri:0.8,vo:0.5},65],y:c=>'Rương đầy vàng bạc châu báu!'+fx(c,{money:m(R(80,200)),fame:10}),yy:c=>'Kho báu của một vương triều cũ! Kèm theo cả bí kíp.'+fx(c,{money:m(R(250,400)),fame:30,vo:5,over:1}),n:c=>'Trúng tên độc.'+fx(c,{suc:-R(25,40),hpMax:-R(2,4),lethal:1})},
-    {l:'Lấy vài thứ gần cửa rồi ra',f:c=>fx(c,{money:m(R(10,30))})},
+    {l:'Lấy vài thứ gần cửa rồi ra',f:c=>'Vơ được mấy món gần cửa, nghe đá lạo xạo là chạy. Ra tới ngoài tim vẫn đập thình thịch.'+fx(c,{money:m(R(10,30))})},
     {l:'Báo quan, nộp kho báu',f:c=>'Được triều đình khen thưởng.'+fx(c,{money:m(R(15,30)),fame:R(20,30)})}]}),
 
 /* ========== GIẢ THIÊN KIM: thân thế bị tráo ========== */

@@ -336,6 +336,6 @@ const THAIPHI=E('pm_thai_phi','Thư của Phạm Thái phi',c=>`Mấy năm sau n
 const RUA=E('pm_rua_oan','Tờ chiếu rửa oan',c=>`Mười mấy năm sau ngày bỏ xứ, trong kinh có người dâng sớ xin xét lại vụ án cũ của họ ${esc(G.S().surname)}. Tờ chiếu từ cung đưa xuống: oan khuất đã rõ, họ Phạm năm xưa nay không còn giữ được thế. Triều đình cho phép con cháu nhà mình về quê cũ, hương khói được nối lại.`,
   c=>[F('Về quê cũ, nhận lại tên tuổi',{t:'Cả nhà bái tạ tổ tiên, dựng lại gian thờ cũ. Người trong làng ra đón.',u:{},f:{fame:25,tam:12,money:-m(3)},then:c=>{const a=arc();if(a&&a.q)a.q.until=G.S().t;G.cf(15,'Được rửa oan');return ' Con đường làm quan ở đất cũ mở lại.'}}),
     F('Ở yên chỗ mới, chỉ thắp hương từ xa',{t:'Nhà mình đã bén rễ nơi khác, không về nữa. Tên họ được trả lại trên giấy tờ là đủ.',u:{},f:{fame:10,tam:6},then:c=>{const a=arc();if(a&&a.q)a.q.until=G.S().t;return ''}}),
-    F('Đòi triều đình trả lại ruộng nhà năm xưa',{t:'Hồ sơ tịch biên được lục lại. Một phần đất được trả, phần còn lại đã về tay người khác.',u:{},f:{fame:5,money:m(4)},then:c=>{G.landDelta(2);return ''}})],{arc:undefined,fixed:1,vonce:true});
+    F('Đòi triều đình trả lại ruộng nhà năm xưa',{t:'Hồ sơ tịch biên được lục lại. Một phần đất được trả, phần còn lại đã về tay người khác.',u:{},f:{fame:5,money:m(4)},then:c=>{const _ld=G.landDelta(2);return ('')+_ld}})],{arc:undefined,fixed:1,vonce:true});
 return [].concat(CALS,P,FG,VG,TG,MG,LG,HG,[Z0],ZS,GQ,NN,SS,[RUA,THAIPHI]);
 });

@@ -1665,3 +1665,5 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 - Rải việc năm: trước, 7/9 hộp bệnh, 3/3 tin người quen mất, 5/5 lần lạm thu rơi vào tháng 3; nay rải đủ 12 tháng. Thi, khảo công, thu thuế giữ tháng thật.
 - Phím cách dừng, chạy tiếp; nút dừng ngoài hộp.
 - Sảy thai có hộp riêng, bốn cách gượng dậy.
+
+*Đã làm (16/12, d.1.5.139):* viết câu kể riêng cho khoảng 500 kết quả lựa chọn trước để trống hoặc chỉ có một hai chữ. Còn lại của bản đánh giá: kết L5 Loạn thế chưa có chỗ kích hoạt, cảnh quê ở nhà giàu trong thành, trạng thái họ khác đổi đột ngột. Tiện tay sửa lỗi cũ bộ kiểm lộ ra: chín chỗ mua hay được cấp đất mà không hiện dòng cộng đất, và một chỗ thua kiện vẫn được giữ đất.

@@ -39,7 +39,7 @@ for(const e of mine){if(Date.now()-t0>520000)break;
    for(const ln of lines){const m=ln.match(/^Quan hệ với (.+?) ([+−-][0-9]+)/);if(!m)continue;const ten=m[1].trim();if(/^họ |Gia$| Gia$|phái|Phái|bang|Bang|hội|Hội|trại|Trại|thế lực|nước/.test(ten))continue;if(!Object.values(b.rel).some(x=>x[0]===ten))cf.push('MA')}
    /* GIA: giá ghi trong nhãn lựa chọn */
    const nl=String(opt.l||'');const gm=nl.match(/\(([^()]*(?:vàng|bạc|đồng)[^()]*)\)/);
-   if(gm&&moneyD<0&&br!=='n'&&br!=='nn'){const real=G.fmtMoney(-moneyD);if(!gm[1].includes(real)&&!real.includes(gm[1])){const nu=Math.abs(moneyD);cf.push('GIA')}}
+   if(gm&&moneyD<0&&br!=='n'&&br!=='nn'&&!/Không giữ được đất/.test(txt)/* d.1.5.139: sự kiện mua đất chỉ ra cho nhà giữ được đất (LANDGIVE); chạy ép ở nhà thường thì bán lại nên tiền lệch */){const real=G.fmtMoney(-moneyD);if(!gm[1].includes(real)&&!real.includes(gm[1])){const nu=Math.abs(moneyD);cf.push('GIA')}}
    if(gm&&moneyD>=0&&!hen&&br==='f'&&!/xin|nhờ|mượn/i.test(nl)&&b.money===a.money&&b.purse>=a.purse)cf.push('GIA0'); /* d.1.5.113: trả bằng túi riêng cũng là trả tiền */
    /* SUONG và TRONG */
    if(!rot.length&&!hen&&!lines.length){if(CLAIM.test(txt)&&txt.length>20)cf.push('SUONG');else if(txt.length>0)cf.push('TRONG')}

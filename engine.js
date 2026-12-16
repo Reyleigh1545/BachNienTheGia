@@ -1214,7 +1214,8 @@ function arcTouch(...a){return ENGX.fn.arcTouch(...a)}
 function withLead(c,o,r){
   r=r||'';const plain=r.replace(/<span class="fx">[\s\S]*$/,'').replace(/<[^>]+>/g,'').trim();
   if(plain.length>=4)return r;
-  const l=String(o.l||'').replace(/\s*\([^)]*\)\s*$/,'');
+  const l=String(o.l||'').replace(/\s*\([^)]*\)\s*$/,'').replace(/^Thôi,\s*/,''); /* d.1.5.139: "Thôi, ở lại" kể là "Khanh ở lại."; nút thoát trơn thì một câu chung */
+  if(/^(thôi|cho qua|bỏ qua)$/i.test(l))return 'Chuyện dừng ở đó.'+(r?' '+r:'');
   /* d.1.5.112 (save họ Quách: "Ánh Thiến (8 tuổi) kèm con học buổi tối"): sự kiện của trẻ dưới 16 thì lựa chọn là việc của cha mẹ, người đứng tên là cha hay mẹ đang ở nhà, không thì gia chủ */
   const ai=age(c)<16?(alive().find(p=>(c.parents||[]).includes(p.id)&&!p.away&&inClan(p))||P(S.head)||c):c;
   const lead=l?`${esc(ai.given)} ${esc(l.charAt(0).toLowerCase()+l.slice(1))}.`:'Mọi chuyện trôi qua.';
@@ -1430,7 +1431,7 @@ function promoPopup(c){
   const L=J.lv[c.lv+1];
   choicePopup(c,c.job==='hiep'?'Giang hồ':'Thăng tiến',`Cơ hội làm ${L.n.toLowerCase()}`,c.job==='hiep'?`Võ nghệ và tiếng tăm của ${esc(c.given)} nay đã đủ để được gọi là ${L.n.toLowerCase()}. Đồng đạo còn chờ xem người ấy xử một việc cho ra lẽ.`:`${esc(c.given)} đã đủ điều kiện gánh vác việc của ${L.n.toLowerCase()}. Chủ cũ, thầy cũ hoặc phường hội đang cân nhắc.`,[
     {l:'Nhận trọng trách',r:[{[J.st]:1,eq:0.5,m:0.5},40+c.lv*8-famePromo(c)],y:c=>`Lên ${L.n}!`+fx(c,{lv:1,fame:3+c.lv*2,tam:6}),n:c=>{c.flags.noPromoUntil=S.t+12;return 'Chưa được tin tưởng, đợi dịp sau.'+fx(c,{tam:-5})}},
-    {l:'Từ chối, giữ việc cũ cho nhàn',f:c=>{c.flags.noPromoUntil=S.t+24;return fx(c,{tam:3})}}]);
+    {l:'Từ chối, giữ việc cũ cho nhàn',f:c=>{c.flags.noPromoUntil=S.t+24;return 'Người khác nhận việc ấy. Chiều vẫn về kịp bữa cơm.'+fx(c,{tam:3})}}]);
 }
 /* v6.7.0-d5: thư lại làm đề lại nhiều năm, ghi công tốt thì được xét "xuất thân" làm quan phẩm thấp, nhưng thường chỉ lên tới Lục phẩm (như thực tế các đời Minh, Thanh) */
 function laiPopup(c){choicePopup(c,'Thăng tiến','Xin xét xuất thân làm quan',`${esc(c.given)} làm thư lại nhiều năm, giấy tờ tinh thông, chưa lần nào sai. Theo lệ, thư lại làm việc đủ năm mà ghi công tốt thì được xét cho xuất thân, bổ làm quan phẩm thấp. Người xuất thân từ thư lại hiếm khi lên quá Lục phẩm, và bị sĩ phu coi khinh.`,[
@@ -1974,7 +1975,7 @@ function nguPromo(c){
   const nm=seatName(key).replace(/ \(\d+\)$/,'');
   choicePopup(c,'Thái y viện',`Thái y viện khuyết ${nm}`,`${esc(c.given)} đủ tài thuốc để nhận chức <b>${esc(nm)}</b>, ${phTxt(seatTm(key))}. Ghế này vừa trống, người trong viện đang cân nhắc.`,[
     {l:'Nhận chức',r:[{tri:1,eq:0.5,m:0.5},40+c.lv*8-famePromo(c)],y:c=>{if(!assignPost(c,key,true))return 'Ghế vừa có người khác nhận.';achieve(c,`được đề bạt lên ${nm.toLowerCase()}`);return `Lên ${esc(nm)}!`+fx(c,{lv:1,fame:3+c.lv*2,tam:6})},n:c=>{c.flags.noPromoUntil=S.t+12;return 'Chưa được tin tưởng, đợi dịp sau.'+fx(c,{tam:-5})}},
-    {l:'Từ chối, giữ chức cũ',f:c=>{c.flags.noPromoUntil=S.t+24;return fx(c,{tam:3})}}]);
+    {l:'Từ chối, giữ chức cũ',f:c=>{c.flags.noPromoUntil=S.t+24;return 'Xin lỗi người trên, vẫn ngồi chỗ cũ, làm việc đã thuộc tay.'+fx(c,{tam:3})}}]);
 }
 /* gợi ý ghế để xin: văn thăng một hai bậc hoặc đổi sang việc khác cùng bậc, võ cùng cấp bậc quân */
 function pickSeats(c){
@@ -2337,7 +2338,7 @@ function expelPopup(c){
   choicePopup(head(),'Gia pháp',`Trục xuất ${nameOf(c)}?`,`Gia chủ muốn đuổi ${esc(nameOf(c))} ra khỏi gia tộc. ${bad?'Người này quả có nhiều điều tiếng.':'Người này chưa làm gì quá đáng, cả nhà sẽ thấy bất công.'}`,[
     {l:'Mở từ đường, tuyên bố trục xuất',f:()=>{c.left='expelled';c.leftT=S.t;if(c.biz){const b=bizOf(c);if(b)b.owner=null}const sp=spouseOf(c);
       log(`${nameOf(c)} bị trục xuất khỏi gia tộc.`,'hi');return bad?'Gia phong được giữ, mọi người tâm phục.'+fx(head(),{on:6,cfame:5}):'Cả nhà bàng hoàng, lòng người ly tán.'+fx(head(),{on:-15,cfame:-8})}},
-    {l:'Thôi, cho thêm một cơ hội',f:()=>fx(c,{tam:-8,eq:1})}]);
+    {l:'Thôi, cho thêm một cơ hội',f:()=>'Người có lỗi quỳ tạ, hứa sửa. Trong nhà có người tin, có người chưa.'+fx(c,{tam:-8,eq:1})}]);
 }
 function moveOutPopup(c){
   const sp=spouseOf(c);const purse=Math.max(0,c.purse)+(sp&&inClan(sp)?Math.max(0,sp.purse):0);
@@ -3282,7 +3283,7 @@ function askParentPopup(c){const par=S.people.filter(p=>c.parents.includes(p.id)
   const v=Math.round(Math.min(par.purse*0.3,mm(6)));const w=clamp(0.35+relOf(par,c)/200+(axv(par,'rong')-50)/150-(c.anbam>6?0.2:0),0.05,0.95);
   choicePopup(c,'Tiền riêng',`Xin ${par.g==='nam'?'cha':'mẹ'} giúp`,`${esc(c.given)} ngỏ ý xin ${esc(par.given)} giúp ít tiền. Cha mẹ cho được nhưng có giới hạn, mỗi năm chỉ một lần.`,[
     {l:`Xin ${money(v)}`,f:()=>{c.flags.xinT=S.t+12;if(chance(w)){par.purse-=v;c.purse+=v;addRel(c,par,4);return `${esc(par.given)} thở dài rồi dúi vào tay ${money(v)}: "Lần này thôi đấy."`}addRel(c,par,-3);return `${esc(par.given)} lắc đầu: "Lớn rồi, phải tự lo lấy."`+fx(c,{tam:-3})}},
-    {l:'Thôi, tự lo được',f:()=>fx(c,{tam:1})}]);
+    {l:'Thôi, tự lo được',f:()=>'Nói với cha mẹ dăm câu chuyện mùa màng rồi về. Chuyện tiền không nhắc tới.'+fx(c,{tam:1})}]);
 }
 function yearEcon(){
   const hd=head();
@@ -3424,7 +3425,7 @@ function students(c){const grand=p=>p.parents.some(id=>{const q=P(id);return q&&
 function teachPopup(c){const J=JOBS[c.lastJob];if(!J)return;const st=students(c).filter(p=>p.id!==c.id).slice(0,6);
   const opts=[{l:'Viết sách truyền nghề',s:`Mất một hai năm. Sách để lại trong ${inMain(c)?'nhà chính':'chi họ đang ở'}, ai trong nhà theo nghề ${J.n.toLowerCase()} sau này cũng không phải học từ đầu`,c:()=>c.tri>=35,f:c=>{const mo=R(12,24);c.writing={job:c.lastJob,until:S.t+mo};return `${esc(c.given)} bày giấy mực, bắt đầu ghi lại những gì đã học được cả đời. Dự kiến ${mo} tháng.`+fx(c,{tam:4})}}];
   st.forEach(p=>opts.push({l:`Dạy trực tiếp cho ${p.given}, ${age(p)} tuổi`,s:'Hai năm kèm cặp. Học là một chuyện, có theo nghề hay không là chuyện khác',f:c=>{c.teach={job:c.lastJob,id:p.id,until:S.t+24};addRel(p,c,5);return `${esc(c.given)} nhận ${esc(p.given)} làm học trò, ngày ngày chỉ bảo.`+fx(c,{tam:5})}}));
-  opts.push({l:'Thôi, an hưởng tuổi già',f:c=>fx(c,{tam:2})});
+  opts.push({l:'Thôi, an hưởng tuổi già',f:c=>'Đồ nghề lau sạch, cất lên kệ. Chiều ra hiên ngồi uống trà.'+fx(c,{tam:2})});
   choicePopup(c,'Truyền nghề',`Truyền lại nghề ${J.n.toLowerCase()}`,`${esc(c.given)} làm ${J.n.toLowerCase()} đến độ thông thạo ${Math.floor(c.lastM)}. Nghỉ rồi, có thể truyền lại cho con cháu.`,opts)}
 function teachTick(c){
   if(c.writing&&S.t>=c.writing.until){const job=c.writing.job;const lv=Math.round(Math.min(120,c.lastM*0.6+c.tri/5));const J=JOBS[job];
@@ -3814,7 +3815,7 @@ function expelPopup2(c){const hd=head();if(!hd)return;const br=c.hh!==mainHH();
   const opts=[{l:`Chỉ trục xuất ${c.given}`,go:go('one')}];
   if(spouseOf(c)||kidsOf(c).some(inClan))opts.push({l:`Trục xuất cả nhà ${c.given}`,s:`${expelScope(c,'hh').length} người: vợ chồng, con cháu`,go:go('hh')});
   if(br)opts.push({l:`Trục xuất cả ${HH(c.hh).name}`,s:`${expelScope(c,'chi').length} người`,go:go('chi')});
-  opts.push({l:'Thôi, cho thêm một cơ hội',f:()=>fx(c,{tam:-6,ax:{ht:2}})});
+  opts.push({l:'Thôi, cho thêm một cơ hội',f:()=>'Tên vẫn còn trên gia phả. Người có lỗi cúi đầu rất lâu rồi mới lui ra.'+fx(c,{tam:-6,ax:{ht:2}})});
   choicePopup(hd,'Gia pháp',`Trục xuất ${nameOf(c)}?`,`Mở từ đường, gạch tên khỏi gia phả. ${bad?'Người này quả có nhiều điều tiếng, cả họ sẽ hiểu.':'Người này chưa làm gì quá đáng, cả nhà sẽ thấy bất công.'} Vợ hay chồng không bị trục xuất thì được tự do tái giá.`,opts)}
 function doExpel(L,bad){const ids=new Set(L.map(p=>p.id));
   L.forEach(p=>{p.left='expelled';p.leftT=S.t;if(p.biz){const b=bizOf(p);if(b)b.owner=null;p.biz=null}Object.keys(CLANOFF).forEach(k=>{if(S.coff[k]===p.id)S.coff[k]=null});

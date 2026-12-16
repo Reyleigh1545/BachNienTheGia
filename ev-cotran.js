@@ -127,7 +127,7 @@ K({id:'cv_di_san',t:'Dấu vết của người ẩn cư',age:[18,55],once:1,w:0
  x:c=>`${N(c)} nghe kể về một người ẩn cư từng sống đâu đó quanh vùng, rồi biến mất cùng một thói quen lạ: mỗi tối đều ra bờ sông, mang theo một thứ gì đó. Người đi trước để lại dấu vết, ai kiên nhẫn theo thì có thể thấy chỗ ông cất đồ.`,
  o:c=>[{l:'Theo dõi từng dấu hiệu, kiên nhẫn nhiều đêm',r:[{tri:0.8,khau:0.4},45],y:c=>{if(!c.flags.ccv)c.flags.ccv=1;return 'Sau nhiều đêm, tìm thấy một hốc đá giấu sẵn bình bạc nhỏ, vài cuốn sổ và một món vật lạ còn ấm tay.'+fx(c,{money:m(12),tri:2,tam:5})},n:c=>'Mất nhiều đêm vẫn không ra manh mối. Có người cười nhạo.'+fx(c,{suc:-3,tam:-4})},
   {l:'Báo người lớn trong họ để cùng tìm',f:c=>'Cả họ cùng lần theo, chia nhau những gì tìm được. Không ai giàu thêm nhiều, nhưng ai cũng vui.'+fx(c,{fame:3,tam:4,money:m(4)})},
-  {l:'Coi đó chỉ là chuyện kể, bỏ qua',f:c=>''}]}),
+  {l:'Coi đó chỉ là chuyện kể, bỏ qua',f:c=>'Nghe xong thì cười. Bờ sông tối ấy vẫn vắng như mọi tối.'}]}),
 K({id:'cv_truyen_thuyet',t:'Chuyện cổ kể bên bếp lửa',u:'clan',cyc:[12,25],head:1,age:[28,85],tier:[0,6],w:0.5,
  x:c=>`Đêm mưa, cả nhà ngồi quanh bếp lửa, một người già kể chuyện cổ: ngày xưa, người đầu tiên bị thú dữ rượt đến cùng đường, có ba vật chịu cứu nếu ông trả bằng chính mạng sống nuôi dưỡng chúng. Ông chấp nhận, và từ đó mọi sức mạnh của loài người đều có gốc từ một cái giá. Trẻ con nghe mê, người lớn trầm ngâm.`,
  o:c=>[{l:'Cho trẻ ngồi nghe, giảng thêm ý nghĩa',f:c=>{G.alive().filter(p=>G.inClan(p)&&G.age(p)<16).forEach(p=>G.addStat(p,'tri',1));return 'Đứa nhỏ nhớ lâu câu chuyện. Cả họ nghĩ lại về cái giá của mọi điều mình muốn.'+fx(c,{tam:3,tri:1})}},

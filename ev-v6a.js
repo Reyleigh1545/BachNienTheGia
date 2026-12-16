@@ -193,7 +193,7 @@ return [
  x:c=>`Gã cai phu từng bóc lột ${N(c)} năm xưa nay sa cơ, đến xin việc vặt.`,
  o:[{l:'Bỏ qua chuyện cũ, giúp hắn',ax:{rong:4,diem:2},f:c=>'Hắn cảm động, sau thành người tin cẩn.'+fx(c,{fame:3,tam:3})},
     {l:'Bắt hắn nếm mùi năm xưa',ax:{rong:-3,diem:-2},f:c=>'Hả giận, nhưng người ta bảo mình chẳng khác gì hắn.'+fx(c,{tam:4,fame:-2})},
-    {l:'Lắc đầu, mặc hắn',f:c=>'Hắn đi.'}]},
+    {l:'Lắc đầu, mặc hắn',f:c=>'Hắn kéo mũ sụp xuống, đi vào đám đông.'}]},
 {id:'v6_xt_hat',t:'Gánh hát cũ',k:'Xuất thân',once:1,c:c=>founder(c)&&org('nghenhan'),w:3,
  x:c=>`Ông bầu gánh hát cũ tìm đến, mời ${N(c)} quay lại đóng vai chính cho mùa diễn Tết.`,
  o:[{l:'Nhận lời một mùa',f:c=>'Diễn hay, được thưởng hậu.'+fx(c,{money:m(R(4,7)),mi:2,fame:3})},

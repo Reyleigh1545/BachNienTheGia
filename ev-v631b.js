@@ -29,7 +29,7 @@ return [
     {l:'Ngồi chờ ở quán trọ, mong nước rút mau',f:c=>chance(0.5)?'Nước rút sớm. Mình có mặt đầu tiên, chủ kho giao việc trước.'+fx(c,{money:m(2),tam:1}):'Tiền ăn quán tốn kém, chẳng làm ra đồng nào.'+fx(c,{money:-m(1.5),tam:-3})}]},
 {id:'kv631_tien_le',t:'Cai bến đòi tiền lệ',job:KV,c:c=>c.lv===0&&['cang','phu','kinh'].includes(kind()),pcd:96,
  x:c=>`Cai bến đòi phu nộp "tiền lệ" mười phần, bảo là để giữ chỗ làm. Phu bến ngấm ngầm bất bình, nhưng không ai dám lên tiếng.`,
- o:c=>[{l:'Nộp cho yên chuyện',f:c=>fx(c,{money:-m(1),tam:-2})},
+ o:c=>[{l:'Nộp cho yên chuyện',f:c=>'Cai bến cất tiền, gạch một nét vào sổ. Phu bến không ai nhìn ai.'+fx(c,{money:-m(1),tam:-2})},
     {l:'Rủ mọi người cùng đứng ra nói chuyện',r:[{khau:0.6,eq:0.5,vo:0.2},DW(0.45,55)],y:c=>'Cai bến nhượng bộ, giảm một nửa. Cả bến mang ơn.'+fx(c,{eq:2,fame:R(2,4),money:m(1)}),n:c=>'Bị cai bến ghi hận, đưa việc nặng nhất.'+fx(c,{suc:-4,tam:-6})},
     {l:'Bỏ sang bến khác',f:c=>'Bến mới người lạ, làm lại từ đầu nhưng nhẹ gánh tiền lệ.'+fx(c,{tam:-1,m:-1})}]},
 {id:'kv631_cuu_nguoi_duoi',t:'Cứu người đuối nước',job:KV,c:c=>c.vo>=40&&wet()&&['cang','phu','kinh'].includes(kind()),pcd:150,cd:48,
@@ -39,7 +39,7 @@ return [
 {id:'kv631_hang_quy',t:'Chuyển hòm hàng quý',job:KV,c:c=>c.lv>=1,pcd:96,
  x:c=>`Một thương gia lớn cần người đáng tin để chuyển mấy hòm hàng quý từ thuyền về kho riêng, đi qua đoạn đường vắng.`,
  o:c=>[{l:'Nhận, đi cùng hai người nữa',r:[{vo:0.5,eq:0.5},DW(0.7,55)],y:c=>'Hàng về kho nguyên vẹn. Thương gia hài lòng, hứa ưu tiên gọi lần sau.'+fx(c,{money:m(5),fame:2,m:2}),n:c=>'Gặp kẻ chặn đường, mất một hòm. Thương gia nghi ngờ.'+fx(c,{money:-m(2),fame:-3,tam:-5})},
-    {l:'Từ chối, sợ trách nhiệm quá nặng',f:c=>''}]},
+    {l:'Từ chối, sợ trách nhiệm quá nặng',f:c=>'Thương gia đóng nắp hòm, đi hỏi người khác.'}]},
 
 /* ============ THƯ LẠI ============ */
 {id:'tl631_sua_so',t:'Nhờ sửa sổ thuế',job:TL,pcd:96,
@@ -56,7 +56,7 @@ return [
  x:c=>`Một vụ tranh chấp ruộng đất kéo dài hai đời, hồ sơ rối như tơ vò. Quan huyện giao cho ${N(c)} lập lại đầu đuôi.`,
  o:c=>[{l:'Thức đêm đối chiếu từng giấy tờ',r:[{tri:1,suc:0.2},DW(0.55,55)],y:c=>'Tìm ra tờ khế gốc, vụ án được phân xử công bằng. Quan huyện nhớ công.'+fx(c,{fame:R(6,12),m:3,tri:1}),n:c=>'Nhiều giấy tờ bị mất, đành lập tạm. Công cốc.'+fx(c,{tam:-4,suc:-3})},
     {l:'Xin thêm người phụ giúp',f:c=>'Hai người làm nhanh hơn, nhưng công lao chia đôi.'+fx(c,{fame:2,m:1})},
-    {l:'Báo đã đầy việc, từ chối',f:c=>fx(c,{tam:-1})}]},
+    {l:'Báo đã đầy việc, từ chối',f:c=>'Hồ sơ sang bàn người bên cạnh. Chồng giấy trên bàn mình thì vẫn cao như cũ.'+fx(c,{tam:-1})}]},
 
 /* ============ NHA DỊCH ============ */
 {id:'nd631_bat_tron_thue',t:'Bắt người trốn thuế',job:ND,pcd:96,
@@ -124,7 +124,7 @@ return [
  x:c=>`Làm thuê lâu năm, ${N(c)} dành dụm được một khoản. Chủ nhà từng nói nếu muốn ra làm riêng thì cứ bàn chuyện chuộc thân.`,
  o:c=>[{l:'Xin chuộc thân, ra làm riêng',s:`Tốn khoảng ${fm(m(10))}`,c:c=>c.purse>=m(10),f:c=>{c.purse-=m(10);G.setJob(c,'hangrong');return 'Chủ nhà vui vẻ cho đi, còn tặng ít lộ phí. Từ nay tự đứng ra buôn bán nhỏ.'+fx(c,{tam:12,fame:2})}},
     {l:'Xin chủ tăng công thay vì chuộc thân',r:[{khau:0.5,eq:0.5},DW(0.5,55)],y:c=>'Chủ nể tình, tăng công đáng kể.'+fx(c,{bonus:0.1,tam:4}),n:c=>'Chủ bảo biết đủ, đừng đòi hỏi.'+fx(c,{tam:-4})},
-    {l:'Tiếp tục dành dụm',f:c=>fx(c,{purse:m(1)})}]},
+    {l:'Tiếp tục dành dụm',f:c=>'Hũ tiền dưới chân giường nặng thêm một chút. Chưa tới ngày, nhưng đã gần hơn.'+fx(c,{purse:m(1)})}]},
 
 /* ============ THỢ THỦ CÔNG ============ */
 {id:'tho631_don_lon',t:'Đơn hàng lớn',job:THO,c:c=>c.lv>=1,pcd:96,
@@ -195,7 +195,7 @@ return [
  x:c=>`${N(c)} muốn tận dụng cám gạo và rau thừa để nuôi một lứa lợn, đến Tết bán lấy tiền.`,
  o:c=>[{l:'Nuôi chu đáo, chăm từng bữa',r:[{eq:0.5,ky:0.3,suc:0.2},DW(0.65,50)],y:c=>'Lợn béo tròn, bán dịp Tết được giá. Khoản tiền riêng đáng kể.'+fx(c,{purse:m(R(5,9)),tam:5,m:1}),n:c=>'Lợn bị dịch, chỉ giữ được vài con.'+fx(c,{purse:-m(1),tam:-4})},
     {l:'Nuôi vài con để nhà ăn Tết',f:c=>'Tốn ít cám, Tết nhà có thịt tươi, cả nhà vui.'+fx(c,{purse:-m(1),tam:6})},
-    {l:'Thôi, nhà không có chỗ',f:c=>''}]},
+    {l:'Thôi, nhà không có chỗ',f:c=>'Cám gạo để dành cho gà. Tết ấy mua thịt ngoài chợ.'}]},
 /* ============ HÀNG RONG / TIỂU NHỊ ============ */
 {id:'hr631_mua_tet',t:'Chợ Tết đông khách',job:HR,sea:['dong'],pcd:48,cd:11,
  x:c=>`Những ngày giáp Tết, chợ đông nghịt người. ${N(c)} nghĩ nên mua thêm hàng để bán được nhiều hơn.`,
@@ -226,7 +226,7 @@ return [
 {id:'nong631_giong_moi',t:'Thương lái mang giống lạ',job:NONG,sea:['xuan'],pcd:150,cd:60,
  x:c=>`Một thương lái bán giống lúa ngắn ngày, nghe nói chín sớm hơn mười ngày nhưng hạt nhỏ hơn.`,
  o:c=>[{l:'Mua thử một ít, gieo một góc ruộng',s:`Tốn khoảng ${fm(m(1.5))}`,c:()=>G.money()>=m(1.5),r:[{ky:0.4,tri:0.5},DW(0.6,50)],y:c=>'Giống hợp đất, thu sớm tránh được lũ. Từ vụ sau nhà đổi hẳn giống.'+fx(c,{money:-m(1.5)+m(3),m:2,tam:3}),n:c=>'Giống không hợp đất, thu kém.'+fx(c,{money:-m(1.5),tam:-3})},
-    {l:'Giữ giống cũ, tin kinh nghiệm',f:c=>''}]},
+    {l:'Giữ giống cũ, tin kinh nghiệm',f:c=>'Thương lái gánh giống sang làng khác. Lúa nhà vẫn chín đúng ngày mọi năm.'}]},
 
 ]
 });

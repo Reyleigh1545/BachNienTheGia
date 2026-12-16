@@ -29,6 +29,7 @@ Chuyển nguyên văn từ CLAUDE.md mục 2 ngày 9/12/2026 (Tin 45). Thêm t�
 | `tools/test-tin82.js` | Các lỗi Tin 82: thẻ sức khỏe, độ khó dùng điểm tích lũy, tù binh, trở ngại đường, con dâu mẹ chồng, tự lưu, kết L2 L6, chữ (d.1.5.137) |
 | `tools/test-tin82b.js` | Phím dừng, hộp sảy thai, rải việc năm (d.1.5.138) |
 | `tools/do-thang.js` | Đo hộp rơi vào tháng nào, chơi tự động nhiều ván: `admin.html#nam=25&van=4` (d.1.5.138) |
+| `tools/test-cauke.js` | Chơi tự động, tìm kết quả chép lại lựa chọn và chữ lỗi: `admin.html#nam=40&van=5` (d.1.5.139) |
 | `world-thuy.js` (d.1.5.132) | Thủy chiến (`BN_THUY`, `S.kt.n[n].thuyen`, `w.bien`): đóng thuyền, trận thủy, làm chủ mặt biển, cướp bờ |
 | `world-lykhai.js` (d.1.5.132) | Vùng cát cứ (`BN_LK`, `S.w.lk`, `c.flags.lkTheo`): nổi lên, dẹp, tự trị, theo nước khác |
 | `ev-d15132a.js` (d.1.5.132) | `thc_tran`, `thc_phong_toa`, `thc_cuop_bo`, `lk_nha`, `lk_quan`, `lk_trieu_nghi` |

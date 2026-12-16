@@ -20,7 +20,7 @@ return [
 /* ===================== Tuyến 1: nhập sĩ, từ áo vải đến triều đình ===================== */
 {id:'qt1_khuyen_hoc',t:'Khuyến học nhập sĩ',k:K,head:1,cd:120,w:0.6,c:c=>!!kidOf(c)&&G.tierIdx()>=1,
  x:c=>{const k=kidOf(c);if(!k)return "Chuyện học hành của con cháu.";return `${esc(k.given)} sáng dạ, thầy đồ bảo nếu được đầu tư thì có ngày đỗ đạt. Trong họ chưa mấy ai bước được vào cửa quan.`},
- o:c=>{const k=kidOf(c);if(!k)return [{l:"Cho qua",f:()=>""}];return [
+ o:c=>{const k=kidOf(c);if(!k)return [{l:"Cho qua",f:()=>'Con vẫn học như mọi đứa trong làng. Thầy đồ không nhắc lại chuyện ấy.'}];return [
   {l:`Mời danh sư về kèm cặp (${G.fmtMoney(m(20))})`,c:()=>G.money()>=m(20),ax:{yc:1},f:c=>{const _q1=(m(20));S().money-=_q1;return (`Danh sư khó tính nhưng dạy kỹ. ${esc(k.given)} tiến bộ trông thấy.`+fx(k,{tri:R(3,5),tam:2}))+fx(c,{quyDa:-_q1})}},
   {l:`Lập học điền nuôi con cháu đèn sách (${G.fmtMoney(m(45))})`,c:()=>G.money()>=m(45),s:'Mọi đứa trẻ đang đi học đều được lợi',f:c=>{const _q2=(m(45));S().money-=_q2;G.alive().filter(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<18&&p.school!=='nha').forEach(p=>fx(p,{tri:R(1,2)}));return ('Ruộng học điền được lập, tiếng thơm lan khắp làng.'+fx(c,{cfame:4}))+fx(c,{quyDa:-_q2})}},
   {l:'Học được đến đâu hay đến đó',f:c=>'Chuyện học hành để tùy con cháu.'}]}},
