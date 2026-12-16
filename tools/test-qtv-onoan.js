@@ -15,7 +15,7 @@ outer:for(const id of ids){for(let i=0;i<4;i++){npL().forEach(n=>{delete n.qtv})
 out.push('1. bấm '+bam+' lựa chọn; '+(co?`NPC ${co.n.n} có sổ: ${JSON.stringify(co.n.qtv)}`:'KHÔNG NPC nào có sổ việc ghế'));
 if(!co)loi.push('việc ghế không ghi sổ ơn oán');else{const q=co.n.qtv;if(q.who!==h.id||!q.ghe||!q.t)loi.push('sổ thiếu người, ghế hay tên việc');if(q.id!==co.id)loi.push('sổ ghi sai id việc')}
 // 2, 3
-if(co){const n=co.n;for(const k of ['on','oan']){n.qtv.k=k;n.qtv.da=0;n.hookT=-999;S().np.nc={y:-1,c:0};S().evLast={};S().queue=[];const ok=G.npc.hookQtv(n,k,k==='on'?'np_qtv_on':'np_qtv_oan');
+if(co){const n=co.n;for(const k of ['on','oan']){n.qtv.k=k;n.qtv.da=0;n.hookT=-999;S().np.nc={t:-99};S().evLast={};S().queue=[];const ok=G.npc.hookQtv(n,k,k==='on'?'np_qtv_on':'np_qtv_oan');
   const q=S().queue.find(z=>/^np_qtv_/.test(z.ev));out.push(`2. hookQtv ${k}: ${ok?'có':'KHÔNG'} hộp, tới ${q?(q.cid===h.id?'đúng người đã xử':'người khác'):'-'}`);if(!ok||!q)loi.push('hookQtv '+k+' không ra hộp');else if(q.cid!==h.id)loi.push('hộp '+k+' không tới người đã xử');
   if(n.qtv.da!==1)loi.push('chưa đánh dấu đã dùng');
   for(let i=0;i<4;i++){S().queue=[];G.enqueue('ev',h.id,{ev:k==='on'?'np_qtv_on':'np_qtv_oan',data:{npc:n.id}});ad.nextPopup();await sl(10);const t=txt();if(i===0){out.push('   lời kể: '+t.slice(0,330));if(!t.includes(n.qtv.t))loi.push('lời kể '+k+' không nhắc tên việc');if(/undefined|NaN|\(/.test(t.replace(/\(\d[^)]*\)/g,'')))loi.push('lời kể '+k+' lỗi chữ')}

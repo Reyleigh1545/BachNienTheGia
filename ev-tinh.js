@@ -159,6 +159,15 @@ A({id:'lnh_c',t:'Lạc gia phục hồi',k:'Lạc Nhạn',
     {l:'Nằm yên, uống thuốc nam',r:[{suc:1},55],y:c=>'Qua cơn nguy.'+fx(c,{suc:-8}),n:c=>{c.preg=null;return 'Sảy thai.'+fx(c,{suc:-20,hpMax:-3,tam:-20})}},
     {l:'Gượng làm việc tiếp',r:[{suc:1},75],y:c=>'May mà qua khỏi.'+fx(c,{suc:-10}),n:c=>{c.preg=null;return 'Sảy thai, người mẹ suýt chết.'+fx(c,{suc:-30,hpMax:-5,tam:-25})}}]},
 
+/* d.1.5.138 (Tin 82): sảy thai trước chỉ có một dòng nhật ký. Engine (pregnancy) đã trừ sức khỏe, tâm trạng rồi mới gọi; hộp chọn cách gượng dậy */
+{id:'say_thai',t:'Không giữ được con',fixed:1,k:'Mang thai',tags:{},
+ x:c=>{const s=spouseOf(c);const o=s&&s.dead==null&&(s.away?1:0)===(c.away?1:0);return `Nửa đêm ${N(c)} đau quặn, tới sáng thì bà đỡ lắc đầu. Cái thai không còn nữa.${o?` ${esc(s.given)} ngồi bên giường, không biết nói gì.`:''}`},
+ o:c=>{const s=spouseOf(c);const o=s&&s.dead==null&&(s.away?1:0)===(c.away?1:0);return [
+    {l:`Mời thầy thuốc về bồi bổ (${G.fmtMoney(m(4))})`,c:()=>G.money()>=m(4),f:c=>`Thầy thuốc bắt mạch, kê thang bổ huyết, dặn kiêng nước lạnh đủ trăm ngày. ${N(c)} da dẻ hồng lại dần, lòng thì lâu hơn.`+fx(c,{money:-m(4),suc:6,tam:2})},
+    {l:`Để ${o?esc(s.given):'người nhà'} ở bên, việc gì cũng gác lại`,c:()=>!!o||alive().some(p=>p.id!==c.id&&G.inClan(p)&&!p.away&&age(p)>=14),f:c=>{if(o){G.addStat(s,'tam',4);if(c.love!=null)c.love=s.love=Math.min(100,c.love+4)}return (o?`${esc(s.given)} nấu cháo, ngồi quạt, đêm nào cũng thức cùng. Hai người nói với nhau những điều xưa nay chưa nói.`:`Người trong nhà thay nhau ngồi với ${N(c)}, không ai nhắc tới chuyện ấy. Khóc được rồi thì người cũng nhẹ đi.`)+fx(c,{suc:3,tam:6,money:-m(1)})}},
+    {l:'Thắp một nén nhang cho đứa trẻ',f:c=>`${N(c)} chọn một góc sau nhà, thắp một nén nhang, gọi đứa trẻ bằng cái tên đã nghĩ sẵn. Từ đó mỗi lần đi qua lòng thấy yên.`+fx(c,{tam:8})},
+    {l:'Gượng dậy làm việc để khỏi nghĩ',f:c=>`Mới mấy hôm ${N(c)} đã lại bếp núc, giặt giũ, sổ sách. Tay bận thì đầu khỏi nghĩ, tháng ấy nhà dư thêm được ít tiền, chỉ có người là gầy rộc đi.`+fx(c,{money:m(3),suc:-4,tam:3,cc:1})}]}},
+
 /* ================= CHUYỆN TRONG NHÀ ================= */
 {id:'gd_anh_em_cai',t:'Anh em xích mích',k:'Gia đình',age:[10,60],pair:(o,c)=>sib(o,c)&&age(o)>=10,pcd:36,
  x:(c,d)=>{ /* d.1.5.75: lý do cãi phải hợp cảnh nhà: có đất mới chia đất, có vợ con mới vì vợ con, cha mẹ còn mới tranh việc chăm */

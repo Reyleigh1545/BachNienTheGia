@@ -165,6 +165,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 .overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 50%,transparent);display:grid;place-items:center;z-index:50;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#odung{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--body,sans-serif);cursor:pointer;z-index:2}
+#odung[hidden]{display:none}
+@media(max-width:820px){#overlay{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}#odung{right:50%;transform:translateX(50%)}}
 .modal{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--seal);border-radius:8px;max-width:580px;width:100%;max-height:100%;overflow-y:auto;padding:20px;display:grid;gap:12px;animation:rise .22s ease-out}
 .modal.arc{border-top-color:var(--gold)}
 .modal h2{font-size:27px}
@@ -457,7 +460,7 @@ ul.plain{margin:4px 0 0;padding-left:18px;font-size:12.5px;display:grid;gap:3px}
 <div class="wrap" id="app"></div>
 <div class="overlay sheet" id="sheetO" hidden><div class="modal sheetm" id="sheetM" role="dialog" aria-modal="true" aria-label="Hồ sơ nhân vật"></div></div>
 <div class="tip" id="tip" hidden></div>
-<div class="verlbl" aria-hidden="true">v7.0.0-d.1.5.137</div>
+<div class="verlbl" aria-hidden="true">v7.0.0-d.1.5.138</div>
 <div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
 <script src="data.js"></script>

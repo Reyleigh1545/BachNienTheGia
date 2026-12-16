@@ -29,12 +29,13 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 | Ba khuôn ảnh đại diện mới, thân phận hiếm còn thiếu | d.1.5.135 | có | chủ dự án chơi 2 năm ngày 15/12 (Tin 81), bản đồ được khen |
 | Giữ hộp ngẫu nhiên khi tải lại, tên bản đồ không bị che | d.1.5.136 | chưa | chưa |
 | Sửa lỗi từ bản đánh giá họ Lý và save họ Nam Cung | d.1.5.137 | chưa | chưa |
+| Rải việc năm, phím dừng, hộp sảy thai | d.1.5.138 | chưa | chưa |
 
 ## Việc mở (mới nhất trước)
 
 **Nhịp hộp đầu ván (Tin 81), chủ dự án chọn "Giữ nguyên, chơi thêm" 15/12, đừng sửa khi chưa được bảo:** đo 24 ván, ba năm đầu: 15 ván có từ 5 tháng trống liền, tháng 1 trung bình 0,89 hộp (mỗi năm có hộp nhắc gia quy rơi đúng tháng 1), các tháng khác 0,33 đến 0,65.
 
-**Còn lại của Tin 82, chờ chủ dự án chọn:** việc mỗi năm dồn vào tháng 3 (bệnh, người quen mất, khảo công); dừng game bằng phím; sảy thai chỉ có dòng nhật ký; 432 kết quả lựa chọn không có câu kể nên game chép lại lựa chọn; kết L5 Loạn thế chưa có chỗ kích hoạt; nhiều sự kiện cảnh quê vẫn ra ở nhà giàu trong thành; họ khác vỡ nợ tháng trước mà tháng sau mở tiệc.
+**Còn lại của Tin 82 (chủ dự án 16/12: là lỗi thì sửa hết, không bắt chọn):** 432 kết quả lựa chọn không có câu kể nên game chép lại lựa chọn; kết L5 Loạn thế chưa có chỗ kích hoạt; nhiều sự kiện cảnh quê vẫn ra ở nhà giàu trong thành; họ khác vỡ nợ tháng trước mà tháng sau mở tiệc.
 
 **Sức khỏe sau Nhiễm dịch (Tin 81): đã rõ, sửa ở d.1.5.137.** Thẻ gia phả chia sức khỏe cho 1,5 từ thời trần 150, nên trừ 31 thì thẻ chỉ giảm 20.
 

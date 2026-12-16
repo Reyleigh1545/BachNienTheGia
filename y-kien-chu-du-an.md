@@ -1654,3 +1654,14 @@ Lỗi thật, đã sửa:
 Đã sửa từ .136: mất hộp khi tải lại, chọn người ra mặt làm mất bảo vệ hộp, tên trên bản đồ.
 
 Không phải lỗi: "Bù cho người không đủ tiền tự lo" nhảy vì chỉ bù khi túi riêng dưới hai tháng ăn tiêu; lương gia chủ vào quỹ là phần còn lại sau khi gia chủ giữ túi riêng; cử nhân vẫn giữ nghề cũ; thu hoạch từ đất phong; thuốc lá Tây được phép (mục bối cảnh).
+
+*Chủ dự án trả lời hộp "Làm việc nào trước" (16/12; bốn lựa chọn: rải việc dồn tháng 3, viết câu kể còn thiếu, dừng bằng phím và hộp sảy thai, chưa làm):*
+
+> sao tao thấy lựa chọn nào cũng là lỗi cần sửa mà lại chỉ cho chọn một thế
+
+Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; `.139` viết câu kể. Lần sau việc nào là lỗi thì làm luôn, chỉ hỏi khi thật sự có hai hướng.
+
+*Đã làm (16/12, d.1.5.138):*
+- Rải việc năm: trước, 7/9 hộp bệnh, 3/3 tin người quen mất, 5/5 lần lạm thu rơi vào tháng 3; nay rải đủ 12 tháng. Thi, khảo công, thu thuế giữ tháng thật.
+- Phím cách dừng, chạy tiếp; nút dừng ngoài hộp.
+- Sảy thai có hộp riêng, bốn cách gượng dậy.

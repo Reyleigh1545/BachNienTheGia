@@ -60,8 +60,9 @@ function illTick(c,a){const L=c.ill;if(!L||!L.length||c.dead!=null)return;const 
       if(tr>=0.4){L.splice(k,1);if(inClan(c))log(`${nameOf(c)} đã khỏi hẳn ${D.n.toLowerCase()} nhờ chữa lâu dài.`,'gd')}else i.until=t+R(6,18)}}
   if(!L.length)c.ill=null}
 /* mỗi năm: bệnh theo mùa, tuổi và đặc tính; bệnh nặng của người chơi điều khiển được sinh hộp chữa trị */
-function illYear(){const s=S();const season=X.EC.season?X.EC.season():null;let popups=0;
-  alive().filter(p=>inClan(p)&&p.dead==null).forEach(p=>{const a=age(p);const sickT=(G.TRAITS&&G.has?(G.has(p,'omyeu')?1.6:G.has(p,'bachdoc')?0.1:1):1);
+/* d.1.5.138: mỗi người xét một lần một năm vào tháng riêng (X.slot); hộp chữa trị cách nhau ít nhất tám tháng (trước: mỗi năm một hộp, luôn ở tháng 3) */
+function illYear(){const s=S();
+  alive().filter(p=>inClan(p)&&p.dead==null&&X.slot(p.id)).forEach(p=>{const a=age(p);const sickT=(G.TRAITS&&G.has?(G.has(p,'omyeu')?1.6:G.has(p,'bachdoc')?0.1:1):1);
     const base=(0.05+(a>=55?0.05:0)+(a<6?0.04:0)+(p.suc<40?0.05:0))*sickT*(G.healthMul?G.healthMul(p):1);
     if(!chance(base))return;
     let pool=Object.keys(DIS).filter(k=>{const D=DIS[k];if(D.old&&a<55)return false;if(k==='chua_dut'||k==='dai'||k==='gay_xuong'||k==='thuong_noi'||k==='hoa_lieu'||k==='viem_phoi')return false;return true});
@@ -69,9 +70,9 @@ function illYear(){const s=S();const season=X.EC.season?X.EC.season():null;let p
     /* d9.12: bệnh theo vùng đất nhà ở (w63_dis_lu và các thiên tai vùng đã có địa lý; bệnh vặt cũng cần): rừng núi phía nam và tây nhiều sốt rét; phía bắc lạnh nhiều thương hàn, ho phổi; vùng sông nước nhiều tả, kiết lỵ */
     try{const PV=(window.D&&window.D.PROV)||{};const pv=PV[s.loc&&s.loc.p];const rg=pv&&pv.r;const add=(k,n)=>{if(DIS[k])for(let i=0;i<n;i++)pool.push(k)};if(rg==='nam'||rg==='tay'){add('sot_ret',3)}else if(rg==='bac'){add('thuong_han',2);add('ho_phoi',2)}else if(rg==='dong'||rg==='trung'){add('sot_ret',1);add('thuong_han',1)}}catch(e){}
     const id=pick(pool);const i=start(p,id);if(!i)return;
-    if(i.sev>=2&&popups<1&&X.EC.isCtrl&&X.EC.isCtrl(p)&&X.EVMAP.ill_chua){popups++;enqueue('ev',p.id,{ev:'ill_chua',data:{ill:id}})}
+    if(i.sev>=2&&s.t-(s.illPT??-99)>=8&&X.EC.isCtrl&&X.EC.isCtrl(p)&&X.EVMAP.ill_chua){s.illPT=s.t;enqueue('ev',p.id,{ev:'ill_chua',data:{ill:id}})}
     else if(i.sev>=2){const mh=window.BNHELP?window.BNHELP.find('med',{who:p}):null;if(mh){treat(p,i,'danhy');window.BNHELP.use(mh,'med',`đến chữa cho ${p.given}`)}else treat(p,i,chance(0.5)?'lang':'tu')}})}
-X.yearly.push(illYear);
+X.monthly.push(illYear);
 G.ill={start,has,treat,DIS,doctorPower,doctorOf,optNha,optTu,khaNang,tick:illTick};
 Object.assign(X.fn,{illTick});
 });
