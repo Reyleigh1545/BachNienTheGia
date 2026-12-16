@@ -112,7 +112,7 @@ const goc=[];window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);
    {l:'Tâu việc này lên vua',ax:{tiet:-1},r:[{_g:1,tri:0.5,gan:0.6},45],y:cc=>{t.tv=cl(t.tv-25,0,100);v.vua.nghi=cl(v.vua.nghi+12,0,95);return `Vua ${v.ten} nghe, giam lỏng ${esc(t.n)} mấy tháng. Cả triều biết ai đã tâu.`+fx(cc,{cong:16,fame:6})},n:cc=>{cc.flags.noPromoUntil=S().t+36;return 'Vua cho là kẻ ly gián cha con.'+fx(cc,{fame:-12,tam:-10,cong:-8})}}]}),
  ev('vq_thuong_cong','Công theo hầu',(c,d)=>(D(d)&&the(d,D(d).vua,'quốc vương '+D(d).ten,6),`${esc(d.moi)} đã ngồi lên ngôi ${D(d)?D(d).ten:''}. Những người theo từ thuở còn ở phủ nay được gọi tên, trong đó có ${N(c)}.`),
   (c,d)=>[{l:'Nhận chức tước ban cho',f:cc=>'Vua mới nhớ công.'+fx(cc,{cong:40,fame:18,cfame:8,tam:10})},
-   {l:'Xin ban cho cả nhà thay vì cho riêng mình',ax:{ht:2},f:cc=>fx(cc,{cfame:18,fame:6,money:m(R(20,35)),tam:6})},
+   {l:'Xin ban cho cả nhà thay vì cho riêng mình',ax:{ht:2},f:cc=>'Tên cả nhà được xướng giữa sân rồng. Về tới ngõ, người già trẻ nhỏ đều mặc áo mới ra đón.'+fx(cc,{cfame:18,fame:6,money:m(R(20,35)),tam:6})},
    {l:'Cáo lui, xin giữ nguyên chức cũ',ax:{tiet:2},f:cc=>{const v=D(d);if(v)v.vua.nghi=cl(v.vua.nghi-10,0,95);return 'Người biết đủ thì vua không nghi.'+fx(cc,{liem:6,eq:3,tam:5})}}]),
  ev('vq_thanh_trung','Ngôi đổi, người cũ bị hỏi tội',(c,d)=>(D(d)&&the(d,D(d).vua,'quốc vương '+D(d).ten,6),`Người ${N(c)} theo là ${esc(d.tu)} đã thua. ${esc(d.moi)} lên ngôi, và danh sách người của phủ cũ đã nằm trên án thư.`),
   (c,d)=>[{l:'Dâng biểu tạ tội, xin giáng chức',f:cc=>{if((cc.lv||0)>0)cc.lv--;cc.flags.noPromoUntil=S().t+48;return 'Được tha, nhưng từ nay luôn có người để mắt.'+fx(cc,{fame:-10,tam:-10})}},
@@ -121,13 +121,13 @@ const goc=[];window.EVF.push(g=>{G=g;const {fx,esc,chance}=g;const m=v=>g.mm(v);
  ev('vq_yen_vuong','Yến trong vương cung',(c,d)=>{const v=D(d);if(!v)return '';the(d,v.vua,'quốc vương '+v.ten,6);const q=v.quy[0];return `Vua ${v.ten}, ${esc(v.vua.n)}, mở yến. ${N(c)} được xếp ngồi gần ${esc(q.n)}, ${esc(q.tuoc)}. Rượu qua ba tuần, vua hỏi ${N(c)} nghĩ gì về việc ngoài biên.`},
   (c,d)=>{const v=D(d);return [
    {l:'Nói thẳng điều mình thấy',r:[{_g:1,tri:0.8,gan:0.4},v&&v.vua.duc>=60?65:35],y:cc=>'Vua gật đầu, sai người ghi lại.'+fx(cc,{cong:14,fame:8}),n:cc=>'Tiệc đang vui bỗng lặng.'+fx(cc,{fame:-6,tam:-6})},
-   {l:'Nói điều vua muốn nghe',ax:{thanh:-1},f:cc=>fx(cc,{cong:4,fame:2,liem:-3})},
+   {l:'Nói điều vua muốn nghe',ax:{thanh:-1},f:cc=>'Vua cười, rót thêm cho một chén. Mấy vị quan già quay mặt đi.'+fx(cc,{cong:4,fame:2,liem:-3})},
    {l:`Xin phép nhường lời cho ${v?v.quy[0].n:'bậc trên'}`,ax:{tiet:1},f:cc=>{if(v)v.phe[0].the=cl(v.phe[0].the+4,0,100);return 'Bậc trên hài lòng.'+fx(cc,{eq:3,fame:1})}}]}),
  ev('vq_the_gia_moi','Thế gia gửi thiếp',(c,d)=>{const v=D(d);const g2=v&&v.gia[d.gi||0];if(g2)the(d,g2.chu,'gia chủ '+g2.sur+' Gia',5);return g2?`${esc(g2.sur)} Gia, một thế gia của ${v.ten} ở ${window.D.PROV[g2.p].n}, gửi thiếp mời. Gia chủ ${esc(g2.chu.n)} muốn biết nhà mình đứng ở đâu giữa các phe.`:''},
   (c,d)=>{const v=D(d);const g2=v&&v.gia[d.gi||0];if(!g2)return [{l:'Thôi',f:()=>''}];const lv=m(10);return [
    {l:`Mang lễ đến, kết thân (${FM(lv)})`,c:()=>g.money()>=lv,f:cc=>{const _q3=(lv);S().money-=_q3;g2.the=cl(g2.the+3,0,100);S().vqThan=S().vqThan||{};S().vqThan[d.nat+g2.sur]=(S().vqThan[d.nat+g2.sur]||0)+1;return ('Hai nhà qua lại, đường làm ăn và đường quan đều rộng hơn một chút.'+fx(cc,{cfame:6,fame:5}))+fx(cc,{quyDa:-_q3})}},
-   {l:'Đến chơi mà không hứa theo phe nào',r:[{_g:1,eq:0.7,khau:0.5},55],y:cc=>fx(cc,{eq:2,cfame:3}),n:cc=>'Người ta cho là nhà mình khinh họ.'+fx(cc,{cfame:-4,tam:-3})},
-   {l:'Cáo bận, không đi',f:cc=>fx(cc,{tam:1,cfame:-2})}]})
+   {l:'Đến chơi mà không hứa theo phe nào',r:[{_g:1,eq:0.7,khau:0.5},55],y:cc=>'Ngồi trọn buổi, chuyện thơ chuyện trà đều góp lời, chuyện phe phái thì chỉ cười. Chủ nhà tiễn ra tận cổng.'+fx(cc,{eq:2,cfame:3}),n:cc=>'Người ta cho là nhà mình khinh họ.'+fx(cc,{cfame:-4,tam:-3})},
+   {l:'Cáo bận, không đi',f:cc=>'Thiếp gửi trả kèm lời cáo lỗi. Ở nhà yên thân, có điều nhà bên ấy nhớ mặt.'+fx(cc,{tam:1,cfame:-2})}]})
  ];
 });
 })();

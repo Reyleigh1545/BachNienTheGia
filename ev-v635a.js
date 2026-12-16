@@ -15,7 +15,7 @@ const DW=(p,e)=>Math.round(e-9*Math.log(p/(1-p)));
 const cost=(i,frac,cap)=>Math.max(m(1),Math.min(Math.round(V().giftNorm(i.fame,i.wealth)*frac),m(cap)));
 const HG=(hg,o)=>Object.assign({fixed:1,k:'Danh gia',hg,hw:1,hcd:48},o);
 const HGK=(hg,o)=>Object.assign({fixed:1,k:'Kỳ ngộ',ky:1,good:1,u:'person',hg,hw:0.5,hcd:200},o);
-const nope=[{l:'Bỏ qua',f:()=>''}];
+const nope=[{l:'Bỏ qua',f:()=>'Chuyện nhà người ta để người ta lo.'}];
 const GD=d=>d.good==null?(d.good=chance(0.55)?1:0):d.good;
 const best=(arr,f)=>arr.slice().sort((a,b)=>f(b)-f(a))[0];
 /* người trong nhà có thể ra mặt (đủ lớn, không đi xa) */
@@ -48,7 +48,7 @@ HG('at',{id:'hg_a_tiec',t:'Mời dự đám',hw:1.3,hcd:36,
   o.push({l:solo?'Tự mình đi dự, mừng vừa đủ lễ':`Cử ${rep.given} đi dự thay cả nhà`,s:`Tốn khoảng ${fm(part)}`,c:()=>G.money()>=part,f:c=>{
     if(chance(G.prob(rep,{eq:0.6,mi:0.4},DW(0.75,44)))){i.addRel(R(4,7));return `${N(rep)} ăn nói khéo, được chủ nhà mời ngồi mâm trên, quen thêm mấy người có tiếng.`+fx(c,{money:-part})+fx(rep,{fame:R(1,3),tam:5,eq:1})}
     i.addRel(R(1,3));return `${N(rep)} đến dự cho đủ lễ nghĩa, ngồi mâm dưới, chẳng ai để ý.`+fx(c,{money:-part})+fx(rep,{tam:-1})}});
-  o.push({l:'Viện cớ bận, chỉ gửi lời chúc',f:c=>{i.addRel(-R(3,6));return fx(c,{fame:-1})}});
+  o.push({l:'Viện cớ bận, chỉ gửi lời chúc',f:c=>{i.addRel(-R(3,6));return 'Lời chúc gửi đi bằng miệng người quen. Bên ấy đáp lại cũng bằng một câu.'+fx(c,{fame:-1})}});
   return o}}),
 
 HG('at',{id:'hg_a_nhogiup',t:'Nhờ một việc',hw:1,hcd:48,
@@ -63,8 +63,8 @@ HG('at',{id:'hg_a_honsu',t:'Ngỏ ý kết thân',ht:['C'],hw:1,hcd:60,
  x:(c,d)=>{const i=I(d);return i?`${esc(i.name)} ${i.tier>=5?'là thế gia trong vùng':'là danh gia trong vùng'}, nhờ người ướm lời muốn kết thông gia với nhà mình. Hôn sự này mà thành thì cả hai nhà đều có thêm chỗ dựa.`:'Có người ngỏ lời.'},
  o:(c,d)=>{const i=I(d);if(!i)return nope;return [
   {l:'Bàn chuyện hôn sự',s:'Xem ai trong nhà hợp tuổi',go:()=>V().w_wed(i.id)},
-  {l:'Hẹn dịp khác, giữ lễ',f:c=>{i.addRel(R(0,2));return ''}},
-  {l:'Khéo từ chối',f:c=>{i.addRel(-R(4,7));return fx(c,{tam:-1})}}]}}),
+  {l:'Hẹn dịp khác, giữ lễ',f:c=>{i.addRel(R(0,2));return 'Hai bên cùng nói chuyện mùa màng, chuyện kia để ngỏ. Lúc về vẫn vái chào đủ lễ.'}},
+  {l:'Khéo từ chối',f:c=>{i.addRel(-R(4,7));return 'Lời từ chối nói rất mềm, mà người nghe vẫn đặt chén xuống hơi mạnh.'+fx(c,{tam:-1})}}]}}),
 
 HG('at',{id:'hg_a_tranhchap',t:'Tranh chấp với danh gia',hw:0.9,hcd:60,
  x:(c,d)=>{const i=I(d);return i?`Người nhà ${esc(i.name)} và người làm của nhà mình cãi nhau vì ${pick(['ranh giới mảnh đất','con nước tưới ruộng','lối đi chung qua sân','chỗ đặt sạp ngoài chợ'])}. Chuyện đến tai cả hai bên, ai cũng chờ xem nhà mình xử ra sao.`:'Có tranh chấp.'},
@@ -78,7 +78,7 @@ HG('at',{id:'hg_a_ghetham',t:'Gia chủ ghé thăm',hw:0.8,hcd:60,hc:(hd,o,i)=>i
  o:(c,d)=>{const i=I(d);if(!i)return nope;const feast=cost(i,0.1,20);return [
   {l:'Bày tiệc đón, mời các bậc cao niên làm bạn',s:`Tốn khoảng ${fm(feast)}`,c:()=>G.money()>=feast,f:c=>{i.addRel(R(7,12));return 'Khách vui, uống đến tối mới về. Cả xóm biết nhà mình có khách quý.'+fx(c,{money:-feast,fame:R(2,5),cfame:1,tam:4})}},
   {l:'Mời trà đạm bạc, nói chuyện thân tình',r:[{eq:0.7,khau:0.5},DW(0.7,46)],y:c=>{i.addRel(R(4,8));return 'Chuyện trò hợp ý. Đôi khi sự chân thành hơn cả mâm cao cỗ đầy.'+fx(c,{fame:1,tam:3,eq:1})},n:c=>{i.addRel(-R(1,3));return 'Nhà đơn sơ, lời nói vụng. Khách ngồi chốc lát rồi cáo từ.'+fx(c,{tam:-2})}},
-  {l:'Cáo bận, chỉ ra cổng chào',f:c=>{i.addRel(-R(4,7));return fx(c,{fame:-1})}}]}}),
+  {l:'Cáo bận, chỉ ra cổng chào',f:c=>{i.addRel(-R(4,7));return 'Chắp tay đứng ngoài cổng, chào xong xin lui. Người nhà ấy nhìn nhau.'+fx(c,{fame:-1})}}]}}),
 
 HGK('at',{id:'hg_a_monkhach',t:'Được nhận làm môn khách',hw:0.6,hcd:240,
  hc:(hd,o,i)=>i&&i.rel>=20&&alive().some(p=>G.inClan(p)&&age(p)>=14&&age(p)<=40&&p.job==='hiep'&&p.away&&p.away.type==='jh'&&Math.max(p.tri,p.vo,p.eq,p.mi)>=55),
@@ -87,7 +87,7 @@ HGK('at',{id:'hg_a_monkhach',t:'Được nhận làm môn khách',hw:0.6,hcd:240
  o:(c,d)=>{const i=I(d);if(!i)return nope;const k=['tri','vo','eq','mi'].sort((a,b)=>c[b]-c[a])[0];return [
   {l:'Nhận lời, ra vào học hỏi',f:c=>{i.addRel(R(5,9));return `${N(c)} theo hầu mấy tháng, học được nhiều điều mà sách vở nhà thường không dạy.`+fx(c,{[k]:R(2,4),fame:R(3,6),tam:5,eq:1})}},
   {l:'Tạ ơn, xin học một thời gian ngắn thôi',f:c=>{i.addRel(R(2,4));return 'Gia chủ gật đầu: "Biết giữ mình cũng là cái đáng quý."'+fx(c,{[k]:1,fame:1,tam:2})}},
-  {l:'Từ chối, không muốn nợ ơn',f:c=>{i.addRel(-R(1,3));return fx(c,{tam:-1})}}]}}),
+  {l:'Từ chối, không muốn nợ ơn',f:c=>{i.addRel(-R(1,3));return 'Lòng tốt xin nhận, việc thì xin thôi. Nhà ấy tôn trọng, có điều hơi hẫng.'+fx(c,{tam:-1})}}]}}),
 
 /* ======================= Ở GẦN: nhà họ ở nơi khác, trong hai tháng đường ======================= */
 HG('near',{id:'hg_n_thu',t:'Thư từ xa',hw:1.1,hcd:36,
@@ -96,23 +96,23 @@ HG('near',{id:'hg_n_thu',t:'Thư từ xa',hw:1.1,hcd:36,
   {l:'Cử người đến tận nơi thăm hỏi',s:`Tốn khoảng ${fm(trip)} đường sá và lễ`,c:c=>G.money()>=trip&&G.kinList(c,p=>G.age(p)>=16&&G.age(p)<=60).length>0,go:(c,d)=>G.pickKin(c,{eyebrow:'Quen biết xa',title:'Cử ai đi thăm',text:'Người được cử sẽ thật sự đi đường xa vài tháng. Tài ăn nói của người ấy quyết định mối quen biết. Chọn người nào?',filter:p=>G.age(p)>=16&&G.age(p)<=60,cb:w=>{i.addRel(R(7,12)+(w.eq>=60?3:0));G.setAway(w,{type:'odo',until:S().t+R(2,4)});return `${G.nameOf(w)} lên đường. Chuyến đi vất vả, nhưng được đón tiếp trọng thị. Mối quen biết mới mở ra một cánh cửa.`+fx(c,{money:-trip,fame:R(2,5),cfame:1,tam:3})+fx(w,{eq:1})}})},
   {l:`Phái một người làm đi thay (${fm(Math.round(trip*0.35/10)*10)})`,c:()=>G.tierIdx()>=2&&G.money()>=Math.round(trip*0.35/10)*10,f:c=>{const f=Math.round(trip*0.35/10)*10;i.addRel(Math.max(1,Math.round((R(7,12))/5)));return 'Người làm mang thư và lễ đi một chuyến. Bên kia tiếp đãi lịch sự, nhưng người ta vẫn nhớ gia chủ chưa đến.'+fx(c,{money:-f})}},
   {l:'Viết thư hồi âm, kèm chút lễ mọn',s:`Tốn khoảng ${fm(gift)}`,c:()=>G.money()>=gift,f:c=>{i.addRel(R(3,6));return 'Thư đi lại thưa thớt nhưng giữ được tình nghĩa.'+fx(c,{money:-gift,fame:1})}},
-  {l:'Để đó, không trả lời',f:c=>{i.addRel(-R(1,3));return ''}}]}}),
+  {l:'Để đó, không trả lời',f:c=>{i.addRel(-R(1,3));return 'Lá thư nằm dưới chồng sổ. Chờ mãi không thấy hồi âm, bên ấy cũng thôi hỏi.'}}]}}),
 
 HG('near',{id:'hg_n_sugia',t:'Sứ giả đi ngang',hw:1,hcd:48,
  x:(c,d)=>{const i=I(d);return i?`Người của ${esc(i.name)} đi ngang vùng mình, trời tối nên ghé xin nghỉ chân. Họ mang theo ${pick(['một chuyến lễ gửi quan địa phương','thư từ gửi họ hàng','hàng gấp giao cho bạn buôn'])}. Tiếp đón thế nào, nhà họ sẽ nghe lại cả.`:'Có khách ghé nghỉ chân.'},
  o:(c,d)=>{const i=I(d);if(!i)return nope;const feast=cost(i,0.04,8);return [
   {l:'Đón tiếp chu đáo, đưa họ một đoạn đường',s:`Tốn khoảng ${fm(feast)}`,c:()=>G.money()>=feast,f:c=>{i.addRel(R(4,8));return 'Về đến nhà, sứ giả kể lại với gia chủ rằng ở đó có một nhà biết đạo khách.'+fx(c,{money:-feast,fame:R(1,3),tam:2})}},
-  {l:'Cho nghỉ nhờ một đêm, cơm nước đạm bạc',f:c=>{i.addRel(R(1,3));return ''}},
-  {l:'Nói nhà chật, mời họ sang nhà khác',f:c=>{i.addRel(-R(3,6));return fx(c,{fame:-1})}}]}}),
+  {l:'Cho nghỉ nhờ một đêm, cơm nước đạm bạc',f:c=>{i.addRel(R(1,3));return 'Một mâm rau dưa, mấy chiếc chiếu trải ngoài hiên. Sáng ra họ cảm ơn rồi đi sớm.'}},
+  {l:'Nói nhà chật, mời họ sang nhà khác',f:c=>{i.addRel(-R(3,6));return 'Đoàn người dắt ngựa đi tiếp trong tối. Người đi đầu ngoảnh lại nhìn cổng nhà mình.'+fx(c,{fame:-1})}}]}}),
 
 HG('near',{id:'hg_n_tindon',t:'Tin đồn về một nhà có tiếng',hw:0.9,hcd:60,
  x:(c,d)=>{const i=I(d);if(!i)return 'Có tin đồn.';const good=GD(d);
   return good?`Người đi buôn kể ${esc(i.name)} ở ${esc(i.seat)} vừa có chuyện vui: ${pick(['con cháu thi đỗ cao','gia chủ được triều đình ban thưởng','làm ăn khấm khá, mở thêm cơ sở mới'])}.`:`Người đi buôn kể ${esc(i.name)} ở ${esc(i.seat)} vừa gặp chuyện không hay: ${pick(['bị kiện cáo kéo dài','con cháu gây tai tiếng','gặp hỏa hoạn thiệt hại nặng'])}.`},
  o:(c,d)=>{const i=I(d);if(!i)return nope;const good=GD(d);const gift=cost(i,0.04,8);return good?[
   {l:'Gửi thư và lễ mừng',s:`Tốn khoảng ${fm(gift)}`,c:()=>G.money()>=gift,f:c=>{i.addRel(R(5,9));return 'Họ cảm động vì nhà ở xa mà còn nhớ.'+fx(c,{money:-gift,fame:1,tam:2})}},
-  {l:'Chỉ mừng thầm, không gửi gì',f:c=>''}]:[
+  {l:'Chỉ mừng thầm, không gửi gì',f:c=>'Tự rót một chén uống mừng. Nhà bên ấy chắc cũng không biết.'}]:[
   {l:'Gửi thư hỏi thăm và chút giúp đỡ',s:`Tốn khoảng ${fm(gift)}`,c:()=>G.money()>=gift,f:c=>{i.addRel(R(8,13));return 'Lúc hoạn nạn mới biết ai là người nhớ. Họ ghi nhận.'+fx(c,{money:-gift,fame:R(1,3),tam:3})}},
-  {l:'Giữ khoảng cách, đợi xem sao',f:c=>{i.addRel(-R(0,2));return ''}},
+  {l:'Giữ khoảng cách, đợi xem sao',f:c=>{i.addRel(-R(0,2));return 'Không hỏi thăm, cũng không góp lời với ai. Chờ xem chuyện ngã về đâu.'}},
   {l:'Nhân lúc họ sa sút, thêu dệt thêm cho thiên hạ nghe',f:c=>{i.addRel(-R(12,18));return 'Tin lan rất nhanh, và truyền lại đến tai họ. Người ta bảo nhà mình thích dẫm lên kẻ ngã.'+fx(c,{fame:-R(3,6),tam:-3})}}]}}),
 
 HG('near',{id:'hg_n_thuonglai',t:'Thương nhân thân tín của danh gia',hw:0.9,hcd:60,hc:(hd,o,i)=>i&&i.rel>=-10,
@@ -120,7 +120,7 @@ HG('near',{id:'hg_n_thuonglai',t:'Thương nhân thân tín của danh gia',hw:0
  o:(c,d)=>{const i=I(d);if(!i)return nope;const cap=cost(i,0.1,16);return [
   {l:['quan','nguy'].includes(c.job)?'Góp vốn nhận cả mối hàng, nhờ người quen đứng ra bán':'Nhận cả mối hàng, bán lại trong vùng',s:`Bỏ ra khoảng ${fm(cap)}`,c:()=>G.money()>=cap,r:[{eq:0.5,khau:0.5,ql:0.3},DW(0.62,46)],y:c=>{i.addRel(R(3,6));return (['quan','nguy'].includes(c.job)?'Người quen đứng tên bán giúp. ':'')+'Hàng chạy nhanh, lãi khá. Thương nhân hứa lần sau lại ưu tiên nhà mình.'+fx(c,{money:Math.round(cap*0.35),fame:1,tam:3})},n:c=>{i.addRel(R(0,2));return 'Hàng ế vài tháng mới bán hết, lãi chẳng bao nhiêu.'+fx(c,{money:-Math.round(cap*0.08),tam:-2})}},
   {l:'Nhận một phần nhỏ cho có tình',s:`Bỏ ra khoảng ${fm(Math.round(cap/3))}`,c:()=>G.money()>=Math.round(cap/3),f:c=>{i.addRel(R(1,3));return 'Lãi ít nhưng giữ được quan hệ.'+fx(c,{money:Math.round(cap/3*0.12)})}},
-  {l:'Từ chối, nhà mình không buôn thứ ấy',f:c=>''}]}}),
+  {l:'Từ chối, nhà mình không buôn thứ ấy',f:c=>'Thương nhân gật đầu, uống hết tuần trà rồi sang nhà kế.'}]}}),
 
 HGK('near',{id:'hg_kn_khach',t:'Khách quý để lại một món',hw:0.5,hcd:200,
  hc:(hd,o,i)=>i&&i.rel>=15,
@@ -128,6 +128,6 @@ HGK('near',{id:'hg_kn_khach',t:'Khách quý để lại một món',hw:0.5,hcd:2
  o:(c,d)=>{const i=I(d);if(!i)return nope;const g=GIVE[i.kind]||GIVE.nong;return [
   {l:'Nhận, viết thư cảm tạ',f:c=>{i.addRel(R(4,8));return 'Món quà không đắt nhưng hợp đúng lúc, dùng được lâu dài.'+fx(c,{[g.s]:R(1,3),fame:R(1,3),tam:4})}},
   {l:'Nhận, kèm lễ đáp trả tương xứng',s:`Tốn khoảng ${fm(cost(i,0.05,10))}`,c:()=>G.money()>=cost(i,0.05,10),f:c=>{i.addRel(R(8,12));return 'Hai nhà có qua có lại, tình nghĩa thêm sâu dù cách xa.'+fx(c,{money:-cost(i,0.05,10),[g.s]:R(1,3),fame:R(2,4),tam:5})}},
-  {l:'Từ chối khéo, nói không dám nhận',f:c=>{i.addRel(-R(2,5));return fx(c,{tam:-1})}}]}})
+  {l:'Từ chối khéo, nói không dám nhận',f:c=>{i.addRel(-R(2,5));return 'Vái ba vái mà không nhận. Người ta khen khiêm tốn, trong bụng thì không vui.'+fx(c,{tam:-1})}}]}})
 ];
 });

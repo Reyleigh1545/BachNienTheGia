@@ -23,9 +23,9 @@ return [
    kien:{l:'Nhận lời hứa làm chứng, đỡ lời cho nhà khi cần',f:cc=>{G.cf(15,'Có người đứng về phía nhà');return 'Tiếng tăm nhà mình có tình có nghĩa lan ra.'+fx(cc,{cfame:6,on:2})}},
    bi_ep:{l:'Nhận lòng trung, để người ấy làm tai mắt trong vùng',f:cc=>{return 'Từ đó nhà biết sớm chuyện trong vùng, ít bị bất ngờ.'+fx(cc,{on:4,cfame:4,eq:2})}},
    mat_nghe:{l:'Nhận người ấy làm tay đắc lực',f:cc=>{const b=(S().biz||[])[0];if(b){b.bonus=Math.min(0.5,(b.bonus||0)+0.06);return 'Cơ sở có người tận tâm, sổ sách khởi sắc.'+fx(cc,{on:2})}return 'Người ấy giúp việc nhà không công cả mùa.'+fx(cc,{money:m(8),on:2})}},
-   con_hoc:{l:'Nhận lễ tạ của đứa con nay đã thành người',f:cc=>fx(cc,{money:m(R(8,16)),cfame:6,tam:5})},
-   thien_tai:{l:'Nhận vốn và công sức đáp lại',f:cc=>fx(cc,{money:m(R(14,24)),tam:5})},
-   no:{l:'Nhận lại cả vốn lẫn lãi',f:cc=>fx(cc,{money:m(R(16,26)),tam:4})}}[d.kho]||{l:'Nhận lễ tạ',f:cc=>fx(cc,{money:m(8),tam:3})};
+   con_hoc:{l:'Nhận lễ tạ của đứa con nay đã thành người',f:cc=>'Đứa trẻ năm nào nay đã thành người, vái nhà mình như vái người thân. Cả xóm đều biết chuyện.'+fx(cc,{money:m(R(8,16)),cfame:6,tam:5})},
+   thien_tai:{l:'Nhận vốn và công sức đáp lại',f:cc=>'Người ấy về kèm mấy tay thợ, làm liền nửa tháng rồi mới chịu ngồi uống chén nước.'+fx(cc,{money:m(R(14,24)),tam:5})},
+   no:{l:'Nhận lại cả vốn lẫn lãi',f:cc=>'Tiền gói trong vải đỏ, đếm từng xâu. Nợ trả xong, người ấy thở ra một hơi dài.'+fx(cc,{money:m(R(16,26)),tam:4})}}[d.kho]||{l:'Nhận lễ tạ',f:cc=>'Lễ để trên bàn, chuyện cũ nhắc lại tới tuần trà thứ ba.'+fx(cc,{money:m(8),tam:3})};
   return [take,{l:'Chỉ nhận tấm lòng, xin giữ tình lâu dài',f:cc=>{G.tie.rel(n,15,'không nhận hậu tạ');G.tie.on(n,6);return `${esc(n.n)} càng nể trọng nhà mình.`+fx(cc,{cfame:4,tam:4,eq:2})}}]}}
 ];
 });

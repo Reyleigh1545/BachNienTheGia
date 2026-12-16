@@ -1614,3 +1614,56 @@ Chưa sửa gì, chờ chủ dự án bảo.
 > mày giúp tao tạo thêm avatar trước đã rồi push 1 thể lên Git
 
 *Kết quả (15/12, d.1.5.135):* thêm ba khuôn nam_17, nam_18, nu_18 và bù ảnh nhà sư, đạo sĩ, ăn mày, hoàng bào còn thiếu: 102 ảnh mới, tổng 29 khuôn, 829 ảnh; đã soi từng tấm, vẽ lại các tấm hỏng. Push `.132` tới `.135`, không gộp `main`.
+
+## Tin 81 (15/12)
+
+> Mình chơi thử bản .135 được 2 năm trong game: chạy ổn, không có lỗi nào hiện lên màn hình, nhưng hộp sự kiện ngẫu nhiên vẫn mất khi tải lại trang.
+>
+> • Mất hộp khi tải lại: thử 2 lần thì mất cả 2. Hộp cố định như hôn lễ thì vẫn còn, nên bản .133 mới giữ được loại hộp này.
+> • Nhịp hộp: tháng 8 tới tháng 12 năm 1 không có hộp nào, rồi đầu năm 2 và năm 3 ra liền 2 đến 3 hộp.
+> • Nhiễm dịch: hộp ghi sức khỏe −31 nhưng thẻ người chỉ giảm 20.
+> • Bản đồ mới: chạy tốt, nhìn đẹp, chỉ vài tên địa danh bị hình núi che.
+
+*Kết quả kiểm (15/12, d.1.5.136):*
+- **Mất hộp khi tải lại: đúng lỗi, đã sửa.** Hộp ngẫu nhiên lúc hiện đã ghi hồi chiêu, nạp lại thì chính hồi chiêu ấy chặn nó. Tải lại trang thật: .135 còn 1/6 hộp, .136 còn 8/8. Test cũ của .133 dùng cờ ép nên không lộ.
+- **Nhịp hộp: đúng như báo, chưa sửa, chờ chọn cách.** 24 ván ba năm đầu: 15 ván có từ 5 tháng trống liền; tháng 1 dồn nhất vì hộp nhắc gia quy mỗi năm.
+- **Nhiễm dịch: chưa tái hiện được.** 400 lần chọn, số ghi khớp số trừ thật. Hồi sức tự nhiên khoảng 4 đến 13 điểm trong 6 tháng tùy việc rảnh, có thể là phần chênh nếu xem thẻ sau vài tháng.
+- **Tên bản đồ bị che: đúng lỗi, đã sửa.** Dấu của nơi vẽ sau đè lên tên nơi vẽ trước; nay vẽ tên sau cùng, tên vướng dấu thì lật lên trên.
+- *Chủ dự án chọn qua hộp (15/12):* nhịp hộp: "Giữ nguyên, chơi thêm".
+
+## Tin 82 (16/12)
+
+> Tao mới tải lên 1 file save và 1 bản đánh giá chi tiết quá trình chơi và đánh giá game của một bản save khác
+
+*Kết quả kiểm (16/12, d.1.5.137).* Hai tệp: save họ Nam Cung năm 32 (358 hộp) và bản đánh giá chơi tay họ Biện, họ Yên, họ Lý tới năm 26 trên bản .135.
+
+Lỗi thật, đã sửa:
+- **Thẻ gia phả ghi sai sức khỏe:** chia 1,5 từ thời trần 150. Đây cũng là lời giải của "Nhiễm dịch −31 mà thẻ giảm 20" ở Tin 81, lần trước kiểm chưa ra.
+- **Kỳ vật càng hỏng càng khó** (tự tìm từ save: 17 lần hỏng liền từ năm 5 tới năm 28): điểm tích lũy cộng vào độ khó thay vì trừ. Rà cả kho ra 12 chỗ ngược: kỳ vật, học thuốc, tình duyên, môn phái, bạn quan, phả hệ, hòa giải kiện đất, nhận lỗi với họ khác.
+- Y quan ở tỉnh, phủ, huyện bị giao xử án, bắt trộm; nay làm việc thuốc.
+- Lời kể "Được thăng chức", "Chức về tay" trong khi luật chỉ ghi công khảo.
+- Tên ghế lộ "(1)", "(2)"; nhãn thô "dong_lieu"; người lạ ghi "người quen"; người mang ơn nhà mình ghi "ân nhân".
+- Đi đường vòng tránh cướp rồi tháng sau gặp lại y nguyên.
+- Trường thọ và Đoản mệnh cùng một đứa trẻ; trẻ đi học ghi "Nhàn rỗi"; chuyện con dâu mẹ chồng khi không có mẹ chồng.
+- Tù binh: chuộc một phần mà về hết; nay phần còn lại thả dần hai năm.
+- Kết L6 Tha hương không ai tới được; nay tự bỏ xứ là L6, bị siết nợ là L2.
+- Trình duyệt chết thì mất tới mười một tháng; nay tự lưu khoảng 20 giây một lần khi chạy.
+- Nhật ký hộp của lời xin gia quy ghi nhầm lựa chọn của hộp sau (tự tìm từ save).
+- Chữ: "9.900 lạng" thay vì đồng, "gấp 4.24 lần", hai dấu chấm, "họ Hạng" đầu câu, "quan huyện" ở Thiên Kinh, cha hay mẹ của người mất, garô, gọi loa, thú y, phỏng vấn, bệnh dại "phát nhưng nhẹ". Nhà có phẩm tước không bị bắt sưu xây cung; nhà giàu hay ở thành không nuôi lợn.
+
+Đã sửa từ .136: mất hộp khi tải lại, chọn người ra mặt làm mất bảo vệ hộp, tên trên bản đồ.
+
+Không phải lỗi: "Bù cho người không đủ tiền tự lo" nhảy vì chỉ bù khi túi riêng dưới hai tháng ăn tiêu; lương gia chủ vào quỹ là phần còn lại sau khi gia chủ giữ túi riêng; cử nhân vẫn giữ nghề cũ; thu hoạch từ đất phong; thuốc lá Tây được phép (mục bối cảnh).
+
+*Chủ dự án trả lời hộp "Làm việc nào trước" (16/12; bốn lựa chọn: rải việc dồn tháng 3, viết câu kể còn thiếu, dừng bằng phím và hộp sảy thai, chưa làm):*
+
+> sao tao thấy lựa chọn nào cũng là lỗi cần sửa mà lại chỉ cho chọn một thế
+
+Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; `.139` viết câu kể. Lần sau việc nào là lỗi thì làm luôn, chỉ hỏi khi thật sự có hai hướng.
+
+*Đã làm (16/12, d.1.5.138):*
+- Rải việc năm: trước, 7/9 hộp bệnh, 3/3 tin người quen mất, 5/5 lần lạm thu rơi vào tháng 3; nay rải đủ 12 tháng. Thi, khảo công, thu thuế giữ tháng thật.
+- Phím cách dừng, chạy tiếp; nút dừng ngoài hộp.
+- Sảy thai có hộp riêng, bốn cách gượng dậy.
+
+*Đã làm (16/12, d.1.5.139):* viết câu kể riêng cho khoảng 500 kết quả lựa chọn trước để trống hoặc chỉ có một hai chữ. Còn lại của bản đánh giá: kết L5 Loạn thế chưa có chỗ kích hoạt, cảnh quê ở nhà giàu trong thành, trạng thái họ khác đổi đột ngột. Tiện tay sửa lỗi cũ bộ kiểm lộ ra: chín chỗ mua hay được cấp đất mà không hiện dòng cộng đất, và một chỗ thua kiện vẫn được giữ đất.

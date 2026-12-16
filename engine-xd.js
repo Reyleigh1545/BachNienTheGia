@@ -26,7 +26,7 @@ function sheetHTML(c){const S=X.S;
     if(c.job==='hiep'){h+=G.gh?G.gh.card(c):''} /* d.1.5.84: thẻ giang hồ (engine-gh.js) */
     const r=nextReq(c);if(r)h+=`<div class="kvline muted">Lên ${esc(J.lv[c.lv+1].n.toLowerCase())}: ${Object.entries(r).filter(([k])=>k!=='land').map(([k,v])=>k==='m'?`thông thạo ${v}`:k==='fame'?`danh vọng ${v}`:k==='degree'?'đỗ cử nhân':k==='flag'?(v==='thuyen'?'thuyền lớn':'cơ duyên riêng'):`${SN[k]} ${v}`).join(', ')||'thêm ruộng'}</div>`;
   }else if(a<16)h+=`<div class="kvline muted">${a>=6&&c.school!=='nha'?esc((SCHOOL[a<10?1:a<14?2:3][c.school]||{n:'Đi học'}).n):'Còn nhỏ'}${c.appr&&JOBS[c.appr]&&a>=6?' · học nghề '+JOBS[c.appr].n.toLowerCase():''}${Object.keys(c.pre).length?' · đã học việc '+Object.entries(c.pre).map(([j,v])=>`${JOBS[j].n.toLowerCase()} ${Math.round(v)}`).join(', '):''}</div>`;
-  else h+=`<div class="kvline muted">${c.job==='huu'?'An hưởng tuổi già':c.flags.jobRetry>S.t?'Trượt phỏng vấn, đợi năm sau':'Chưa có nghề'}</div>`;
+  else h+=`<div class="kvline muted">${c.job==='huu'?'An hưởng tuổi già':c.flags.jobRetry>S.t?'Xin việc chưa được, đợi năm sau':'Chưa có nghề'}</div>`;
   h+=`<div class="acts">`;
   const can=(k,l,dis)=>h+=`<button class="btn small" data-do="${k}" ${dis?'disabled':''}>${l}</button>`;
   if(bigAvail(c).length)can('big','Việc lớn');
@@ -305,7 +305,7 @@ function rulechgPopup(h,it){const S=X.S;const k=it.k;if(!S.rules.includes(k)){se
     {l:'Bỏ đi',f:x=>{dropRule(k);fans.forEach(p=>{if(axv(p,'ht')<60){addRel(p,h,-6)}});return 'Gia quy được sửa theo ý gia chủ mới.'}},
     {l:'Giữ phép cũ',f:x=>{fans.forEach(p=>addRel(p,h,3));return 'Gia chủ nén lòng, giữ lời tổ dặn.'+fx(h,{tam:-3})}}])}
 function rulepropPopup(p,it){const S=X.S;const h=head();const k=it.k;if(!h||S.rules.includes(k)){setTimeout(nextPopup,0);return}const full=S.rules.length>=ruleSlots();
-  choicePopup(h,'Gia quy',`${p.given} đề nghị gia quy`,`${esc(nameOf(p))} xin gia chủ thêm điều "${esc(RULES[k].n)}" vào gia quy: ${esc(RULES[k].d.toLowerCase())}.${full?' Gia quy đã đủ chỗ, muốn thêm phải bỏ một điều cũ.':''}`,[
+  choicePopup(h,'Gia quy',`${p.given} đề nghị gia quy`,`${esc(nameOf(p))} xin gia chủ thêm điều "${esc(RULES[k].n)}" vào gia quy: ${esc((s=>s.charAt(0).toLowerCase()+s.slice(1))(String(RULES[k].d).replace(/\.\s*$/,'')))}.${full?' Gia quy đã đủ chỗ, muốn thêm phải bỏ một điều cũ.':''}`,[
     {l:'Chấp thuận',c:()=>!full,f:x=>{addRule(k,'theo đề nghị của '+p.given);addRel(p,h,8);return 'Người đề nghị mừng rỡ, cả họ khen gia chủ biết nghe.'}},
     {l:'Để lúc khác',f:x=>{addRel(p,h,-3);return `${esc(p.given)} hơi thất vọng.`}}])}
 function ruleforcePopup(h,it){const S=X.S;const k=it.k;
@@ -318,10 +318,12 @@ function ruleMonth(){const S=X.S;
   if(rule('kinhto')){}if(rule('thuhuong'))cf(0.2,'Thư hương truyền gia');
   if(rule('camxa'))for(const id in S.hh){if(S.hh[id].life>3)S.hh[id].life=3}
   if(rule('nghiadien')){if(S.lastNet>0)S.money-=Math.round(S.lastNet*0.05);branches().forEach(id=>{const h=S.hh[id];if(h.money<0&&S.money>-h.money+mm(2)){S.money+=h.money;log(`Nghĩa điền giúp ${h.name} trả ${money(-h.money)} nợ.`,'gd');h.money=0}})}}
-function npCardInfo(n){const p=npPseudo(n);return {id:n.id,np:1,g:n.g,age:age(p),dead:n.ok===0,name:n.n,tuoc:'',sub:(n.vaiTxt||'người quen'),inc:null,incTxt:'',av:avatarSVG(p,76),title:n.nghe||''}}
+/* d.1.5.137 (Tin 82): người mới gặp lần đầu cũng bị ghi "người quen"; chỉ có vai ấy thì ghi nghề, lai lịch ngắn của họ */
+function npSub(n){const v=n.vaiTxt||'người quen';if(v!=='người quen')return v;const g=String(n.nghe||'').split(',')[0].trim();return g&&g.length<=34?g:v}
+function npCardInfo(n){const p=npPseudo(n);return {id:n.id,np:1,g:n.g,age:age(p),dead:n.ok===0,name:n.n,tuoc:'',sub:npSub(n),inc:null,incTxt:'',av:avatarSVG(p,76),title:n.nghe||''}}
 function npPseudo(n){const S=X.S;const w=String(n.n).split(' ');return {id:n.id,surname:w[0],given:w.slice(1).join(' ')||w[0],g:n.g,born:n.born,job:n.job||'none',lv:n.lv||0,tam:50,tuoc:0,dead:n.ok===0?(n.dead==null?S.t:n.dead):null,flags:{},_np:1,_nghe:n.nghe,_vai:n.vai}}
 function npSum(n){const t=n.now||n.st;return t?[['trí',t.tri],['võ',t.vo],['mị',t.mi],['EQ',t.eq]].filter(x=>x[1]!=null).map(x=>x[0]+' '+Math.round(x[1])).join(', '):''}
-function npCard(n,solo){const p=npPseudo(n);const a=age(p);const sub=(n.vaiTxt||'người quen');return `<button type="button" class="evcard npcard${solo?' solo':''}" data-ncard="${n.id}" title="Bấm để xem người này${n.nghe?': '+esc(n.nghe):''}"><span class="evav">${avatarSVG(p,solo?72:52)}<span class="evage">${a}</span></span><span class="evtx"><b>${esc(n.n)}</b><small>${esc(sub)}</small></span></button>`}
+function npCard(n,solo){const p=npPseudo(n);const a=age(p);const sub=npSub(n);return `<button type="button" class="evcard npcard${solo?' solo':''}" data-ncard="${n.id}" title="Bấm để xem người này${n.nghe?': '+esc(n.nghe):''}"><span class="evav">${avatarSVG(p,solo?72:52)}<span class="evage">${a}</span></span><span class="evtx"><b>${esc(n.n)}</b><small>${esc(sub)}</small></span></button>`}
 function npSheet(id){const S=X.S;const n=npGet(id);if(!n||typeof document==='undefined')return;const old=document.getElementById('npov');if(old)old.remove();
   const p=npPseudo(n);const a=age(p);const rel=n.rel||0;const rt=rel>=45?'thân thiết':rel>=20?'có tình':rel>=0?'bình thường':rel>=-25?'lạnh nhạt':'có hiềm khích';
   const traits=(typeof G!=='undefined'&&G.npc&&n.sub)?G.npc.desc(n):'';const st=n.now||n.st||{};const past=(n.past||[]).slice(-3).map(x=>x.x).filter(Boolean);
@@ -519,7 +521,7 @@ function kingMonth(){const EVMAP=X.EVMAP;const S=X.S;const d=S.dyn;if(!d||!d.k||
   const t=kingT();if((t==='hon'||t==='bao')&&S.t%12===6)alive().forEach(p=>{if(inClan(p)&&p.job==='quan')p.liem=Math.max(0,p.liem-1)});
   if(!chance(0.02))return;const W={tt_tuyen_tu:t==='hon'||t==='bao'?2:0.3,tt_xay_cung:t==='bao'?2:t==='hon'?1.2:0.2,tt_suu_thue:t==='hon'||t==='bao'||d.qk<25?1.5:0.2,
     tt_dai_xa:S.t-(d.newT||-99)<=12?2:t==='minh'?0.4:0,tt_an_dien:S.t-(d.newT||-99)<=24?1.5:0,tt_vi_hanh:t==='minh'?0.25:0.03,tt_cau_hien:t==='minh'?1:0.2,tt_dan_bien:d.loan>=55?1.5:0};
-  const TTOK={tt_cau_hien:()=>{const e=X.EVMAP.tt_cau_hien;return !!(e&&(!e.c||e.c(head())))}, /* d.1.5.73: hết hộp một nút "Đành để cơ hội trôi qua" */
+  const TTOK={tt_xay_cung:()=>!alive().some(p=>inClan(p)&&inMain(p)&&(p.job==='quan'||p.tuoc)), /* d.1.5.137 (Tin 82): nhà có phẩm tước được miễn sưu dịch */tt_cau_hien:()=>{const e=X.EVMAP.tt_cau_hien;return !!(e&&(!e.c||e.c(head())))}, /* d.1.5.73: hết hộp một nút "Đành để cơ hội trôi qua" */
     tt_tuyen_tu:()=>alive().some(p=>inClan(p)&&inMain(p)&&p.g==='nữ'&&!p.spouse&&!p.away&&age(p)>=15&&age(p)<=22&&p.mi>=90)}; /* d9.12: lệnh tuyển tú chỉ gửi khi nhà có con gái đủ mị lực, tránh hộp một lựa chọn trơn */
   const L=Object.entries(W).filter(([id,w])=>w>0&&EVMAP[id]&&(S.cool[id]||-1e9)<=S.t&&(!TTOK[id]||TTOK[id]()));if(!L.length)return;let tot=L.reduce((s,x)=>s+x[1],0),r=Math.random()*tot;
   for(const [id,w] of L){r-=w;if(r<=0){S.cool[id]=S.t+48;enqueue('ev',S.head,{ev:id,data:{}});return}}}

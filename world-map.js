@@ -258,6 +258,8 @@ let VP=null,RAF=0;
 function veLai(){if(RAF)return;RAF=requestAnimationFrame(()=>{RAF=0;if(VP&&VP.isConnected)ve(VP)})}
 function zOf(){return V.s<0.32?0:V.s<0.6?1:V.s<1.05?2:V.s<1.7?3:4}
 const thay=(m,z)=>m.lv<=z&&!(z===0&&m.trai);
+/* độ cao nhãn so với dấu: mặc định dưới dấu (nhà mình ở trên), nhanTrung lật sang phía kia khi vướng dấu khác */
+const tyOf=m=>m.ty!=null?m.ty:m.lc==='lt'?-19:16;
 const nhanThay=(m,z)=>!!m.lab&&!m.an&&!(z===0&&((m.st&&!m.kinh)||m.nha));
 /* lớp nền (ảnh, ô ảnh cao, chữ vùng, lãnh thổ, nét, vòng) vẽ vào canvas đệm rộng hơn khung 0,75 khung mỗi bên; lúc kéo, phóng chỉ dời, co giãn ảnh đệm,
    buông tay (apdung) hay ô ảnh vừa tải, cảnh đổi mới vẽ lại đệm. Dấu và nhãn vẽ thẳng mỗi khung (ít, đã lọc theo khung). */
@@ -290,14 +292,17 @@ function ve(vp){const cv=vp.querySelector('.wm-cv');if(!cv)return;const w=vp.cli
   x.drawImage(NEN.c,Math.round((NEN.wx*s+V.x)*dpr),Math.round((NEN.wy*s+V.y)*dpr),NEN.c.width*k,NEN.c.height*k);
   x.setLineDash([]);x.textAlign='center';x.textBaseline='alphabetic';
   /* dấu và nhãn, theo thứ tự dựng (dấu sau đè dấu trước) */
-  const pad=80;
+  const pad=80;const nhan=[];
   for(const m of SC.m){if(!thay(m,z))continue;const cx=m.x*s+V.x+m.ox,cy=m.y*s+V.y+m.oy;if(cx<-pad||cy<-pad||cx>w+pad||cy>h+pad)continue;
     x.setTransform(dpr,0,0,dpr,dpr*cx,dpr*cy);const hov=HOV===m;
     for(const o of m.ops){if(o.t!=null){x.font='700 6.5px sans-serif';x.fillStyle='#fff';x.fillText(o.t,o.x,o.y);continue}const st=o.st;
       let f=st.f,c=st.s;if(hov&&o.cls==='sy-n'){f='#fff3c9';c='#8f2614'}if(m.ta&&o.cls==='sy-v')c='#6b1f3a';
       if(f&&f!=='none'){x.globalAlpha=st.fo==null?1:st.fo;x.fillStyle=f;x.fill(o.p);x.globalAlpha=1}
       if(c){x.strokeStyle=c;x.lineWidth=st.w||1;x.lineCap=st.cap||'butt';x.lineJoin=st.join||'miter';x.stroke(o.p)}}
-    if(nhanThay(m,z)){const kc=KC[m.lc]||KC.lb;x.font=(z===1&&m.st&&m.lv===1)?'600 11px '+FONT:kc.f;const ty=m.lc==='lt'?-13:16;x.lineJoin='round';x.lineWidth=kc.w;x.strokeStyle='#efe4c8';x.strokeText(m.lab,0,ty);x.fillStyle=kc.c;x.fillText(m.lab,0,ty)}}
+    if(nhanThay(m,z))nhan.push([m,cx,cy])}
+  /* d.1.5.136 (Tin 81: "vài tên địa danh bị hình núi che"): vẽ hết dấu rồi mới vẽ nhãn, dấu nơi khác không đè lên tên; viền giấy dày hơn để đọc được trên núi đen */
+  x.lineJoin='round';x.strokeStyle='#efe4c8';
+  for(const [m,cx,cy] of nhan){x.setTransform(dpr,0,0,dpr,dpr*cx,dpr*cy);const kc=KC[m.lc]||KC.lb;x.font=(z===1&&m.st&&m.lv===1)?'600 11px '+FONT:kc.f;const ty=tyOf(m);x.lineWidth=kc.w+1.8;x.globalAlpha=0.9;x.strokeText(m.lab,0,ty);x.globalAlpha=1;x.fillStyle=kc.c;x.fillText(m.lab,0,ty)}
   x.setTransform(1,0,0,1,0,0);danhDau(vp)}
 
 function html(selP,side){const W=WD();if(!W)return '';CUR=selP;
@@ -316,9 +321,13 @@ function danhDau(vp){const m=vp.querySelector('.wm-mk');if(!m)return;const xy=SE
 /* nhãn chồng nhau: giữ nhãn quan trọng (nhà mình, kinh, thành, quân), ẩn nhãn kém hơn; tính bằng tọa độ trong bộ nhớ */
 let NHAN=null;
 function nhanTrung(vp){const L=NHAN||(NHAN=SC.m.filter(m=>m.lab).sort((a,b)=>a.uu-b.uu));const w=vp.clientWidth,h=vp.clientHeight;const giu=[];const z=zOf();
+  const dau=SC.m.filter(m=>m.ops.length&&thay(m,z)).map(m=>{const cx=m.x*V.s+V.x+m.ox,cy=m.y*V.s+V.y+m.oy;return [cx-6,cy-7,cx+6,cy+5,m]}).filter(q=>q[2]>-200&&q[0]<w+200&&q[3]>-50&&q[1]<h+50);
   for(const o of L){if(!thay(o,z)||(z===0&&((o.st&&!o.kinh)||o.nha))){o.an=false;continue}
-    const cx=o.x*V.s+V.x+o.ox,cy=o.y*V.s+V.y+o.oy+(o.lc==='lt'?-13:16);if(cx<-200||cy<-50||cx>w+200||cy>h+50){o.an=false;continue}
-    const b=[cx-o.w/2,cy-o.h+2,cx+o.w/2,cy+2];const dung=giu.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);o.an=dung;if(!dung)giu.push(b)}}
+    const md=o.lc==='lt'?-19:16;o.ty=md;const cx=o.x*V.s+V.x+o.ox,cy=o.y*V.s+V.y+o.oy;if(cx<-200||cy<-50||cx>w+200||cy>h+50){o.an=false;continue}
+    const hop=ty=>[cx-o.w/2,cy+ty-o.h+2,cx+o.w/2,cy+ty+2];const cham=(b,q)=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1];
+    const trong=ty=>!giu.some(q=>cham(hop(ty),q));const vuong=ty=>dau.some(q=>q[4]!==o&&cham(hop(ty),q));
+    const L2=o.ops.length?[md,md===16?-11:18]:[md];let ty=L2.find(t=>trong(t)&&!vuong(t));if(ty==null)ty=L2.find(trong);
+    o.an=ty==null;if(ty!=null){o.ty=ty;giu.push(hop(ty))}}}
 /* dấu dưới con trỏ (tọa độ trong khung), dấu vẽ sau thắng */
 let HOV=null;
 function trung(sx,sy){const z=zOf();for(let i=SC.m.length-1;i>=0;i--){const m=SC.m[i];if(!m.key||!thay(m,z))continue;const cx=m.x*V.s+V.x+m.ox,cy=m.y*V.s+V.y+m.oy;if(Math.abs(cx-sx)<=13&&Math.abs(cy-sy)<=13&&Math.hypot(cx-sx,cy-sy)<=13)return m}return null}

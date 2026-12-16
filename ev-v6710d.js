@@ -11,7 +11,7 @@ V({id:'kn_gieng_nuoc_ngot',cyc:[20,40],t:'Mạch nước ngầm trong vườn',t
  x:c=>`Đào móng sửa bếp, người nhà đụng phải mạch nước ngầm ngọt hiếm thấy. Cả xóm vốn phải gánh nước từ xa, nghe tin kéo đến xem.`,
  o:c=>[{l:'Đào giếng lớn, cho cả xóm cùng dùng',c:()=>G.money()>=m(3),f:c=>'Giếng xong, người xóm xếp hàng xin nước. Tên họ nhà được nhắc mỗi sớm mai.'+fx(c,{money:-m(3),fame:7,hung:2,on:2,tam:5})},
   {l:'Giữ giếng cho nhà, thu tiền nước nhẹ',f:c=>'Có thêm nguồn thu nhỏ, nhưng có người trong xóm phàn nàn.'+fx(c,{money:m(5),fame:-1,tam:1})},
-  {l:'Lấp đi, sợ động mạch đất',f:c=>''}]}),
+  {l:'Lấp đi, sợ động mạch đất',f:c=>'Đổ đất ba ngày mới kín. Xóm giềng lại quảy thùng đi gánh nước xa.'}]}),
 V({id:'kn_cau_dat_cat',cyc:[25,50],t:'Cây cầu tre cũ',tier:[0,5],
  x:c=>`Cây cầu tre bắc qua con rạch gần nhà mục nát, đi qua nguy hiểm. Dân hai bờ phải lội nước. Có người nói nhà ${N(c)} khá giả nhất vùng, nên lo việc này.`,
  o:c=>[{l:'Bỏ tiền xây cầu đá nhỏ',c:()=>G.money()>=m(10),f:c=>'Cầu xây xong, người hai bờ qua lại nhộn nhịp. Tên nhà khắc vào chân cầu.'+fx(c,{money:-m(10),fame:R(10,16),hung:3,on:3,tam:6})},

@@ -36,7 +36,7 @@ FX({id:'tl2_cho_tro_lai',t:'Thế lực cũ trỗi lại',c:c=>F('ngam').some(f=
  o:c=>{const f=F('ngam').filter(z=>z.yr>=12&&z.pow>=40&&z.rel!==0)[0];if(!f)return [{l:'Thôi',f:()=>''}];return [
   {l:f.rel>0?'Hẹn gặp lại, giữ mối cũ':'Gửi lễ xin giải hòa',c:()=>G.money()>=m(8),f:c=>{const _q2=(m(8));S().money-=_q2;f.rel=Math.round(f.rel/2)+5;return ('Hai bên nói chuyện kín, tình hình nguội đi một chút.'+fx(c,{fame:-1,tam:1}))+fx(c,{quyDa:-_q2})}},
   {l:'Báo quan, nhờ để mắt',f:c=>{f.pow=Math.max(0,f.pow-6);f.rel-=15;return 'Quan huyện cho người theo dõi. Thế lực kia càng nhớ mặt nhà mình.'+fx(c,{fame:3,tam:-2})}},
-  {l:'Mặc kệ, lo việc nhà',f:c=>''}]}}),
+  {l:'Mặc kệ, lo việc nhà',f:c=>'Lời nhắn để đó không đáp. Cửa đóng sớm hơn mọi hôm, đèn vẫn sáng trong buồng.'}]}}),
 FX({id:'tl2_cuu_tro_dan',t:'Dân chạy loạn xin nhờ',c:c=>F('noi').length>0&&G.tierIdx()>=1,w:0.9,
  x:c=>{const f=pickF('noi');return `Chiến sự giữa ${esc(f.n)} và quan quân khiến dân vùng bên chạy loạn, kéo đến làng nhà ${N(c)} xin chỗ ở và chút cháo. Ai cũng nhìn xem nhà khá giả nhất làng sẽ làm gì.`},
  o:c=>{const v=m(12);return [

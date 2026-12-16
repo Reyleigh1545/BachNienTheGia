@@ -20,7 +20,7 @@ return [
 /* ===================== Tuyến 1: nhập sĩ, từ áo vải đến triều đình ===================== */
 {id:'qt1_khuyen_hoc',t:'Khuyến học nhập sĩ',k:K,head:1,cd:120,w:0.6,c:c=>!!kidOf(c)&&G.tierIdx()>=1,
  x:c=>{const k=kidOf(c);if(!k)return "Chuyện học hành của con cháu.";return `${esc(k.given)} sáng dạ, thầy đồ bảo nếu được đầu tư thì có ngày đỗ đạt. Trong họ chưa mấy ai bước được vào cửa quan.`},
- o:c=>{const k=kidOf(c);if(!k)return [{l:"Cho qua",f:()=>""}];return [
+ o:c=>{const k=kidOf(c);if(!k)return [{l:"Cho qua",f:()=>'Con vẫn học như mọi đứa trong làng. Thầy đồ không nhắc lại chuyện ấy.'}];return [
   {l:`Mời danh sư về kèm cặp (${G.fmtMoney(m(20))})`,c:()=>G.money()>=m(20),ax:{yc:1},f:c=>{const _q1=(m(20));S().money-=_q1;return (`Danh sư khó tính nhưng dạy kỹ. ${esc(k.given)} tiến bộ trông thấy.`+fx(k,{tri:R(3,5),tam:2}))+fx(c,{quyDa:-_q1})}},
   {l:`Lập học điền nuôi con cháu đèn sách (${G.fmtMoney(m(45))})`,c:()=>G.money()>=m(45),s:'Mọi đứa trẻ đang đi học đều được lợi',f:c=>{const _q2=(m(45));S().money-=_q2;G.alive().filter(p=>G.inClan(p)&&G.age(p)>=6&&G.age(p)<18&&p.school!=='nha').forEach(p=>fx(p,{tri:R(1,2)}));return ('Ruộng học điền được lập, tiếng thơm lan khắp làng.'+fx(c,{cfame:4}))+fx(c,{quyDa:-_q2})}},
   {l:'Học được đến đâu hay đến đó',f:c=>'Chuyện học hành để tùy con cháu.'}]}},
@@ -52,7 +52,7 @@ return [
  o:c=>[...Q.FACK.map(k=>joinOpt(k)),{l:'Giữ mình trung lập',ax:{diem:1,dl:1},f:c=>'Không theo ai, cũng không ai che.'+fx(c,{risk:-5,fav:2})}]},
 {id:'qt1_chuc_beo',t:'Một chức quan béo bở',k:K,job:QQ,cd:96,c:c=>c.lv<7,
  x:c=>`Có người mách ${N(c)}: một chức béo bở sắp trống. Chỉ cần lo lót đúng chỗ là được.`,
- o:c=>{const fee=m(25*(c.lv+1));return [{l:`Đút lót để được chức (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2,tv:1},f:c=>{const _q3=(fee);S().money-=_q3;if(chance(0.7))return ('Chức về tay. Nhưng sổ sách của kẻ nhận bạc có tên mình.'+fx(c,{lv:1,cor:12}))+fx(c,{quyDa:-_q3});return ('Tiền mất, chức vào tay người trả cao hơn.'+fx(c,{cor:6,tam:-8}))+fx(c,{quyDa:-_q3})}},
+ o:c=>{const fee=m(25*(c.lv+1));return [{l:`Đút lót để được chức (${G.fmtMoney(fee)})`,vio:'trugian',c:()=>G.money()>=fee,ax:{thanh:-2,tv:1},f:c=>{const _q3=(fee);S().money-=_q3;if(chance(0.7))return ('Tên mình được đẩy lên đầu sổ xét. Nhưng sổ sách của kẻ nhận bạc có tên mình.'+fx(c,{lv:1,cor:12}))+fx(c,{quyDa:-_q3});return ('Tiền mất, chức vào tay người trả cao hơn.'+fx(c,{cor:6,tam:-8}))+fx(c,{quyDa:-_q3})}},
   {l:'Không màng',ax:{thanh:1,tiet:1},f:c=>'Giữ được tiếng sạch.'+fx(c,{liem:3})}]}},
 {id:'qt1_tiec_dong_lieu',t:'Đồng liêu mời dự tiệc',k:K,job:QQ,cd:48,
  x:c=>`Mấy đồng liêu rủ ${N(c)} dự tiệc ở tửu lâu. Trên bàn tiệc người ta nói nhiều chuyện không nói ở công đường.`,

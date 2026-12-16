@@ -45,8 +45,8 @@ LAW({id:'lw_29',t:'Người hàng xóm vay tiền',head:1,age:[25,75],tier:[2,6]
   {l:'Từ chối khéo',f:c=>'Hắn lủi thủi ra về.'}]}),
 LAW({id:'lw_22',t:'Mảnh đất bỏ hoang bên cạnh',head:1,age:[25,70],tier:[3,6],ms:1,c:c=>farmOk(),
  x:c=>`Bên cạnh đất nhà ${N(c)} có một mảnh đất công bỏ hoang, bờ ranh mờ. Quản gia nói chỉ cần dời cột mốc là thành đất nhà.`,
- o:c=>[{l:'Dời cột mốc',r:[{muu:0.6,khau:0.4},55],y:c=>{G.landDelta(1);return 'Không ai hay biết. Đất nhà rộng thêm một mẫu.'+fx(c,{fame:-1,liem:-4})},n:c=>'Bị người làng tố lên quan. Phải trả đất, nộp phạt.'+fx(c,{money:-m(40),fame:-6,liem:-4})},
-  pay('Xin cấp đất theo đúng lệ',30,{f:c=>{G.landDelta(1);return 'Quan huyện cấp văn tự đàng hoàng. Một mẫu ruộng thêm vào nhà.'+fx(c,{money:-m(30)})}}),
+ o:c=>[{l:'Dời cột mốc',r:[{muu:0.6,khau:0.4},55],y:c=>{const _ld=G.landDelta(1);return ('Không ai hay biết. Đất nhà rộng thêm một mẫu.'+fx(c,{fame:-1,liem:-4}))+_ld},n:c=>'Bị người làng tố lên quan. Phải trả đất, nộp phạt.'+fx(c,{money:-m(40),fame:-6,liem:-4})},
+  pay('Xin cấp đất theo đúng lệ',30,{f:c=>{const _ld=G.landDelta(1);return ('Quan huyện cấp văn tự đàng hoàng. Một mẫu ruộng thêm vào nhà.'+fx(c,{money:-m(30)}))+_ld}}),
   {l:'Bỏ ý định',f:c=>'Đất vẫn bỏ hoang.'}]}),
 /* ===================== GIANG HỒ ===================== */
 GH({id:'gj_01',ms:1,t:'Quán rượu bên đường',age:[18,60],w:0.8,
@@ -157,7 +157,7 @@ KN({id:'kn_45',ms:1,t:'Quyển da ghi võ công',age:[18,60],c:c=>c.vo>=50&&c.tr
 KN({id:'kn_89',t:'Cơ hội ngàn năm có một',u:'clan',cyc:[30,60],head:1,age:[30,70],tier:[2,6],ms:1,w:0.3,
  x:c=>`Người bạn cũ của cha ${N(c)} từ xa về, kể có một mối làm ăn vừa mở, người biết còn ít. Ông chỉ nói với mình, vì nhớ ơn nhà.`,
  o:c=>[pay('Hùn vốn lớn',100,{r:[{tri:0.6,eq:0.5},55],y:c=>'Mối làm ăn thành. Vốn về gấp hai.'+fx(c,{money:m(200)*1,cfame:3}),n:c=>'Mối làm ăn đổ bể. Người bạn xin lỗi, trả được một phần.'+fx(c,{money:-m(60)})}),
-  pay('Hùn nửa vốn',50,{r:[{tri:0.6,eq:0.5},65],y:c=>'Lãi ít mà chắc.'+fx(c,{money:m(80)}),n:c=>'Lỗ nhẹ.'+fx(c,{money:-m(25)})}),
+  pay('Hùn nửa vốn',50,{r:[{tri:0.6,eq:0.5},65],y:c=>'Lãi ít mà chắc.'+fx(c,{money:m(80)}),n:c=>'Giá xuống đúng lúc phải bán. Hụt mất một ít vốn.'+fx(c,{money:-m(25)})}),
   {l:'Chỉ nghe, không bỏ vốn',f:c=>'Nghe xong, cảm ơn. Nghe nói mối làm ăn sau đó khá.'}]}),
 /* ===================== THẾ GIỚI ===================== */
 TG({id:'tg_01',t:'Tin quân địch tập trung',head:1,age:[25,75],tier:[1,6],c:c=>!S().war,ms:1,w:0.6,

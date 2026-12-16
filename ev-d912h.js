@@ -64,14 +64,14 @@ E({id:'v641_vo_do',t:'Bổ dụng sau võ cử',fixed:1,k:'Võ cử',
 E({id:'lw_31',t:'Mua ruộng không văn tự',head:1,age:[22,80],c:c=>G.landOk(), /* d.1.5.112: mua đất là việc gia chủ */tier:[1,6],ms:1,w:0.5,
  x:c=>`Một người nghèo bán đất cho ${N(c)} giá rất rẻ, chỉ có lời nói, không có văn tự: "Ông cố tôi để lại cho, ai cũng biết". Giá chỉ bằng khoảng một phần ba giá thường.`,
  o:c=>{const base=Math.max(m(2),G.landCost());const l=Math.round(base*0.45),r=Math.round(base*0.3);return [
-  {l:`Mua, nhờ lý trưởng làm chứng (${FM(l)})`,c:()=>G.money()>=l,f:c=>{G.landDelta(1);return 'Lý trưởng ghi nhận, giấy tờ đàng hoàng. Một mẫu ruộng thêm vào nhà.'+fx(c,{money:-l,cfame:1})}},
-  {l:`Mua rẻ, không giấy tờ (${FM(r)})`,c:()=>G.money()>=r,r:[{tri:0.5,muu:0.4},50],y:c=>{G.landDelta(1);return 'Mua thành. Chưa ai tranh.'+fx(c,{money:-r})},n:c=>{G.landDelta(1);return 'Mua rồi con cháu người bán đến đòi, kiện ra quan. Mất cả tiền lẫn tiếng.'+fx(c,{money:-r,fame:-3,tam:-5})}},
+  {l:`Mua, nhờ lý trưởng làm chứng (${FM(l)})`,c:()=>G.money()>=l,f:c=>{const _ld=G.landDelta(1);return ('Lý trưởng ghi nhận, giấy tờ đàng hoàng. Một mẫu ruộng thêm vào nhà.'+fx(c,{money:-l,cfame:1}))+_ld}},
+  {l:`Mua rẻ, không giấy tờ (${FM(r)})`,c:()=>G.money()>=r,r:[{tri:0.5,muu:0.4},50],y:c=>{const _ld=G.landDelta(1);return ('Mua thành. Chưa ai tranh.'+fx(c,{money:-r}))+_ld},n:c=>'Mua rồi con cháu người bán đến đòi, kiện ra quan. Không có giấy tờ, đất phải trả, mất cả tiền lẫn tiếng.'+fx(c,{money:-r,fame:-3,tam:-5})},
   {l:'Từ chối',f:c=>'Người ấy bán cho người khác.'}]}}),
 E({id:'lw_36',t:'Ruộng quan bán rẻ',head:1,age:[22,80],c:c=>G.landOk(), /* d.1.5.112: mua đất là việc gia chủ */tier:[2,6],ms:1,w:0.4,
  x:c=>`Quan huyện cần tiền, mở bán ruộng công với giá hời cho nhà khá giả: chỉ bằng một nửa giá thường. Nhiều nhà lớn đang tính.`,
  o:c=>{const base=Math.max(m(2),G.landCost());const h=Math.round(base*0.5);return [
-  {l:`Mua hai mẫu (${FM(h*2)})`,c:()=>G.money()>=h*2&&G.landOk(),f:c=>{if(!G.landOk())return 'Nhà không có quan, tước nên không được đứng tên ruộng công.';G.landDelta(2);return 'Ruộng công về tay nhà. Quan huyện nhớ ơn.'+fx(c,{money:-h*2,fame:1})}},
-  {l:`Mua một mẫu (${FM(h)})`,c:()=>G.money()>=h&&G.landOk(),f:c=>{if(!G.landOk())return 'Nhà không có quan, tước nên không được đứng tên ruộng công.';G.landDelta(1);return 'Mua một mẫu vừa sức.'+fx(c,{money:-h})}},
+  {l:`Mua hai mẫu (${FM(h*2)})`,c:()=>G.money()>=h*2&&G.landOk(),f:c=>{if(!G.landOk())return 'Nhà không có quan, tước nên không được đứng tên ruộng công.';const _ld=G.landDelta(2);return ('Ruộng công về tay nhà. Quan huyện nhớ ơn.'+fx(c,{money:-h*2,fame:1}))+_ld}},
+  {l:`Mua một mẫu (${FM(h)})`,c:()=>G.money()>=h&&G.landOk(),f:c=>{if(!G.landOk())return 'Nhà không có quan, tước nên không được đứng tên ruộng công.';const _ld=G.landDelta(1);return ('Mua một mẫu vừa sức.'+fx(c,{money:-h}))+_ld}},
   {l:'Không mua',f:c=>'Nhà khác mua hết.'}]}}),
 /* ============ Ghen tuông: có tác nhân thật và hệ quả hôn nhân ============ */
 E({id:'ghen_tuong',t:'Ghen tuông',age:[18,60],c:c=>G.married(c)&&c.mi>=60,
@@ -94,7 +94,7 @@ E({id:'dao_si_xem_tuong',t:'Đạo sĩ xem tướng',age:[10,90],
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
   pay('Nghe xem, trả tiền công',1,{f:c=>{const k=pick(['quy','hoa','tai','sk']);if(k==='sk')return `Lão bảo: "Thọ tướng, cần giữ nếp ăn ngủ". Nhờ lời ấy mình biết chăm thân.`+fx(c,{money:-m(1),hpMax:1,suc:3,tam:3});if(k==='quy'){G.tie.later(n,c,'tie_quy_nhan_giup',R(24,60),{});addVai(n,'quy_nhan');return `Lão phán sẽ có quý nhân ở phương Bắc. Mấy năm sau quả có người tìm đến.`+fx(c,{money:-m(1),tam:3,eq:1})}if(k==='hoa'){G.tt.addProph(c,R(18,48),'hoa','của lão đạo sĩ');return `Lão phán một tai họa bất ngờ. Mình ghi lòng.`+fx(c,{money:-m(1),tam:-1,tri:1})}G.tt.addProph(c,R(18,48),'tai','của lão đạo sĩ');return `Lão phán một cơ hội làm ăn. Mình ghi lòng.`+fx(c,{money:-m(1),tam:2})}}),
   {l:'Hỏi ngược lại lão',r:[{tri:1,eq:0.5},55],y:c=>{G.tie.rel(n,10,'được hỏi thẳng');return 'Lão cười lớn, truyền cho một bí quyết dưỡng sinh.'+fx(c,{suc:5,hpMax:3,tam:4,qh:[n.n,10]})},n:c=>'Lão phẩy tay áo bỏ đi.'+fx(c,{tam:-1})},
-  {l:'Bỏ đi',f:c=>''}]}}),
+  {l:'Bỏ đi',f:c=>'Bước nhanh qua chợ. Phía sau, ông lão còn lẩm bẩm gì đó rồi quay sang người khác.'}]}}),
 /* ============ Truyền nghề cho đời sau: chỉ cho người nhà cùng nghề ============ */
 E({id:'dh_44',t:'Truyền nghề cho đời sau',head:0,age:[55,90],c:c=>!['none','huu','noi'].includes(c.job)&&c.m>=80&&G.kinList(c,p=>p.job===c.job||(p.wish&&p.wish===c.job)).length>0,w:0.7,pcd:240,
  x:c=>`${N(c)} làm nghề đã mấy chục năm, tay nghề không ai trong vùng bằng. Trong nhà có người cùng nghề muốn được truyền lại những bí quyết không dạy cho ai cũng được.`,

@@ -8,7 +8,7 @@ window.ENGX.push(X=>{
 const {R,chance,log,alive,inClan,P,pick,clamp,later,enqueue,age,esc,mm}=X;
 const G=X.EC.G;const S=()=>X.S;
 const root=()=>{const s=S();s.np=s.np||{n:0,l:{}};s.rg=s.rg||{e:{},yc:0,yt:-1};return s};
-const VAI={dong_doi:'đồng đội',thuong_quan:'thượng quan',ban_than:'bạn thân',an_nhan:'ân nhân',quy_nhan:'quý nhân',ket_nghia:'anh em kết nghĩa',thay:'thầy',mon_sinh:'môn sinh',doi_thu:'đối thủ',nguoi_thuong:'người thương',khach:'khách quen',cao_nhan:'cao nhân',an_si:'ẩn sĩ',lang_gieng:'láng giềng',huong_truong:'hương trưởng',quen:'người quen',tinh_dich:'tình địch',thuong_nhan:'thương nhân',thay_thuoc:'thầy thuốc',tuong:'tướng',thuoc_ha:'thuộc hạ',phe_chu:'người đứng đầu phe',nguoi_lam:'người làm',quan:'quan lại',quyen_the:'kẻ có thế'};
+const VAI={dong_doi:'đồng đội',thuong_quan:'thượng quan',ban_than:'bạn thân',an_nhan:'người mang ơn nhà mình',quy_nhan:'quý nhân',ket_nghia:'anh em kết nghĩa',thay:'thầy',mon_sinh:'môn sinh',doi_thu:'đối thủ',nguoi_thuong:'người thương',khach:'khách quen',cao_nhan:'cao nhân',an_si:'ẩn sĩ',lang_gieng:'láng giềng',huong_truong:'hương trưởng',quen:'người quen',tinh_dich:'tình địch',thuong_nhan:'thương nhân',thay_thuoc:'thầy thuốc',tuong:'tướng',thuoc_ha:'thuộc hạ',phe_chu:'người đứng đầu phe',nguoi_lam:'người làm',quan:'quan lại',quyen_the:'kẻ có thế',dong_lieu:'đồng liêu',hoc_tro:'học trò',de_tu:'đệ tử',tho:'thợ'};
 const NG={ban_than:'bạn từ thuở nhỏ',an_nhan:'người từng nhận ơn nhà',quy_nhan:'người có thế',ket_nghia:'kết nghĩa',thay:'thầy',cao_nhan:'cao nhân ẩn mình',an_si:'ẩn sĩ',thay_thuoc:'thầy thuốc',doi_thu:'kẻ có hiềm khích'};
 /* ---------- sổ người quen ---------- */
 function ensure(c,o){o=o||{};const s=root();
@@ -129,7 +129,8 @@ function taxCollect(){const t=taxS(),s=S();if(!X.S||!s.money&&s.money!==0)return
   const pay=Math.min(due,Math.max(0,s.money));s.money-=pay;t.owed=due-pay;t.hist.push({y:Math.floor(s.t/12),due,pay,pol:t.pol,base});if(t.hist.length>8)t.hist.shift();
   log('Thuế mùa thu, '+POLN[t.pol]+': nộp '+X.money(pay)+(t.owed>0?', còn nợ '+X.money(t.owed)+', năm sau tính thêm 20%':'')+(taxEx()>0.01?'; nhà có phẩm tước được miễn giảm '+Math.round(taxEx()*100)+'%':'')+'.','gd');
   if(t.owed>0)X.fn&&0}
-function taxYear(){taxPolicy();const s=S();/* quan huyện lạm thu: người làm quan thật ở sổ (vai quan_huyen) có tham thì đặt thuế phụ */
+function taxYear(){taxPolicy()}
+function lamThu(){const s=S();/* quan huyện lạm thu: người làm quan thật ở sổ (vai quan_huyen) có tham thì đặt thuế phụ */
   if(!s.biz&&!G.tierIdx())return;const lo=G.localOfficer?G.localOfficer('trihuyen'):null;/* d9.12.65: chỉ khi quan huyện thật đang ngồi ghế ở tỉnh nhà và không thanh liêm (liêm dưới 50) *//* d.1.5.96 (Tin 33: "việc quan cấp tri huyện liên tục đòi thuế giả để tham ô với đủ loại cấp quan thì khá khó hiểu"): nhà có người làm quan văn (kể cả Cửu phẩm), quan võ từ Bách hộ, ngự y, hay có tước thì tri huyện không dám đặt thuế phụ */
   const coQuan=alive().some(p=>inClan(p)&&p.dead==null&&((p.job==='quan'&&(p.seat||p.lv>=0))||(p.job==='quan_ngu'&&p.lv>=3)||p.job==='nguy'||(p.tuoc||0)>0));if(coQuan)return;
   if(lo&&lo.st.liem<50&&chance(0.07+(50-lo.st.liem)/400+(s.war?0.05:0))&&X.EVMAP.thu_lam_thu&&(G.tierIdx()>=2||s.biz)){ /* d.1.5.88 (ý 24): khoản thuế phụ đánh vào nhà có của; người nhận là chủ cơ sở ở nhà, không thì gia chủ ở nhà; không giao cho người làm thuê */
@@ -137,7 +138,7 @@ function taxYear(){taxPolicy();const s=S();/* quan huyện lạm thu: người l
 G.tax={base:taxBase,ex:taxEx,state:taxS,pol:taxSetPol,POLN};
 /* thu nhập của chức võ sư dân binh và chủ võ đường (v641_vo_do) */
 function statusYear(){alive().filter(p=>inClan(p)&&p.dead==null&&p.flags).forEach(p=>{if(p.flags.vosinh){p.purse=(p.purse||0)+mm(1.5)*3}if(p.flags.vodduong){p.purse=(p.purse||0)+mm(4);if(chance(0.1))G.addStat(p,'vo',1)}})}
-X.yearly.push(tieYear,romYear,taxYear,statusYear);Object.assign(X.fn,{taxCollect});
+X.yearly.push(taxYear,statusYear);Object.assign(X.rai,{nguoiQuen:tieYear,tinhDuyen:romYear,lamThu}); /* d.1.5.138: ba việc này mỗi năm một tháng ngẫu nhiên */Object.assign(X.fn,{taxCollect});
 Object.assign(G,{tie:{ensure,adopt,kidOffer,kidTake,kidVe,kidAway,get,rel,on,oan,act,bonus,later:laterNpc,note,VAI,trouble,stable:npStable},rg:{set:rgSet,get:rgGet,of:rgOf}});
 Object.assign(X.fn,{tieYear,rgFamilyYear});
 });

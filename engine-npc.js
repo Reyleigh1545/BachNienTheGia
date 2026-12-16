@@ -71,11 +71,11 @@ function lifeFam(n,a){n.fam=n.fam||{spouse:false,kids:0};
     if(n.fid){kid.fid=n.fid;const F=S().np.hs&&S().np.hs[n.fid];if(F)F.mem.push(kid.id)}deepen(kid,{why:'con của '+n.n});n.fam.kl=(n.fam.kl||[]).concat(kid.id);n.fam.kids=n.fam.kl.length;pastAdd(n,'Có thêm con')}}
 function seatYear(n,a){if(n.seat&&G.npSeatLost(n)){n.seat=null;n.cond='vừa mất ghế quan nhỏ';pastAdd(n,'Mất ghế quan nhỏ');n.wantSeat=0}
   if(n.job==='quan nhỏ'&&!n.seat&&n.wantSeat&&G.npTakeSeat(n)){n.wantSeat=0;pastAdd(n,'Nhậm một ghế quan nhỏ ở '+G.provName(n.loc))}}
-function hook(n,ev,extra,opt){const s=S();opt=opt||{};if(nage(n)<18&&KIDBLOCK.includes(ev))return false;s.np.nc=s.np.nc||{y:-1,c:0};const y=Math.floor(s.t/12);if(s.np.nc.y!==y){s.np.nc={y,c:0}}
+function hook(n,ev,extra,opt){const s=S();opt=opt||{};if(nage(n)<18&&KIDBLOCK.includes(ev))return false;s.np.nc=s.np.nc||{t:-99};
   if(((s.evLast&&s.evLast[ev])||-999)>s.t-6&&!opt.force)return false; /* d9.12.63: cùng id không ra hai lần trong 6 tháng */
-  if(s.np.nc.c>=1&&!opt.force)return false; /* một việc của NPC mỗi năm là đủ: bot 60 năm với tối đa 2 cho 20 đến 29 sự kiện mỗi loại, quá dày */if(!X.EVMAP[ev])return false;if((n.hookT||-999)>s.t-24&&!opt.force)return false;
+  if(s.t-(s.np.nc.t??-99)<9&&!opt.force)return false; /* d.1.5.138: hai việc của NPC cách nhau ít nhất chín tháng (trước: mỗi năm một việc, luôn ở tháng 3) */ /* một việc của NPC mỗi năm là đủ: bot 60 năm với tối đa 2 cho 20 đến 29 sự kiện mỗi loại, quá dày */if(!X.EVMAP[ev])return false;if((n.hookT||-999)>s.t-24&&!opt.force)return false;
   const h=alive().filter(p=>inClan(p)&&!p.away&&age(p)>=16);const head=h.find(p=>p.id===s.head);let tgt=null;if(opt.tgt){const p=G.P(opt.tgt);if(p&&p.dead==null&&inClan(p)&&age(p)>=16)tgt=p}tgt=tgt||reach(n)||(opt.force?(head||h[0]||null):null);if(!tgt)return false;
-  enqueue('ev',tgt.id,{ev,data:Object.assign({npc:n.id},extra||{})});n.hookT=s.t;s.np.nc.c++;return true}
+  enqueue('ev',tgt.id,{ev,data:Object.assign({npc:n.id},extra||{})});n.hookT=s.t;s.np.nc.t=s.t;return true}
 /* d.1.5.118 (Tin 43, 74): NPC mang ơn hay oán từ một việc ghế thì quay lại bằng hộp riêng nhắc đúng việc ấy, tìm đúng người đã xử nếu còn */
 function hookQtv(n,k,ev){const q=n.qtv;if(!q||q.da||q.k!==k||S().t-(q.at||0)>40*12)return false;const ok=hook(n,ev,{},{tgt:q.who});if(ok)q.da=1;return ok}
 /* ---------- một năm sống của NPC ---------- */
@@ -91,7 +91,7 @@ function die(n){const s=S();n.ok=0;n.dead=s.t;pastAdd(n,'Qua đời');if(n.seat)
     const cha=n.st||{}; /* d.1.5.49: NPC từ người giữ ghế chưa có bảng chỉ số */
     kid.st={tri:clamp(Math.round(((cha.tri||50)>100?100+((cha.tri||50)-100)*0.6:(cha.tri||50))+R(-12,12)),10,125),vo:clamp(Math.round(((cha.vo||50)>100?100+((cha.vo||50)-100)*0.6:(cha.vo||50))+R(-12,12)),10,125),mi:clamp(Math.round(((cha.mi||50)>100?100+((cha.mi||50)-100)*0.6:(cha.mi||50))+R(-12,12)),10,125),eq:clamp(Math.round(((cha.eq||50)>100?100+((cha.eq||50)-100)*0.6:(cha.eq||50))+R(-12,12)),10,125)};
     kid.vai=[];const par=n.vai||[];if((n.oan||0)>=15||par.includes('doi_thu'))kid.vai.push('doi_thu');if((n.on||0)>=5||par.includes('an_nhan'))kid.vai.push('an_nhan');if(par.includes('ban_than')||par.includes('ket_nghia'))kid.vai.push('ban_than');if(!kid.vai.length)kid.vai.push('quen');
-    kid.vaiTxt=kid.vai.map(v=>G.tie.VAI[v]||v).join(', ');kid.nghe='con của '+n.n+', người từng '+(n.vaiTxt||'quen biết nhà');kid.job=null;kid.tier=Math.max(0,(n.tier||2)-1);kid.key='con_'+n.id;
+    kid.vaiTxt=kid.vai.map(v=>G.tie.VAI[v]||v).join(', ');kid.nghe='con của '+n.n+', '+(n.vaiTxt||'người quen cũ của nhà');kid.job=null;kid.tier=Math.max(0,(n.tier||2)-1);kid.key='con_'+n.id;
     kid.rel=Math.round((n.rel||0)*0.6);kid.on=Math.round((n.on||0)*0.6);kid.oan=Math.round((n.oan||0)*0.6);kid.ky=[];kid.loc=n.loc;kid.src=n.src;kid.parent=n.id;
     deepen(kid,{why:'là con của '+n.n});if(kid.oan>=15)kid.goal={k:'bao_thu',p:0,t:s.t};else if(kid.on>=5)kid.goal={k:'bao_an',p:0,t:s.t};pastAdd(kid,'Cha là '+n.n+(n.dead!=null?', đã mất':''));
     n.heir=kid.id}
@@ -106,10 +106,11 @@ function archiveNpc(s,L){const live=L.filter(n=>n.ok!==0&&!/^(emp|fam|vq|fz|tki)
     if((n.fam&&n.fam.kl||[]).some(i=>byId[i]&&!A.has(i)))A.delete(n.id)})} /* cha mẹ ở lại khi con còn ở lại */
   const cand=live.filter(n=>A.has(n.id)).sort((a,b)=>tt(a)-tt(b));
   let over=live.length-90;for(const n of cand){if(over<=0)break;n.ok=0;n.arch=s.t;pastAdd(n,'Đã xa nhà, không còn qua lại');over--}}
+/* d.1.5.138: chạy mỗi tháng, mỗi người quen xét một lần một năm vào tháng riêng (X.slot); dọn sổ và môn phái một lần một năm ở tháng 3 */
 function npcYear(){const s=S();if(!s||!s.np||!s.np.l)return;
-  archiveNpc(s,Object.values(s.np.l));
+  if(s.t%12===2){archiveNpc(s,Object.values(s.np.l));worldYear()}
   const L=Object.values(s.np.l).filter(n=>n.ok!==0&&n.vai&&n.vai.length&&!/^(emp|fam|vq|fz|tki):/.test(n.ref||'')); /* d.1.5.43: vua và hoàng tộc không phải người quen thường (ảnh 27/11: hoàng đế đến vay tiền); đời họ do famYear lo */
-  for(const n of L){if(!n.sub)deepen(n);const a=nage(n);if(a<18){kidLife(n,a);continue}if(!n.adult)becomeAdult(n,a);lifeFam(n,a);seatYear(n,a);
+  for(const n of L){if(!X.slot(n.id))continue;if(!n.sub)deepen(n);const a=nage(n);if(a<18){kidLife(n,a);continue}if(!n.adult)becomeAdult(n,a);lifeFam(n,a);seatYear(n,a);
     /* sống và chết */
     n.hp=Math.max(0,(n.hp||80)-(a>55?R(0,4):R(-1,1)));
     if(n.wander&&chance(0.3))n.loc=pick(Object.keys(window.D.PROV));else if((n.vai||[]).includes('quan')&&chance(0.1))n.loc=pick(Object.keys(window.D.PROV)); /* d9.12.65: người hay đi lại đổi chỗ, quan thuyên chuyển */
@@ -139,7 +140,7 @@ function npcYear(){const s=S();if(!s||!s.np||!s.np.l)return;
     else if(k==='bao_thu'&&(n.oan||0)>=15){done=true;if(!hookQtv(n,'oan','np_qtv_oan')&&!hook(n,'np_bao_thu',{}))G2.p=60}
     else if(k==='binh_yen'||k==='tu_hanh'){if(!(n.vai||[]).includes('an_si')&&k==='tu_hanh'){n.vai.push('an_si');n.vaiTxt=n.vai.map(v=>G.tie.VAI[v]||v).join(', ');pastAdd(n,'Về ở ẩn');setNghe(n,'người đã về ở ẩn, tránh chuyện đời')}done=true}
     if(done){n.goal=pickGoal(n)}else G2.p=60}
-  worldYear();famGoalYear()}
+  }
 /* ---------- ảnh hưởng thế giới mức B: môn phái ---------- */
 function worldYear(){const W=S().wr;if(!W||!W.sects)return;W.sects.forEach(sc=>{const r=sc.rel||0;if(r>=30&&chance(0.4))sc.pow=Math.min(100,(sc.pow||50)+1);else if(r<=-30&&chance(0.4))sc.pow=Math.max(5,(sc.pow||50)-1)})}
 /* ---------- người trong gia tộc: mục tiêu ẩn ---------- */
@@ -156,5 +157,5 @@ function famGoalYear(){const s=S();let req=0;alive().filter(c=>inClan(c)&&!c.inL
 function pastAddFam(c,x){c.pastX=c.pastX||[];c.pastX.push({t:S().t,x});if(c.pastX.length>6)c.pastX.shift()}
 function goalAff(c,l){try{if(!c||!c.goal||!l)return 0;const f=FG[c.goal.k];return f&&f.aff.test(String(l).replace(/<[^>]*>/g,''))?0.6:0}catch(e){return 0}}
 G.npc={deepen,ax,desc,pickGoal,hook,hookQtv,reach,adult:n=>{if(!n.adult&&nage(n)>=18)becomeAdult(n,nage(n))},die,AXL,FG,goalTxt:k=>FG[k]?FG[k].n:k};
-X.yearly.push(npcYear);Object.assign(X.fn,{npcYear,deepen,goalAff,famGoalYear});
+X.monthly.push(npcYear);X.rai.mucTieu=famGoalYear;Object.assign(X.fn,{npcYear,deepen,goalAff,famGoalYear});
 });

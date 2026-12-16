@@ -77,7 +77,7 @@ ev({id:'rg_suy_cau_dua',t:'Họ suy yếu tìm chỗ dựa',rgcd:120,rg:{f:1,b:[
  x:(c,d)=>{const i=I(d);return i?`${nm(i)} sa sút, ruộng đã cầm, nhà đã bán bớt. Gia chủ nhà ấy xin nương nhờ thế nhà mình.`:''},
  o:(c,d)=>{const i=I(d);if(!i)return NO;const g=m(8+i.tier*4);return [
   {l:`Che chở, cho vay vốn gượng dậy (${FM(g)})`,c:()=>G.money()>=g,ax:{rong:2},f:c=>{const _q12=(g);S().money-=_q12;i.obj.wealth=Math.min(100,(i.obj.wealth||30)+15);i.rel0(25);i.log('Được nhà mình che chở lúc sa sút');return ('Nhà kia đứng dậy được, từ đó coi nhà mình là ân nhân.'+fx(c,{fame:4}))+fx(c,{quyDa:-_q12})}},
-  {l:'Mua lại ruộng của họ với giá hời',ax:{tv:1,rong:-1},c:()=>G.landOk()&&G.money()>=G.landCost()*2,f:c=>{const v=Math.round(G.landCost()*1.4);const _q13=(v);S().money-=_q13;G.landDelta(2);i.rel0(-8);i.addOan(6);return ('Hai mẫu ruộng về tay nhà mình. Nhà kia ngậm ngùi.')+fx(c,{quyDa:-_q13})}},
+  {l:'Mua lại ruộng của họ với giá hời',ax:{tv:1,rong:-1},c:()=>G.landOk()&&G.money()>=G.landCost()*2,f:c=>{const v=Math.round(G.landCost()*1.4);const _q13=(v);S().money-=_q13;const _ld=G.landDelta(2);i.rel0(-8);i.addOan(6);return (('Hai mẫu ruộng về tay nhà mình. Nhà kia ngậm ngùi.')+fx(c,{quyDa:-_q13}))+_ld}},
   {l:'Từ chối',f:c=>{i.rel0(-6);return 'Nhà kia đi nhờ nơi khác.'}}]}}),
 ev({id:'rg_lien_minh',t:'Đối thủ cũ đề nghị liên minh',rgcd:120,rg:{f:1,b:['bathoa','xala'],c:()=>!!S().war||Object.values((S().court||{f:{}}).f).some(F=>S().t-F.fall<24)},
  x:(c,d)=>{const i=I(d);return i?`Thời thế rối ren. ${nm(i)}, vốn chẳng ưa gì nhà mình, lại sai người sang đề nghị hai nhà gác chuyện cũ, đứng chung một bên.`:''},
@@ -154,7 +154,7 @@ ev({id:'rg_song_con',t:'Một sống một còn',rgcd:120,rg:{b:['songcon']},
   {l:'Mặc kệ chuyện đàn bà',f:c=>{if(p)G.addStat(p,'tam',-10);if(cl)cl.rel=Math.max(-100,cl.rel-6);return 'Nàng dâu khóc thầm, nhà mẹ đẻ nghe chuyện thì phật lòng.'}}]}},
 {id:'hn_thong_gia_nang_do',t:'Thông gia nâng đỡ',k:'Hôn nhân',w:0.5,cd:120,job:['quan'],c:c=>{const s=G.spouseOf(c);const cl=s&&RL.bySur(s.surname);return !!cl&&cl.fame>=90&&cl.rel>=25},
  x:c=>`Nhà vợ của ${N(c)} có thế lực. Bố vợ ngỏ ý viết thư tiến cử con rể lên một chức cao hơn.`,
- o:[{l:'Nhận lời',ax:{tv:1},f:c=>fx(c,{lv:1,fav:3,loy:0})+' Thư tiến cử có tác dụng.'},
+ o:[{l:'Nhận lời',ax:{tv:1},f:c=>'Thư tiến cử có tác dụng.'+fx(c,{lv:1,fav:3,loy:0})},
     {l:'Từ chối, muốn tự mình đi lên',ax:{dl:2},f:c=>'Bố vợ khen có chí.'+fx(c,{fame:3})}]},
 /* ===================== Con gái đã gả đi ===================== */
 {id:'xg_qua_tet',t:'Quà Tết từ nhà con gái',fixed:1,k:'Thông gia',

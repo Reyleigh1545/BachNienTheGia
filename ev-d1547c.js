@@ -40,7 +40,10 @@ for(const [k,v] of Object.entries({"hội làng":"hội phường","cho làng":"
 for(const [k,v] of Object.entries({"làng cho phép":"trấn cho phép","làng chia lại":"trấn chia lại","được làng nể":"được cả trấn nể","về làng rủ":"về trấn rủ","góc làng":"góc trấn"}))if(!DOI.tran[k])DOI.tran[k]=v;
 for(const [k,v] of Object.entries({"làng cho phép":"phường cho phép","làng chia lại":"phường chia lại","được làng nể":"được cả phường nể","về làng rủ":"về phường rủ","góc làng":"góc phường"}))if(!DOI.thanh[k])DOI.thanh[k]=v;
 const RE=new RegExp('(?<![\\p{L}])('+Object.keys(DOI.tran).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','giu');
-function doi(t){if(typeof t!=='string'||!t)return t;const G=G0();const L=G&&G.S()&&G.S().loc;const M=L&&L.t===1?DOI.tran:L&&L.t===2?DOI.thanh:null;if(!M)return t;
+/* d.1.5.137 (Tin 82: nhà ở Thiên Kinh mà "quan huyện gọi lên", "hội văn trong huyện"): kinh thành do phủ coi */
+const KINH={'quan huyện':'quan phủ','huyện đường':'phủ đường','trong huyện':'trong phủ','cả huyện':'cả phủ','lên huyện':'lên phủ'};const REK=/(?<![\p{L}])(quan huyện|huyện đường|trong huyện|cả huyện|lên huyện)(?![\p{L}])/giu;
+const doiKinh=(t,L)=>L&&L.t===2&&window.D.PROV[L.p]&&window.D.PROV[L.p].k==='kinh'?t.replace(REK,m=>{const r=KINH[m.toLowerCase()];return m[0]!==m[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r}):t;
+function doi(t){if(typeof t!=='string'||!t)return t;const G=G0();const L=G&&G.S()&&G.S().loc;t=doiKinh(t,L);const M=L&&L.t===1?DOI.tran:L&&L.t===2?DOI.thanh:null;if(!M)return t;
   return t.replace(RE,m=>{const r=M[m.toLowerCase()];if(!r)return m;return m[0]===m[0].toUpperCase()&&m[0]!==m[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r})}
 window.BN_DIA.doi=doi;
 window.EVPATCH=window.EVPATCH||[];

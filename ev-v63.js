@@ -126,7 +126,7 @@ return [
     {l:'Đứng dưới đỡ, hướng dẫn con trèo',h:1,r:[{eq:0.5,vo:0.5},25],y:c=>'Con trèo vững, người lớn đứng dưới đỡ. Một buổi chiều vui.'+fx(c,{vo:2,tam:6}),n:c=>'Cành gãy, người lớn đỡ không kịp.'+fx(c,{suc:-R(10,20),hpMax:-1})}]},
 {id:'v63_k_ran_can_tre',t:'Rắn cắn',k:'Con trẻ',age:[6,15],w:1.2,cd:6,pcd:30,sea:['ha','thu'],
  x:c=>`${N(c)} đang chăn trâu thì bỗng kêu thét lên. Một con rắn đang luồn vào bụi cỏ, trên mắt cá chân hằn hai vết răng.`,
- o:[care({l:'Garô chặt, rạch hút máu độc, chạy tìm thầy',h:1,spec:{tri:0.5,eq:0.5},p:0.7,e:38,ok:'Hút kịp máu độc, thầy cho thuốc giải. {n} sốt vài hôm rồi hồi phục.',good:{suc:-8},die:'Chân sưng tím cả lên, nọc độc lan nhanh. {n} đi trong đêm.',cause:'chết vì rắn độc cắn',kill:0.75}),
+ o:[care({l:'Buộc chặt phía trên vết cắn, rạch hút máu độc, chạy tìm thầy',h:1,spec:{tri:0.5,eq:0.5},p:0.7,e:38,ok:'Hút kịp máu độc, thầy cho thuốc giải. {n} sốt vài hôm rồi hồi phục.',good:{suc:-8},die:'Chân sưng tím cả lên, nọc độc lan nhanh. {n} đi trong đêm.',cause:'chết vì rắn độc cắn',kill:0.75}),
     care({l:'Mời thầy lang chuyên chữa rắn cắn',s:'Tốn tiền',cost:7,p:0.93,ok:'Thầy lang đắp thuốc, cho uống nước cây giải độc. {n} qua khỏi.',good:{suc:-5},die:'Thầy lang đến thì độc đã ngấm. {n} không qua khỏi.',cause:'chết vì rắn độc cắn',kill:0.75}),
     care({l:'Đắp lá thuốc, tự chữa tại nhà',p:0.5,ok:'May là rắn không độc nặng, chân sưng mấy hôm rồi xẹp.',good:{suc:-12,hpMax:-1},die:'Chân sưng tím cả lên, nọc độc lan nhanh. {n} đi trong đêm.',cause:'chết vì rắn độc cắn',kill:0.8})]},
 {id:'v63_k_lac_rung',t:'Lạc trong rừng',k:'Con trẻ',age:[7,15],w:1.1,cd:8,pcd:36,
@@ -160,13 +160,13 @@ return [
 {id:'v63_k_thay_do_quy',t:'Thầy đồ quý trò',k:'Con trẻ',age:[7,14],w:1,once:1,good:1,c:c=>c.tri>=35,
  x:c=>`Thầy đồ làng để ý ${N(c)} hay ở lại sau giờ học, hỏi những điều sách không dạy. Thầy gọi riêng người lớn ra nói chuyện.`,
  o:[{l:'Biếu lễ, xin thầy nhận làm học trò thân',s:'Tốn tiền, được dạy kỹ',c:()=>G.money()>=m(12),f:c=>'Thầy cho mượn sách quý, dạy riêng buổi tối.'+fx(c,{money:-m(12),tri:R(6,10),eq:2,over:1})},
-    {l:'Cảm ơn thầy, để con học như mọi đứa',f:c=>fx(c,{tri:R(1,3)})},
+    {l:'Cảm ơn thầy, để con học như mọi đứa',f:c=>'Thầy gật đầu, không nài. Con vẫn ở lại sau giờ học như cũ.'+fx(c,{tri:R(1,3)})},
     {l:'Để con ở nhà phụ giúp việc nhà',f:c=>'Tiếc, nhưng nhà đang cần thêm tay làm.'+fx(c,{money:m(3),tam:-5})}]},
 {id:'v63_k_dau_tre_xom',t:'Trận quyền đầu làng',k:'Con trẻ',age:[10,17],w:1.1,cd:6,pcd:30,c:c=>c.vo>=22,
  x:c=>`Thằng cầm đầu đám trẻ làng bên chặn ${N(c)} giữa đường, đòi "thi quyền cho ra ngô ra khoai".`,
  o:[{l:'Nhận lời, đấu tay đôi',r:[{vo:0.7,suc:0.3},38],y:c=>'Thắng giòn giã! Từ đó trẻ làng bên không dám ho he, mấy đứa còn theo gọi bằng "anh".'+fx(c,{vo:R(2,4),fame:R(2,4),tam:6}),n:c=>chance(0.06)?kill(c,'bị đánh trọng thương','Bị đánh trúng chỗ hiểm, đổ gục xuống đường.'):'Thua đau, mặt mũi bầm dập, nằm mấy hôm.'+fx(c,{suc:-R(10,20),hpMax:-R(0,2),tam:-8,fame:-1})},
     {l:'Nhờ anh em đi cùng đối đầu',h:1,r:[{eq:0.6,vo:0.4},40],y:c=>'Thấy có người đi cùng, bọn kia nể mặt xin hòa.'+fx(c,{eq:2,tam:3}),n:c=>'Hai bên xô xát lớn.'+fx(c,{suc:-R(8,16),tam:-5})},
-    {l:'Lùi bước, tránh chuyện',f:c=>fx(c,{tam:-5,fame:-1})}]},
+    {l:'Lùi bước, tránh chuyện',f:c=>'Nhường đường mà đi. Phía sau có tiếng cười, hôm sau cả xóm đã biết.'+fx(c,{tam:-5,fame:-1})}]},
 
 /* ======================================================================
    PHẦN 2 · THẾ GIỚI
@@ -253,7 +253,7 @@ return [
   bao:[{l:'Chờ nước rút ở bến, tốn thêm lương ăn',f:c=>'Chờ năm hôm, nước rút mới qua sông được.'+fx(c,{money:-m(6)})},
    {l:'Liều thuê đò qua ngay',r:[{vo:0.5,tri:0.5},DW(0.55,40)],y:c=>'Qua sông an toàn, tiết kiệm mấy ngày đường.'+fx(c,{money:-m(3),fame:1}),n:c=>'Đò chao đảo, hành lý rơi xuống nước.'+fx(c,{money:-m(18),tam:-8})+sweep(0.08,'chết đuối giữa dòng')}],
   quy:[{l:'Đi cùng đoàn thương nhân, học hỏi',s:'An toàn, biết thêm nhiều chuyện',f:c=>{const L=V().routes63().filter(r=>r.prov&&Object.keys(r.sell).length);const r=L.length?pick(L):null;const g=r?pick(Object.keys(r.sell)):null;return 'Đoàn thương nhân nhiệt tình chỉ đường, kể nhiều chuyện làm ăn.'+(r&&g?` Họ nói ở ${esc(G.D.PROV[r.prov].n)}, ${esc(G.GOODS[g].n.toLowerCase())} bán giá gấp ${r.sell[g]} lần chỗ nhà mình.`:'')+fx(c,{eq:1,tam:3,fame:1})}},
-   {l:'Giữ khoảng cách, tự đi một mình',f:c=>fx(c,{tam:-1})}],
+   {l:'Giữ khoảng cách, tự đi một mình',f:c=>'Kéo xe chậm lại cho người ta đi trước. Đường vắng, chỉ còn tiếng bánh xe nhà mình.'+fx(c,{tam:-1})}],
   tram:[{l:'Nộp đủ cho qua',f:c=>'Nộp đủ, quan lính vẫy tay cho đi.'+fx(c,{money:-m(8)})},
    {l:'Mặc cả, tìm người quen nói giúp',r:[{eq:1},DW(0.6,40)],y:c=>'Xin được giảm gần nửa.'+fx(c,{money:-m(4),fame:1}),n:c=>'Quan lính nổi cáu, phạt thêm.'+fx(c,{money:-m(14),tam:-5})}]}[d.inc])},
 /* ---------- họ khác ---------- */
@@ -282,7 +282,7 @@ return [
   {l:'Mang gạo tiền sang giúp tận tình',s:`Tốn khoảng ${fm(m(8))}`,c:()=>G.money()>=m(8),f:c=>{cl.rel=Math.min(100,cl.rel+22);cl.wealth=Math.min(100,cl.wealth+8);cl.last=S().t;G.later(c,'w63_ho_tra_on',R(12,36),{cl:cl.id,p:d.p});return `${esc(G.cnameU(cl))} cảm kích, cả xóm khen nhà mình tử tế.`+fx(c,{money:-m(8),fame:R(2,4),cfame:0.5,tam:3})}},
   {l:'Chỉ hỏi thăm, góp ít gạo',s:`Tốn khoảng ${fm(m(2))}`,c:()=>G.money()>=m(2),f:c=>{cl.rel=Math.min(100,cl.rel+8);return 'Chút lòng thơm thảo cũng đủ ấm lòng.'+fx(c,{money:-m(2),fame:1})}},
   {l:'Nhân cơ hội mua rẻ đồ đạc của họ',s:'Được lợi, mất tiếng',f:c=>{cl.rel=Math.max(-100,cl.rel-24);cl.wealth=Math.max(2,cl.wealth-10);return 'Mua được món hời, nhưng ai cũng biết nhà mình thừa nước đục thả câu.'+fx(c,{money:m(12),fame:-4,cfame:-1})}},
-  {l:'Làm ngơ',f:c=>{cl.rel=Math.max(-100,cl.rel-6);return fx(c,{fame:-1})}}]}},
+  {l:'Làm ngơ',f:c=>{cl.rel=Math.max(-100,cl.rel-6);return 'Cửa đóng, đèn tắt sớm. Hôm sau gặp nhau ngoài ngõ, người ta không chào nữa.'+fx(c,{fame:-1})}}]}},
 {id:'w63_ho_tra_on',fixed:1,t:'Báo đáp ân nghĩa',k:'Họ khác',
  x:(c,d)=>{const cl=V().w_clan(d.p,d.cl);return cl?`${esc(G.cnameU(cl))}, nay đã làm ăn khấm khá lại, mang lễ sang tạ ơn nhà mình đã giúp lúc hoạn nạn.`:'Một người hàng xóm sang tạ ơn.'},
  o:(c,d)=>{const cl=V().w_clan(d.p,d.cl);return [
@@ -301,7 +301,7 @@ return [
     const ok=chance(G.prob(rep,{eq:0.6,mi:0.4},DW(0.75,44)));
     if(ok){cl.rel=Math.min(100,cl.rel+6);return `${N(rep)} ăn nói khéo, được chủ nhà mời ngồi mâm trên, quen thêm vài người có tiếng.`+fx(c,{money:-m(2)})+fx(rep,{fame:R(1,3),tam:5,eq:1})}
     cl.rel=Math.min(100,cl.rel+3);return `${N(rep)} đến dự cho đủ lễ nghĩa, ngồi mâm dưới, chẳng ai để ý.`+fx(c,{money:-m(2)})+fx(rep,{tam:-1})}});
-  o.push({l:'Viện cớ bận, không đi',f:c=>{cl.rel=Math.max(-100,cl.rel-5);return fx(c,{fame:-1})}});
+  o.push({l:'Viện cớ bận, không đi',f:c=>{cl.rel=Math.max(-100,cl.rel-5);return 'Chỗ của nhà mình ở mâm trên để trống. Có người hỏi, chủ nhà chỉ cười nhạt.'+fx(c,{fame:-1})}});
   return o}},
 {id:'w63_ho_xin_vay',fixed:1,t:'Láng giềng xin vay',k:'Họ khác',
  x:(c,d)=>{const cl=V().w_clan(d.p,d.cl);d.amt=d.amt||m(R(10,22));return cl?`Gia chủ ${esc(G.cname(cl))}, người ${cl.head.tr}, sang xin vay <b>${fm(d.amt)}</b>, hẹn trả sau vài tháng có kèm lãi.`:'Có người xin vay.'},
@@ -322,8 +322,8 @@ return [
  x:(c,d)=>{const cl=V().w_clan(d.p,d.cl);return cl?`${esc(G.cnameU(cl))}, ${cl.fame>=150?'một danh gia trong vùng':cl.fame>=70?'một nhà có tiếng':'một nhà thường dân'}, nhờ người ướm lời muốn kết thông gia với nhà mình.`:'Có người ngỏ lời.'},
  o:(c,d)=>{const cl=V().w_clan(d.p,d.cl);if(!cl)return [{l:'Hẹn dịp khác',f:()=>''}];return [
   {l:'Bàn chuyện hôn sự',s:'Xem ai trong nhà hợp tuổi',go:()=>V().w_wed(cl.id)},
-  {l:'Hẹn dịp khác',f:c=>{cl.rel=Math.min(100,cl.rel+2);return fx(c,{tam:0})}},
-  {l:'Khéo từ chối',f:c=>{cl.rel=Math.max(-100,cl.rel-6);return fx(c,{tam:-1})}}]}},
+  {l:'Hẹn dịp khác',f:c=>{cl.rel=Math.min(100,cl.rel+2);return 'Người ướm lời gật đầu, bảo duyên chưa tới thì chờ. Hai nhà vẫn qua lại.'+fx(c,{tam:0})}},
+  {l:'Khéo từ chối',f:c=>{cl.rel=Math.max(-100,cl.rel-6);return 'Nói vòng mấy câu, bên ấy hiểu ngay. Chén trà cuối uống rất nhanh.'+fx(c,{tam:-1})}}]}},
 /* ---------- tin tức từ xa ---------- */
 {id:'w63_tin_xa',fixed:1,t:'Thương nhân đường xa',k:'Tin từ xa',
  x:(c,d)=>`Một thương nhân phong trần ghé nhà xin nghỉ chân. Ông ta vừa từ ${pick(['phương bắc','phương nam','miền biển','vùng sa mạc','kinh đô'])} xuống, kể ra rả những chuyện chưa ai trong vùng biết.`,
@@ -336,12 +336,12 @@ return [
     const hot=tips.slice(0,4);
     const tens=Object.keys(W.ten).filter(i=>(W.ph[i]||0)>=1);
     const msgs=[];
-    if(hot.length){const t=pick(hot);msgs.push(`Ở ${esc(G.D.PROV[t.r.prov].n)}, ${esc(G.GOODS[t.g].n.toLowerCase())} bán giá gấp ${t.v} lần chỗ nhà mình, đường đi chừng ${t.r.mo} tháng.`)}
+    if(hot.length){const t=pick(hot);msgs.push(`Ở ${esc(G.D.PROV[t.r.prov].n)}, ${esc(G.GOODS[t.g].n.toLowerCase())} bán giá gấp ${String(Math.round(t.v*10)/10).replace('.',',')} lần chỗ nhà mình, đường đi chừng ${t.r.mo} tháng.`)}
     if(tens.length){const i=pick(tens);const b=G.D.BORDER[i];msgs.push(`${esc(G.D.NAT[b[0]].n)} và ${esc(G.D.NAT[b[1]].n)} đang căng thẳng ở biên giới, đừng đi qua đó.`)}
     if(W.dis.length){const d0=pick(W.dis);msgs.push(`Nghe nói ${esc(G.D.DIS[d0.k].n.toLowerCase())} đang hoành hành ở ${esc(d0.provs.map(p=>G.D.PROV[p].n).join(', '))}.`)}
     if(!msgs.length)msgs.push('Nhìn chung các nơi đều yên ổn, giá cả khá đều.');
     return 'Ông ta kể: '+msgs.join(' ')+fx(c,{money:-m(2),tri:1,eq:1})}},
   {l:'Mua ít hàng lạ của ông ta',s:`Tốn khoảng ${fm(m(8))}, có thể bị lừa`,c:()=>G.money()>=m(8),r:[{tri:0.6,eq:0.4},DW(0.6,40)],y:c=>{const g=pick(['huong','ngoc','traichau','to','duoc']);const q=Math.max(1,Math.round(m(8)/(G.GOODS[g].p*0.8)));const k=G.kho();k[g]=(k[g]||0)+q;return `Mua được ${q} ${G.GOODS[g].u} ${esc(G.GOODS[g].n.toLowerCase())} với giá rất hời, cất vào kho.`+fx(c,{money:-m(8)})},n:c=>'Hàng hóa toàn đồ giả, mất tiền oan.'+fx(c,{money:-m(8),tam:-3})},
-  {l:'Cho nghỉ chân rồi tiễn đi',f:c=>fx(c,{tam:1})}]}
+  {l:'Cho nghỉ chân rồi tiễn đi',f:c=>'Ông ngủ một giấc tới sáng, để lại nắm kẹo rồi lên đường.'+fx(c,{tam:1})}]}
 ];
 });

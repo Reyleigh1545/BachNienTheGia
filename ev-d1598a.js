@@ -124,7 +124,7 @@ QVO({id:'qtv_vo4',t:'Thao diễn trước thượng quan',
 QVO({id:'qtv_vo5',t:'Ngựa chiến chết dịch',
  x:(c,d)=>`Dịch ngựa lan trong chuồng, mỗi ngày chết vài con. Mùa xuân lại có kỳ kiểm ngựa.`,
  o:(c,d)=>[
-  {l:'Mời thầy thú y giỏi, đốt chuồng bệnh',f:cc=>'Dịch dừng, mất một phần năm số ngựa.'+fx(cc,{money:-G.mm(4),merit:4})},
+  {l:'Mời thầy chữa ngựa giỏi, đốt chuồng bệnh',f:cc=>'Dịch dừng, mất một phần năm số ngựa.'+fx(cc,{money:-G.mm(4),merit:4})},
   {l:'Báo thật số ngựa chết lên trên',ax:{tiet:2},f:cc=>'Bị trách lơ là nhưng không bị tội.'+fx(cc,{merit:-4,liem:2})},
   {l:'Khai ngựa chết vì già, xin cấp ngựa mới',h:1,r:[{_g:1,muu:0.6},55],y:cc=>'Được cấp đủ ngựa.'+fx(cc,{merit:2,liem:-3}),n:cc=>'Quan kiểm ngựa mổ xác, ra bệnh dịch.'+fx(cc,{merit:-12,fame:-6})}]}),
 QVO({id:'qtv_vo6',t:'Đồn điền quanh doanh',

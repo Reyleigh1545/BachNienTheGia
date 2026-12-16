@@ -193,7 +193,7 @@ KN({id:'tp_kn_tang_kinh',t:'Bí kíp trong tàng kinh các',
  o:c=>{const miss=bkMiss(c);return [
   {l:'Chép lại, tự luyện bí mật',r:[{tri:0.7,vo:0.5},50],y:c=>{const k=miss.length?bkLearn(c,pick(miss)):null;return 'Mấy đêm liền chép và luyện thử. '+(k?`Học được ${k} thật sự, vượt hơn cả các đồng môn.`:'Mình đã biết hầu hết các thế ấy, nhưng ngộ thêm nhiều điều.')+fx(c,{vo:R(4,8),tri:1,tam:4})},n:c=>'Luyện sai đường, kinh mạch rối loạn.'+fx(c,{suc:-R(12,22),vo:1,tam:-4})},
   {l:'Báo cho trưởng lão, nộp lại cuộn da',f:c=>{const s=sectOf(c);s.pow=Math.min(100,(s.pow||50)+2);return 'Trưởng lão mừng, thưởng một phần tâm pháp. Phái có thêm một báu vật.'+fx(c,{fame:R(6,11),vo:R(1,3),tam:4})}},
-  {l:'Đặt lại như cũ, coi như chưa thấy',f:c=>''}]}}),
+  {l:'Đặt lại như cũ, coi như chưa thấy',f:c=>'Đậy lại ngăn tối, phủi bụi cho đều. Trời sáng, giao ca như mọi hôm.'}]}}),
 KN({id:'tp_kn_cao_nhan',t:'Cao nhân ẩn mình trong phái',
  x:c=>{const s=sectOf(c);return `Trong ${esc(s.n)} có một lão tạp dịch trầm lặng, ngày nào cũng quét sân. ${N(c)} vô tình thấy lão luyện công lúc rạng sáng: thế công lão dùng cao hơn cả chưởng môn.`},
  o:c=>[{l:'Giúp lão việc nặng, không hỏi về công phu',r:[{eq:0.8,cc:0.5},60],y:c=>'Ngày qua ngày, mình lặng lẽ giúp lão. Một hôm lão chỉ điểm vài câu, cả phái chưa ai nghe thấy.'+fx(c,{vo:R(5,10),tri:2,eq:1,tam:5}),n:c=>'Lão chỉ cười, bảo mình hiểu lầm.'+fx(c,{tam:-1})},

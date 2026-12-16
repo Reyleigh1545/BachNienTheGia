@@ -36,7 +36,7 @@ QT({id:'qt_debat',t:'Đề bạt',
   if(!d.okK)return buoc+` Khảo công ty gạt đi vì công chưa đủ nổi bật.`;
   if(!d.okV)return buoc+` ${esc(d.vua)} chưa phê.`;
   return buoc+` ${d.vua?esc(d.vua)+' đã phê':'Khảo công ty đã duyệt'}, chiếu bổ đã tới.`},
- o:(c,d)=>{const n=T(d);if(!d.okK||!d.okV)return [{l:'Đành chờ năm sau',f:cc=>fx(cc,{tam:-4})},
+ o:(c,d)=>{const n=T(d);if(!d.okK||!d.okV)return [{l:'Đành chờ năm sau',f:cc=>'Ghế cũ vẫn ngồi, việc cũ vẫn làm. Sang năm lại có kỳ khảo công.'+fx(cc,{tam:-4})},
     ...(n?[{l:`Tới tạ ${esc(n.n)} đã có lòng`,f:cc=>{const r=G.tie.rel(n,5,'được cảm tạ');return 'Cấp trên gật đầu, dặn cứ làm tốt việc.'+fx(cc,{tam:-1,qh:r})}}]:[])];
   return [{l:'Nhận chức',f:cc=>{const ok=Q().nhan(cc,d.key,'được đề bạt lên');if(!ok)return 'Ghế vừa có người khác nhận.';if(n)G.tie.rel(n,4,'đề bạt người giỏi');return `Nhận ấn ${ten(d.key)}.`+fx(cc,{fame:6+G.seatTm(d.key).r*3,tam:8})}},
    {l:'Xin ở lại chức cũ',f:cc=>{const q=Q().qk(cc);q.v=Math.max(0,q.v-1);return 'Được ở lại; người trong nha khen không ham chức.'+fx(cc,{fame:4,tam:-2})}}]}}),
