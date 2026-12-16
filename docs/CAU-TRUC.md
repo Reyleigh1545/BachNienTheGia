@@ -27,6 +27,8 @@ Chuyển nguyên văn từ CLAUDE.md mục 2 ngày 9/12/2026 (Tin 45). Thêm t�
 | `tools/test-luuhop.js` (d.1.5.133) | Thử lưu và nạp lại lúc hộp đang mở, kế vị, hết ván |
 | `tools/test-tailai.js` | `node tools/test-tailai.js <url index.html> [số lần]`: chơi bản thường, gặp hộp ngẫu nhiên thì tải lại trang thật, xem hộp còn không (d.1.5.136) |
 | `tools/test-tin82.js` | Các lỗi Tin 82: thẻ sức khỏe, độ khó dùng điểm tích lũy, tù binh, trở ngại đường, con dâu mẹ chồng, tự lưu, kết L2 L6, chữ (d.1.5.137) |
+| `tools/test-tin86.js` | Thành thân dứt mối tình dở dang, dọn save cũ (d.1.5.141) |
+| `tools/test-tin85.js` | Hộp chọn trường, đỡ đẻ, gia quy, dòng tiền theo túi, thông gia, kết Loạn thế (d.1.5.141) |
 | `tools/test-tin82b.js` | Phím dừng, hộp sảy thai, rải việc năm (d.1.5.138) |
 | `tools/do-thang.js` | Đo hộp rơi vào tháng nào, chơi tự động nhiều ván: `admin.html#nam=25&van=4` (d.1.5.138) |
 | `tools/test-cauke.js` | Chơi tự động, tìm kết quả chép lại lựa chọn và chữ lỗi: `admin.html#nam=40&van=5` (d.1.5.139) |

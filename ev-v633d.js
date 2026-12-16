@@ -78,7 +78,7 @@ VE('D',{id:'vil_d_4',t:'Dư chấn',vo:4,vc:()=>!!vv().fl.d3done,
  o:c=>[
   {l:'Tố cáo hắn bóc lột lương quân hoặc chối tội, gom chứng cứ đối chiếu',r:RR({tri:1,muu:0.8,khau:0.4},0.5),y:c=>`Hai việc ghép lại thành một bức tranh rõ nét: kẻ cùng chủ mưu ${DN}, nay nhảy nhót như người vô tội. Cả sổ sách và lời khai ghi đủ.`+pf(2)+wt(1)+fx(c,{tri:1,tam:4})+vd(8,14,'Nhà mình đối chiếu dư chấn việc Duy bán ải với hành vi của Phạm Trung Kiên.'),
    n:c=>`Chứng cứ rời rạc, bị cho là suy diễn.`+fx(c,{tam:-3})+vd(8,14,'Chứng cứ về dư chấn bán ải chưa đủ.')},
-  {l:'Cùng dân giúp nhau qua cơn khó, gây dựng lòng tin',c:()=>G.money()>=m(5),f:c=>`Nhà mình chia lương thực, mở cổng cho dân tạm trú. Lòng dân dồn về nhà mình nhiều hơn.`+dt(10)+fx(c,{money:-m(5),fame:5,cfame:2,tam:5})+vd(8,14,'Nhà mình chăm lo dân qua cơn dư chấn bán ải.')},
+  {l:'Cùng dân giúp nhau qua cơn khó, gây dựng lòng tin',gia:5,c:()=>G.money()>=m(5),f:c=>`Nhà mình chia lương thực, mở cổng cho dân tạm trú. Lòng dân dồn về nhà mình nhiều hơn.`+dt(10)+fx(c,{money:-m(5),fame:5,cfame:2,tam:5})+vd(8,14,'Nhà mình chăm lo dân qua cơn dư chấn bán ải.')},
   {l:'Lặng im, chờ mọi chuyện lắng xuống',f:c=>`Chuyện lắng dần. Cả nhà mong yên, nhưng ai cũng biết chưa hết.`+fx(c,{tam:-2})+vd(8,14,'Nhà mình chờ mọi chuyện lắng xuống sau việc bán ải.')}]}),
 
 /* ===================== khi nhà mình nhẫn quá lâu ===================== */

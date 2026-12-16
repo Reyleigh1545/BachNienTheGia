@@ -99,7 +99,7 @@ J({id:'n633_tho_nhan',t:'Học trò quá giỏi',job:['tho'],age:[30,65],c:c=>c.
 J({id:'n633_tho_thue',t:'Thuế lò',job:['tho'],cd:72,
  x:c=>`Quan huyện tăng thuế lò, kèm điều lệ mới: mọi mẻ lò phải ghi sổ, có lính xem. Một xưởng nhỏ bên cạnh tuyên bố đóng cửa. Chủ xưởng ghé hỏi ${N(c)} có theo không.`,
  o:c=>[
-  {l:'Tuân thủ, nộp thuế đủ',f:c=>`Sổ ghi đủ, thuế nộp đủ. Thợ lành nghề được tin cậy, xưởng giữ được tên.`+fx(c,{money:-m(1),liem:3,tam:-1})},
+  {l:'Tuân thủ, nộp thuế đủ',gia:1,f:c=>`Sổ ghi đủ, thuế nộp đủ. Thợ lành nghề được tin cậy, xưởng giữ được tên.`+fx(c,{money:-m(1),liem:3,tam:-1})},
   {l:'Giấu bớt mẻ lò, ghi ít đi',r:RR({muu:0.7,thanh:-0.3,tri:0.4},0.5),y:c=>`Sổ khớp. Tiền thuế bớt một phần ba.`+fx(c,{money:m(1),liem:-5,tam:1}),n:c=>`Lính bắt quả tang, phạt gấp đôi và đóng lò một tháng.`+fx(c,{money:-m(4),fame:-2,tam:-6})}]}),
 /* ===================== CHĂN NUÔI ===================== */
 J({id:'n633_chan_benh',t:'Dịch trong chuồng',job:['chan'],cd:72,

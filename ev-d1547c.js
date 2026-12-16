@@ -22,11 +22,14 @@ them('ran_can mua_gat nang_han ts_ho_lon v63_k_ran_can_tre v63_k_trau_long lo_09
 /* d.1.5.119 (Tin 42 mục 3, Tin 74: sự kiện cũ nhắc làng khi nhà ở thành): đo bằng tools/do-lang-thanh.js còn 35 sự kiện. Chuyện không thể có ở thành (gặt lúa, đàn trâu, tranh nước ruộng, săn hổ, chợ phiên quê, rủ lên kinh làm thuê) thì không ra ở thành;
    chuyện quân doanh, nha môn nhắc làng là đúng nên giữ; còn lại đổi lời theo nơi ở bằng các cụm dưới đây (áp cho lời kể, lựa chọn và kết quả). */
 them('nong_mua_thu lw_18 ho_phan_xu t_n_cuu_nguoi n633_chan_ngua tp_ho_du n633_tp_bay ts_doi_san t_g_lam_thue_kinh c631_cho_phien nong_khoai_tay',{khongThanh:1});
+/* d.1.5.141 (Tin 82: nhà Hào phú ở Thiên Kinh mà chủ mẫu nuôi lợn bán Tết, tiểu thư đi giúp việc lấy công): việc chân tay của nhà nhỏ không ra ở nhà từ bậc Hào phú; đi rừng kiếm củi không ra ở thành */
+them('v63_k_lac_rung t_c_thao_duoc noi631_nuoi_lon',{khongThanh:1});
+them('noi631_nuoi_lon noi_det_vai v6_giup_hang_xom tre_nghich_lua v63_k_lac_rung t_c_thao_duoc ret_dam',{khongGiau:1});
 window.BN_QUE=a=>{try{const S=window.BNTG&&window.BNTG.S&&window.BNTG.S();if(S&&S.loc&&S.loc.t===2){const b=a.filter(x=>!/trâu|ruộng|ra đồng|cấy|tấm lưới/.test(x));return b.length?b:a}}catch(e){}return a};
 const G0=()=>window.BNTG;
 /* d.1.5.49: nhóm địa hình lấy từ bản đồ */
 if(window.D&&window.D.hasDH){const lay=l=>Object.keys(window.D.PROV).filter(p=>window.D.hasDH(p,l));NH.bien=lay(['bien']);NH.samac=lay(['samac']);NH.tuyet=lay(['tuyet']);NH.nui=lay(['nui','rung'])}
-function ok(id,c){const d=DIA[id];if(!d)return true;const G=G0();if(!G||!c)return true;let p=null;try{p=G.placeOf(c)}catch(e){}if(!p)return true;
+function ok(id,c){const d=DIA[id];if(!d)return true;const G=G0();if(!G||!c)return true;if(d.khongGiau&&G.tierIdx()>=4)return false;let p=null;try{p=G.placeOf(c)}catch(e){}if(!p)return true;
   if(d.can&&!NH[d.can].includes(p))return false;if(d.khongSaMac&&NH.samac.includes(p))return false;if(d.khongThanh){const L=G.S().loc;if(L&&L.t===2)return false}return true}
 window.BN_DIA={list:DIA,ok,nhom:NH};
 const DOI={

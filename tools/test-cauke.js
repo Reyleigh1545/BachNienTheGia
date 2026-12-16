@@ -8,7 +8,7 @@ for(let v=0;v<VAN;v++){ad.setS(structuredClone(goc));const t0=S().t;let g=0;whil
     const L=[...M.querySelectorAll('.choices [data-ch]:not(:disabled)')],ok=M.querySelector('[data-ok]'),K=[...M.querySelectorAll('.choices button:not(:disabled)')];
     if(L.length){const b=L[Math.floor(Math.random()*L.length)];const l=tx(b.querySelector('strong')||b).replace(/\s*\([^)]*\)\s*$/,'');const h=tx(M.querySelector('h2')||M);b.click();n++;const r=tx(M);
       if(l.length>3&&M.querySelector('[data-ok]')){const duoi=l.charAt(0).toLowerCase()+l.slice(1)+'.';if(r.includes(duoi))chep[h+' · '+l]=(chep[h+' · '+l]||0)+1}
-      if(/undefined|NaN|\[object|\.\.(?!\.)/.test(r))xau[h+' · '+l]=r.slice(-160)}
+      if(/undefined|NaN|\[object|(?<!\.)\.\.(?!\.)/.test(r))xau[h+' · '+l]=r.slice(-160)}
     else if(ok)ok.click();else if(K.length)K[Math.floor(Math.random()*K.length)].click();else{const b=M.querySelector('button:not(:disabled)');if(b)b.click();else{ad.closeModal();break}}}
   if(S()&&S().t%60===0)await sl(0)}}
 out.push(`${VAN} ván ${NAM} năm, ${n} lựa chọn; chép lại lựa chọn ${Object.values(chep).reduce((a,b)=>a+b,0)}: ${Object.keys(chep).slice(0,14).join(' | ')||'không'}`);

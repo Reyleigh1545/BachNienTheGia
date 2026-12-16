@@ -26,7 +26,7 @@ K({id:'n633_quan_nuoc',t:'Ông lão bán nước dưới gốc đa',job:['quan']
  x:c=>`Trên đường đi công cán, ${N(c)} ghé gốc đa uống bát nước vối. Ông lão bán nước nói chuyện triều chính như người trong cuộc, bảo ${N(c)} đừng nhìn quan trên mà học tật xấu: "Làm quan không khó. Khó là ra khỏi cổng phủ mà dân chào bằng lòng."`,
  o:c=>[
   {l:'Ngồi nghe suốt buổi chiều, ghi nhớ từng lời',f:c=>`Ông không nhắc đến tên, chỉ kể những vụ việc xưa. Cuối buổi, ông cười: "Ta già, chỉ nói vậy thôi." Vài năm sau, ${N(c)} đọc mới hay ông là cựu thượng thư đã cáo quan.`+fx(c,{tri:2,eq:2,liem:5,m:R(5,8),tam:8})},
-  {l:'Trả tiền nước gấp mười, cảm tạ rồi đi',f:c=>`Ông ngẩng nhìn, lắc đầu. "Tiền không mua được lời nói." ${N(c)} thấy xấu hổ, nhưng người quanh quán khen vị quan hào phóng.`+fx(c,{money:-m(0.5),tam:-3,fame:1})},
+  {l:'Trả tiền nước gấp mười, cảm tạ rồi đi',gia:0.5,f:c=>`Ông ngẩng nhìn, lắc đầu. "Tiền không mua được lời nói." ${N(c)} thấy xấu hổ, nhưng người quanh quán khen vị quan hào phóng.`+fx(c,{money:-m(0.5),tam:-3,fame:1})},
   {l:'Bảo ông đừng bàn chuyện triều chính',f:c=>`Ông im lặng, đưa chén nước, không nói thêm. ${N(c)} đi, lòng thoáng khó chịu.`+fx(c,{tam:-2})}]}),
 J({id:'n633_quan_le',t:'Lễ biếu của cấp dưới',job:['quan'],age:[22,70],c:c=>c.lv>=1,cd:60,
  x:c=>`Đầu năm, các chức sắc dưới quyền lần lượt mang lễ đến biếu ${N(c)}: gạo, lụa, rượu, thậm chí một khoản tiền kín đáo. Người đưa ai cũng nói là "tấm lòng". Phía sau tấm lòng ấy là mong được chiếu cố.`,
@@ -39,12 +39,12 @@ J({id:'n633_quan_de',t:'Lệnh đắp đê giữa mùa gặt',job:['quan'],age:[
  o:c=>[
   {l:'Chia phu theo phiên, tính công trả bằng lúa kho công',r:RR({ql:0.8,eq:0.8,tri:0.5},0.5),y:c=>`Công bằng nên dân chịu. Đê xong trước ngày lũ, mùa gặt không mất bao nhiêu. Cả huyện nhắc tên ${N(c)}.`+fx(c,{fame:R(6,10),cfame:2,liem:3,sk:{ql:3},m:R(5,8),tam:9}),n:c=>`Tính sai số kho, phu thiếu lương, nhiều người bỏ về giữa chừng. Đê hoàn thành muộn, lũ tràn một phần.`+fx(c,{fame:-4,tam:-8})},
   {l:'Ép dân đi phu cả loạt, ai chống thì phạt',f:c=>`Đê xong đúng hạn nhưng lúa ngoài đồng thối một phần. Dân nhìn ${N(c)} với ánh mắt lạnh.`+fx(c,{fame:-3,liem:-4,tam:-4})},
-  {l:'Trích tiền nhà mình thuê thêm phu',c:()=>G.money()>=m(10),f:c=>`Của nhà mình tan theo bùn đất, nhưng đê vững, dân yên.`+fx(c,{money:-m(10),fame:R(7,12),cfame:2,liem:5,tam:8})}]}),
+  {l:'Trích tiền nhà mình thuê thêm phu',gia:10,c:()=>G.money()>=m(10),f:c=>`Của nhà mình tan theo bùn đất, nhưng đê vững, dân yên.`+fx(c,{money:-m(10),fame:R(7,12),cfame:2,liem:5,tam:8})}]}),
 J({id:'n633_quan_xa',t:'Điều lên miền núi',job:['quan'],age:[24,60],c:c=>c.lv>=1,cd:120,
  x:c=>`Lệnh điều ${N(c)} lên miền núi, nơi sương lạnh quanh năm, đường đi hiểm, dân thưa. Nhưng người ta bảo đó là nơi đã sinh ra mấy vị đại thần. Có kẻ đề nghị lo lót để đổi sang nơi tốt hơn.`,
  o:c=>[
   {l:'Nhận chức, lên đường',f:c=>`Mấy năm nơi núi rừng, ${N(c)} học được tiếng dân, dựng trường, mở đường. Tên tuổi vọng về triều.`+fx(c,{fame:R(4,7),m:R(4,7),suc:-2,eq:1,tam:3})},
-  {l:'Lo lót để đổi sang nơi khác',c:()=>G.money()>=m(8),f:c=>`Được ở chỗ tốt hơn, nhưng đồng liêu biết chuyện, ngầm xem thường.`+fx(c,{money:-m(8),liem:-8,fame:-2,tam:-3})},
+  {l:'Lo lót để đổi sang nơi khác',gia:8,c:()=>G.money()>=m(8),f:c=>`Được ở chỗ tốt hơn, nhưng đồng liêu biết chuyện, ngầm xem thường.`+fx(c,{money:-m(8),liem:-8,fame:-2,tam:-3})},
   {l:'Xin hoãn, viện cớ bệnh',f:c=>`Hoãn được nửa năm, rồi cũng phải đi. Lần này thêm một dòng ghi chú xấu.`+fx(c,{fame:-2,tam:-4})}]}),
 /* ===================== QUÂN NGŨ ===================== */
 J({id:'n633_qn_linh',t:'Tên lính trẻ sợ chiến trận',job:['quan_ngu'],age:[18,50],cd:60,
@@ -57,7 +57,7 @@ J({id:'n633_qn_luong',t:'Quân lương bị cắt xén',job:['quan_ngu'],age:[20
  x:c=>`Lính trong đội than gạo hôi, thịt ít, rượu nhạt. ${N(c)} lần ra: quan hậu cần bớt một phần ba khẩu phần bán chợ đen. Kẻ cầm đầu có thế lực, nhiều đồng đội biết mà không dám nói.`,
  o:c=>[
   {l:'Làm tờ trình lên thượng cấp, có chữ ký của đội',r:RR({khau:0.8,eq:0.8,gan:0.5},0.4),y:c=>`Thượng cấp kiểm kho, bắt quả tang. Quan hậu cần bị cách chức. Anh em coi ${N(c)} như người dám nói.`+fx(c,{merit:R(6,12),fame:5,liem:5,tam:8}),n:c=>`Tờ trình bị chặn. ${N(c)} bị điều ra tiền tuyến nguy hiểm nhất.`+fx(c,{suc:-6,fame:-2,tam:-7})},
-  {l:'Âm thầm chia phần lương nhà mình cho đội',c:()=>G.money()>=m(3),f:c=>`Lính ăn no hơn một thời gian. Không ai nói ra nhưng ai cũng biết.`+fx(c,{money:-m(3),eq:1,tam:6})},
+  {l:'Âm thầm chia phần lương nhà mình cho đội',gia:3,c:()=>G.money()>=m(3),f:c=>`Lính ăn no hơn một thời gian. Không ai nói ra nhưng ai cũng biết.`+fx(c,{money:-m(3),eq:1,tam:6})},
   {l:'Nhắm mắt cho qua',f:c=>`Lính đói, ${N(c)} ngượng mỗi lần ăn.`+fx(c,{liem:-3,tam:-3})}]}),
 J({id:'n633_qn_lui',t:'Lệnh rút lui trái ý',job:['quan_ngu'],age:[22,55],c:c=>c.lv>=3&&tense(),cd:120,
  x:c=>`Giữa trận, thượng cấp ra lệnh rút lui, bỏ lại một đồn tiền tiêu còn hơn ba mươi người. ${N(c)} nhìn ra: nếu rút ngay, địch chiếm đồn và giết hết số người ấy. Nếu ở lại, trái lệnh sẽ bị xử theo quân pháp.`,
@@ -75,7 +75,7 @@ J({id:'n633_hiep_quan',t:'Quán trọ ven đường',job:['hiep'],age:[18,55],cd
  x:c=>`Đêm trọ lại một quán vắng, ${N(c)} nghe tiếng van xin sau bếp: một cô gái bị chủ quán và đồng bọn ép làm việc để trả món nợ cha mẹ bỏ lại. Người trong quán đều làm ngơ, vài người khách cố ý ngó đi.`,
  o:c=>[
   {l:'Xông vào bếp, đánh đám côn đồ',r:RR({vo:1,gan:0.9},0.45),y:c=>`Ba tên côn đồ gục xuống. Chủ quán xin tha, chịu trả tự do cho cô gái và đền bù. ${N(c)} đưa cô đến nơi an toàn.`+fx(c,{vo:1,fame:R(5,9),eq:1,tam:8,liem:3}),n:c=>`Đám côn đồ đông hơn ước tính. ${N(c)} thoát được, cô gái bị bắt lại.`+fx(c,{suc:-8,fame:-1,tam:-8})},
-  {l:'Trả nợ giúp cô, nói chuyện phải trái với chủ quán',c:()=>G.money()>=m(5),f:c=>`Chủ quán nhận tiền, ký giấy thả người. Cô gái khóc, không nói thành lời. ${N(c)} đi, lòng nhẹ.`+fx(c,{money:-m(5),fame:3,eq:1,tam:7})},
+  {l:'Trả nợ giúp cô, nói chuyện phải trái với chủ quán',gia:5,c:()=>G.money()>=m(5),f:c=>`Chủ quán nhận tiền, ký giấy thả người. Cô gái khóc, không nói thành lời. ${N(c)} đi, lòng nhẹ.`+fx(c,{money:-m(5),fame:3,eq:1,tam:7})},
   {l:'Bỏ đi, không phải việc của mình',f:c=>`Sáng sớm lên đường, ${N(c)} nghe tiếng van xin vang theo. Cả ngày ấy không nói được lời nào.`+fx(c,{liem:-3,tam:-8})}]}),
 J({id:'n633_hiep_no2',t:'Lời mời làm hộ vệ',job:['hiep'],age:[20,55],cd:96,
  x:c=>`Một quan lớn trong vùng ngỏ lời mời ${N(c)} làm hộ vệ cho phủ, lương gấp mười lần thợ giỏi. Điều kiện: không hỏi, không nói, không rời khỏi phủ trong ba năm.`,

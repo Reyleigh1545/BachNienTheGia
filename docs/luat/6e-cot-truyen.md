@@ -12,3 +12,4 @@ Chuyển nguyên văn từ CLAUDE.md ngày 16/12/2026 (bản d.1.5.139). Mỗi l
 - **Kết phụ T4–T11** có 3 chặng, lời đồn mỗi năm chỉ việc cần làm; đủ chặng 3 và giữ đủ năm thì hộp "Thành tựu": đi tiếp nhận thưởng hoặc khép lại. Sử sách ghi 17 kết, mở 6 xuất thân; mọi kết ngoài lên ngôi dùng Hậu sử chung.
 - **Gia bảo:** mỗi kết cho một món; mang theo khi tạo ván (1 ô + một ô mỗi 6 kết, tối đa 3); chỉ cộng 7 chỉ số chính cho mọi người trong gia tộc; nút "Gia bảo" ở mép trái Gia phả.
 - Chuyện `cv_*` (ý từ tiểu thuyết, không chép nguyên văn) và gia bảo nằm ở file riêng, bỏ được bằng cách xóa file và thẻ script.
+- **Kết L5 Loạn thế** (d.1.5.141, Tin 82): nhà không còn ai mà trong 36 tháng cuối có người chết vì binh lửa hay ở sa trường thì kết là Loạn thế, không phải tuyệt tự. Số 36 tháng là tao chọn.

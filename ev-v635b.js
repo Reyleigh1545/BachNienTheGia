@@ -81,7 +81,7 @@ BE('vo',{id:'vil_bv_dungdo',t:'Đụng độ ngoài chợ',vc:()=>flg('bVo')>=1&
  o:c=>{const fee=m(2);return [
   {l:'Đứng thẳng, nói thẳng mặt, ra tay nếu chúng ra tay',r:RR({vo:1,suc:0.5,khau:0.4},0.5),y:c=>`Một trận ngắn mà rát. Hai tên ôm mặt bỏ chạy, tên còn lại bị trói đem nộp trạm. Cả chợ đứng xem.`+fi('bVo')+wt(1)+dt(3)+fx(c,{vo:2,fame:3,suc:-2,tam:3})+vd(6,12,'Người nhà mình đánh lui côn đồ của Phạm Trung Kiên giữa chợ.'),
    n:c=>`Chúng đông hơn. ${N(c)} bị đánh gục giữa chợ, mất ít tiền, người ê ẩm cả tuần.`+kp(3)+fx(c,{suc:-8,money:-m(2),fame:-2,tam:-5})+vd(6,12,'Người nhà mình bị côn đồ của Phạm Trung Kiên đánh giữa chợ.')},
-  {l:'Nhờ lính tuần chợ đứng ra giải tán',c:()=>G.money()>=fee,f:c=>`Lính tuần đến, hai bên giải tán. Chúng ghi nhớ mặt nhà mình nhưng chưa dám làm càn.`+fx(c,{money:-fee,tam:1})+vd(6,12)},
+  {l:'Nhờ lính tuần chợ đứng ra giải tán',giaD:fee,c:()=>G.money()>=fee,f:c=>`Lính tuần đến, hai bên giải tán. Chúng ghi nhớ mặt nhà mình nhưng chưa dám làm càn.`+fx(c,{money:-fee,tam:1})+vd(6,12)},
   {l:'Nuốt giận, tránh sang đường khác',f:c=>`${N(c)} bước chậm lại rồi rẽ. Sau lưng có tiếng cười.`+kp(2)+fx(c,{tam:-4,fame:-1})+vd(6,12)}]}}),
 BE('vo',{id:'vil_bv_thaysu',t:'Võ sư tha hương',vc:()=>flg('bVo')>=1,k:'Kỳ ngộ',ky:1,good:1,u:'person',
  x:c=>`Một võ sư ốm yếu, từng là quân nhân bị ${KN} cướp mất đất, xin ở nhờ. Ông không đòi gì, chỉ muốn có chỗ dạy trai tráng vài buổi trước khi hết sức.`,
@@ -117,7 +117,7 @@ BE('tam',{id:'vil_bd_chan',t:'Phát chẩn mùa giáp hạt',
  x:c=>`Mùa giáp hạt, nhiều nhà trong xóm thiếu ăn, có người còn là nạn nhân của ${KN}. ${N(c)} tính chuyện bỏ ra một khoản phát gạo.`,
  o:c=>{const pay=loss(10,20);return [
   {l:`Phát gạo cho cả xóm, nói rõ là của nhà mình (${fm(pay)})`,c:()=>G.money()>=pay,f:c=>`Cả xóm nhớ ơn. Người ta bảo: "Nhà ấy lúc khó mới thấy."`+dt(5)+fi('bTam')+fx(c,{money:-pay,fame:R(3,5),cfame:1,tam:4})+vd(6,12,'Nhà mình phát gạo cho xóm mùa giáp hạt.')},
-  {l:'Phát kín, chỉ cho các nhà bị hắn hại',c:()=>G.money()>=Math.round(pay*0.6),r:RR({eq:0.8,khau:0.6,muu:0.5},0.5),y:c=>`Họ kể lại cho nhau, thầm lặng mà bền. Người nhận ơn sau này sẵn lòng làm chứng.`+wt(1)+dt(3)+fi('bTam')+fx(c,{money:-Math.round(pay*0.6),fame:2,tam:3})+vd(6,12),
+  {l:'Phát kín, chỉ cho các nhà bị hắn hại',giaD:pay*0.6,c:()=>G.money()>=Math.round(pay*0.6),r:RR({eq:0.8,khau:0.6,muu:0.5},0.5),y:c=>`Họ kể lại cho nhau, thầm lặng mà bền. Người nhận ơn sau này sẵn lòng làm chứng.`+wt(1)+dt(3)+fi('bTam')+fx(c,{money:-Math.round(pay*0.6),fame:2,tam:3})+vd(6,12),
    n:c=>`Chuyện lộ. Tay chân của hắn đến hỏi tội vì "tiếp tay cho kẻ chống đối".`+kp(2)+fx(c,{money:-Math.round(pay*0.6),tam:-3})+vd(6,12)},
   {l:'Không đủ sức làm',f:c=>`Mùa ấy vài nhà trong xóm phải bán con trâu cuối cùng.`+fx(c,{tam:-3})+vd(6,12)}]}}),
 BE('tam',{id:'vil_bd_oan',t:'Dân kéo đến kể oan',

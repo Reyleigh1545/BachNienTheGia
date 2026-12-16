@@ -82,7 +82,7 @@ return [
     care({l:'Chạy gấp tới nhà thầy thuốc',cost:6,p:0.66,ok:'Thầy thuốc gắp được hạt, bé khóc ré lên.',die:'Chạy chưa tới nơi thì {n} đã không cựa quậy nữa.',cause:'chết nghẹn',kill:0.7})]},
 {id:'v63_k_ban_khoan',t:'Con khó nuôi',k:'Con nhỏ',age:[0,5],baby:1,w:0.9,once:1,cd:6,
  x:c=>`Thầy bói bảo ${N(c)} có mệnh yểu, "khó nuôi", muốn qua được thì phải bán khoán cho đình chùa hoặc nhận cha mẹ nuôi.`,
- o:[{l:'Làm lễ bán khoán cho đình chùa',s:'Tốn ít, nhờ phúc ấm che chở',c:()=>G.money()>=m(5),f:c=>{c.flags=c.flags||{};c.flags.khoan=S().t;return `Lễ xong, ${N(c)} đeo chiếc vòng bạc, được gọi bằng tên xấu cho dễ nuôi. Từ nay cả nhà yên tâm hơn.`+fx(c,{money:-m(5),tam:3})}},
+ o:[{l:'Làm lễ bán khoán cho đình chùa',gia:5,s:'Tốn ít, nhờ phúc ấm che chở',c:()=>G.money()>=m(5),f:c=>{c.flags=c.flags||{};c.flags.khoan=S().t;return `Lễ xong, ${N(c)} đeo chiếc vòng bạc, được gọi bằng tên xấu cho dễ nuôi. Từ nay cả nhà yên tâm hơn.`+fx(c,{money:-m(5),tam:3})}},
     {l:'Nhờ bà đỡ trong xóm nhận làm con nuôi',s:'Tình làng nghĩa xóm',f:c=>{c.flags=c.flags||{};c.flags.khoan=S().t;return `Bà đỡ nhận làm con đỡ đầu, thêm người trông nom.`+fx(c,{tam:2,cfame:0.5})}},
     {l:'Không tin chuyện bói toán',f:c=>'Cả nhà bỏ ngoài tai.'+fx(c,{tam:1})}]},
 {id:'v63_k_chien_loan_tre',t:'Tiếng trống giặc',k:'Con nhỏ',age:[0,17],baby:1,w:3,cd:3,pcd:20,c:()=>!!(S().war&&S().war.near<=1),
@@ -97,7 +97,7 @@ return [
     care({l:'Cho con theo ra đồng mò cua, hái rau dại',s:'Cực nhưng khỏe người',p:0.78,ok:'Con mò được cua, hái được rau, góp thêm bữa ăn. Cả nhà gắn bó hơn.',good:{suc:-6,eq:2,tam:2},die:'Đói lả giữa đồng, {n} ngã xuống không dậy nổi.',cause:'mất vì đói',kill:0.6})]},
 {id:'v63_k_thoi_noi',t:'Lễ thôi nôi',k:'Con nhỏ',age:[1,1],baby:1,w:3,once:1,pcd:900,cd:1,
  x:c=>`${N(c)} tròn một tuổi. Mâm đồ bày sẵn: bút, sách, cung, kiếm, thỏi bạc, trống nhỏ. Cả nhà hồi hộp xem bé với tay bốc món nào.`,
- o:[{l:'Mở tiệc mời họ hàng làng xóm',s:'Tốn tiền, được tiếng',c:()=>G.money()>=m(10),f:c=>{const it=pick([['cây bút',{tri:4}],['cuốn sách',{tri:5}],['cây cung',{vo:5}],['thanh kiếm gỗ',{vo:4,eq:1}],['thỏi bạc',{eq:3,mi:2}],['chiếc trống nhỏ',{eq:4}]]);return `${N(c)} bốc ngay ${it[0]}. Họ hàng xì xào khen.`+fx(c,Object.assign({money:-m(10),fame:2,tam:3},it[1]))}},
+ o:[{l:'Mở tiệc mời họ hàng làng xóm',gia:10,s:'Tốn tiền, được tiếng',c:()=>G.money()>=m(10),f:c=>{const it=pick([['cây bút',{tri:4}],['cuốn sách',{tri:5}],['cây cung',{vo:5}],['thanh kiếm gỗ',{vo:4,eq:1}],['thỏi bạc',{eq:3,mi:2}],['chiếc trống nhỏ',{eq:4}]]);return `${N(c)} bốc ngay ${it[0]}. Họ hàng xì xào khen.`+fx(c,Object.assign({money:-m(10),fame:2,tam:3},it[1]))}},
     {l:'Cúng giản dị trong nhà',f:c=>{const it=pick([['cây bút',{tri:3}],['cuốn sách',{tri:3}],['cây cung',{vo:3}],['chiếc trống nhỏ',{eq:3}]]);return `${N(c)} bốc ${it[0]}, cả nhà bật cười.`+fx(c,Object.assign({tam:2},it[1]))}}]},
 {id:'v63_k_biet_noi_som',t:'Biết nói sớm',k:'Con nhỏ',age:[1,4],baby:1,w:1,once:1,good:1,c:c=>c.tri>=12||c.eq>=12,
  x:c=>`${N(c)} mới ${age(c)||1} tuổi đã bập bẹ gọi được tên từng người trong nhà, nhớ cả mặt khách lạ.`,
@@ -154,12 +154,12 @@ return [
       n:c=>chance(0.2)?kill(c,'bị cướp đường giết hại','Bị cướp chặn đường giữa đồi, giằng co hồi lâu rồi bị đâm.'):'Bị cướp chặn đường, mất sạch hàng và một trận đòn nhừ tử.'+fx(c,{money:-m(8),suc:-R(15,28),hpMax:-R(1,3),tam:-8})}]},
 {id:'v63_k_vo_su',t:'Võ sư lưu lạc',k:'Con trẻ',age:[10,17],w:1,once:1,good:1,c:c=>c.vo>=22,
  x:c=>`Một võ sư lưu lạc dừng chân ở làng, mở lớp dạy quyền cho trẻ con. ${N(c)} đứng ngoài hàng rào nhìn mãi không rời.`,
- o:[{l:'Gửi con theo học một mùa, biếu lễ vật',s:'Tốn tiền, học nghiêm túc',c:()=>G.money()>=m(14),r:[{vo:0.5,suc:0.3,tri:0.2},38],y:c=>'Một mùa khổ luyện, thầy khen có căn cốt.'+fx(c,{money:-m(14),vo:R(5,8),suc:3,over:1}),n:c=>'Thầy khắt khe, {n} bị đòn roi và sai khớp vai.'.replace('{n}',N(c))+fx(c,{money:-m(14),vo:R(1,3),suc:-R(8,15),hpMax:-1})},
+ o:[{l:'Gửi con theo học một mùa, biếu lễ vật',gia:14,s:'Tốn tiền, học nghiêm túc',c:()=>G.money()>=m(14),r:[{vo:0.5,suc:0.3,tri:0.2},38],y:c=>'Một mùa khổ luyện, thầy khen có căn cốt.'+fx(c,{money:-m(14),vo:R(5,8),suc:3,over:1}),n:c=>'Thầy khắt khe, {n} bị đòn roi và sai khớp vai.'.replace('{n}',N(c))+fx(c,{money:-m(14),vo:R(1,3),suc:-R(8,15),hpMax:-1})},
     {l:'Lén đứng ngoài hàng rào học lỏm',f:c=>'Học lỏm được mấy đường cơ bản. Người trong xóm chê con nhà ấy học trộm.'+fx(c,{vo:R(1,3),tam:3,fame:-1})},
     {l:'Cấm không cho, sợ theo thói giang hồ',f:c=>'Con ở nhà ôn chữ, mặt buồn so.'+fx(c,{tam:-5,tri:1})}]},
 {id:'v63_k_thay_do_quy',t:'Thầy đồ quý trò',k:'Con trẻ',age:[7,14],w:1,once:1,good:1,c:c=>c.tri>=35,
  x:c=>`Thầy đồ làng để ý ${N(c)} hay ở lại sau giờ học, hỏi những điều sách không dạy. Thầy gọi riêng người lớn ra nói chuyện.`,
- o:[{l:'Biếu lễ, xin thầy nhận làm học trò thân',s:'Tốn tiền, được dạy kỹ',c:()=>G.money()>=m(12),f:c=>'Thầy cho mượn sách quý, dạy riêng buổi tối.'+fx(c,{money:-m(12),tri:R(6,10),eq:2,over:1})},
+ o:[{l:'Biếu lễ, xin thầy nhận làm học trò thân',gia:12,s:'Tốn tiền, được dạy kỹ',c:()=>G.money()>=m(12),f:c=>'Thầy cho mượn sách quý, dạy riêng buổi tối.'+fx(c,{money:-m(12),tri:R(6,10),eq:2,over:1})},
     {l:'Cảm ơn thầy, để con học như mọi đứa',f:c=>'Thầy gật đầu, không nài. Con vẫn ở lại sau giờ học như cũ.'+fx(c,{tri:R(1,3)})},
     {l:'Để con ở nhà phụ giúp việc nhà',f:c=>'Tiếc, nhưng nhà đang cần thêm tay làm.'+fx(c,{money:m(3),tam:-5})}]},
 {id:'v63_k_dau_tre_xom',t:'Trận quyền đầu làng',k:'Con trẻ',age:[10,17],w:1.1,cd:6,pcd:30,c:c=>c.vo>=22,
@@ -192,7 +192,7 @@ return [
   {l:'Rủ cả làng đốt lửa, gõ trống chiêng đuổi',r:[{eq:0.5,vo:0.5},DW(0.62,40)],y:c=>'Cả làng cùng đánh trống đốt lửa, cứu được nửa ruộng.'+fx(c,{fame:R(1,3),tam:2,cfame:0.5}),n:c=>'Châu chấu quá đông, lửa cũng không xua nổi.'+fx(c,{tam:-5,suc:-R(3,8)})},
   {l:'Bắt châu chấu rang bán, nuôi gà vịt',s:'Lấy lợi từ họa',f:c=>{c.busyUntil=Math.max(c.busyUntil||0,G.S().t+2);return 'Châu chấu rang giòn bán rất chạy, gà vịt béo ú. Hai tháng lăn lộn ngoài đồng, người rạc đi.'+fx(c,{money:m(3+2*sev),tam:1,suc:-2})}}]),
  dis('han','Đại hạn','Mấy tháng không một giọt mưa, ruộng nứt nẻ, giếng cạn dần.','kiệt sức vì đói khát trong nạn hạn',sev=>[
-  {l:'Đào giếng sâu, tát nước từ sông xa',s:'Tốn công và tiền',c:()=>G.money()>=m(4*sev),r:[{suc:0.5,vo:0.5},DW(0.65,52)],y:c=>'Tìm được mạch nước, cả xóm đến xin xách nước.'+fx(c,{money:-m(4*sev),fame:R(2,4),suc:-4}),n:c=>'Giếng đào khô không thấy nước, người kiệt sức.'+fx(c,{money:-m(4*sev),suc:-R(8,16),tam:-5})},
+  {l:'Đào giếng sâu, tát nước từ sông xa',gia:4*sev,s:'Tốn công và tiền',c:()=>G.money()>=m(4*sev),r:[{suc:0.5,vo:0.5},DW(0.65,52)],y:c=>'Tìm được mạch nước, cả xóm đến xin xách nước.'+fx(c,{money:-m(4*sev),fame:R(2,4),suc:-4}),n:c=>'Giếng đào khô không thấy nước, người kiệt sức.'+fx(c,{money:-m(4*sev),suc:-R(8,16),tam:-5})},
   {l:'Làm lễ cầu mưa cùng cả làng',s:'Chỉ có tinh thần',f:c=>pick(['Cả làng đội nắng cầu mưa. Ba hôm sau trời đổ mưa nhỏ, ai cũng cho là linh ứng.','Cầu mưa mãi mà trời vẫn xanh ngắt.'])+fx(c,{cfame:0.8,tam:3})}]),
  dis('bao','Bão biển','Bão đổ bộ, sóng cuốn thuyền bè và mái nhà, gió giật cấp mười hai.','bị bão cuốn',sev=>[
   {l:'Gia cố nhà cửa, neo chặt thuyền bè',s:`Tốn khoảng ${fm(m(6*sev))}`,c:()=>G.money()>=m(6*sev),r:[{tri:0.5,vo:0.5},DW(0.72,42)],y:c=>'Gia cố đúng lúc, cơn bão đi qua, nhà vẫn đứng vững.'+fx(c,{money:-m(6*sev),tam:-2}),n:c=>'Gió quá mạnh, mái bị lật.'+fx(c,{money:-m(14*sev),tam:-6})+sweep(0.04*sev,'bị bão cuốn')},
@@ -201,7 +201,7 @@ return [
   {l:'Lùa súc vật vào hầm, bít kín nhà bằng chiếu ướt',c:()=>G.money()>=m(3*sev),r:[{tri:0.6,eq:0.4},DW(0.78,40)],y:c=>'Bão cát đi qua, nhà vẫn nguyên vẹn, người vật bình an.'+fx(c,{money:-m(3*sev),tam:-1}),n:c=>'Cát lọt vào mọi khe hở, súc vật chết ngạt.'+fx(c,{money:-m(10*sev),tam:-5})+sweep(0.04*sev,'nghẹt thở trong bão cát')},
   {l:'Mở nhà cho đoàn thương nhân trú chân',s:'Lấy nghĩa, nhận lễ',f:c=>'Thương nhân tạ ơn bằng nhiều tặng vật, còn kể cho nghe tin tức từ xa.'+fx(c,{money:m(3+3*sev),fame:R(2,4),cfame:0.5})}]),
  dis('lam','Dịch lam chướng','Sương độc từ rừng sâu tràn xuống, người ốm hàng loạt, ho ra máu, nóng rét luân phiên.','chết vì lam chướng',sev=>[
-  {l:'Mời thầy thuốc, đốt ngải, dựng lều cách ly',s:`Tốn khoảng ${fm(m(7*sev))}`,c:()=>G.money()>=m(7*sev),r:[{tri:0.5,eq:0.5},DW(0.72,40)],y:c=>'Cách ly kịp thời, chỉ vài người nhẹ bị sốt.'+fx(c,{money:-m(7*sev),tam:-2,cfame:0.5}),n:c=>'Dịch quá hung hãn, ai cũng sốt.'+fx(c,{money:-m(7*sev),suc:-R(8,16),tam:-6})+sweep(0.06*sev,'chết vì lam chướng')},
+  {l:'Mời thầy thuốc, đốt ngải, dựng lều cách ly',gia:7*sev,s:`Tốn khoảng ${fm(m(7*sev))}`,c:()=>G.money()>=m(7*sev),r:[{tri:0.5,eq:0.5},DW(0.72,40)],y:c=>'Cách ly kịp thời, chỉ vài người nhẹ bị sốt.'+fx(c,{money:-m(7*sev),tam:-2,cfame:0.5}),n:c=>'Dịch quá hung hãn, ai cũng sốt.'+fx(c,{money:-m(7*sev),suc:-R(8,16),tam:-6})+sweep(0.06*sev,'chết vì lam chướng')},
   {l:'Vào rừng hái thuốc quý, bán giá cao',s:'Liều, lời lớn',r:[{vo:0.5,suc:0.5},DW(0.5,52)],y:c=>'Hái được nhiều thuốc quý, thương nhân tranh nhau mua.'+fx(c,{money:m(8+5*sev),suc:-6}),n:c=>'Bị lam chướng thấm vào người.'+fx(c,{suc:-R(15,28),hpMax:-R(1,3)})+sweep(0.04*sev,'chết vì lam chướng')}]),
  dis('tuyet','Bão tuyết','Tuyết phủ trắng thảo nguyên, gió rít như dao cắt, gia súc chết cóng hàng đàn.','chết cóng trong bão tuyết',sev=>[
   {l:'Dồn củi, nhốt gia súc vào nhà, cả nhà ngủ chung',s:`Tốn khoảng ${fm(m(4*sev))}`,c:()=>G.money()>=m(4*sev),r:[{suc:0.5,tri:0.5},DW(0.78,54)],y:c=>'Cả nhà quây quần bên bếp lửa, qua được mùa rét.'+fx(c,{money:-m(4*sev),tam:1}),n:c=>'Củi cạn trước khi tuyết ngớt.'+fx(c,{money:-m(8*sev),suc:-R(6,14),tam:-5})+sweep(0.05*sev,'chết cóng trong bão tuyết')},
@@ -213,7 +213,7 @@ return [
  o:()=>[
   {l:'Góp lương, góp người cùng dân binh giữ làng',s:`Tốn khoảng ${fm(m(14))}`,c:()=>G.money()>=m(14),r:[{vo:0.5,eq:0.5},DW(0.6,40)],y:c=>'Dân binh đẩy lui toán giặc tiền trạm, làng được yên vài tháng.'+fx(c,{money:-m(14),fame:R(4,8),cfame:2,tam:2}),n:c=>'Dân binh không cầm cự nổi, làng bị cướp phá một phen.'+fx(c,{money:-m(14+22),suc:-R(8,16),tam:-8})+sweep(0.07,'chết vì giặc cướp phá')},
   {l:'Đem già trẻ lên núi ẩn, giấu thóc dưới hầm',s:'Mất mùa nhưng giữ người',c:()=>G.money()>=m(5),r:[{tri:0.5,eq:0.5},DW(0.78,40)],y:c=>'Giặc đi qua, lùng sục không thấy gì, người vật còn đủ.'+fx(c,{money:-m(8),tam:-4}),n:c=>'Giặc lùng sục tìm ra hầm thóc.'+fx(c,{money:-m(24),tam:-8})+sweep(0.05,'chết vì giặc cướp phá')},
-  {l:'Hiến lương cho quân triều đình',s:'Được tiếng, con em ra quân dễ lập công',c:()=>G.money()>=m(12),f:c=>{alive().filter(p=>p.job==='quan_ngu').forEach(p=>{p.merit+=R(2,6)});return 'Quan quân nhận lương, ghi tên vào sổ hiến nghĩa.'+fx(c,{money:-m(12),fame:R(3,6),cfame:2})}},
+  {l:'Hiến lương cho quân triều đình',gia:12,s:'Được tiếng, con em ra quân dễ lập công',c:()=>G.money()>=m(12),f:c=>{alive().filter(p=>p.job==='quan_ngu').forEach(p=>{p.merit+=R(2,6)});return 'Quan quân nhận lương, ghi tên vào sổ hiến nghĩa.'+fx(c,{money:-m(12),fame:R(3,6),cfame:2})}},
   {l:'Ở lại giữ nhà, cầu may',s:'Rủi ro nhất',f:c=>pick([0,0,1])?'Toán giặc đi qua rồi tản đi nơi khác, nhà vẫn nguyên.'+fx(c,{tam:-8}):'Giặc ập vào cướp phá, đốt nhà.'+fx(c,{money:-m(28),suc:-R(10,22),tam:-12})+sweep(0.14,'chết vì giặc cướp phá')},
   {l:'Chạy nạn về nơi khác',s:'Bỏ ruộng bỏ nhà, giữ lấy mạng người',c:()=>!blkMove(),go:()=>V().fleePopup('Giặc đã tràn tới tận làng.')}]},
 {id:'w63_chay_loan',fixed:1,t:'Loạn quân kéo qua',k:'Chiến sự',
@@ -225,14 +225,14 @@ return [
 {id:'w63_thue_luong',fixed:1,t:'Thuế binh',k:'Chiến sự',
  x:()=>`Quan huyện sai lính về thu "thuế binh" và lương thực cho quân tiền tuyến. Cả xóm xì xào.`,
  o:()=>{const sons=alive().filter(p=>G.inClan(p)&&p.g==='nam'&&age(p)>=16&&age(p)<=35&&!p.away&&!G.isHead(p)&&p.job!=='quan'&&p.job!=='quan_ngu');return [
-  {l:'Nộp đủ thuế, không để quan lính ghét',s:`Tốn khoảng ${fm(m(10))}`,c:()=>G.money()>=m(10),f:c=>'Nộp đủ, quan huyện ghi vào sổ "dân lương thiện".'+fx(c,{money:-m(10),cfame:0.5})},
-  {l:'Đút lót lý trưởng nộp nửa',r:[{eq:1},DW(0.6,40)],y:c=>'Lý trưởng nhận lễ, ghi nửa số thuế cho qua.'+fx(c,{money:-m(5)}),n:c=>'Bị tố ra, quan huyện phạt nặng.'+fx(c,{money:-m(18),fame:-3,suc:-R(4,10)})},
+  {l:'Nộp đủ thuế, không để quan lính ghét',gia:10,s:`Tốn khoảng ${fm(m(10))}`,c:()=>G.money()>=m(10),f:c=>'Nộp đủ, quan huyện ghi vào sổ "dân lương thiện".'+fx(c,{money:-m(10),cfame:0.5})},
+  {l:'Đút lót lý trưởng nộp nửa',gia:5,r:[{eq:1},DW(0.6,40)],y:c=>'Lý trưởng nhận lễ, ghi nửa số thuế cho qua.'+fx(c,{money:-m(5)}),n:c=>'Bị tố ra, quan huyện phạt nặng.'+fx(c,{money:-m(5)})+fx(c,{money:-m(13),fame:-3,suc:-R(4,10)})},
   ...(sons.length?[{l:`Cho ${esc(sons[0].given)} tòng quân thay thuế`,s:'Được miễn thuế, con em đi lính',f:c=>{const p=sons[0];G.enlist(p,false);return `${esc(p.given)} nhận chiếu, ra doanh trại. Nhà được miễn thuế binh năm nay.`+fx(c,{cfame:1,tam:-3})}}]:[]),
   {l:'Trốn lên rừng, mặc lính lùng sục',r:[{vo:0.4,tri:0.4,eq:0.2},DW(0.55,40)],y:c=>'Lính lục soát không thấy, đành bỏ đi.'+fx(c,{tam:-4}),n:c=>'Bị bắt, phải nộp gấp đôi.'+fx(c,{money:-m(20),fame:-2,suc:-R(4,10)})}]}},
 {id:'w63_ti_nan',fixed:1,t:'Dân tị nạn',k:'Chiến sự',
  x:()=>`Từng đoàn dân tị nạn từ vùng chiến sự kéo đến, đói rách, trẻ con khóc ngằn ngặt. Họ đứng trước cổng xin ăn, xin chỗ trú.`,
  o:()=>[
-  {l:'Cưu mang, nấu cháo phát chẩn',s:`Tốn khoảng ${fm(m(10))}, có thể kéo theo bệnh`,c:()=>G.money()>=m(10),f:c=>{S().epiRisk=Math.max(S().epiRisk||0,0.25);return 'Nồi cháo to treo trước cổng suốt mấy hôm. Cả vùng truyền tai nhau tiếng tốt.'+fx(c,{money:-m(10),fame:R(5,9),cfame:2,tam:3})}},
+  {l:'Cưu mang, nấu cháo phát chẩn',gia:10,s:`Tốn khoảng ${fm(m(10))}, có thể kéo theo bệnh`,c:()=>G.money()>=m(10),f:c=>{S().epiRisk=Math.max(S().epiRisk||0,0.25);return 'Nồi cháo to treo trước cổng suốt mấy hôm. Cả vùng truyền tai nhau tiếng tốt.'+fx(c,{money:-m(10),fame:R(5,9),cfame:2,tam:3})}},
   {l:'Cho trú tạm nhưng thu tiền thuê chỗ',f:c=>'Chỗ trú bán đắt như vàng.'+fx(c,{money:m(7),fame:-3,cfame:-1,tam:-2})},
   {l:'Đóng cổng, không cho vào',f:c=>'Tiếng khóc van vẳng nghe mãi không dứt.'+fx(c,{fame:-2,tam:-3})}]},
 /* ---------- đường xa ---------- */
@@ -245,16 +245,16 @@ return [
     quy:`Dọc đường, đoàn nhà mình gặp một đoàn thương nhân đi cùng hướng, thái độ cởi mở, hỏi han chuyện đường xa.`,
     tram:`Trạm thuế đặt chắn ngang đường, lính canh sách nhiễu đủ điều: thuế qua đèo, thuế xe, phí "lệ mở cổng".`}[d.inc]},
  o:(c,d)=>({
-  cuop:[{l:'Thuê đoàn hộ tống đi cùng',s:`Tốn khoảng ${fm(m(8))}`,c:()=>G.money()>=m(8),f:c=>'Đoàn hộ tống dẹp toán cướp, nhà mình an toàn tới nơi.'+fx(c,{money:-m(8)})},
+  cuop:[{l:'Thuê đoàn hộ tống đi cùng',gia:8,s:`Tốn khoảng ${fm(m(8))}`,c:()=>G.money()>=m(8),f:c=>'Đoàn hộ tống dẹp toán cướp, nhà mình an toàn tới nơi.'+fx(c,{money:-m(8)})},
    {l:'Chống cự, đánh trả',r:[{vo:0.6,eq:0.4},DW(0.55,40)],y:c=>'Đẩy lui toán cướp, được cả nhà kính phục.'+fx(c,{fame:3,suc:-5}),n:c=>'Bị đánh tơi tả, mất hết hành lý.'+fx(c,{money:-m(20),suc:-R(12,24),tam:-8})+sweep(0.05,'chết vì cướp đường')},
-   {l:'Nộp tiền mãi lộ, xin được đi tiếp',f:c=>'Cướp lấy tiền rồi để đi.'+fx(c,{money:-m(12),tam:-5})}],
+   {l:'Nộp tiền mãi lộ, xin được đi tiếp',gia:12,f:c=>'Cướp lấy tiền rồi để đi.'+fx(c,{money:-m(12),tam:-5})}],
   om:[{l:'Dừng lại nghỉ ở trạm trọ, mời thầy thuốc',s:`Tốn khoảng ${fm(m(10))}`,c:()=>G.money()>=m(10),r:[{eq:1},DW(0.8,40)],y:c=>'Nghỉ ba hôm, người bệnh khỏi, đi tiếp.'+fx(c,{money:-m(10)}),n:c=>'Bệnh nặng thêm dù đã dừng chân.'+fx(c,{money:-m(14),suc:-R(8,16)})+sweep(0.1,'mất giữa đường đi nạn')},
    {l:'Cố đi tiếp cho tới nơi',s:'Rủi ro',f:c=>'Đành cắn răng đi nốt.'+fx(c,{suc:-R(4,10),tam:-5})+sweep(0.18,'mất giữa đường đi nạn')}],
   bao:[{l:'Chờ nước rút ở bến, tốn thêm lương ăn',f:c=>'Chờ năm hôm, nước rút mới qua sông được.'+fx(c,{money:-m(6)})},
    {l:'Liều thuê đò qua ngay',r:[{vo:0.5,tri:0.5},DW(0.55,40)],y:c=>'Qua sông an toàn, tiết kiệm mấy ngày đường.'+fx(c,{money:-m(3),fame:1}),n:c=>'Đò chao đảo, hành lý rơi xuống nước.'+fx(c,{money:-m(18),tam:-8})+sweep(0.08,'chết đuối giữa dòng')}],
   quy:[{l:'Đi cùng đoàn thương nhân, học hỏi',s:'An toàn, biết thêm nhiều chuyện',f:c=>{const L=V().routes63().filter(r=>r.prov&&Object.keys(r.sell).length);const r=L.length?pick(L):null;const g=r?pick(Object.keys(r.sell)):null;return 'Đoàn thương nhân nhiệt tình chỉ đường, kể nhiều chuyện làm ăn.'+(r&&g?` Họ nói ở ${esc(G.D.PROV[r.prov].n)}, ${esc(G.GOODS[g].n.toLowerCase())} bán giá gấp ${r.sell[g]} lần chỗ nhà mình.`:'')+fx(c,{eq:1,tam:3,fame:1})}},
    {l:'Giữ khoảng cách, tự đi một mình',f:c=>'Kéo xe chậm lại cho người ta đi trước. Đường vắng, chỉ còn tiếng bánh xe nhà mình.'+fx(c,{tam:-1})}],
-  tram:[{l:'Nộp đủ cho qua',f:c=>'Nộp đủ, quan lính vẫy tay cho đi.'+fx(c,{money:-m(8)})},
+  tram:[{l:'Nộp đủ cho qua',gia:8,f:c=>'Nộp đủ, quan lính vẫy tay cho đi.'+fx(c,{money:-m(8)})},
    {l:'Mặc cả, tìm người quen nói giúp',r:[{eq:1},DW(0.6,40)],y:c=>'Xin được giảm gần nửa.'+fx(c,{money:-m(4),fame:1}),n:c=>'Quan lính nổi cáu, phạt thêm.'+fx(c,{money:-m(14),tam:-5})}]}[d.inc])},
 /* ---------- họ khác ---------- */
 {id:'w63_ho_qua',fixed:1,t:'Láng giềng đến chơi',k:'Họ khác',
@@ -279,8 +279,8 @@ return [
 {id:'w63_ho_gia_nan',fixed:1,t:'Láng giềng gặp nạn',k:'Họ khác',
  x:(c,d)=>{const cl=V().w_clan(d.p,d.cl);return cl?`${esc(G.cnameU(cl))} gặp hoạn nạn: ${pick(['cháy mất nhà bếp','mất trâu cày','người trụ cột ốm nặng','vỡ nợ vì buôn thua'])}. Cả xóm bàn tán, chưa ai ra tay giúp.`:'Có người gặp nạn.'},
  o:(c,d)=>{const cl=V().w_clan(d.p,d.cl);if(!cl)return [{l:'Bỏ qua',f:()=>''}];return [
-  {l:'Mang gạo tiền sang giúp tận tình',s:`Tốn khoảng ${fm(m(8))}`,c:()=>G.money()>=m(8),f:c=>{cl.rel=Math.min(100,cl.rel+22);cl.wealth=Math.min(100,cl.wealth+8);cl.last=S().t;G.later(c,'w63_ho_tra_on',R(12,36),{cl:cl.id,p:d.p});return `${esc(G.cnameU(cl))} cảm kích, cả xóm khen nhà mình tử tế.`+fx(c,{money:-m(8),fame:R(2,4),cfame:0.5,tam:3})}},
-  {l:'Chỉ hỏi thăm, góp ít gạo',s:`Tốn khoảng ${fm(m(2))}`,c:()=>G.money()>=m(2),f:c=>{cl.rel=Math.min(100,cl.rel+8);return 'Chút lòng thơm thảo cũng đủ ấm lòng.'+fx(c,{money:-m(2),fame:1})}},
+  {l:'Mang gạo tiền sang giúp tận tình',gia:8,s:`Tốn khoảng ${fm(m(8))}`,c:()=>G.money()>=m(8),f:c=>{cl.rel=Math.min(100,cl.rel+22);cl.wealth=Math.min(100,cl.wealth+8);cl.last=S().t;G.later(c,'w63_ho_tra_on',R(12,36),{cl:cl.id,p:d.p});return `${esc(G.cnameU(cl))} cảm kích, cả xóm khen nhà mình tử tế.`+fx(c,{money:-m(8),fame:R(2,4),cfame:0.5,tam:3})}},
+  {l:'Chỉ hỏi thăm, góp ít gạo',gia:2,s:`Tốn khoảng ${fm(m(2))}`,c:()=>G.money()>=m(2),f:c=>{cl.rel=Math.min(100,cl.rel+8);return 'Chút lòng thơm thảo cũng đủ ấm lòng.'+fx(c,{money:-m(2),fame:1})}},
   {l:'Nhân cơ hội mua rẻ đồ đạc của họ',s:'Được lợi, mất tiếng',f:c=>{cl.rel=Math.max(-100,cl.rel-24);cl.wealth=Math.max(2,cl.wealth-10);return 'Mua được món hời, nhưng ai cũng biết nhà mình thừa nước đục thả câu.'+fx(c,{money:m(12),fame:-4,cfame:-1})}},
   {l:'Làm ngơ',f:c=>{cl.rel=Math.max(-100,cl.rel-6);return 'Cửa đóng, đèn tắt sớm. Hôm sau gặp nhau ngoài ngõ, người ta không chào nữa.'+fx(c,{fame:-1})}}]}},
 {id:'w63_ho_tra_on',fixed:1,t:'Báo đáp ân nghĩa',k:'Họ khác',
@@ -296,7 +296,7 @@ return [
   const solo=can.length<=1;
   const rep=can.slice().sort((a,b)=>(b.eq+b.mi*0.5)-(a.eq+a.mi*0.5))[0]||c;
   const o=[];
-  if(!solo)o.push({l:'Cả nhà đi dự, mừng đàng hoàng',s:`Tốn khoảng ${fm(m(5))}`,c:()=>G.money()>=m(5),f:c=>{cl.rel=Math.min(100,cl.rel+10);return 'Bàn tiệc rôm rả, gặp được nhiều người có tiếng trong vùng.'+fx(c,{money:-m(5),fame:R(1,3),tam:4,eq:1})}});
+  if(!solo)o.push({l:'Cả nhà đi dự, mừng đàng hoàng',gia:5,s:`Tốn khoảng ${fm(m(5))}`,c:()=>G.money()>=m(5),f:c=>{cl.rel=Math.min(100,cl.rel+10);return 'Bàn tiệc rôm rả, gặp được nhiều người có tiếng trong vùng.'+fx(c,{money:-m(5),fame:R(1,3),tam:4,eq:1})}});
   o.push({l:solo?'Tự mình đi dự, mừng vừa đủ lễ':`Cử ${rep.given} đi dự thay cả nhà`,s:`Tốn khoảng ${fm(m(2))}`,c:()=>G.money()>=m(2),f:c=>{
     const ok=chance(G.prob(rep,{eq:0.6,mi:0.4},DW(0.75,44)));
     if(ok){cl.rel=Math.min(100,cl.rel+6);return `${N(rep)} ăn nói khéo, được chủ nhà mời ngồi mâm trên, quen thêm vài người có tiếng.`+fx(c,{money:-m(2)})+fx(rep,{fame:R(1,3),tam:5,eq:1})}
@@ -328,7 +328,7 @@ return [
 {id:'w63_tin_xa',fixed:1,t:'Thương nhân đường xa',k:'Tin từ xa',
  x:(c,d)=>`Một thương nhân phong trần ghé nhà xin nghỉ chân. Ông ta vừa từ ${pick(['phương bắc','phương nam','miền biển','vùng sa mạc','kinh đô'])} xuống, kể ra rả những chuyện chưa ai trong vùng biết.`,
  o:(c,d)=>[
-  {l:'Mời bữa cơm, nghe ông kể',s:`Tốn khoảng ${fm(m(2))}`,c:()=>G.money()>=m(2),f:c=>{
+  {l:'Mời bữa cơm, nghe ông kể',gia:2,s:`Tốn khoảng ${fm(m(2))}`,c:()=>G.money()>=m(2),f:c=>{
     const W=S().w;const tips=[];
     const L=V().routes63().filter(r=>r.prov&&Object.keys(r.sell).length&&!r.war);
     L.forEach(r=>Object.keys(r.sell).forEach(g=>tips.push({r,g,v:r.sell[g]})));
@@ -341,7 +341,7 @@ return [
     if(W.dis.length){const d0=pick(W.dis);msgs.push(`Nghe nói ${esc(G.D.DIS[d0.k].n.toLowerCase())} đang hoành hành ở ${esc(d0.provs.map(p=>G.D.PROV[p].n).join(', '))}.`)}
     if(!msgs.length)msgs.push('Nhìn chung các nơi đều yên ổn, giá cả khá đều.');
     return 'Ông ta kể: '+msgs.join(' ')+fx(c,{money:-m(2),tri:1,eq:1})}},
-  {l:'Mua ít hàng lạ của ông ta',s:`Tốn khoảng ${fm(m(8))}, có thể bị lừa`,c:()=>G.money()>=m(8),r:[{tri:0.6,eq:0.4},DW(0.6,40)],y:c=>{const g=pick(['huong','ngoc','traichau','to','duoc']);const q=Math.max(1,Math.round(m(8)/(G.GOODS[g].p*0.8)));const k=G.kho();k[g]=(k[g]||0)+q;return `Mua được ${q} ${G.GOODS[g].u} ${esc(G.GOODS[g].n.toLowerCase())} với giá rất hời, cất vào kho.`+fx(c,{money:-m(8)})},n:c=>'Hàng hóa toàn đồ giả, mất tiền oan.'+fx(c,{money:-m(8),tam:-3})},
+  {l:'Mua ít hàng lạ của ông ta',gia:8,s:`Tốn khoảng ${fm(m(8))}, có thể bị lừa`,c:()=>G.money()>=m(8),r:[{tri:0.6,eq:0.4},DW(0.6,40)],y:c=>{const g=pick(['huong','ngoc','traichau','to','duoc']);const q=Math.max(1,Math.round(m(8)/(G.GOODS[g].p*0.8)));const k=G.kho();k[g]=(k[g]||0)+q;return `Mua được ${q} ${G.GOODS[g].u} ${esc(G.GOODS[g].n.toLowerCase())} với giá rất hời, cất vào kho.`+fx(c,{money:-m(8)})},n:c=>'Hàng hóa toàn đồ giả, mất tiền oan.'+fx(c,{money:-m(8),tam:-3})},
   {l:'Cho nghỉ chân rồi tiễn đi',f:c=>'Ông ngủ một giấc tới sáng, để lại nắm kẹo rồi lên đường.'+fx(c,{tam:1})}]}
 ];
 });

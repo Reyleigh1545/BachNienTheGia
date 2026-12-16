@@ -1681,3 +1681,18 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 
 **Tin 84 (16/12):** "có" (đồng ý làm lại trên nhánh `v7.0.0-d.1.5.140` từ `main`, chỉ commit ở máy, chưa push, chưa đóng PR #84)
 *Đã làm (16/12, d.1.5.140):* CLAUDE.md từ 85 KB còn khoảng 17 KB; 199 luật mục 3 đến 8 chuyển nguyên văn sang 10 tệp `docs/luat/`, script đếm đủ 199; sửa số bài học bị trùng 16; thêm tự kiểm trên GitHub. Không đổi mã game, chỉ nâng nhãn phiên bản.
+
+**Tin 85 (16/12):** "đã xử lí hết vấn đề trong file save và trong file md chưa"
+- Trả lời: chưa; tao báo trước đó chỉ còn ba mục là sai, đọc lại cả bản đánh giá thì còn vài chục lỗi nhỏ chưa nhắc tới.
+- **Đã làm ở d.1.5.141** (chưa chơi tay):
+  - Giá: khoảng 330 lựa chọn trả tiền trước đây giấu giá nay ghi giá trong nhãn (giá vốn nằm ở dòng chú thích đã bỏ từ d0). Giá ghi khớp tiền trừ. Dòng tiền nói rõ ra từ túi nào.
+  - Kết Loạn thế có chỗ kích hoạt. Họ vừa vỡ nợ thì hai năm không mở tiệc. Họ bên vợ, bên chồng được gọi là thông gia.
+  - Đỡ đẻ: nói rõ mẹ mất sức nhiều hay ít; đứa bé ốm yếu thì không ghi "Mẹ tròn con vuông"; ở phố là bà mụ trong phường.
+  - Gia quy: đang phải đợi vẫn hiện điều kiện còn thiếu; nói trước Ổn định giảm 5; mở trang gia quy thì đồng hồ dừng.
+  - Trường học: đúng tuổi, ở kinh là Trường phủ; Quốc tử giám bận thật sáu tháng.
+  - Dời nhà, lên bậc gia thế: nhật ký nói mất gì, tốn thêm gì.
+  - Đề thi Hội khác đề thi Hương; thi thay không ra ở thi Đình; hồ sơ cha mẹ có cả con dưới 4 tuổi; người nghèo tạ ơn thì lễ nhỏ; nhà Hào phú không còn nuôi lợn, làm thuê.
+
+**Tin 86 (16/12):** "mày thấy lỗi trong save có vợ rồi vẫn có ý trung nhân các thứ chưa"
+- Trả lời: chưa, tao sót. Soi save họ Nam Cung: Văn Hưng cưới Vương Vân Oanh tháng 67, nhưng tháng 77 tới 117 vẫn mang lễ, hứa đợi rồi xin cưới Lưu Kiều Nguyệt; vợ bị ghi thành một người quen riêng, vai "người thương", tự sinh ba con ngoài gia phả; hai mươi sáu năm sau vẫn còn "người thương" và "tình địch".
+- **Đã làm ở d.1.5.141** (chưa chơi tay): thành thân bằng đường nào cũng dứt mọi mối tình dở dang, nhật ký ghi một dòng; đang theo đuổi một người thì không gặp thêm ý trung nhân; người cưới về thôi là người quen riêng; người thương, tình địch cũ thành người quen; mỗi người nhà có người thương riêng (trước đây hai anh em dùng chung một người). Save cũ nạp vào thì tự dọn.

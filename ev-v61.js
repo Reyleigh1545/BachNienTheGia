@@ -40,7 +40,7 @@ return [
     {l:'Giữ làm của để dành',ax:{tiet:3},f:c=>'Cất kỹ trong vò.'+fx(c,{purse:m(R(6,12))})}]},
 {id:'v61_cui_kiem_lam',t:'Lính kiểm lâm',age:[13,65],c:c=>side(c,'cui'),w:0.8,cd:36,k:'Việc phụ',
  x:c=>`Lính kiểm lâm chặn đường, bảo khu rừng ${N(c)} vừa đốn là rừng cấm của nhà quyền quý, đòi phạt.`,
- o:[{l:'Nộp phạt cho xong',f:c=>'Mất trắng mấy tháng công.'+fx(c,{money:-m(1),tam:-4})},
+ o:[{l:'Nộp phạt cho xong',gia:1,f:c=>'Mất trắng mấy tháng công.'+fx(c,{money:-m(1),tam:-4})},
     {l:'Năn nỉ, xin tha lần đầu',r:[{eq:0.6,mi:0.4},50],y:c=>'Lính thấy tội, cho đi.'+fx(c,{tam:2}),n:c=>'Bị tịch thu cả rìu lẫn củi.'+fx(c,{money:-m(0.5),tam:-6})},
     {l:'Bỏ củi chạy',ax:{gan:-2},r:[{vo:0.5,suc:0.5},55],y:c=>'Thoát được.'+fx(c,{tam:-1}),n:c=>'Bị tóm, ăn mấy roi.'+fx(c,{suc:-8,tam:-8})}]},
 /* ============ chài lưới ============ */
@@ -113,7 +113,7 @@ return [
 {id:'v61_gop_xay_tu_duong',t:'Họ hàng góp tiền sửa từ đường',age:[30,90],c:c=>G.isHead(c)&&alive().filter(p=>p.purse>=m(2)).length>=2,w:0.7,cd:120,k:'Gia tộc',
  x:c=>`Mái từ đường dột nát. Mấy người trong họ có tiền riêng ngỏ ý mỗi người góp một ít cho gia chủ đứng ra sửa.`,
  o:[{l:'Nhận góp, làm lớn',f:c=>{let t=0;alive().filter(p=>p.purse>=m(2)&&!G.isHead(p)).forEach(p=>{const v=Math.round(p.purse*0.15);p.purse-=v;t+=v});return `Góp được ${G.fmtMoney(t)}. Từ đường khang trang, cả họ hãnh diện.`+fx(c,{cfame:6+Math.round(t/m(5)),on:4})}},
-    {l:'Công quỹ tự lo, không để con cháu tốn',c:()=>G.money()>=m(10),f:c=>'Con cháu cảm kích tấm lòng gia chủ.'+fx(c,{money:-m(10),cfame:5,on:5})},
+    {l:'Công quỹ tự lo, không để con cháu tốn',gia:10,c:()=>G.money()>=m(10),f:c=>'Con cháu cảm kích tấm lòng gia chủ.'+fx(c,{money:-m(10),cfame:5,on:5})},
     {l:'Để năm sau',f:c=>'Mái dột thêm một mùa.'+fx(c,{on:-2})}]},
 /* ============ CHI PHÁI ============ */
 {id:'v61_chi_ganh_dua',t:'Chi phái ganh đua',age:[25,80],c:c=>G.isHead(c)&&Object.keys(S().hh).filter(id=>id!==G.mainHH()&&alive().some(p=>p.hh===id)).length>=1,w:0.6,cd:72,k:'Gia tộc',
@@ -124,7 +124,7 @@ return [
 {id:'v61_chi_xin_hoc',t:'Cháu chi phái xin về học',age:[25,80],c:c=>G.isHead(c)&&alive().some(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55),w:0.6,cd:60,k:'Gia tộc',
  x:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);return `Chi phái nhà nghèo, nhưng cháu ${esc(k.given)} sáng dạ khác thường. Cha mẹ cháu xin cho về nhà chính học cùng anh em.`},
  o:[{l:'Nhận về, công quỹ lo học',f:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);k.hh=G.mainHH();G.addRel(k,c,12);return `${esc(k.given)} dọn về nhà chính.`+fx(c,{on:3,cfame:2})}},
-    {l:'Gửi ít tiền cho tự học ở nhà',c:()=>G.money()>=m(3),f:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);G.hhOf(k).money+=m(3);const _q3=(m(3));S().money-=_q3;return ('Chi phái cảm tạ.'+fx(c,{on:1}))+fx(c,{quyDa:-_q3})}},
+    {l:'Gửi ít tiền cho tự học ở nhà',gia:3,c:()=>G.money()>=m(3),f:c=>{const k=alive().find(p=>p.hh!==G.mainHH()&&age(p)>=7&&age(p)<=14&&p.tri>=55);G.hhOf(k).money+=m(3);const _q3=(m(3));S().money-=_q3;return ('Chi phái cảm tạ.'+fx(c,{on:1}))+fx(c,{quyDa:-_q3})}},
     {l:'Từ chối, nhà chính cũng chật',f:c=>'Chi phái buồn lòng.'+fx(c,{on:-2})}]},
 /* ============ NỘI TRỢ ============ */
 {id:'v61_noi_khong_cam',t:'Không cam lòng bếp núc',age:[18,45],c:c=>c.job==='noi'&&(c.tri>=70||ax(c,'tv')>=65),w:1.2,cd:48,k:'Gia đình',
@@ -140,7 +140,7 @@ return [
 {id:'v61_hiem_muon',t:'Hiếm muộn',fixed:1,k:'Gia đình',
  x:(c,d)=>{const n=G.tie.kidOffer(c,d,{age:R(0,5),why:'mồ côi, hàng xóm mách cho nhà'});return `Vợ chồng ${N(c)} mong con đã lâu mà mãi chưa có tin. Hàng xóm bắt đầu xì xào, rồi nhắc tới ${esc(n.n)}, một ${d.kid.g==='nam'?'bé trai':'bé gái'} ${d.kid.a<=1?'mới sinh':d.kid.a+' tuổi'} mồ côi, chưa ai nhận. Tư chất của bé: ${d.pot}.`},
  o:(c,d)=>[{l:'Đi chùa cầu tự',ax:{diem:2},f:c=>{G.kidAdj(c,15,36);if(chance(0.4)){c.fert=Math.min(1,(c.fert||0.5)+0.3)}return 'Thành tâm khấn vái.'+fx(c,{money:-m(1),tam:4})}},
-    {l:'Tìm danh y bốc thuốc',c:()=>G.money()>=m(8),f:c=>{c.fert=Math.min(1.1,(c.fert||0.5)+0.4);const s=spouseOf(c);if(s)s.fert=Math.min(1.1,(s.fert||1)+0.1);return 'Uống thuốc đều đặn, người khỏe ra.'+fx(c,{money:-m(8),suc:4})}},
+    {l:'Tìm danh y bốc thuốc',gia:8,c:()=>G.money()>=m(8),f:c=>{c.fert=Math.min(1.1,(c.fert||0.5)+0.4);const s=spouseOf(c);if(s)s.fert=Math.min(1.1,(s.fert||1)+0.1);return 'Uống thuốc đều đặn, người khỏe ra.'+fx(c,{money:-m(8),suc:4})}},
     {l:'Nhận con nuôi',f:c=>{const k=G.tie.kidTake(c,d);return `Đón ${esc(k.given)} về nuôi.`+fx(c,{tam:10})}},
     {l:'Thuận theo ý trời',ax:{diem:3},f:c=>'Không cưỡng cầu nữa.'+fx(c,{tam:-2})}]}
 ];

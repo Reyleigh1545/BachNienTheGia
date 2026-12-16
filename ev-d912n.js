@@ -43,6 +43,6 @@ FX({id:'tn_b',t:'Sư thầy nhớ ơn',k:'Tín ngưỡng',head:1,
   {l:'Nhận cuốn kinh, hứa giữ gìn và đọc cho con cháu',f:c=>{G.tie.rel(n,20,'nhận lại cuốn kinh');return `Cuốn kinh dày, chữ nho nắn nót. Trong đó có nhiều điều về nhân quả, về sống ở đời. ${N(c)} đem về cất ở nơi cao nhất.`+fx(c,{tri:R(3,5),eq:3,tam:8,cfame:2,hpMax:1,qh:[n.n,20]})}},
   {l:'Xin ông giữ lại kinh cho chùa, nhà chỉ xin lời dạy',f:c=>{G.tie.rel(n,26,'nhường lại kinh cho chùa');return `Ông xúc động, truyền lại những lời dạy cuối cùng. Cả buổi chiều ngồi bên nhau trong yên lặng.`+fx(c,{eq:4,cfame:4,tam:9,qh:[n.n,26]})}}]:[
   {l:'Ngồi bên giường nghe ông dặn dò',f:c=>{G.tie.rel(n,16,'ngồi nghe lời dặn');return `Ông dặn đôi điều về lòng người, về nhân quả. ${N(c)} lắng nghe, mang về những lời giản dị mà thấm.`+fx(c,{eq:3,tam:6,qh:[n.n,16]})}},
-  {l:'Gửi lễ nhỏ tạ ơn và về',f:c=>`Mọi việc đơn giản. Chùa vẫn đứng, người làng vẫn đến.`+fx(c,{money:-m(3),tam:1,qh:[n.n,6]})}]}})
+  {l:'Gửi lễ nhỏ tạ ơn và về',gia:3,f:c=>`Mọi việc đơn giản. Chùa vẫn đứng, người làng vẫn đến.`+fx(c,{money:-m(3),tam:1,qh:[n.n,6]})}]}})
 ];
 });

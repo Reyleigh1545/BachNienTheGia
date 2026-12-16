@@ -32,6 +32,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 | Rải việc năm, phím dừng, hộp sảy thai | d.1.5.138 | có | chưa |
 | Câu kể cho 500 kết quả lựa chọn trước để trống | d.1.5.139 | có | chưa |
 | Rút gọn CLAUDE.md, tự kiểm trên GitHub (chỉ tài liệu) | d.1.5.140 | chưa | không cần |
+| Ghi giá mọi lựa chọn trả tiền, kết Loạn thế, các lỗi lẻ còn lại của bản đánh giá; cưới rồi thì dứt tình cũ | d.1.5.141 | chưa | chưa |
 
 ## Việc mở (mới nhất trước)
 
@@ -39,7 +40,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 
 **Nhịp hộp đầu ván (Tin 81), chủ dự án chọn "Giữ nguyên, chơi thêm" 15/12, đừng sửa khi chưa được bảo:** đo 24 ván, ba năm đầu: 15 ván có từ 5 tháng trống liền, tháng 1 trung bình 0,89 hộp (mỗi năm có hộp nhắc gia quy rơi đúng tháng 1), các tháng khác 0,33 đến 0,65.
 
-**Còn lại của Tin 82 (chủ dự án 16/12: là lỗi thì sửa hết, không bắt chọn):** kết L5 Loạn thế chưa có chỗ kích hoạt; nhiều sự kiện cảnh quê vẫn ra ở nhà giàu trong thành; họ khác vỡ nợ tháng trước mà tháng sau mở tiệc.
+**Tin 82, Tin 85: đã soi lại cả 331 dòng bản đánh giá, sửa hết phần là lỗi ở d.1.5.141.** Không sửa, kèm lý do: lựa chọn cẩn thận vẫn có thể hỏng (cố ý); người đỗ Cử nhân vẫn giữ nghề cũ tới khi được bổ chức; nhà ở Thiên Kinh khi làm Tri huyện Hà Nhai (Hà Nhai là một trong bốn huyện quanh Thiên Kinh, đã kiểm `D.UNITS`); hộp nhận chức ở nơi xa hỏi riêng chuyện dời nhà sau hộp đề bạt; tháng dồn, tháng trống (chủ dự án chọn "Giữ nguyên, chơi thêm"); bổng và "Bù cho người không đủ tiền tự lo" đổi theo tháng vì tính theo tiền riêng còn lại.
 
 **Sức khỏe sau Nhiễm dịch (Tin 81): đã rõ, sửa ở d.1.5.137.** Thẻ gia phả chia sức khỏe cho 1,5 từ thời trần 150, nên trừ 31 thì thẻ chỉ giảm 20.
 
@@ -266,7 +267,7 @@ Năm nước; tên bốn tiểu quốc đổi theo seed. Nước nhỏ cũ thàn
 
 ## Lịch sử nhánh (nguyên văn đầu CLAUDE.md cũ)
 
-**Trạng thái 16/12/2026:** `main` đã gộp tới `v7.0.0-d.1.5.139` (PR #86, chủ dự án gộp 16/12). Nhánh đang làm: `v7.0.0-d.1.5.140` (rút gọn CLAUDE.md, Tin 83, 84), tách từ `main`, chưa push. Nó làm lại PR #84 (tách từ `.114`, đã cũ, xung đột với `main`); `.140` gộp xong thì đóng PR #84.
+**Trạng thái 16/12/2026:** `main` đã gộp tới `v7.0.0-d.1.5.139` (PR #86, chủ dự án gộp 16/12). Nhánh đang làm: `v7.0.0-d.1.5.141` (lỗi còn lại của bản đánh giá, Tin 85), tách từ `.140` (rút gọn CLAUDE.md, Tin 83, 84), tách từ `main`; cả hai chưa push. Nó làm lại PR #84 (tách từ `.114`, đã cũ, xung đột với `main`); `.140` gộp xong thì đóng PR #84.
 
 **Dòng nhánh ở đầu CLAUDE.md tới d.1.5.139, nguyên văn** (chữ "chưa push" ở .136 đến .139 nay đã cũ): Nhánh hiện tại: `v7.0.0-d.1.5.139` (câu kể cho mọi lựa chọn, Tin 82, chưa push), tách từ `.138` (rải việc năm, phím dừng, hộp sảy thai, Tin 82, chưa push), tách từ `.137` (sửa lỗi tìm từ bản đánh giá họ Lý và save họ Nam Cung, Tin 82, chưa push), tách từ `.136` (hộp ngẫu nhiên không mất khi tải lại, tên trên bản đồ không bị che, Tin 81, chưa push), tách từ `.135` (ba khuôn ảnh đại diện mới, Tin 80), tách từ `.134` (bỏ luật làm thân thành đối thủ, Tin 79), tách từ `.133` (lưu lúc hộp đang mở không mất hộp, đo lại điều nhịp, Tin 77), tách từ `.132` (thủy chiến và vùng cát cứ, chủ dự án chọn 15/12), tách từ `.131` (tù binh và gián điệp, chủ dự án chọn 15/12), tách từ `.130` (liên minh thật, chủ dự án chọn 15/12), tách từ `.129` (mỏi mệt chiến tranh, chủ dự án chọn 15/12), tách từ `.128` (139 chỗ trừ tiền thẳng đổi sang `fx`, Tin 76, 77), tách từ `.127` (mạch sự kiện trong `events-meta.js`, Tin 76, 77), tách từ `.126` (`tools/run.js` chờ trang nạp thật, Tin 76, 77), tách từ `.125` (phái đã tan không nhận người, Tin 76, 77), tách từ `.124` (bộ máy điều nhịp, Tin 75), tách từ `.123` (hòa ước nhiều điều khoản, Tin 75), tách từ `.122` (bản đồ vẽ bằng canvas, Tin 75), tách từ `.121` (chiến tranh phái cách C, Tin 43 và 74), tách từ `.120` (mộ dân khai hoang), tách từ `.119` (sự kiện cũ nhắc làng khi ở thành), tách từ `.118` (ơn oán việc ghế có hộp riêng), tách từ `.117` (thế gia chen ghế người cáo lão), tách từ `.116` (10 lỗi từ save họ Đồng năm 30, Tin 70; nút Xong, Tin 71; 5 lỗi từ ảnh, Tin 72), tách từ `.115` (việc quan có cách giải khác nhau, Tin 69); các nhánh `.114` tới `.131` đã push 15/12 (Tin 78), `.132` tới `.135` đã push 15/12 (Tin 80). Trước đó `v7.0.0-d.1.5.114` (vẽ tiếp ảnh đại diện, Tin 65, 66), đã push 14/12. Trước đó `v7.0.0-d.1.5.113` (rút gọn lời kể quan trường, Tin 63), tách từ `.112` (18 lỗi từ save họ Quách năm 33, Tin 61 và 62); cả hai đã push (12/12). Nhánh đã push gần nhất: `v7.0.0-d.1.5.135`. `main` mới gộp tới `v6.7.10-d9.7`.
 

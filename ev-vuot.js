@@ -36,11 +36,11 @@ V({id:'vv_vo_binh_khi',t:'Thần binh xuất thế',age:[16,70],c:c=>c.vo>=100,w
 V({id:'vv_suc_linh_chi',t:'Linh chi ngàn năm',age:[16,90],c:c=>c.suc>=95,
  x:'Trên vách núi cheo leo có một cây linh chi đỏ thẫm, to bằng cái nong.',
  o:[{l:'Leo lên hái',r:[{vo:0.6,suc:0.6},90],y:c=>'Ăn vào, thân thể nhẹ bẫng.'+fx(c,{hpMax:R(3,6),suc:R(3,6),over:1}),n:c=>'Trượt chân rơi xuống.'+fx(c,{suc:-R(20,30)})},
-    {l:'Mua lại từ người hái thuốc',c:()=>G.money()>=m(30),f:c=>'Người hái thuốc tay đầy sẹo, mở gói vải ra từng lớp. Cây linh chi đỏ thẫm còn thơm mùi đá.'+fx(c,{money:-m(30),hpMax:R(2,4),suc:3,over:1})}]}),
+    {l:'Mua lại từ người hái thuốc',gia:30,c:()=>G.money()>=m(30),f:c=>'Người hái thuốc tay đầy sẹo, mở gói vải ra từng lớp. Cây linh chi đỏ thẫm còn thơm mùi đá.'+fx(c,{money:-m(30),hpMax:R(2,4),suc:3,over:1})}]}),
 V({id:'vv_suc_dao_si',t:'Đạo sĩ truyền phép dưỡng sinh',age:[30,90],c:c=>c.suc>=90,
  x:'Một đạo sĩ già trăm tuổi mà da dẻ hồng hào ghé qua, nói duyên phận, muốn truyền phép dưỡng sinh.',
  o:[{l:'Bái sư học phép',r:[{eq:0.6,suc:0.6},85],y:c=>'Khí huyết lưu thông, như trẻ lại mười tuổi.'+fx(c,{hpMax:R(4,8),suc:5,over:1}),n:c=>'Học không vào.'+fx(c,{suc:2})},
-    {l:'Biếu tiền tiễn đi',f:c=>'Đạo sĩ nhận tiền, cười, bảo duyên tới đó là vừa.'+fx(c,{money:-m(1)})}]}),
+    {l:'Biếu tiền tiễn đi',gia:1,f:c=>'Đạo sĩ nhận tiền, cười, bảo duyên tới đó là vừa.'+fx(c,{money:-m(1)})}]}),
 /* mị lực */
 V({id:'vv_mi_hoa_si',t:'Họa sư cung đình',age:[16,50],c:c=>c.mi>=100,
  x:c=>`Họa sư cung đình đi tìm người làm mẫu vẽ bức "Tuyệt sắc thiên hạ", nghe danh ${N(c)} tìm đến.`,

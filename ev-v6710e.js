@@ -30,7 +30,7 @@ FX({id:'tl2_nguoi_hang',t:'Kẻ hàng xin nương náu',c:need('tan'),w:0.7,
  o:c=>{const f=pickF('tan');if(!f)return [{l:'Thôi',f:()=>''}];return [
   {l:'Cho nương náu, giấu kín',r:[{eq:0.6,muu:0.5},50],y:c=>{f.rel+=12;return 'Người ấy làm việc lặng lẽ, vài năm sau thành người đáng tin trong nhà.'+fx(c,{fame:2,tam:2,eq:1})},n:c=>{f.rel+=6;return 'Tin lộ ra, quan huyện đến hỏi, nhà bị phạt vì chứa chấp.'+fx(c,{money:-m(12),fame:-5,risk:6,tam:-5})}},
   {l:'Giải ông ấy lên quan',f:c=>{f.rel-=10;return 'Quan huyện ghi công, ông bị đưa đi. Có người trong vùng bàn ra bàn vào.'+fx(c,{fame:R(3,7),tam:-2})}},
-  {l:'Cho ít tiền đường rồi bảo đi nơi khác',f:c=>{return 'Ông cảm ơn, biến mất trong đêm.'+fx(c,{money:-m(2),tam:1})}}]}}),
+  {l:'Cho ít tiền đường rồi bảo đi nơi khác',gia:2,f:c=>{return 'Ông cảm ơn, biến mất trong đêm.'+fx(c,{money:-m(2),tam:1})}}]}}),
 FX({id:'tl2_cho_tro_lai',t:'Thế lực cũ trỗi lại',c:c=>F('ngam').some(f=>f.yr>=12&&f.pow>=40&&f.rel!==0),w:0.6,
  x:c=>{const f=F('ngam').filter(z=>z.yr>=12&&z.pow>=40&&z.rel!==0)[0];if(!f)return 'Tin đồn đã lắng.';return `Nghe tin ${esc(f.n)} đang tụ lại, ${f.rel>0?'người xưa từng thân nhà ':'những kẻ từng bị nhà đắc tội '}nhắn tin tới ${N(c)}. Họ nhớ chuyện cũ, và đang ngóng xem nhà mình đứng đâu.`},
  o:c=>{const f=F('ngam').filter(z=>z.yr>=12&&z.pow>=40&&z.rel!==0)[0];if(!f)return [{l:'Thôi',f:()=>''}];return [
@@ -41,7 +41,7 @@ FX({id:'tl2_cuu_tro_dan',t:'Dân chạy loạn xin nhờ',c:c=>F('noi').length>0
  x:c=>{const f=pickF('noi');return `Chiến sự giữa ${esc(f.n)} và quan quân khiến dân vùng bên chạy loạn, kéo đến làng nhà ${N(c)} xin chỗ ở và chút cháo. Ai cũng nhìn xem nhà khá giả nhất làng sẽ làm gì.`},
  o:c=>{const v=m(12);return [
   {l:`Mở kho phát cháo, cho trú ở sân đình (${FM(v)})`,c:()=>G.money()>=v,f:c=>{const _q3=(v);S().money-=_q3;return ('Dân đói được cứu, tiếng nhà vang cả hai bên chiến sự. Có người nhớ ơn suốt đời.'+fx(c,{fame:R(10,18),on:2,tam:4}))+fx(c,{quyDa:-_q3})}},
-  {l:'Cho ít gạo, bảo đi tiếp',f:c=>{return 'Dân cảm ơn rồi đi, tiếng nhà không xấu cũng không thơm.'+fx(c,{money:-m(2),fame:2})}},
+  {l:'Cho ít gạo, bảo đi tiếp',gia:2,f:c=>{return 'Dân cảm ơn rồi đi, tiếng nhà không xấu cũng không thơm.'+fx(c,{money:-m(2),fame:2})}},
   {l:'Đóng cổng, không dám nhận ai',f:c=>{return 'Làng bình yên, nhưng mấy người dân đi qua kể lại nhà đóng cửa.'+fx(c,{fame:-3,tam:-2})}}]}})
 ];
 });

@@ -9,13 +9,13 @@ return [
 /* ===== tám kỳ ngộ gia tộc ===== */
 V({id:'kn_gieng_nuoc_ngot',cyc:[20,40],t:'Mạch nước ngầm trong vườn',tier:[1,6],
  x:c=>`Đào móng sửa bếp, người nhà đụng phải mạch nước ngầm ngọt hiếm thấy. Cả xóm vốn phải gánh nước từ xa, nghe tin kéo đến xem.`,
- o:c=>[{l:'Đào giếng lớn, cho cả xóm cùng dùng',c:()=>G.money()>=m(3),f:c=>'Giếng xong, người xóm xếp hàng xin nước. Tên họ nhà được nhắc mỗi sớm mai.'+fx(c,{money:-m(3),fame:7,hung:2,on:2,tam:5})},
+ o:c=>[{l:'Đào giếng lớn, cho cả xóm cùng dùng',gia:3,c:()=>G.money()>=m(3),f:c=>'Giếng xong, người xóm xếp hàng xin nước. Tên họ nhà được nhắc mỗi sớm mai.'+fx(c,{money:-m(3),fame:7,hung:2,on:2,tam:5})},
   {l:'Giữ giếng cho nhà, thu tiền nước nhẹ',f:c=>'Có thêm nguồn thu nhỏ, nhưng có người trong xóm phàn nàn.'+fx(c,{money:m(5),fame:-1,tam:1})},
   {l:'Lấp đi, sợ động mạch đất',f:c=>'Đổ đất ba ngày mới kín. Xóm giềng lại quảy thùng đi gánh nước xa.'}]}),
 V({id:'kn_cau_dat_cat',cyc:[25,50],t:'Cây cầu tre cũ',tier:[0,5],
  x:c=>`Cây cầu tre bắc qua con rạch gần nhà mục nát, đi qua nguy hiểm. Dân hai bờ phải lội nước. Có người nói nhà ${N(c)} khá giả nhất vùng, nên lo việc này.`,
- o:c=>[{l:'Bỏ tiền xây cầu đá nhỏ',c:()=>G.money()>=m(10),f:c=>'Cầu xây xong, người hai bờ qua lại nhộn nhịp. Tên nhà khắc vào chân cầu.'+fx(c,{money:-m(10),fame:R(10,16),hung:3,on:3,tam:6})},
-  {l:'Góp công cùng dân, sửa lại cầu tre',f:c=>'Cả xóm ra tay, cầu bền thêm vài năm. Tình làng thêm đầm.'+fx(c,{money:-m(2),fame:5,on:2,tam:4})},
+ o:c=>[{l:'Bỏ tiền xây cầu đá nhỏ',gia:10,c:()=>G.money()>=m(10),f:c=>'Cầu xây xong, người hai bờ qua lại nhộn nhịp. Tên nhà khắc vào chân cầu.'+fx(c,{money:-m(10),fame:R(10,16),hung:3,on:3,tam:6})},
+  {l:'Góp công góp tre cùng dân, sửa lại cầu',gia:2,f:c=>'Cả xóm ra tay, cầu bền thêm vài năm. Tình làng thêm đầm.'+fx(c,{money:-m(2),fame:5,on:2,tam:4})},
   {l:'Nói để quan lo',f:c=>'Quan huyện nhận lời, mãi chưa thấy làm.'+fx(c,{fame:-1})}]}),
 /* ===== cốt truyện lớn thứ hai: Tấm bản đồ kho cổ ===== */
 V({id:'bd_tim_thay',cyc:[40,70],t:'Tấm bản đồ trong hòm cũ',tier:[1,6],w:0.8,
@@ -46,7 +46,7 @@ BD('bd_buoc5','Kết cục tấm bản đồ',(c,d)=>d.res==='kho'?'Hòm sách c
   {l:'Từ chối lễ, chỉ nhận lời hỏi thăm',f:c=>'Người ấy cảm động, từ đó coi nhà mình như ruột thịt.'+fx(c,{fame:5,tam:4})}]},
 {id:'xom_gop_gio',t:'Xóm làng góp giỗ cho nhà',k:'Hàng xóm',age:[30,80],tier:[0,5],w:0.6,pcd:96,cd:96,tags:{},mem:{need:['xom_giup']},
  x:c=>`Ngày giỗ nhà ${N(c)}, hàng xóm kéo nhau đến, người mang mâm xôi, người mang con gà. Họ nói nhà mình từng giúp ai nấy, giờ đến lượt họ.`,
- o:c=>[{l:'Mời cả xóm cùng dự giỗ',f:c=>'Giỗ đông vui hơn mọi năm, tên nhà được nhắc nhiều lần.'+fx(c,{money:-m(1),fame:6,tam:6})},
+ o:c=>[{l:'Mời cả xóm cùng dự giỗ',gia:1,f:c=>'Giỗ đông vui hơn mọi năm, tên nhà được nhắc nhiều lần.'+fx(c,{money:-m(1),fame:6,tam:6})},
   {l:'Nhận lòng thành, mời vài người thân thiết',f:c=>'Giỗ gọn gàng mà ấm.'+fx(c,{fame:3,tam:4})}]}
 ];
 });
