@@ -1696,3 +1696,5 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 **Tin 86 (16/12):** "mày thấy lỗi trong save có vợ rồi vẫn có ý trung nhân các thứ chưa"
 - Trả lời: chưa, tao sót. Soi save họ Nam Cung: Văn Hưng cưới Vương Vân Oanh tháng 67, nhưng tháng 77 tới 117 vẫn mang lễ, hứa đợi rồi xin cưới Lưu Kiều Nguyệt; vợ bị ghi thành một người quen riêng, vai "người thương", tự sinh ba con ngoài gia phả; hai mươi sáu năm sau vẫn còn "người thương" và "tình địch".
 - **Đã làm ở d.1.5.141** (chưa chơi tay): thành thân bằng đường nào cũng dứt mọi mối tình dở dang, nhật ký ghi một dòng; đang theo đuổi một người thì không gặp thêm ý trung nhân; người cưới về thôi là người quen riêng; người thương, tình địch cũ thành người quen; mỗi người nhà có người thương riêng (trước đây hai anh em dùng chung một người). Save cũ nạp vào thì tự dọn.
+
+**Trả lời câu hỏi của Claude (16/12):** "push lên đi" (hai nhánh .140 và .141, push 16/12).
