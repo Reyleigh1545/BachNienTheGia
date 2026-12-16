@@ -62,8 +62,8 @@ return [
 /* ===================== Tuyến 2: bè đảng triều đình ===================== */
 {id:'qt2_thiep_moi',t:'Thiếp mời từ phủ Thượng thư',k:K,job:QQ,cd:72,c:c=>c.lv>=2,
  x:(c,d)=>{d.k=d.k||pick(Q.FACK);return `Phủ Thượng thư ${LD(d.k)} của phe ${FN(d.k)} gửi thiếp mời ${N(c)} dự tiệc mừng thọ.`},
- o:(c,d)=>[joinOpt(d.k,'Đến dự, tỏ lòng muốn theo'),
-  {l:'Đến dự nhưng giữ khoảng cách',ax:{diem:1},f:c=>'Có mặt cho phải phép.'+(q(c).f&&q(c).f!==d.k?fx(c,{loy:-5,risk:3}):fx(c,{fame:1}))},
+ o:(c,d)=>[(()=>{const j=joinOpt(d.k,'Mang lễ hậu đến dự, tỏ lòng muốn theo'),f0=j.f;return Object.assign(j,{gia:30,c:()=>G.money()>=m(30),f:c=>f0(c)+fx(c,{money:-m(30)})})})(),
+  {l:'Mang lễ đến dự nhưng giữ khoảng cách',gia:20,c:()=>G.money()>=m(20),ax:{diem:1},f:c=>'Có mặt cho phải phép.'+fx(c,{money:-m(20)})+(q(c).f&&q(c).f!==d.k?fx(c,{loy:-5,risk:3}):fx(c,{fame:1}))},
   {l:'Cáo bệnh không đến',ax:{dl:1},f:c=>d.k==='quyen'?'Phủ Thượng thư ghi nhớ kẻ không nể mặt.'+fx(c,{risk:4}):'Thiếp được cất đi, không ai nhắc lại.'}]},
 {id:'qt2_loi_khuyen',t:'Lời khuyên giữ mình',k:K,job:QQ,cd:72,c:hasFac,
  x:c=>`Một vị quan già khuyên ${N(c)}: "Phe nào rồi cũng có ngày thất thế. Người khôn đứng giữa dòng mà không ướt áo."`,

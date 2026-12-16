@@ -309,8 +309,10 @@ function autoPick(c,ok,probs){const S=X.S;ensurePersona(c);const uy=S.uy??50;con
     return s+Math.random()*0.8});
   let bi=0;sc.forEach((s,i)=>{if(s>sc[bi])bi=i});return bi}
 function autoEv(c,ev,d,ttl,txt,opts,uq){const S=X.S;
-  const ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))&&optOk(c,o)}catch(e){return false}});
+  let ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))&&optOk(c,o)}catch(e){return false}});
   if(!ok.length)return false;
+  /* d.1.5.142 (Tin 87): lễ với quan, hoàng tộc nay vài chục tới vài trăm bạc; người tự quyết không tự ý tiêu quá một phần mười công quỹ khi còn cách khác */
+  if(!uq&&ev&&window.BN_LE&&window.BN_LE[ev.id]&&ENGX.fn.uqCost){const re=ok.filter(o=>ENGX.fn.uqCost(c,o,d)<Math.max(0,S.money)*0.1);if(re.length)ok=re}
   const probs=ok.map(o=>o.r?prob(c,o.r[0],o.r[1]):null);const i=uq&&uq.uq==='nt'&&ENGX.fn.uqPick?ENGX.fn.uqPick(c,ok,probs,d):autoPick(c,ok,probs);const o=ok[i];
   if(uq&&ENGX.fn.uqCost&&ENGX.fn.uqCost(c,o,d)>=uq.max)return false; /* d.1.5.107: việc giao mà cách định chọn tốn từ một phần mười công quỹ thì vẫn hỏi gia chủ */
   popOpt(c,o);optTook(c,o);

@@ -1698,3 +1698,11 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 - **Đã làm ở d.1.5.141** (chưa chơi tay): thành thân bằng đường nào cũng dứt mọi mối tình dở dang, nhật ký ghi một dòng; đang theo đuổi một người thì không gặp thêm ý trung nhân; người cưới về thôi là người quen riêng; người thương, tình địch cũ thành người quen; mỗi người nhà có người thương riêng (trước đây hai anh em dùng chung một người). Save cũ nạp vào thì tự dọn.
 
 **Trả lời câu hỏi của Claude (16/12):** "push lên đi" (hai nhánh .140 và .141, push 16/12).
+
+**Tin 87 (16/12):** "tiện thể sửa lại giá tiền một số việc như lấy lòng quan, thân vương, đi dự lễ của quan, thân vương đi, cái đó ít cũng phải tốn vài chục đến vài trăm bạc"
+- **Đã làm ở d.1.5.142** (chưa chơi tay):
+  - Lễ tính theo thân phận người nhận, giá sàn: quan huyện, đồng liêu 20 đến 50 bạc; thượng quan, quan phủ, quan tỉnh 30 đến 100 (dập lời gièm 150); đại thần, thế gia 60 đến 200; quốc công, thân vương, hoàng tử, công chúa, hoàng hậu 80 đến 200, lễ nạp thái cưới công chúa 300. Con số do Claude đặt trong khoảng chủ dự án nêu.
+  - Đi dự tiệc của Thượng thư, Quốc công, thượng quan trước đây không tốn gì nay phải mang lễ; mỗi sự kiện vẫn còn cách không tốn tiền. Lễ lớn thì được việc hơn trước (quan hệ, danh vọng).
+  - Lại nhỏ (thư lại, nha dịch, lý trưởng, lính) giữ giá cũ. Chạy chức giữ 500 bạc, mỗi phẩm gấp đôi.
+  - Người nhà tự quyết không tự ý tiêu quá một phần mười công quỹ vào các lễ này.
+  - Lỗi tìm thấy khi thử: 14 sự kiện thượng quan, đồng liêu (mở tiệc, mừng thọ, làm khó, tranh công…) không ra được từ 24/11 vì `engine-npc.js` ghi đè `G.npc`; đã sửa.

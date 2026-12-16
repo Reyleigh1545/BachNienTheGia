@@ -27,7 +27,7 @@ TQ({id:'tq_dong_lieu_giam_cong',t:'Đồng liêu nhận công của mình',c:c=>
 TQ({id:'tq_thuong_quan_mung_tho',t:'Thượng quan có tiệc mừng thọ',c:c=>c.seat&&c.lv>=2&&!!nbOf(c),pcd:120,
  x:c=>{const b=nbOf(c);return `${esc(b.st.n)} làm tiệc mừng thọ. Quan lại trong nha môn góp lễ, ai nấy đều để mắt xem ai dâng gì.`},
  o:c=>{const b=nbOf(c);if(!b)return [{l:'Dự',f:()=>''}];return [
-  pay('Dâng lễ thật hậu',15,{f:c=>{rel(b,b.st.tc==='liêm khiết'?-6:14);return b.st.tc==='liêm khiết'?`${esc(b.st.n)} trả lại một nửa, vẻ không vui.`+fx(c,{money:-m(8)}):`${esc(b.st.n)} cười tươi, nhớ tên người dâng lễ.`+fx(c,{money:-m(15),fame:1})}}),
+  pay('Dâng lễ thật hậu',15,{f:c=>{rel(b,b.st.tc==='liêm khiết'?-6:22);return b.st.tc==='liêm khiết'?`${esc(b.st.n)} trả lại một nửa, vẻ không vui.`+fx(c,{money:-m(8)}):`${esc(b.st.n)} cười tươi, nhớ tên người dâng lễ.`+fx(c,{money:-m(15),fame:3})}}),
   pay('Dâng lễ vừa, kèm câu đối tự viết',4,{f:c=>{rel(b,10);return `Câu đối được treo giữa nhà. ${esc(b.st.n)} khen cả trước mặt khách.`+fx(c,{money:-m(4),fame:3})}}),
   {l:'Chỉ đến chúc, không lễ',f:c=>{rel(b,2);return 'Một cái chắp tay, xong việc.'}}]}}),
 TQ({id:'tq_dong_lieu_bi_hac',t:'Đồng liêu bị đàn hặc',c:c=>c.seat&&c.lv>=2&&!!peerOf(c),pcd:120,

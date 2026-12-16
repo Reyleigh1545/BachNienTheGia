@@ -52,14 +52,14 @@ HV({id:'hv_tuan_du',t:'Thân vương về tuần phủ',job:null,head:1,age:[28,
  x:(c,d)=>{const hp=G.homeP();const L=F().vuong.filter(p=>p.dead==null&&p.land===hp);d.p=d.p||(L.length?L[0].id:null);const p=d.p?G.fam.person(d.p):null;
   return `${p?esc(rname(p)):'Thân vương'} về đất phong, đi qua địa phương nhà ${N(c)}. Quan sở tại lo đón rước, mời các nhà có tiếng đến ra mắt.`},
  o:(c,d)=>{const p=d.p?G.fam.person(d.p):null;if(!p)return [{l:'Đứng xem',f:c=>''}];return [
-  pay('Dâng lễ ra mắt',8,{f:c=>meet(p,12)+`${esc(rname(p))} nhận lễ, nhớ mặt nhà mình.`+fx(c,{money:-m(8),fame:5})}),
+  pay('Dâng lễ ra mắt',8,{f:c=>meet(p,20)+`${esc(rname(p))} nhận lễ, nhớ mặt nhà mình.`+fx(c,{money:-m(8),fame:8,cfame:2})}),
   {l:'Đến ra mắt, không dâng lễ lớn',r:[{eq:1,khau:0.6},55],y:c=>meet(p,8)+`${esc(rname(p))} ghi nhận nhà mình không xu nịnh.`+fx(c,{fame:3}),n:c=>meet(p,0)+'Thân vương không để ý, quan sở tại cũng làm lơ.'},
   {l:'Cáo bệnh, không ra mắt',f:c=>meet(p,-6)+'Không có mặt trong danh sách ra mắt. Quan sở tại ghi nhớ.'}]}}),
 HV({id:'hv_quoc_cong_que',t:'Quốc công ghé quê',job:null,head:1,age:[28,85],c:c=>!!G.homeP()&&F().qc.some(p=>p.dead==null)&&S().t>=96,w:0.5,pcd:240,
  x:(c,d)=>{const L=F().qc.filter(p=>p.dead==null);d.p=d.p||(L.length?pick(L).id:null);const p=d.p?G.fam.person(d.p):null;
   return `${p?esc(rname(p)):'Một quốc công'} về thăm quê, ngựa xe rợp đường. Hào lý sở tại mở tiệc. Nhà ${N(c)} nằm trong tầm mắt người ta.`},
  o:(c,d)=>{const p=d.p?G.fam.person(d.p):null;if(!p)return [{l:'Đứng xem',f:c=>''}];return [
-  pay('Đến chào, dâng lễ đúng phép',10,{f:c=>meet(p,10)+`${esc(rname(p))} khách khí, hỏi chuyện nhà.`+fx(c,{money:-m(10),fame:4})}),
+  pay('Đến chào, dâng lễ đúng phép',10,{f:c=>meet(p,16)+`${esc(rname(p))} khách khí, hỏi chuyện nhà.`+fx(c,{money:-m(10),fame:7,cfame:2})}),
   {l:'Chào theo lệ rồi lui',f:c=>meet(p,3)+'Một cái cúi chào, một lời đáp. Xong.'},
   {l:'Không ra, giữ nếp nhà',f:c=>meet(p,-4)+'Nhà mình vắng mặt. Có người cho là tự trọng, có người cho là kiêu.'}]}}),
 
@@ -67,8 +67,8 @@ HV({id:'hv_quoc_cong_que',t:'Quốc công ghé quê',job:null,head:1,age:[28,85]
 TQ({id:'tq_yen_thuong_quan',t:'Thượng quan mở tiệc',age:[24,75],c:c=>c.seat&&c.lv>=1&&!!nbOf(c),w:1,
  x:c=>{const b=nbOf(c);if(!b)return 'Một ngày bình thường ở nha môn.';return `${esc(b.st.n)}, ${b.st.age} tuổi, giữ ${esc(G.seatName(b.key))}, mở tiệc mời các quan thuộc hạ. ${b.st.tc==='tham lam'?'Ai cũng biết ông ta thích quà.':b.st.tc==='liêm khiết'?'Ông ta nổi tiếng thanh liêm, tiệc đạm bạc.':b.st.tc==='xu nịnh'?'Ông ta nói chuyện mềm như nước.':'Ông ta ít nói, quan sát nhiều.'}`},
  o:c=>{const b=nbOf(c);if(!b)return [{l:'Đến dự',f:c=>''}];const bad=b.st.tc==='liêm khiết';return [
-  pay('Dự tiệc, dâng quà hậu',12,{f:c=>{G.npc.add(b.st,'rel',bad?-12:15);return (bad?`${esc(b.st.n)} cau mày, trả quà. Nhà mình mang tiếng nịnh.`:`${esc(b.st.n)} nhận quà, mỉm cười. Mối quan hệ gần thêm một bước.`)+fx(c,{money:-m(12),liem:bad?0:-4,fame:bad?-3:2})}}),
-  {l:'Dự tiệc, quà nhẹ đúng lễ',f:c=>{G.npc.add(b.st,'rel',bad?10:5);return `Một buổi tiệc xã giao. ${esc(b.st.n)} ghi nhận nhà mình đúng mực.`+fx(c,{fame:2})}},
+  pay('Dự tiệc, dâng quà hậu',12,{f:c=>{G.npc.add(b.st,'rel',bad?-12:18);return (bad?`${esc(b.st.n)} cau mày, trả quà. Nhà mình mang tiếng nịnh.`:`${esc(b.st.n)} nhận quà, mỉm cười. Mối quan hệ gần thêm một bước.`)+fx(c,{money:-m(12),liem:bad?0:-4,fame:bad?-3:2})}}),
+  pay('Dự tiệc, quà vừa đúng lễ',4,{f:c=>{G.npc.add(b.st,'rel',bad?10:7);return `Một buổi tiệc xã giao. ${esc(b.st.n)} ghi nhận nhà mình đúng mực.`+fx(c,{money:-m(4),fame:2})}}),
   {l:'Cáo bận, không dự',f:c=>{G.npc.add(b.st,'rel',-8);return `${esc(b.st.n)} để ý ai vắng mặt.`}}]}}),
 TQ({id:'tq_xin_bao_lanh',t:'Xin thượng quan tiến cử',age:[26,75],c:c=>c.seat&&c.lv>=2&&!!nbOf(c)&&nbOf(c).st.rel>=15,w:1.4,
  x:c=>{const b=nbOf(c);if(!b)return 'Một ngày bình thường ở nha môn.';return `${esc(b.st.n)} ${b.st.rel>=40?'vốn quý mến':'có thiện cảm với'} ${N(c)}. Nghe tin có một đợt điều động chức vụ, ${N(c)} thấy đây là dịp nhờ ông ta nói giúp một lời.`},

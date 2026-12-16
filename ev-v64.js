@@ -38,7 +38,7 @@ const ev=[
   {l:'Lánh đi công cán chỗ khác',f:c=>'Đoàn đi rồi mới về, không ai trách được.'+fx(c,{tam:-1})}]},
 {id:'v64_thuong_quan_xa_hoa',t:'Thượng quan về, đòi tiếp đón xa hoa',job:Q,ptag:['dan','thue'],k:'Quan trường',
  x:c=>`Quan trên về tuần hành vùng ${esc(place(c))}, báo trước sẽ ghé nha môn ${esc(seat(c))}. Ai cũng biết vị này thích ăn ngon, ở rộng.`,
- o:c=>[{l:`Bày tiệc linh đình (${G.fmtMoney(m(10))})`,c:()=>G.money()>=m(10),f:c=>{const _q4=(m(10));G.S().money-=_q4;return ('Thượng quan hài lòng, hứa nhắc tên ngài với bộ Lại.'+fx(c,{liem:-3,fame:4,m:2}))+fx(c,{quyDa:-_q4})}},
+ o:c=>[{l:`Bày tiệc linh đình (${G.fmtMoney(m(10))})`,c:()=>G.money()>=m(10),f:c=>{const _q4=(m(10));G.S().money-=_q4;return ('Thượng quan hài lòng, hứa nhắc tên ngài với bộ Lại.'+fx(c,{liem:-3,fame:8,m:3}))+fx(c,{quyDa:-_q4})}},
   {l:'Tiếp đãi giản dị',r:[{eq:1,mi:0.4},55],y:c=>'Thượng quan thấy ngài là người thực tâm.'+fx(c,{fame:R(6,12),liem:3}),n:c=>'Thượng quan phật ý, nói vài lời khó nghe.'+fx(c,{fame:-6,tam:-5})}]},
 {id:'v64_giam_khao',t:'Được cử làm giám khảo',job:Q,ptag:['hoc','kinh'],k:'Quan trường',rmin:2,
  x:c=>`Kỳ thi ${pick(['Hương','Hội'])} năm nay, ${N(c)} được cử vào ban giám khảo. Có người nhà sĩ tử lén tìm đến trước ngày vào trường.`,

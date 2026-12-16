@@ -23,7 +23,7 @@ addOpts('vua_ban_bien',c=>[
 /* ---- ng_vao_cung: nghệ nhân tiến cung (trước chỉ có một nút khó 90) ---- */
 addOpts('ng_vao_cung',c=>[
   {l:'Chọn khúc dân gian mộc mạc, không phô kỹ thuật',r:RR({mi:0.6,eq:0.7},0.65),y:c=>'Vua nghe khúc quê thì nhớ ngày nhỏ, khen là có hồn; thưởng không nhiều nhưng được gọi lại lần sau.'+fx(c,{money:m(50),fame:R(25,45),tam:6,eq:1}),n:c=>'Khúc quê giữa yến tiệc cung đình bị chê là thô; nhạc công cười thầm.'+fx(c,{fame:-3,tam:-4})},
-  pay('Bỏ vàng nhờ nhạc quan trong cung chỉnh bài và dẫn lối trước yến',60,{r:RR({eq:0.8,mi:0.5},0.7),y:c=>'Nhạc quan chỉ cho đúng chỗ ngắt, đúng điệu cung đình. Buổi diễn trơn tru, vua ban thưởng.'+fx(c,{money:-m(60)+m(80),fame:R(35,55),lv:1,tam:5}),n:c=>'Nhận tiền xong nhạc quan chỉ lấy lệ; bài diễn không có điểm gì nổi.'+fx(c,{money:-m(60),fame:3,tam:-3})}),
+  pay('Bỏ vàng nhờ nhạc quan trong cung chỉnh bài và dẫn lối trước yến',60,{r:RR({eq:0.8,mi:0.5},0.7),y:c=>'Nhạc quan chỉ cho đúng chỗ ngắt, đúng điệu cung đình. Buổi diễn trơn tru, vua ban thưởng.'+fx(c,{money:-m(60)})+fx(c,{money:m(80),fame:R(35,55),lv:1,tam:5}),n:c=>'Nhận tiền xong nhạc quan chỉ lấy lệ; bài diễn không có điểm gì nổi.'+fx(c,{money:-m(60),fame:3,tam:-3})}),
   {l:'Tâu bệnh xin hoãn, hẹn đến dịp yến sau',f:c=>'Cung điện không ép, nhưng cơ hội này không trở lại; nhờ vậy mình tránh được chốn nhiều kẻ ganh ghét.'+fx(c,{tam:3,fame:-5})}]);
 
 /* ---- y_chieumo: chiếu mời vào Thái y viện ---- */

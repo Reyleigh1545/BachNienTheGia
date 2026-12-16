@@ -194,7 +194,10 @@ const FLAT_CHI=3;const mmF=v=>Math.round(v*60*FLAT_CHI);
 /* d.1.5.68 (chủ dự án 28/11: "cùng một nơi cùng một người cùng 1 tác dụng mà chỉ vì nhà giàu hơn lại tốn nhiều tiền hơn thì không đúng"): chuyện chữa bệnh và thầy dạy tính một giá cho mọi nhà */
 /* d.1.5.110 (chủ dự án 10/12, Tin 57; chọn qua hộp): trong sự kiện chỉ việc thể diện (e.ms, danh sách ở ev-d15110a.js) còn nhân theo bậc (CHI); mọi khoản khác một giá cho mọi nhà, hệ số FLAT_SK = 1,5. Hộp của engine ngoài sự kiện vẫn CHI. */
 const FLAT_SK=1.5;
-const mm=v=>{if(MMCTX&&MMCTX.phang)return mmF(v);if(MMCTX&&!MMCTX.ms)return Math.max(Math.round(v*60*FLAT_SK),quanTien(v));return Math.max(Math.round(v*60*MM_CHI[mmTier()]),quanTien(v))};
+/* d.1.5.142 (Tin 87): lễ với quan, với hoàng tộc có giá sàn theo thân phận người nhận, bảng BN_LE ở ev-d15142a.js */
+const leSan=v=>{const L=MMCTX&&window.BN_LE&&window.BN_LE[MMCTX.id];return L&&L[v]?L[v]*1000:0};
+const mm=v=>{const le=leSan(v);return le?Math.max(le,mmGoc(v)):mmGoc(v)};
+const mmGoc=v=>{if(MMCTX&&MMCTX.phang)return mmF(v);if(MMCTX&&!MMCTX.ms)return Math.max(Math.round(v*60*FLAT_SK),quanTien(v));return Math.max(Math.round(v*60*MM_CHI[mmTier()]),quanTien(v))};
 const mmn=v=>Math.round(v*60*MM_NHE[mmTier()]);
 const mmt=v=>Math.round(v*60*MM_THU[mmTier()]);
 const MS_RE=/tiệc|yến tiệc|đám cưới|lễ cưới|sính|mừng thọ|lễ mừng|đám tang|tang lễ|biếu|hối lộ|quyên|từ thiện|chủ tế|khao quân|cúng|xây từ đường|xây nhà|sửa nhà|tế lễ|lễ vật|trọng thưởng|chiêu đãi/i;

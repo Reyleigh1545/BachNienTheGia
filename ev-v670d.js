@@ -257,7 +257,8 @@ E('pm_b14','Mừng thọ Quốc công',
   return `Quốc công Phạm Nhật Vượng, con trưởng Phạm Xuân Huấn, mừng thọ. Ông là võ tướng, hiền hơn em, người ta bảo không thích những chuyện ${KG()} làm. Nhà ${N(c)} nhận thiếp mời.`},
  c=>[F('Đi dự, tặng một món quà ý nhị',{t:'Quốc công tiếp hòa nhã, hỏi thăm gia cảnh nhà mình, ánh mắt như muốn nói gì mà không nói. Nhà mình đọc được thế lực thật của họ Phạm qua cách mọi người đứng và ngồi.',u:{pf:2,all:2,ky:1,hn:-2},f:{fame:2},cost:12}),
    O('Đi dự, quan sát kỹ quan hệ giữa các bên',{tri:0.8,eq:0.6},55,{y:'Nhận ra Quốc công và Kiên không hợp: hai anh em không nhìn nhau suốt tiệc. Một kẽ hở.',yu:{all:4,pf:3},n:'Quan sát lộ liễu, bị gia nhân nhắc "mời quý khách dùng tiệc".',nu:{ky:5,lo:3},cost:12}),
-   F('Cáo bệnh không đến, gửi quà',{t:'Quốc công nhận quà mà không nói gì. Nhà mình bỏ lỡ một dịp.',u:{ky:-1},cost:5})],
+   F('Cáo bệnh không đến, gửi quà',{t:'Quốc công nhận quà mà không nói gì. Nhà mình bỏ lỡ một dịp.',u:{ky:-1},cost:5}),
+   F('Cáo bệnh, chỉ gửi lời chúc',{t:'Lời chúc tới tay quản gia. Trong phủ có người ghi tên nhà mình vào hàng vắng mặt.',u:{ky:1}})],
  {ch:2,vw:2,vc:after('pm_a8',24)}),
 
 /* ===================== ĐÒN PHẢN KÍCH (nhóm K) ===================== */

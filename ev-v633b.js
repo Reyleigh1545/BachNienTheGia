@@ -115,7 +115,7 @@ H('vu',{id:'h_vu_cauthan',t:'Cô Thanh Vân đối thơ kén chồng',hw:0.6,hcd
  o:c=>{const k=daughter(S().w.houses.vu,19,29);if(!k)return [{l:'Thôi',f:()=>''}];return [
   {l:'Đối ba vế đối',r:RR({tri:1,eq:0.4},0.35),y:c=>{wedKid(c,'vu',k,{main:'tri',traits:['thongminh'],job:'noi'});return `Đến vế thứ ba, cô ngẩng lên nhìn. Vũ Thượng thư đứng sau bình phong khẽ nói: "Được." Hai nhà thành thân, tiệc cưới có cả quan bộ Lại đến chung vui.`+hr('vu',20)+fx(c,{fame:8,cfame:3,tam:10,tri:2})},
    n:c=>`Vế thứ hai ${N(c)} bí, cô mỉm cười: "Đọc thêm vài năm nữa." Nhưng câu nói ấy không có ý chê.`+hr('vu',3)+fx(c,{tam:-4,tri:1})},
-  {l:'Mang lễ vật xin gặp cha cô trước',gia:25,c:()=>G.money()>=m(25),f:c=>`Thượng thư không nhận lễ, chỉ ra đề thi một bài. ${N(c)} làm xong, ông đọc rất lâu rồi bảo: "Chờ thêm một năm."`+hr('vu',4)+fx(c,{money:-m(25),tri:1,tam:-1})},
+  {l:'Mang lễ vật xin gặp cha cô trước',gia:25,c:()=>G.money()>=m(25),f:c=>`Thượng thư cho người cất lễ, rồi ra đề thi một bài. ${N(c)} làm xong, ông đọc rất lâu rồi bảo: "Chờ thêm một năm."`+hr('vu',9)+fx(c,{money:-m(25),tri:1,tam:-1})},
   {l:'Đến xem, không thử',f:c=>`Cô ấy đối đáp hay làm cả sân nức nở khen. ${N(c)} ra về, có người trầm trồ nhìn theo.`+fx(c,{tam:1})}]}}),
 H('vu',{id:'h_vu_giaothu',t:'Mời dạy con em Vũ phủ',hw:0.7,hcd:96,hwho:p=>age(p)>=24&&age(p)<=58&&!p.away&&((p.job==='su'&&p.lv>=2)||(p.tri>=75&&p.degree>=1)),hc:(c,h)=>h.rel>=15,
  x:c=>`${hn('vu')} cần một người thầy giỏi dạy cho cháu nội mùa hè này. Nghe tiếng ${N(c)} dạy học có nghề, ông gửi thư mời, hứa trả hậu.`,
