@@ -1706,3 +1706,7 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
   - Lại nhỏ (thư lại, nha dịch, lý trưởng, lính) giữ giá cũ. Chạy chức giữ 500 bạc, mỗi phẩm gấp đôi.
   - Người nhà tự quyết không tự ý tiêu quá một phần mười công quỹ vào các lễ này.
   - Lỗi tìm thấy khi thử: 14 sự kiện thượng quan, đồng liêu (mở tiệc, mừng thọ, làm khó, tranh công…) không ra được từ 24/11 vì `engine-npc.js` ghi đè `G.npc`; đã sửa.
+
+**Tin 88 (16/12):** "vẽ thêm avatar đi"
+
+- **Đã làm ở d.1.5.143** (chưa chơi tay): thêm bốn khuôn mặt, mỗi khuôn đủ nghề, tuổi, nét mặt và thân phận hiếm: `nam_19` (da rám, râu quai hàm, buộc khăn trán), `nam_20` (thanh mảnh, râu gọn, tóc mai điểm bạc, chỉ cho người từ 30 tuổi), `nu_19` (mặt tròn đầy, cài hoa trà), `nu_20` (bông tai ngọc, búi tóc cao). Vẽ lại mũ nữ quan xấu của `nu_4`, `nu_5`, `nu_12`, `nu_13`. Tổng 33 khuôn, 945 ảnh.

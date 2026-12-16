@@ -16,7 +16,7 @@
 - `y-kien-chu-du-an.md`: nguyên văn mọi lời chủ dự án kèm kết quả kiểm.
 - `docs/KE-HOACH-BA-GIAI-DOAN.md`: kế hoạch chi tiết ba giai đoạn gia tộc, giàu nghèo, thể diện (Tin 58, 59). **Chưa làm, hoãn tới khi game ổn định**; khi làm thì chỉ ở admin trước.
 
-**Phiên bản:** `v7.0.0-d.1.5.142` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh nào đã push, đã gộp `main` thì ghi ở `docs/VIEC-DANG-LAM.md` mục Lịch sử nhánh, không ghi ở đây.
+**Phiên bản:** `v7.0.0-d.1.5.143` (nhãn `.verlbl` trong `index.html`). Khi nâng chỉ đổi phần sau `d.`; `7.x.x` chỉ đổi khi chủ dự án bảo. Nhánh nào đã push, đã gộp `main` thì ghi ở `docs/VIEC-DANG-LAM.md` mục Lịch sử nhánh, không ghi ở đây.
 
 **Kiểm tự động:** mỗi PR vào `main` chạy `node tools/check-all.js --nhanh` (`.github/workflows/check-all.yml`). Bản đầy đủ (kqthat, troi cần Chrome) vẫn chạy tay trước commit theo quy tắc 9.
 
