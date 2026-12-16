@@ -94,7 +94,7 @@ E({id:'c631_hoi_lang_xuan',t:'Hội làng mùa xuân',sea:['xuan'],age:[15,60],p
 E({id:'nang_han',t:'Nắng hạn kéo dài',sea:['ha'],age:[12,90],cd:24,w:0.8,
  x:'Ba tháng không một hạt mưa. Giếng làng cạn, giá gạo ngoài chợ tăng vùn vụt.',
  o:c=>{const ti=G.tierIdx();return [
-  {l:'Mua tích trữ gạo ngay',c:()=>G.money()>=m(20),f:c=>'Nhà không thiếu ăn, nhưng tốn kém.'+fx(c,{money:-m(20),tam:-1})},
+  {l:'Mua tích trữ gạo ngay',gia:20,c:()=>G.money()>=m(20),f:c=>'Nhà không thiếu ăn, nhưng tốn kém.'+fx(c,{money:-m(20),tam:-1})},
   ...(ti<=1?[{l:'Thắt lưng buộc bụng',f:c=>'Cả nhà ăn cháo cầm hơi.'+fx(c,{suc:-R(3,6),tam:-6})}]:[
    pay('Mở kho phát gạo cứu dân',12+ti*8,{f:c=>`Dân đói được cứu, tiếng nhà vang khắp vùng. Nhiều người nhớ ơn.`+fx(c,{money:-m(12+ti*8),cfame:4,on:2,eq:1,tam:5})}),
    pay('Cho vay gạo không lãi, thu lại sau mùa',6,{f:c=>`Làng không đói, nhà thu hồi đủ sau vụ gặt, thêm tiếng thơm.`+fx(c,{money:-m(6),cfame:2,eq:1,tam:3})})]),
@@ -110,7 +110,7 @@ E({id:'thanh_lau',t:'Lầu hồng đèn đỏ',age:[18,60],g:'nam',tier:[2,6],c:
 E({id:'thuoc_bo',t:'Lời mời mua thuốc bổ',age:[30,90],c:c=>!(c.habits||[]).includes('thuocbo')&&c.suc<70,
  x:c=>`Hiệu thuốc Bắc mời ${N(c)} dùng thử nhân sâm, linh chi, "uống đều thì cường gân tráng cốt". Thuốc thật thì bồi bổ lâu dài, thuốc dỏm thì chỉ mất tiền.`,
  o:c=>[
-  {l:'Mua dùng thường xuyên',c:()=>G.money()>=m(10),f:c=>{const real=chance(0.88);return real?`Mỗi tháng tốn một khoản, nhưng thấy khỏe ra, ngủ ngon hơn. Thân thể bền hơn trước.`+fx(c,{money:-m(10),habit:'thuocbo',suc:6,hpMax:2,tam:3}):`Uống mấy tháng chẳng thấy gì, hóa ra mua nhầm thuốc dỏm.`+fx(c,{money:-m(10),habit:'thuocbo',tam:-3})}},
+  {l:'Mua dùng thường xuyên',gia:10,c:()=>G.money()>=m(10),f:c=>{const real=chance(0.88);return real?`Mỗi tháng tốn một khoản, nhưng thấy khỏe ra, ngủ ngon hơn. Thân thể bền hơn trước.`+fx(c,{money:-m(10),habit:'thuocbo',suc:6,hpMax:2,tam:3}):`Uống mấy tháng chẳng thấy gì, hóa ra mua nhầm thuốc dỏm.`+fx(c,{money:-m(10),habit:'thuocbo',tam:-3})}},
   pay('Mua một ít thôi',6,{f:c=>`Bồi bổ được đôi phần.`+fx(c,{money:-m(6),suc:5})}),
   {l:'Không cần',f:c=>'Tự thấy mình còn khỏe.'+fx(c,{tam:1})}]}),
 /* ============ Chó dại: bệnh thật, nhiều đường cứu ============ */

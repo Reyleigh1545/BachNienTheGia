@@ -156,6 +156,7 @@ function famGoalYear(){const s=S();let req=0;alive().filter(c=>inClan(c)&&!c.inL
   if(g.y>=2&&!g.asked&&chance(0.05)&&req<1&&X.EVMAP.gd_y_nguyen&&!c.away){g.asked=1;req++;const hd=alive().find(p=>p.id===s.head);if(hd&&hd.id!==c.id)enqueue('ev',hd.id,{ev:'gd_y_nguyen',data:{who:c.id,gk:g.k}})}})}
 function pastAddFam(c,x){c.pastX=c.pastX||[];c.pastX.push({t:S().t,x});if(c.pastX.length>6)c.pastX.shift()}
 function goalAff(c,l){try{if(!c||!c.goal||!l)return 0;const f=FG[c.goal.k];return f&&f.aff.test(String(l).replace(/<[^>]*>/g,''))?0.6:0}catch(e){return 0}}
-G.npc={deepen,ax,desc,pickGoal,hook,hookQtv,reach,adult:n=>{if(!n.adult&&nage(n)>=18)becomeAdult(n,nage(n))},die,AXL,FG,goalTxt:k=>FG[k]?FG[k].n:k};
+/* d.1.5.142: trước ghi đè cả G.npc nên mất boss, add, cmp của engine.js; 14 sự kiện thượng quan, đồng liêu (tq_*, qx_*) lỗi điều kiện và không ra từ 24/11 */
+G.npc=Object.assign(G.npc||{},{deepen,ax,desc,pickGoal,hook,hookQtv,reach,adult:n=>{if(!n.adult&&nage(n)>=18)becomeAdult(n,nage(n))},die,AXL,FG,goalTxt:k=>FG[k]?FG[k].n:k});
 X.monthly.push(npcYear);X.rai.mucTieu=famGoalYear;Object.assign(X.fn,{npcYear,deepen,goalAff,famGoalYear});
 });

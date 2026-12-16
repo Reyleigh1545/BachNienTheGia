@@ -9,7 +9,7 @@ const pay=(l,v,o)=>Object.assign({l:`${l} (${FM(m(v))})`,c:()=>G.money()>=m(v)},
 const gone=()=>[{l:'Thôi',f:()=>''}];
 /* người thương/ứng viên hôn nhân: tạo bằng mkMatch (người thật sẽ vào gia phả khi cưới) và hiện thẻ chân dung bằng sổ người quen */
 function prospect(c,d,o){const p=G.mkMatch(c,Object.assign({age:Math.max(16,G.age(c)+R(-3,3))},o||{}));d.sp=p;
-  const n=G.tie.ensure(c,{vai:['nguoi_thuong'],name:p.surname+' '+p.given,g:p.g,age:Math.max(16,G.age(p)||R(18,28)),st:{tri:p.tri,vo:p.vo,mi:p.mi,eq:p.eq},nghe:'từ '+(p.famName||'một nhà trong vùng'),job:p.job,rel:5,why:'người được nhắc tới'});d.npc=n.id;return {p,n}}
+  const n=G.tie.ensure(c,{vai:[(o&&o.vai)||'nguoi_thuong'],name:p.surname+' '+p.given,g:p.g,age:Math.max(16,G.age(p)||R(18,28)),st:{tri:p.tri,vo:p.vo,mi:p.mi,eq:p.eq},nghe:'từ '+(p.famName||'một nhà trong vùng'),job:p.job,rel:5,why:'người được nhắc tới'});d.npc=n.id;return {p,n}}
 const marry=(c,d,free)=>G.mkSpouse(c,free,d.sp);
 return [
 /* ============ Ý trung nhân: thấy rõ người trước khi ngỏ lời ============ */
@@ -21,14 +21,14 @@ E({id:'y_trung_nhan',t:'Ý trung nhân',age:[16,32],c:c=>!G.married(c)&&c.spouse
   {l:'Chỉ dám nhìn từ xa, hẹn gặp lại',f:c=>{G.tie.later(T(d),c,'tie_ban_nho',R(6,18),{});return `Mình đứng nhìn theo ${nm(T(d))} rất lâu rồi về, lòng cứ rạo rực.`+fx(c,{tam:-2,eq:1})}}]}),
 /* ============ Con không ưng mối nhà chọn ============ */
 E({id:'hn_ep_gia',t:'Con không ưng mối nhà chọn',k:'Hôn nhân',w:0.5,cd:96,age:[16,26],c:c=>!c.spouse&&!c.away&&G.inMain(c)&&G.axv(c,'dl')>=60,
- x:(c,d)=>{const {p,n}=prospect(c,d,{up:0.5});return `Gia đình đã ưng cho ${N(c)} một mối: ${nm(n)}, ${p.g==='nữ'?'con gái':'con trai'} ${p.famName?'nhà '+esc(p.famName):'một nhà tử tế'}. Nhưng ${N(c)} nhất quyết không chịu, nói lấy người mình không thương thì khổ cả đời. Người được chọn ở thẻ trên.`},
+ x:(c,d)=>{const {p,n}=prospect(c,d,{up:0.5,vai:'quen'});return `Gia đình đã ưng cho ${N(c)} một mối: ${nm(n)}, ${p.g==='nữ'?'con gái':'con trai'} ${p.famName?'nhà '+esc(p.famName):'một nhà tử tế'}. Nhưng ${N(c)} nhất quyết không chịu, nói lấy người mình không thương thì khổ cả đời. Người được chọn ở thẻ trên.`},
  o:(c,d)=>[
   {l:'Ép cưới, cha mẹ đặt đâu con ngồi đấy',ax:{dl:-2},f:c=>{const sp=marry(c,d,false);if(sp){c.marT=sp.marT='cuongep';if(c.love!=null)c.love=sp.love=Math.max(0,c.love-20)}return `Đám cưới diễn ra trong nước mắt. ${nm(T(d))} không biết gì, chỉ thấy cô dâu chú rể im lặng.`+fx(c,{tam:-12,on:1})}},
   {l:'Chiều con, hủy mối',ax:{dl:1},f:c=>`Nhà ${nm(T(d))} không vui, nhưng con thì nhẹ lòng.`+fx(c,{tam:6,cfame:-1})},
   {l:'Cho hai đứa gặp nhau mấy lần rồi quyết',r:[{eq:0.7,mi:0.4},45],y:c=>{marry(c,d,false);return `Gặp mấy lần, ${N(c)} thấy ${nm(T(d))} cũng có nhiều điều đáng quý. Hôn sự thành trong vui vẻ.`+fx(c,{tam:5,on:1})},n:c=>`Gặp mấy lần, hai người vẫn không hợp. Hủy mối êm thấm hơn là ép.`+fx(c,{tam:2})}]}),
 /* ============ Mối mai có tiếng xấu: chỉ hiện chỉ số, tật xấu phải dò mới biết ============ */
 E({id:'hn_moi_xau',t:'Mối mai có tiếng xấu',k:'Hôn nhân',w:0.6,cd:60,age:[18,30],c:c=>!c.spouse&&!c.away&&G.inMain(c),
- x:(c,d)=>{const {p,n}=prospect(c,d,{up:1});d.bad=chance(0.6);return `Bà mối giới thiệu cho ${N(c)} ${nm(n)}, nhà khá giả. Thẻ trên chỉ cho biết tuổi tài; còn tính nết thì có người thì thầm là mê cờ bạc, nợ nần, người khác lại bảo toàn lời đồn. Chỉ dò hỏi mới biết thật hay giả.`},
+ x:(c,d)=>{const {p,n}=prospect(c,d,{up:1,vai:'quen'});d.bad=chance(0.6);return `Bà mối giới thiệu cho ${N(c)} ${nm(n)}, nhà khá giả. Thẻ trên chỉ cho biết tuổi tài; còn tính nết thì có người thì thầm là mê cờ bạc, nợ nần, người khác lại bảo toàn lời đồn. Chỉ dò hỏi mới biết thật hay giả.`},
  o:(c,d)=>[
   {l:'Cho người dò hỏi cho rõ',r:[{tri:0.8,eq:0.5},55],y:c=>d.bad?`Đúng là có chuyện cờ bạc. Từ chối khéo, may mà biết sớm.`+fx(c,{tam:2,tri:1}):`Dò ra thì lời đồn là bịa đặt do kẻ ghen tị. Hôn sự thành, ${nm(T(d))} cảm kích vì nhà không tin lời xấu.`+(marry(c,d,false),'')+fx(c,{tam:5,eq:1}),n:c=>{const sp=marry(c,d,false);if(sp&&d.bad&&G.D.HABITS.bac)G.addHabit(sp,'bac',35);return `Dò không ra gì, cứ cưới. ${d.bad?'Về nhà mới biết lời đồn là thật.':'Hóa ra lời đồn chỉ là bịa.'}`+fx(c,{tam:d.bad?-6:3})}},
   {l:'Lời đồn chưa chắc, cứ cưới',f:c=>{const sp=marry(c,d,false);if(sp&&d.bad&&G.D.HABITS.bac)G.addHabit(sp,'bac',35);return `Đám cưới linh đình.${d.bad?' Vài tháng sau, tật cờ bạc lộ ra.':' ' + nm(T(d))+' hóa ra là người tử tế.'}`+fx(c,{tam:d.bad?-2:4})}},
@@ -49,10 +49,10 @@ E({id:'tt_vi_hanh',t:'Khách lạ trong làng',k:'Thời thế',fixed:1,
   {l:'Nói thật nỗi khổ của dân',r:[{eq:0.8,gan:0.5},50],ax:{gan:1,thanh:1},y:c=>{V.d().dt=Math.min(100,V.d().dt+2);G.tie.later(n,c,'tt_vi_hanh_b',R(12,48),{});return `Khách lặng nghe, gật đầu. Ít lâu sau quan huyện bị cách chức vì tội lạm thu, cả vùng được nhờ.`+fx(c,{cfame:4,fame:4,eq:3,tam:5,qh:[n.n,G.tie.rel(n,25,'nói thật nỗi khổ của dân')[1]]})},n:c=>`Khách nghe rồi đi, không nói gì. Về sau mình mới biết ông là người trên cao, và mình chỉ nói giữa đường.`+fx(c,{tam:-1})},
   {l:'Lánh mặt, cho người nhà tiếp',f:c=>`Khách đi rồi cũng chẳng ai nhớ.`+fx(c,{tam:-1})}]}}),
 E({id:'tt_vi_hanh_b',t:'Chiếu chỉ ban thưởng',k:'Thời thế',fixed:1,
- x:(c,d)=>`Một chiếu chỉ từ kinh gửi về nhà ${N(c)}: hoàng đế nhớ chuyện vi hành năm xưa, ban thưởng cho nhà "hiếu nghĩa, biết đạo". Quan huyện đích thân mang đến.`,
+ x:(c,d)=>`Một chiếu chỉ từ kinh gửi về nhà ${N(c)}: hoàng đế nhớ chuyện vi hành năm xưa, ban thưởng cho nhà "hiếu nghĩa, biết đạo". ${c.job==='quan'?'Sứ giả':'Quan huyện'} đích thân mang đến.`,
  o:(c,d)=>[
-  {l:'Nhận ban thưởng, thắp hương tạ ơn',f:c=>{G.tax.pol('mien',12);return `Hoàng đế ban biển "Hiếu nghĩa chi gia", miễn thuế một năm cho nhà. Quan huyện khép nép từ đó.`+fx(c,{money:m(R(30,60)),cfame:6,eq:2,tam:8,fav:3})}},
-  {l:'Xin dời ban thưởng cho một người trong họ có tài vào kinh học',c:c=>G.kinList(c,p=>G.age(p)>=12&&G.age(p)<=30&&p.tri>=60).length>0,go:(c,d2)=>G.pickKin(c,{eyebrow:'Ơn vua',title:'Cử ai vào kinh',text:'Hoàng đế ban ơn, nhà xin cho một người có tài vào Quốc tử giám thay phần thưởng. Người được chọn sẽ học nhiều năm ở kinh.',filter:p=>G.age(p)>=12&&G.age(p)<=30&&p.tri>=60,cb:w=>`${esc(w.given)} vào kinh học, được quan trong triều để ý.`+fx(w,{tri:R(4,7),eq:2,tam:5})+fx(c,{cfame:4})})}]}),
+  {l:'Nhận ban thưởng, thắp hương tạ ơn',f:c=>{G.tax.pol('mien',12);return `Hoàng đế ban biển "Hiếu nghĩa chi gia", miễn thuế một năm cho nhà. ${c.job==='quan'?'Đồng liêu':'Quan huyện'} khép nép từ đó.`+fx(c,{money:m(R(30,60)),cfame:6,eq:2,tam:8,fav:3})}},
+  {l:'Xin dời ban thưởng cho một người trong họ có tài vào kinh học',c:c=>G.kinList(c,p=>G.age(p)>=12&&G.age(p)<=30&&p.tri>=60).length>0,go:(c,d2)=>G.pickKin(c,{eyebrow:'Ơn vua',title:'Cử ai vào kinh',text:'Hoàng đế ban ơn, nhà xin cho một người có tài vào Quốc tử giám thay phần thưởng. Người được chọn nghe giảng nửa năm rồi về.',filter:p=>G.age(p)>=12&&G.age(p)<=30&&p.tri>=60,cb:w=>{w.busyUntil=Math.max(w.busyUntil||0,S().t+6);return `${esc(w.given)} vào Quốc tử giám nghe giảng nửa năm, được quan trong triều để ý.`+fx(w,{tri:R(4,7),eq:2,tam:5})+fx(c,{cfame:4})}})}]}),
 /* ============ Bổ dụng sau võ cử: có chức danh và đặc quyền ============ */
 E({id:'v641_vo_do',t:'Bổ dụng sau võ cử',fixed:1,k:'Võ cử',
  x:c=>`Triều đình xét ${N(c)} ${c.flags.voTop?'đỗ đầu bảng':'đỗ'} võ cử. Danh võ cử nay có chức danh thật: ${c.flags.voTop?'Võ tiến sĩ':'Võ cử nhân'}, miễn lao dịch cho cả nhà. Có ba đường: vào quân nhận chức ${G.voCapTen(c)} theo điểm binh thư; ở lại nhà làm huấn luyện võ cho dân binh; hoặc mở võ đường.`,
@@ -75,7 +75,7 @@ E({id:'lw_36',t:'Ruộng quan bán rẻ',head:1,age:[22,80],c:c=>G.landOk(), /* 
   {l:'Không mua',f:c=>'Nhà khác mua hết.'}]}}),
 /* ============ Ghen tuông: có tác nhân thật và hệ quả hôn nhân ============ */
 E({id:'ghen_tuong',t:'Ghen tuông',age:[18,60],c:c=>G.married(c)&&c.mi>=60,
- x:(c,d)=>{const n=G.tie.ensure(c,{vai:['tinh_dich'],g:c.g==='nam'?'nữ':'nam',nghe:pick(['đồng nghiệp','khách quen','người bạn cũ']),age:R(22,40),main:'mi',rel:5,why:'bị ghen vì người này'});d.npc=n.id;return `${N(c)} có duyên, người ngoài để ý nhiều, nhất là ${nm(n)}. ${esc(G.spouseOf(c).given)} bắt đầu ghen bóng ghen gió.`},
+ x:(c,d)=>{const n=G.tie.ensure(c,{vai:['quen'],g:c.g==='nam'?'nữ':'nam',nghe:pick(['đồng nghiệp','khách quen','người bạn cũ']),age:R(22,40),main:'mi',rel:5,why:'bị ghen vì người này'});d.npc=n.id;return `${N(c)} có duyên, người ngoài để ý nhiều, nhất là ${nm(n)}. ${esc(G.spouseOf(c).given)} bắt đầu ghen bóng ghen gió.`},
  o:(c,d)=>{const sp=G.spouseOf(c);const n=T(d);return [
   {l:'Thề thốt chung thủy, thẳng thắn kể mọi chuyện',r:[{eq:1,thanh:0.5},50],y:c=>{G.addStat(sp,'tam',6);G.rg.set('p:'+c.id,'p:'+sp.id,'vo_chong',12,'giải tỏa ghen');return 'Người kia yên lòng, hai vợ chồng gần nhau hơn.'+fx(c,{tam:3,on:1})},n:c=>{G.addStat(sp,'tam',-6);G.rg.set('p:'+c.id,'p:'+sp.id,'vo_chong',-12,'giải thích không xuôi');return 'Càng giải thích càng nghi, cãi nhau mấy ngày.'+fx(c,{tam:-4,on:-2})}},
   {l:'Giữ khoảng cách với người ấy, ít ra ngoài',f:c=>{G.tie.rel(n,-10,'bị tránh mặt');return `Vợ chồng yên ổn, nhưng việc giao thiệp và thu nhập đều bị ảnh hưởng.`+fx(c,{tam:-3,fame:-1,bonus:-0.03})}},

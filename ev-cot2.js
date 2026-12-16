@@ -47,7 +47,7 @@ A({id:'nb_d',t:'Kẻ thù của sư phụ',k:'Ngọc bội',
 /* ========== TÀNG BẢO ĐỒ ========== */
 ST({id:'bd_a',t:'Bức tranh cũ ở chợ đồ cổ',age:[16,60],c:c=>!c.away,w:0.45,
  x:'Ở chợ đồ cổ có bức tranh sơn thủy rách nát, chủ hàng bán rẻ như cho.',
- o:[{l:'Mua về',c:()=>G.money()>=m(1),f:c=>'Treo trong thư phòng.'+fx(c,{money:-m(1)})+nx(c,'bd_b',2,8)},
+ o:[{l:'Mua về',gia:1,c:()=>G.money()>=m(1),f:c=>'Treo trong thư phòng.'+fx(c,{money:-m(1)})+nx(c,'bd_b',2,8)},
     {l:'Không mua',f:c=>'Chủ hàng cuộn tranh lại, hạ thêm nửa giá mà cũng không ai lấy.'}]}),
 A({id:'bd_b',t:'Bí mật trong tranh',k:'Tàng bảo đồ',
  x:'Trời nồm, lớp giấy bồi bong ra, lộ một tấm bản đồ vẽ bằng mực son, đánh dấu một hang núi phía Tây.',

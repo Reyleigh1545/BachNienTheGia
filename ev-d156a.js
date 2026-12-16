@@ -18,12 +18,12 @@ function addOpts(id,extra){const e=find(id);if(!e||e.__d156)return;e.__d156=1;co
 addOpts('vua_ban_bien',c=>[
   pay('Mở tiệc ba ngày mời cả vùng đến chiêm ngưỡng biển ngạch',90,{f:c=>`Cả huyện kéo đến dự lễ treo biển; nhà ${esc(S().surname)} đãi hết gạo thịt tích góp. Tiếng thơm lan xa, nhưng quỹ nhà vơi hẳn.`+fx(c,{money:-m(90),fame:R(120,170),tam:12,eq:1})}),
   {l:'Nhận biển một cách khiêm tốn, treo trong từ đường, chỉ báo họ hàng',f:c=>`Mình dặn con cháu không phô trương, chỉ làm lễ nhỏ trong họ. Người ngoài khen nhà biết giữ nết, ít ai đố kỵ.`+fx(c,{money:-m(8),fame:R(35,60),eq:2,tam:4})},
-  {l:'Xin sứ giả chuyển lời tạ ơn và dâng sớ xin được sung quân lương thay cho vàng tạ',r:RR({eq:0.8,tri:0.3},0.55),y:c=>`Sứ giả cảm động, về tâu lại. Nhà mang tiếng thanh cao, dân chúng truyền tụng; triều đình cũng nhớ thêm một lần.`+fx(c,{money:-m(40),fame:R(90,130),merit:2,eq:1}),n:c=>`Lời sớ bị quan lễ bộ cho là làm màu, nhà vừa mất vàng vừa bị bàn tán.`+fx(c,{money:-m(40),fame:R(10,25),tam:-4})}]);
+  {l:'Xin sứ giả chuyển lời tạ ơn và dâng sớ xin được sung quân lương thay cho vàng tạ',gia:40,r:RR({eq:0.8,tri:0.3},0.55),y:c=>`Sứ giả cảm động, về tâu lại. Nhà mang tiếng thanh cao, dân chúng truyền tụng; triều đình cũng nhớ thêm một lần.`+fx(c,{money:-m(40),fame:R(90,130),merit:2,eq:1}),n:c=>`Lời sớ bị quan lễ bộ cho là làm màu, nhà vừa mất vàng vừa bị bàn tán.`+fx(c,{money:-m(40),fame:R(10,25),tam:-4})}]);
 
 /* ---- ng_vao_cung: nghệ nhân tiến cung (trước chỉ có một nút khó 90) ---- */
 addOpts('ng_vao_cung',c=>[
   {l:'Chọn khúc dân gian mộc mạc, không phô kỹ thuật',r:RR({mi:0.6,eq:0.7},0.65),y:c=>'Vua nghe khúc quê thì nhớ ngày nhỏ, khen là có hồn; thưởng không nhiều nhưng được gọi lại lần sau.'+fx(c,{money:m(50),fame:R(25,45),tam:6,eq:1}),n:c=>'Khúc quê giữa yến tiệc cung đình bị chê là thô; nhạc công cười thầm.'+fx(c,{fame:-3,tam:-4})},
-  pay('Bỏ vàng nhờ nhạc quan trong cung chỉnh bài và dẫn lối trước yến',60,{r:RR({eq:0.8,mi:0.5},0.7),y:c=>'Nhạc quan chỉ cho đúng chỗ ngắt, đúng điệu cung đình. Buổi diễn trơn tru, vua ban thưởng.'+fx(c,{money:-m(60)+m(80),fame:R(35,55),lv:1,tam:5}),n:c=>'Nhận tiền xong nhạc quan chỉ lấy lệ; bài diễn không có điểm gì nổi.'+fx(c,{money:-m(60),fame:3,tam:-3})}),
+  pay('Bỏ vàng nhờ nhạc quan trong cung chỉnh bài và dẫn lối trước yến',60,{r:RR({eq:0.8,mi:0.5},0.7),y:c=>'Nhạc quan chỉ cho đúng chỗ ngắt, đúng điệu cung đình. Buổi diễn trơn tru, vua ban thưởng.'+fx(c,{money:-m(60)})+fx(c,{money:m(80),fame:R(35,55),lv:1,tam:5}),n:c=>'Nhận tiền xong nhạc quan chỉ lấy lệ; bài diễn không có điểm gì nổi.'+fx(c,{money:-m(60),fame:3,tam:-3})}),
   {l:'Tâu bệnh xin hoãn, hẹn đến dịp yến sau',f:c=>'Cung điện không ép, nhưng cơ hội này không trở lại; nhờ vậy mình tránh được chốn nhiều kẻ ganh ghét.'+fx(c,{tam:3,fame:-5})}]);
 
 /* ---- y_chieumo: chiếu mời vào Thái y viện ---- */
@@ -59,7 +59,7 @@ addOpts('nb_a',c=>[
 /* ---- bd_a: bức tranh cũ ở chợ đồ cổ (chuỗi bd_b) ---- */
 addOpts('bd_a',c=>[
   pay('Mặc cả xuống rẻ, mua kèm nhờ chủ hàng cho xem dấu ấn sau lưng tranh',1,{r:RR({tri:0.6,eq:0.5},0.6),y:c=>nx(c,'bd_b',2,8)+'Chủ hàng bán đứt với giá nhẹ vì tưởng không có gì; sau lưng tranh có dấu triện lạ, mình ngờ ngợ có điều.'+fx(c,{money:-m(1),tri:R(0,2),tam:4}),n:c=>'Chủ hàng đổi ý, nói đã hứa cho người khác. Mình mất công mà không có gì.'+fx(c,{tam:-2})}),
-  {l:'Nhờ một thầy đồ cổ trong chợ xem hộ trước, trả công xem',f:c=>'Thầy xem xong lắc đầu: tranh chép đời sau, không đáng tiền. Mình mất chút công xem nhưng khỏi mua lầm.'+fx(c,{money:-m(1),tri:1})}]);
+  {l:'Nhờ một thầy đồ cổ trong chợ xem hộ trước, trả công xem',gia:1,f:c=>'Thầy xem xong lắc đầu: tranh chép đời sau, không đáng tiền. Mình mất chút công xem nhưng khỏi mua lầm.'+fx(c,{money:-m(1),tri:1})}]);
 
 /* ---- jh_bi_kip: bí kíp thất truyền trong hang (giang hồ) ---- */
 addOpts('jh_bi_kip',c=>[
@@ -85,7 +85,7 @@ addOpts('tuoc_ky_ngo',c=>[
   {l:'Tạ ơn rồi xin dâng sớ, xin được góp một việc cho dân vùng này thay vì nhận thưởng',r:RR({eq:1,tri:0.5},0.55),y:c=>{G.grantTitle(c,R(1,2),'được thiên tử khen lòng vì dân');return 'Vua trầm ngâm rồi chuẩn; vùng này được miễn một mùa thuế dịch. Dân khắp nơi ghi ơn nhà mình.'+G.tuocNote()+fx(c,{fame:R(100,140),eq:3,tam:8})},n:c=>'Vua cho rằng sớ này thiếu chuẩn bị, chỉ ban lời khen miệng. Cơ hội qua đi, nhưng tiếng không xấu.'+fx(c,{fame:R(20,40),tam:-2})}]);
 /* ---- v62_cg_vo_b: kiếm phổ thất truyền ---- */
 addOpts('v62_cg_vo_b',c=>[
-  {l:'Trả giá thấp và xin giữ cuộn lụa vài ngày để chép lại',r:RR({tri:0.6,eq:0.5},0.55),y:c=>'Người buôn bằng lòng, mình chép được cả sáu thế rồi mới trả cuộn lụa.'+fx(c,{money:-m(2),vo:R(2,4),tri:1}),n:c=>'Người buôn nghi mình định giữ lụa, đòi lại ngay trong ngày.'+fx(c,{tam:-2,fame:-1})},
+  {l:'Trả giá thấp và xin giữ cuộn lụa vài ngày để chép lại',gia:2,r:RR({tri:0.6,eq:0.5},0.55),y:c=>'Người buôn bằng lòng, mình chép được cả sáu thế rồi mới trả cuộn lụa.'+fx(c,{money:-m(2),vo:R(2,4),tri:1}),n:c=>'Người buôn nghi mình định giữ lụa, đòi lại ngay trong ngày.'+fx(c,{tam:-2,fame:-1})},
   pay('Mời một kiếm sư có tiếng trong vùng cùng xem và chỉ giải',12,{r:RR({vo:0.6,eq:0.5},0.7),y:c=>'Kiếm sư chỉ ra thế nào là hư chiêu, thế nào là sát chiêu. Mình mua lại cuộn lụa với giá hời, và học nhanh hơn hẳn.'+fx(c,{money:-m(12),vo:R(4,6),tam:4,eq:1}),n:c=>'Kiếm sư xem xong chê là chép đời sau, không có gì đáng. Mình mất công mời.'+fx(c,{money:-m(12),tam:-2})})]);
 /* ---- f633_gioong: đứa trẻ ba tuổi cất tiếng ---- */
 addOpts('f633_gioong',c=>[

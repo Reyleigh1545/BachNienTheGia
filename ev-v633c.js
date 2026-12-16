@@ -90,7 +90,7 @@ VE('B',{id:'vil_b_tieusinh',t:'Một tiên sinh xin dạy học',
  x:c=>`Một thư sinh áo cũ sạch sẽ gõ cổng nhà ${N(c)}, tự xưng ${DN}, từ phương xa đến, thi trượt mấy khoa. Anh ta nói giọng ôn tồn, chữ viết đẹp, xin được ở lại làm thầy đồ cho trẻ trong nhà đổi lấy bữa cơm. Tay trái anh ta có một vết sẹo bỏng cũ.`,
  o:c=>[
   {l:'Nhận làm thầy, cho ở lại',f:c=>`Anh ta dạy rất tận tâm, bọn trẻ quý. Chỉ có điều anh ta cứ hay nhìn kỹ sổ sách và khách đến nhà.`+fl('spy')+fl('b')+(vv().D.link=1,'')+fx(c,{tri:1,tam:2})+vd(6,12,'Nhà mình nhận Nguyễn Thành Duy làm thầy đồ.')},
-  {l:'Từ chối khéo, cho tiền ăn đường',f:c=>`Anh ta cúi đầu cảm ơn thật thấp rồi đi. Nhìn dáng đi, ${N(c)} thấy lạ lạ.`+fl('b')+fx(c,{money:-m(0.5),tam:1})+vd(6,12,'Nhà mình từ chối Nguyễn Thành Duy lần đầu.')},
+  {l:'Từ chối khéo, cho tiền ăn đường',gia:0.5,f:c=>`Anh ta cúi đầu cảm ơn thật thấp rồi đi. Nhìn dáng đi, ${N(c)} thấy lạ lạ.`+fl('b')+fx(c,{money:-m(0.5),tam:1})+vd(6,12,'Nhà mình từ chối Nguyễn Thành Duy lần đầu.')},
   {l:'Hỏi kỹ quê quán, thầy học, ghé đi nghe ngóng',r:RR({tri:1,muu:0.8,khau:0.3},0.55),y:c=>`Quê quán anh ta khai không khớp với những gì nghe được. Có người nói thấy anh ta ngồi ăn với đám của ${KN}.`+pf(1)+fl('b')+fl('duyHint')+vd(6,12,'Nhà mình nghi Nguyễn Thành Duy có liên hệ với Phạm Trung Kiên.'),
    n:c=>`Hỏi vòng vo không ra điều gì, anh ta nhìn ra ý, bỏ đi trong đêm.`+fl('b')+fx(c,{tam:-1})+vd(6,12,'Nguyễn Thành Duy biến mất sau khi bị nhà mình hỏi.')},
   {l:'Nhờ nhà Nguyễn ở Nhạn Môn xem giúp lai lịch',c:()=>(V().hnear('nguyen')&&V().house('nguyen').rel>=5),f:c=>`Thư hồi âm chậm, ngắn: "Có người họ Nguyễn tên ấy, bị loại khỏi gia phả mười năm trước vì lừa đảo. Cẩn thận." Nhà mình thấy rờn rợn.`+hr('nguyen',3)+pf(1)+fl('duyKnown')+fl('b')+vd(6,12,'Họ Nguyễn xác nhận Duy từng bị ruồng bỏ.')}]}),
@@ -135,7 +135,7 @@ VE('L',{id:'vil_l_so',t:'Cuốn sổ thuế thứ hai',vc:()=>S().farm.own>=1||h
 VE('L',{id:'vil_l_chung',t:'Người làng bị giấu',
  x:c=>`Bà lão đầu làng dắt ${N(c)} vào chùa, chỉ vào gian sau: một người đàn ông gầy nhom, mắt mờ đục, ngồi co trong góc. Bà thì thầm: "Chính hắn đã thấy người của ${KN} đốt kho thóc năm ngoái. Sư thầy giấu, nhưng trong làng ai cũng biết."`,
  o:c=>[
-  {l:'Xin sư thầy cho nhờ che chở, cung cấp lương thực',c:()=>G.money()>=m(2),f:c=>`Sư thầy bằng lòng. Người đàn ông ấy dần dần mở miệng, kể ra từng người, từng giờ. Một nhân chứng sống.`+wt(1)+pf(1)+fx(c,{money:-m(2),tam:3,fame:1})+vd(6,12,'Nhà mình có nhân chứng việc đốt kho thóc của Phạm Trung Kiên.')},
+  {l:'Xin sư thầy cho nhờ che chở, cung cấp lương thực',gia:2,c:()=>G.money()>=m(2),f:c=>`Sư thầy bằng lòng. Người đàn ông ấy dần dần mở miệng, kể ra từng người, từng giờ. Một nhân chứng sống.`+wt(1)+pf(1)+fx(c,{money:-m(2),tam:3,fame:1})+vd(6,12,'Nhà mình có nhân chứng việc đốt kho thóc của Phạm Trung Kiên.')},
   {l:'Đưa người ấy đến nhà mình giấu',r:RR({muu:0.8,vo:0.4,eq:0.4},0.5),y:c=>`Đêm đó đưa đi suôn sẻ, không ai biết. Nhà mình có một nhân chứng thật, nhưng cũng giữ thêm một bí mật.`+wt(1)+pf(1)+fx(c,{tam:2})+vd(6,12,'Nhà mình giấu một nhân chứng đốt kho của Phạm Trung Kiên.'),
    n:c=>`Có kẻ theo dõi. Sáng hôm sau người ấy biến mất, chỉ còn lại vết máu ở cổng chùa.`+kp(3)+fx(c,{tam:-8,fame:-1})+vd(6,12,'Một nhân chứng bị Phạm Trung Kiên bắt đi.')},
   {l:'Khuyên bà lão đừng nói với ai',f:c=>`Bà lão buồn rầu gật đầu. Chuyện chìm đi.`+fx(c,{tam:-2})+vd(6,12)}]}),
@@ -144,7 +144,7 @@ VE('L',{id:'vil_l_thu',t:'Lá thư lạc',vw:0.9,
  o:c=>[
   {l:'Đọc ngay, nhớ nội dung rồi trả lại',r:RR({tri:1,muu:0.6},0.55),y:c=>`Thư nói về một khoản tiền gửi lên kinh, chia phần cho ai, vào ngày nào. ${N(c)} nhớ nguyên văn, đêm đó chép lại.`+pf(1)+fx(c,{tam:2})+vd(6,12,'Nhà mình đọc được một lá thư mật của Phạm Trung Kiên.'),
    n:c=>`Thư viết bằng mật ngữ, ${N(c)} không hiểu gì. Trả lại, hy vọng người đưa thư không biết.`+fx(c,{tam:-1})+vd(6,12)},
-  {l:'Giữ lại, nhờ người giải mã',c:()=>G.money()>=m(3),r:RR({tri:0.9,muu:0.7,khau:0.2},0.5),y:c=>`Thầy đồ già giải ra: các khoản lót tay cho tri phủ, danh sách người nhận. Một bằng chứng đắt giá.`+pf(2)+fx(c,{money:-m(3),tam:3})+fl('thu')+vd(6,12,'Nhà mình giải được thư mật của Phạm Trung Kiên.'),
+  {l:'Giữ lại, nhờ người giải mã',gia:3,c:()=>G.money()>=m(3),r:RR({tri:0.9,muu:0.7,khau:0.2},0.5),y:c=>`Thầy đồ già giải ra: các khoản lót tay cho tri phủ, danh sách người nhận. Một bằng chứng đắt giá.`+pf(2)+fx(c,{money:-m(3),tam:3})+fl('thu')+vd(6,12,'Nhà mình giải được thư mật của Phạm Trung Kiên.'),
    n:c=>`Người giải mã là kẻ ba hoa, tin đồn loang khắp làng. Phạm Trung Kiên nghe được và gây khó dễ.`+kp(3)+fx(c,{money:-m(3),fame:-1,tam:-4})+vd(6,12,'Phạm Trung Kiên biết nhà mình giữ thư của hắn.')},
   {l:'Trả lại ngay, không đọc',f:c=>`Người đưa thư quay lại tìm, thấy phong thư còn nguyên, rối rít cảm ơn. Không ai biết đã có chuyện gì.`+fx(c,{liem:3,tam:1})+vd(6,12)}]}),
 VE('L',{id:'vil_l_dinh',t:'Họp dân ở đình làng',
@@ -186,7 +186,7 @@ VK('L',{id:'vil_l_ankhan',t:'Kẻ đồng bọn ăn năn',vc:()=>vv().K.rank>=1&
  x:c=>`Một người đàn ông tàn tạ, thân mang mấy vết sẹo bỏng, đến cổng nhà ${N(c)} lúc sẩm tối. Ông ta nói: "Mười năm tôi làm việc cho ${KN}, đốt nhà, đánh người, đẩy dân vào ngõ cụt. Con gái tôi mới mất. Tôi muốn nói hết trước khi chết."`,
  o:c=>[
   {l:'Cho vào nhà, ghi lại lời khai từng việc',f:c=>`Ông ta kể suốt đêm, ghi được hơn bốn mươi việc, tên người, ngày giờ. Sáng ra ông ta xin ký tên, tay run không viết nổi, phải điểm chỉ.`+wt(1)+pf(2)+fx(c,{tam:5,fame:2,eq:1})+vd(6,12,'Một kẻ đồng bọn ăn năn khai ra tội lỗi của Phạm Trung Kiên.')},
-  {l:'Cho ăn, cho ở, rồi chờ có thể đưa ra công đường',c:()=>G.money()>=m(4),f:c=>`Ông ta ở lại hai tháng, dần dần lấy lại sức. Rồi một ngày ông ta bảo: "Tôi sẵn sàng." Đó là một nhân chứng đáng giá.`+wt(1)+pf(1)+fx(c,{money:-m(4),tam:5,eq:2})+vd(6,12,'Nhà mình nuôi một kẻ đồng bọn ăn năn của Phạm Trung Kiên.')},
+  {l:'Cho ăn, cho ở, rồi chờ có thể đưa ra công đường',gia:4,c:()=>G.money()>=m(4),f:c=>`Ông ta ở lại hai tháng, dần dần lấy lại sức. Rồi một ngày ông ta bảo: "Tôi sẵn sàng." Đó là một nhân chứng đáng giá.`+wt(1)+pf(1)+fx(c,{money:-m(4),tam:5,eq:2})+vd(6,12,'Nhà mình nuôi một kẻ đồng bọn ăn năn của Phạm Trung Kiên.')},
   {l:'Đuổi đi vì sợ mắc vạ',f:c=>`Ông ta cúi đầu, quay đi, không quay lại. Mấy hôm sau nghe tin ông ta chết ngoài bờ ruộng.`+fx(c,{tam:-6,eq:-1})+vd(6,12,'Nhà mình từ chối một kẻ đồng bọn ăn năn.')}]}),
 VK('L',{id:'vil_l_ruong',t:'Rương sổ trôi sông',vc:()=>vv().K.rank>=1&&vv().pf>=3,vcd:240,
  x:c=>`Sau trận lũ, ${N(c)} ra sông kiểm bãi bồi, thấy một chiếc rương gỗ mắc vào gốc tre, khóa đồng gỉ sét. Bên trong vẫn nguyên một chồng sổ sách và thư từ, chữ mực còn đọc được, đóng dấu của ${KN}.`,
@@ -200,7 +200,7 @@ VE('L',{id:'vil_l_linh',t:'Người lính cũ từ Nhạn Môn',vc:()=>(V().hnea
  o:c=>[
   {l:'Mời ông về nhà, ghi lời khai kỹ lưỡng',f:c=>`Ông kể từng chuyến xe gạo, từng phiên giao nhận, từng tên bạn chết. Sổ của quan binh sẽ khớp.`+wt(1)+pf(1)+fx(c,{money:-m(1),tam:3,eq:1})+vd(6,12,'Nhà mình có lời khai người lính cũ ở Nhạn Môn.')},
   {l:'Báo tin cho đô đốc Nguyễn ở ải',c:()=>(V().hnear('nguyen')&&V().house('nguyen').rel>=5),f:c=>`Thư gửi lên ải, hồi âm nhanh: "Cho người giữ ông ấy cẩn thận, ta sẽ cho kiểm kê kho." Ngày sau, bản biên nhận của kho thực sự trở thành chứng cứ.`+hr('nguyen',6)+wt(1)+pf(2)+fx(c,{tam:3})+vd(6,12,'Họ Nguyễn kiểm kê kho gạo Nhạn Môn.')},
-  {l:'Cho ít tiền rồi tiễn về',f:c=>`Ông cười đau xót: "Ít nhất có người nghe tôi."`+fx(c,{money:-m(0.5),tam:-1})+vd(6,12)}]}),
+  {l:'Cho ít tiền rồi tiễn về',gia:0.5,f:c=>`Ông cười đau xót: "Ít nhất có người nghe tôi."`+fx(c,{money:-m(0.5),tam:-1})+vd(6,12)}]}),
 VE('L',{id:'vil_l_cho',t:'Chợ muối bị độc quyền',vw:0.8,
  x:c=>`Giá muối trong chợ tăng gấp đôi chỉ sau một tháng. Người bán nói thẳng: "Ông ${KN} đã mua hết các vựa, ai muốn muối phải mua qua tay ông ta." Dân trong vùng bắt đầu ăn nhạt, có nhà phải đi xa mua lậu.`,
  o:c=>{const cost=m(R(3,6));return [
@@ -256,7 +256,7 @@ VE('P',{id:'vil_p_bat',t:'Bắt giam một người',vwho:p=>age(p)>=18&&!p.away
   {l:`Nộp tiền bảo lãnh (${fm(bail)})`,c:()=>G.money()>=bail,f:c=>`${N(c)} về nhà sau năm hôm, gầy hẳn đi, nói ít. Hắn nhìn thấy một tờ giấy ghi rõ lệnh phạt vô lý.`+kp(3)+fx(c,{money:-bail,suc:-4,tam:-6,trait:'vetan'})+vd(6,12,'Một người nhà mình bị Phạm Trung Kiên bắt giam rồi chuộc về.')},
   {l:'Dâng đơn kêu oan, nhờ người nhà quan giúp',c:()=>hasQuan()||(V().hnear('vu')&&V().house('vu').rel>=15),r:RR({khau:0.8,eq:0.7,tri:0.5},0.5),y:c=>`Lệnh bắt bị bác vì thiếu chứng, ${N(c)} được thả. Tờ lệnh bị bác được cất giữ như một bằng chứng.`+pf(1)+dt(3)+fx(c,{tam:3,fame:2})+vd(6,12,'Nhà mình kêu oan thành công cho người bị Phạm Trung Kiên bắt.'),
    n:c=>`Đơn không đến được bàn quan. ${N(c)} phải ngồi thêm hai tuần nữa.`+kp(3)+fx(c,{suc:-6,tam:-7,trait:'vetan'})+vd(6,12,'Người nhà mình bị giam thêm hai tuần.')},
-  {l:'Thuê người cứu ra khỏi nhà lao',c:()=>G.money()>=m(10),r:RR({vo:0.8,muu:0.8,gan:0.6},0.35),y:c=>`Đêm hôm sau cửa lao bị mở bằng chìa khóa giả. ${N(c)} chạy thoát. Cả nhà ẩn nấp một tháng. Nhà mình không còn ai coi là hiền lành nữa.`+kp(2)+dt(2)+fx(c,{money:-m(10),fame:-2,tam:2})+vd(6,12,'Nhà mình cứu người nhà khỏi nhà lao.'),
+  {l:'Thuê người cứu ra khỏi nhà lao',gia:10,c:()=>G.money()>=m(10),r:RR({vo:0.8,muu:0.8,gan:0.6},0.35),y:c=>`Đêm hôm sau cửa lao bị mở bằng chìa khóa giả. ${N(c)} chạy thoát. Cả nhà ẩn nấp một tháng. Nhà mình không còn ai coi là hiền lành nữa.`+kp(2)+dt(2)+fx(c,{money:-m(10),fame:-2,tam:2})+vd(6,12,'Nhà mình cứu người nhà khỏi nhà lao.'),
    n:c=>`Vụ vượt ngục thất bại, hai người nhà bị đánh nặng và giam thêm một tháng.`+kp(4)+fx(c,{money:-m(10),suc:-9,fame:-3,tam:-9,trait:'vetan'})+vd(6,12,'Vụ cứu người ra khỏi nhà lao thất bại.')}]}}),
 VE('P',{id:'vil_p_don',t:'Tin đồn bôi nhọ',
  x:c=>`Khắp chợ truyền nhau rằng nhà ${N(c)} giấu của, bất kính với quan, ngầm giúp giặc. Mỗi nơi nghe một kiểu, nhưng đầu đuôi đều giống nhau: ai cũng nhắc "nghe nói ông ${KN} biết rõ". Có người ngoài chợ nhìn thấy nhà mình thì quay đi.`,
@@ -324,7 +324,7 @@ VE('P',{id:'vil_p_triu',t:'Quan trên gọi lên đối chất',vc:()=>vv().K.ra
   {l:'Đi, ăn nói khôn khéo',r:RR({khau:1,eq:0.8,muu:0.4},0.5),y:c=>`Trong phòng khách, ${KN} cười niềm nở mà ánh mắt tìm kiếm điểm yếu. ${N(c)} đáp từng câu thận trọng, và đi ra không để lộ điều gì.`+fx(c,{fame:1,tam:2,eq:1})+vd(6,12,'Nhà mình đối đáp khôn khéo trước tri phủ Phạm Trung Kiên.'),
    n:c=>`Lỡ lời vài chỗ, bị ghi vào sổ. Từ đó nhà mình có thêm một khoản "lỗi" để Kiên dùng lúc cần.`+kp(3)+fx(c,{fame:-1,tam:-5})+vd(6,12)},
   {l:'Từ chối đi, viện cớ bệnh',f:c=>`Lời cáo bệnh bị coi là bất kính. Tháng sau, thuế nhà mình bị nâng.`+kp(2)+fx(c,{money:-m(3),tam:-2})+vd(6,12,'Nhà mình lờ lệnh gọi của tri phủ Kiên.')},
-  {l:'Đi, kèm một người làm chứng độc lập',c:()=>G.money()>=m(2),f:c=>`Có chứng nhân, không ai dám ép. Cuộc nói chuyện ngắn, lịch sự và vô ích.`+pf(0)+fx(c,{money:-m(2),tam:1})+vd(6,12,'Nhà mình đi gặp tri phủ Kiên với người làm chứng.')}]}),
+  {l:'Đi, kèm một người làm chứng độc lập',gia:2,c:()=>G.money()>=m(2),f:c=>`Có chứng nhân, không ai dám ép. Cuộc nói chuyện ngắn, lịch sự và vô ích.`+pf(0)+fx(c,{money:-m(2),tam:1})+vd(6,12,'Nhà mình đi gặp tri phủ Kiên với người làm chứng.')}]}),
 VE('P',{id:'vil_p_con',t:'Con em đánh nhau',vmin:6,vwho:p=>age(p)>=6&&age(p)<=17&&!p.away&&p.dead==null,vc:()=>alive().some(p=>G.inClan(p)&&p.dead==null&&!p.away&&age(p)>=6&&age(p)<=17),
  x:c=>`${N(c)} về nhà tái mặt, áo rách, trán sưng. Con trai ${KN} cùng đám bạn đã chặn đường đánh vì "dám nhìn", rồi bắt bò vào gầm cầu. Đám trẻ khác đứng cười, không ai can.`,
  o:c=>[

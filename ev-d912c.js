@@ -16,8 +16,8 @@ E({id:'v6_ban_vay',t:'Bạn thân hỏi vay',age:[18,90],w:0.9,pcd:120,cd:60,rep
  x:(c,d)=>{const n=G.tie.ensure(c,{key:'ban_'+c.id,vai:'ban_than',age:c.born!=null?G.age(c)+R(-3,3):40,rel:35,why:'bạn thuở nhỏ',tier:Math.max(0,G.tierIdx()-1)});d.npc=n.id;d.why=pick(['mẹ ốm nặng','bị kiện oan','mất mùa trắng tay','con bị bắt lính']);
   return `${nm(n)}, ${n.nghe}, tìm đến mặt mày hốc hác: "Nhà tôi ${d.why}. Cho tôi vay ${FM(m(5))}, sang năm tôi trả."`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
-  {l:'Cho vay ngay',ax:{rong:4},c:()=>G.money()>=m(5),f:c=>{if(chance(0.6+Math.min(0.2,(n.rel||0)/300))){G.tie.later(n,c,'tie_ban_nho',R(18,60),{});G.tie.on(n,1);return `Năm sau ${nm(n)} trả đủ, còn kèm quà biếu. Tình bạn càng bền.`+fx(c,{qh:G.tie.rel(n,12,'cho vay, trả đủ'),tam:4,eq:1})}G.tie.oan(n,5);return `${nm(n)} biệt tăm. Mất tiền, mất cả bạn.`+fx(c,{money:-m(5),qh:G.tie.rel(n,-25,'vay không trả'),tam:-6})}},
-  {l:'Cho một ít, không cần trả',ax:{rong:3},c:()=>G.money()>=m(2),f:c=>{G.tie.on(n,2);return `${nm(n)} rưng rưng nắm tay, hứa sẽ nhớ.`+fx(c,{money:-m(2),qh:G.tie.rel(n,14,'được cho không'),tam:3,eq:1})}},
+  {l:'Cho vay ngay',gia:5,ax:{rong:4},c:()=>G.money()>=m(5),f:c=>{if(chance(0.6+Math.min(0.2,(n.rel||0)/300))){G.tie.later(n,c,'tie_ban_nho',R(18,60),{});G.tie.on(n,1);return `Năm sau ${nm(n)} trả đủ, còn kèm quà biếu. Tình bạn càng bền.`+fx(c,{qh:G.tie.rel(n,12,'cho vay, trả đủ'),tam:4,eq:1})}G.tie.oan(n,5);return `${nm(n)} biệt tăm. Mất tiền, mất cả bạn.`+fx(c,{money:-m(5),qh:G.tie.rel(n,-25,'vay không trả'),tam:-6})}},
+  {l:'Cho một ít, không cần trả',gia:2,ax:{rong:3},c:()=>G.money()>=m(2),f:c=>{G.tie.on(n,2);return `${nm(n)} rưng rưng nắm tay, hứa sẽ nhớ.`+fx(c,{money:-m(2),qh:G.tie.rel(n,14,'được cho không'),tam:3,eq:1})}},
   {l:'Từ chối khéo',ax:{rong:-3},r:[{khau:0.6,eq:0.5},40],y:c=>`${nm(n)} hiểu, không giận.`+fx(c,{qh:G.tie.rel(n,-3,'bị từ chối khéo'),tam:-1}),n:c=>{G.tie.oan(n,4);return `${nm(n)} bỏ về, từ đó không nhìn mặt.`+fx(c,{qh:G.tie.rel(n,-22,'bị từ chối phũ'),tam:-5})}}]}}),
 /* ============ Quan lớn mời dự tiệc: quý nhân thật, hậu sự thật ============ */
 E({id:'c631_quyen_quy_moi',t:'Quan lớn mời dự tiệc',fame:200,age:[30,80],pcd:96,cd:24,
@@ -30,7 +30,7 @@ E({id:'c631_quyen_quy_moi',t:'Quan lớn mời dự tiệc',fame:200,age:[30,80]
 E({id:'c631_khach_quy_ghe',t:'Khách quý xin trọ qua đêm',head:1,tier:[3,6],age:[28,75],pcd:96,cd:24,
  x:(c,d)=>{const k=pick([['quan_lon','quan lớn đi sứ',{main:'eq',tier:5}],['thuong_nhan','thương nhân giàu đi buôn xa',{main:'tri',tier:5}],['danh_si','danh sĩ nổi tiếng',{main:'tri',tier:4}]]);d.k=k[0];const n=G.tie.ensure(c,{vai:['khach'],nghe:k[1],tier:k[2].tier,main:k[2].main,age:R(40,66),rel:0,why:'xin trọ một đêm'});d.npc=n.id;return `Chiều muộn, ${nm(n)}, ${k[1]}, cùng đoàn có kiệu có lính hầu ghé cửa nhà ${N(c)} xin trọ qua đêm vì đường xa ngập nước.`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();const later=(mo)=>{addVai(n,d.k==='thuong_nhan'?'thuong_nhan':'quy_nhan');G.tie.later(n,c,'tie_quy_nhan_giup',mo,{})};return [
-  pay('Mở tiệc đón tiếp trọng thể',8,{r:[{eq:0.6,khau:0.4},55],y:c=>{later(R(24,84));return `${nm(n)} rất hài lòng, nhắn rằng sẽ nhớ nhà này. Mối quen có giá.`+fx(c,{money:-m(8),qh:G.tie.rel(n,26,'tiếp đãi trọng thể'),cfame:2,eq:1})},n:c=>`${nm(n)} mệt, chỉ ăn qua loa rồi nghỉ. Tiền mất mà chẳng ai nhớ.`+fx(c,{money:-m(8),qh:G.tie.rel(n,3,'tiệc không thành'),tam:-1})}),
+  pay('Mở tiệc đón tiếp trọng thể',8,{r:[{eq:0.6,khau:0.4},55],y:c=>{later(R(24,84));return `${nm(n)} rất hài lòng, nhắn rằng sẽ nhớ nhà này. Mối quen có giá.`+fx(c,{money:-m(8),qh:G.tie.rel(n,32,'tiếp đãi trọng thể'),cfame:5,fame:4,eq:1})},n:c=>`${nm(n)} mệt, chỉ ăn qua loa rồi nghỉ. Tiền mất mà chẳng ai nhớ.`+fx(c,{money:-m(8),qh:G.tie.rel(n,3,'tiệc không thành'),tam:-1})}),
   pay('Dọn phòng sạch sẽ, đãi bữa cơm giản dị',3,{f:c=>{if(d.k==='danh_si'||chance(0.35))later(R(30,90));return `${nm(n)} thoải mái hơn là tiệc lớn, sáng ra để lại lời cảm ơn thật lòng.`+fx(c,{money:-m(3),qh:G.tie.rel(n,16,'cơm giản dị chu đáo'),eq:1,tam:2})}}),
   {l:'Chỉ đường sang khách điếm gần đó',f:c=>`${nm(n)} thông cảm, nhưng đoàn đi rồi không để lại ấn tượng gì.`+fx(c,{qh:G.tie.rel(n,1,'chỉ đường')})}]}}),
 /* ============ Người xin vào làm ============ */
@@ -38,13 +38,13 @@ E({id:'nguoi_xin_lam',t:'Người xin vào làm',fame:150,tier:[2,6],age:[25,90]
  x:(c,d)=>{const sec=pick(['muốn học nghề','đang trốn nợ làng bên','là con rơi của một nhà có thế','chỉ cần cơm ăn áo mặc']);d.sec=sec;const n=G.tie.ensure(c,{vai:['quen'],nghe:'thanh niên quê lên xin làm',age:R(18,26),tier:0,rel:0,why:'xin vào làm'});d.npc=n.id;return `${nm(n)}, một thanh niên quê lên, xin vào làm việc trong nhà ${N(c)}, nói nguyện làm không công để học hỏi.`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
   pay('Nhận, trả công tử tế',3,{f:c=>{n.nghe='người làm trong nhà';addVai(n,'nguoi_lam');G.tie.later(n,c,'tie_nguoi_lam_ve',R(24,84),{sec:d.sec});return `${nm(n)} cúi đầu cảm tạ, bắt tay vào việc ngay. Ghi sổ: người làm mới của nhà.`+fx(c,{money:-m(3),qh:G.tie.rel(n,12,'được nhận làm'),tam:2})}}),
-  {l:'Cho cơm ăn đường, bảo đi nơi khác',f:c=>`${nm(n)} nhận lòng tốt rồi lặng lẽ đi tiếp.`+fx(c,{money:-m(1),qh:G.tie.rel(n,4,'được cho cơm'),tam:1})},
+  {l:'Cho cơm ăn đường, bảo đi nơi khác',gia:1,f:c=>`${nm(n)} nhận lòng tốt rồi lặng lẽ đi tiếp.`+fx(c,{money:-m(1),qh:G.tie.rel(n,4,'được cho cơm'),tam:1})},
   {l:'Từ chối',f:c=>`${nm(n)} đi, không ngoái lại.`}]}}),
 E({id:'tie_nguoi_lam_ve',t:'Người làm cũ',fixed:1,k:'Người quen',
  x:(c,d)=>{const n=T(d);return n?`${nm(n)}, người làm đã theo nhà ${N(c)} nhiều năm, ${d.sec==='là con rơi của một nhà có thế'?'hôm nay có người từ nhà quyền quý tìm đến nhận lại con':d.sec==='đang trốn nợ làng bên'?'bị người làng bên tìm đến đòi nợ ngay trước cửa':d.sec==='muốn học nghề'?'đã thạo nghề, xin được ra riêng lập nghiệp':'ngày thường lặng lẽ, hôm nay lại đứng trước mặt xin nói một chuyện'}.`:'Người làm xin gặp.'},
  o:(c,d)=>{const n=T(d);if(!n)return gone();const v=m(8);const s=d.sec;
   if(s==='là con rơi của một nhà có thế')return [
-   {l:'Tiễn ra đi với lễ hậu',c:()=>G.money()>=v,f:c=>{addVai(n,'quy_nhan');G.tie.later(n,c,'tie_quy_nhan_giup',R(24,72),{});return `${nm(n)} quay lại nhà cũ, nhưng chẳng quên ơn nuôi dưỡng. Từ nay là chỗ nương tựa quý.`+fx(c,{money:-v,qh:G.tie.rel(n,30,'được tiễn đi tử tế'),cfame:3,eq:2})}},
+   {l:'Tiễn ra đi với lễ hậu',giaD:v,c:()=>G.money()>=v,f:c=>{addVai(n,'quy_nhan');G.tie.later(n,c,'tie_quy_nhan_giup',R(24,72),{});return `${nm(n)} quay lại nhà cũ, nhưng chẳng quên ơn nuôi dưỡng. Từ nay là chỗ nương tựa quý.`+fx(c,{money:-v,qh:G.tie.rel(n,30,'được tiễn đi tử tế'),cfame:3,eq:2})}},
    {l:'Giữ lại, không cho đi',f:c=>`${nm(n)} nể ơn mà ở lại, nhưng lòng không còn như trước.`+fx(c,{qh:G.tie.rel(n,-20,'bị giữ lại'),tam:-3})}];
   if(s==='đang trốn nợ làng bên')return [
    pay('Trả giùm món nợ',12,{f:c=>`${nm(n)} quỳ xuống tạ ơn, từ đó trung thành tuyệt đối.`+fx(c,{money:-m(12),qh:G.tie.rel(n,35,'được trả giùm nợ'),cfame:2,tam:3})}),

@@ -21,7 +21,7 @@ KY({id:'ky_o_1',t:'Người lạ trú mưa dưới hiên',
 FK({id:'ky_o_2',t:'Cái ô giấy dầu',
  x:(c,d)=>{const n=T(d);return d.kind?`Nhiều năm sau, ${N(c)} mở chiếc ô ông khách để lại, thấy dưới lớp giấy dầu có một mảnh giấy cuộn chặt, ghi một địa chỉ và dòng chữ: "Người nhận được ô này, cứ tìm tôi khi cần việc lớn". Đó là tên và nơi ở của ${nm(n)}.`:`Nhiều năm sau, một người lạ gõ cửa nhà ${N(c)}, tự xưng là cháu của ${nm(n)}: ông đã mất, nhưng nhớ ơn cái ô được cho mượn năm xưa và dặn con cháu tìm đến trả lễ.`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return d.kind?[
-  {l:'Lên đường tìm đến địa chỉ, mang theo lễ vật',c:()=>G.money()>=m(5),r:[{eq:0.8,tri:0.4},70],y:c=>{G.tie.rel(n,22,'tìm đến theo địa chỉ');later(c,'ky_o_3',1,4,{npc:n.id,kind:1});return `Địa chỉ dẫn đến một ngôi nhà nhỏ ở vùng khác. ${nm(n)} nhìn lễ vật, mắt sáng: "Tôi biết rồi sẽ có ngày này".`+fx(c,{money:-m(5),tri:1,eq:2,tam:4,qh:[n.n,22]})},n:c=>{G.tie.rel(n,4,'tìm đến nhưng gặp người khác');later(c,'ky_o_3',1,4,{npc:n.id,kind:0});return `Đến nơi thì người đã dọn đi, chỉ gặp người thân ông. Họ hẹn sẽ nhắn.`+fx(c,{money:-m(5),tam:-2,qh:[n.n,4]})}},
+  {l:'Lên đường tìm đến địa chỉ, mang theo lễ vật',gia:5,c:()=>G.money()>=m(5),r:[{eq:0.8,tri:0.4},70],y:c=>{G.tie.rel(n,22,'tìm đến theo địa chỉ');later(c,'ky_o_3',1,4,{npc:n.id,kind:1});return `Địa chỉ dẫn đến một ngôi nhà nhỏ ở vùng khác. ${nm(n)} nhìn lễ vật, mắt sáng: "Tôi biết rồi sẽ có ngày này".`+fx(c,{money:-m(5),tri:1,eq:2,tam:4,qh:[n.n,22]})},n:c=>{G.tie.rel(n,4,'tìm đến nhưng gặp người khác');later(c,'ky_o_3',1,4,{npc:n.id,kind:0});return `Đến nơi thì người đã dọn đi, chỉ gặp người thân ông. Họ hẹn sẽ nhắn.`+fx(c,{money:-m(5),tam:-2,qh:[n.n,4]})}},
   {l:'Giữ mảnh giấy làm kỷ niệm, không đi tìm',f:c=>{G.tie.rel(n,-4,'không tìm đến');return `Mảnh giấy được cất vào hòm. Ngày nào đó có thể dùng, hoặc không.`+fx(c,{tam:1,qh:[n.n,-4]})}}]:[
   {l:'Tiếp đãi chu đáo, nghe lời tạ của người cháu',f:c=>{G.tie.rel(n,12,'người cháu đến tạ ơn');return `Người cháu để lại một lễ vật nhỏ và lời nhắn: "Ông tôi nói, ơn nhỏ mà nhớ lâu". ${N(c)} thấy ấm lòng.`+fx(c,{money:m(R(8,18)),eq:2,tam:5,qh:[n.n,12]})}},
   {l:'Từ chối lễ vật, bảo đó chỉ là việc nhỏ ai cũng làm',f:c=>{G.tie.rel(n,20,'từ chối lễ vật');return `Người cháu sững lại rồi cúi chào thật sâu. Họ mang về lời ấy kể với cả họ. Tiếng nhà lan ra.`+fx(c,{eq:3,cfame:2,tam:6,qh:[n.n,20]})}}]}}),
@@ -48,7 +48,7 @@ FK({id:'ky_lua_3',t:'Giống lúa thành tên',
  x:(c,d)=>{const n=T(d);return d.share?`Nhiều năm sau, cả vùng nhớ giống lúa ấy mang tên "lúa ${esc(S().surname)}". ${nm(n)} mất, người ta đến nhà thắp hương cho ông và cảm ơn người đã chia giống.`:`Nhiều năm sau, giống lúa mang tên "lúa ${esc(S().surname)}" nổi tiếng trong vùng nhưng chỉ nhà mình có. ${nm(n)} nghe tin, nhắn nhắc: giống quý thì nên chia để khỏi tuyệt.`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return d.share?[
   {l:'Dựng tấm bia nhỏ tại đầu làng ghi công người trao giống',f:c=>{G.tie.rel(n,20,'dựng bia ghi công');return `Tấm bia đá ghi tên lão nông và nhà mình. Người làng đi qua thường dừng lại thắp hương. Tiếng thơm nhà bền lâu.`+fx(c,{money:-m(6),cfame:R(6,10),eq:3,on:4,tam:8,qh:[n.n,20]})}},
-  {l:'Giữ giống làm nghề, mở thêm cơ sở xay lúa',c:()=>G.money()>=m(20),f:c=>{return `Nhà mở cơ sở xay lúa nhỏ, thu mua lúa giống của cả làng, thu nhập thêm đều đặn.`+fx(c,{money:-m(20),bonus:0.15,sk:{ql:2},cfame:2,tam:5})}}]:[
+  {l:'Giữ giống làm nghề, mở thêm cơ sở xay lúa',gia:20,c:()=>G.money()>=m(20),f:c=>{return `Nhà mở cơ sở xay lúa nhỏ, thu mua lúa giống của cả làng, thu nhập thêm đều đặn.`+fx(c,{money:-m(20),bonus:0.15,sk:{ql:2},cfame:2,tam:5})}}]:[
   {l:'Nghe lời ông, chia một phần giống cho vài nhà tin cậy',f:c=>{G.tie.rel(n,16,'chia giống muộn');return `Vài nhà nhận giống, cảm ơn. Nhà mình vẫn giữ phần chính, nhưng mối quan hệ với xóm ấm hơn.`+fx(c,{cfame:3,eq:2,tam:4,qh:[n.n,16]})}},
   {l:'Giữ giống riêng, làm lợi cho nhà',f:c=>{G.tie.rel(n,-8,'giữ giống riêng');return `Thu nhập nhà tiếp tục tăng, nhưng ${nm(n)} thôi không ghé thăm nữa.`+fx(c,{money:m(R(20,40)),bonus:0.08,tam:-2,qh:[n.n,-8]})}}]}}),
 /* ============ BỨC TRANH CỔ ============ */
@@ -78,7 +78,7 @@ FK({id:'cn_2',t:'Đêm có kẻ lạ',
   {l:'Gọi người nhà và hàng xóm ra bắt trộm',f:c=>`Cả xóm kéo ra, kẻ trộm bị bắt. Con chó được cả xóm xoa đầu khen. Tiếng nhà có chó dữ lan khắp.`+fx(c,{eq:2,cfame:2,tam:5})}]:d.kind===2?[
   {l:'Dập lửa rồi cảm ơn con chó, nuôi nó như người nhà',f:c=>`Lửa tắt kịp, nhà không mất gì. Con chó được ăn cơm cùng cả nhà từ hôm ấy.`+fx(c,{money:-m(1),eq:2,tam:6})},
   {l:'Dập lửa, rồi gửi con chó cho người hàng xóm nuôi chung',f:c=>`Con chó sống trong xóm, được cả nhà thay phiên chăm. Mọi người quý nó.`+fx(c,{eq:1,cfame:1,tam:4})}]:[
-  {l:'Xin chủ quán nhận con chó đưa về nhà',c:()=>G.money()>=m(2),f:c=>`Chủ quán đồng ý với một khoản nhỏ. Con chó leo lên xe, cuộn tròn như chưa từng xa nhau.`+fx(c,{money:-m(2),eq:2,tam:7})},
-  {l:'Để lại ít tiền nhờ chủ quán nuôi tiếp',f:c=>`Con chó nhìn theo chiếc xe rất lâu. ${N(c)} thấy cay mắt.`+fx(c,{money:-m(1),tam:-1,eq:1})}]})
+  {l:'Xin chủ quán nhận con chó đưa về nhà',gia:2,c:()=>G.money()>=m(2),f:c=>`Chủ quán đồng ý với một khoản nhỏ. Con chó leo lên xe, cuộn tròn như chưa từng xa nhau.`+fx(c,{money:-m(2),eq:2,tam:7})},
+  {l:'Để lại ít tiền nhờ chủ quán nuôi tiếp',gia:1,f:c=>`Con chó nhìn theo chiếc xe rất lâu. ${N(c)} thấy cay mắt.`+fx(c,{money:-m(1),tam:-1,eq:1})}]})
 ];
 });

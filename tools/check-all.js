@@ -7,6 +7,7 @@
 //  6. troi (lựa chọn trội, Tin 49) cho cùng các sự kiện ấy: sự kiện MỚI có lựa chọn trội thì chặn; sự kiện cũ đã sửa thì nhắc.
 //  7. tiền trừ thẳng trong ev-*.js (S().money-=, S().money+=): d.1.5.128 đã đổi hết sang fx (quy, quyDa); có chỗ mới thì chặn.
 //  9. kết quả lựa chọn phải có câu kể riêng, không để game chép lại lựa chọn (d.1.5.139).
+// 10. lựa chọn trả tiền ngay phải ghi giá (d.1.5.141).
 //  8. r:[{…},số+điểm tích lũy] mà không có _g: càng nhiều điểm càng khó, ngược (d.1.5.137).
 // Mục 2 đến 4 so với gốc đã biết (tools/check-all-goc.json): chỉ báo LỖI khi có cái MỚI; cái cũ in thành nhắc.
 // --ghi-goc: ghi lại gốc bằng tình trạng hiện tại (chỉ dùng khi đã duyệt từng cái cũ). --cai-hook: cài .git/hooks/pre-commit gọi tệp này.
@@ -59,6 +60,13 @@ const evF=fs.readdirSync(D).filter(f=>/^ev-.*\.js$/.test(f));
 {let n=0;for(const f of evF){const s=fs.readFileSync(path.join(D,f),'utf8');const re=/\b(?:f|y|n|yy|nn):\(?[a-z,]{0,5}\)?=>(nx\(c,[^)]*\)\s*[,}]|fx\(|'')/g;let m;
   while((m=re.exec(s))){const pre=s.slice(Math.max(0,m.index-120),m.index);if(m[1]==="''"&&/(return ?\[|:\[|\(\)=>\[|thoi=\[|=>\(|nope=\[)\{l:['"][^'"]*['"],(ax:[^}]*\},)?$/.test(pre))continue;n++;loi.push(`lựa chọn không có câu kể ở ${f}:${s.slice(0,m.index).split('\n').length} ${pre.slice(-50).replace(/\s+/g,' ')}`)}}
   console.log(`9. lựa chọn không có câu kể: ${n}`)}
+// 10. lựa chọn trả tiền ngay mà không ghi giá (d.1.5.141, Tin 82): nhãn mở đầu bằng động từ trả tiền, kết quả có trừ tiền, thì phải có pay(), gia:, giaD: hay giá trong nhãn. Miễn: tiền chỉ mất khi hỏng việc, tiền chưa biết trước; chuỗi vil_ cũ đã tắt
+{const MIEN=/^(Mua thóc giá rẻ trữ|Trả được bao nhiêu|Mua buôn về bán lại|Thuê người đi đàm phán|Mua muối lậu|Thuê người canh giữ, bắt|Trả lại ngay|Mua chịu|Nộp, nhưng ghi lại ai|Nộp tạm, nhưng|Nộp nhưng xin biên lai|Thuê người điều tra kẻ phóng)/;
+  const RE=/\{l:(['`])((?:(?!\1).)*)\1((?:(?!\{l:|pay\().)*)/g;let n=0;
+  for(const f of evF)fs.readFileSync(path.join(D,f),'utf8').split('\n').forEach((L,i)=>{for(const m of L.matchAll(RE)){const l=m[2],r=m[3];
+    if(!/^(Mời thầy|Mời đại phu|Mua|Thuê|Trả|Nộp|Góp|Biếu|Lo lót|Đút|Chuộc|Bỏ tiền|Bỏ bạc|Sắm|Đền|Quyên|Cúng|Chi tiền|Dâng lễ|Đặt)(?![\p{L}])/u.test(l)||MIEN.test(l))continue;
+    if(/gia:|giaD:|s:`|\(\$\{/.test(l+r)||/\([^()]*(bạc|đồng)\)$/.test(l)||!/money:-/.test(r))continue;n++;loi.push(`lựa chọn trả tiền không ghi giá ở ${f}:${i+1}: ${l.slice(0,60)}`)}});
+  console.log(`10. lựa chọn trả tiền không ghi giá: ${n}`)}
 // 7 (chạy trước 5 vì 5 dài)
 {let n=0;for(const f of evF){const s=fs.readFileSync(path.join(D,f),'utf8');const L=s.split('\n');L.forEach((l,i)=>{if(/(?<![\w$.])(?:G\.)?S\(\)\.money\s*[-+]=(?!_q\d)/.test(l)){n++;loi.push(`tiền trừ thẳng ${f}:${i+1}: dùng fx(c,{quy:±v}) để tiền đi qua fx và hiện dòng Công quỹ`)}})}
   console.log(`7. tiền trừ thẳng trong sự kiện: ${n}`)}

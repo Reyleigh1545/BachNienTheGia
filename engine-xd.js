@@ -25,7 +25,7 @@ function sheetHTML(c){const S=X.S;
     <div class="kvline">${c.job==='nong'?'Thu theo mùa vụ':c.job==='chu'?(bizOf(c)&&bizOf(c).last?`Lãi tháng trước ${money(bizOf(c).last.profit)}`:'Lãi cơ sở'):c.job==='hiep'?`Túi riêng ${money(c.purse)}${G.gh&&G.gh.isJh(c)?` · ${G.gh.net(c)>=0?'+':''}${money(G.gh.net(c),1)}/tháng`:''}`:`${money(income(c))}/tháng`}${c.job==='quan'?` · lộc ngoài ${money(sideIncome(c))}`:''}${c.job==='quan'&&postOf(c)?` · ${esc(postOf(c).n)}`:''}${c.job==='quan'&&c.qt?` · ${c.qt.f?'phe '+facN(c.qt.f):'không theo phe'}${c.qt.st?` · <b class="down">${QST_N[c.qt.st]}</b>`:''}`:''}${selfEmp(c)?' · tự làm, không có chủ':''}${pieceJob(c)?' · thu theo năng suất':''}</div>`;
     if(c.job==='hiep'){h+=G.gh?G.gh.card(c):''} /* d.1.5.84: thẻ giang hồ (engine-gh.js) */
     const r=nextReq(c);if(r)h+=`<div class="kvline muted">Lên ${esc(J.lv[c.lv+1].n.toLowerCase())}: ${Object.entries(r).filter(([k])=>k!=='land').map(([k,v])=>k==='m'?`thông thạo ${v}`:k==='fame'?`danh vọng ${v}`:k==='degree'?'đỗ cử nhân':k==='flag'?(v==='thuyen'?'thuyền lớn':'cơ duyên riêng'):`${SN[k]} ${v}`).join(', ')||'thêm ruộng'}</div>`;
-  }else if(a<16)h+=`<div class="kvline muted">${a>=6&&c.school!=='nha'?esc((SCHOOL[a<10?1:a<14?2:3][c.school]||{n:'Đi học'}).n):'Còn nhỏ'}${c.appr&&JOBS[c.appr]&&a>=6?' · học nghề '+JOBS[c.appr].n.toLowerCase():''}${Object.keys(c.pre).length?' · đã học việc '+Object.entries(c.pre).map(([j,v])=>`${JOBS[j].n.toLowerCase()} ${Math.round(v)}`).join(', '):''}</div>`;
+  }else if(a<16)h+=`<div class="kvline muted">${a>=6&&c.school!=='nha'?esc(X.EC.tenTruong(c.school,(SCHOOL[a<10?1:a<14?2:3][c.school]||{n:'Đi học'}).n)):'Còn nhỏ'}${c.appr&&JOBS[c.appr]&&a>=6?' · học nghề '+JOBS[c.appr].n.toLowerCase():''}${Object.keys(c.pre).length?' · đã học việc '+Object.entries(c.pre).map(([j,v])=>`${JOBS[j].n.toLowerCase()} ${Math.round(v)}`).join(', '):''}</div>`;
   else h+=`<div class="kvline muted">${c.job==='huu'?'An hưởng tuổi già':c.flags.jobRetry>S.t?'Xin việc chưa được, đợi năm sau':'Chưa có nghề'}</div>`;
   h+=`<div class="acts">`;
   const can=(k,l,dis)=>h+=`<button class="btn small" data-do="${k}" ${dis?'disabled':''}>${l}</button>`;
@@ -58,7 +58,7 @@ function sheetHTML(c){const S=X.S;
   if(a>=6&&!c.away&&!c.brk){const pf=prefFocus(c);const side=sideInc(c,true);
     h+=`<div class="dsec"><h3>${I('focus','Thời gian rảnh')}</h3><select class="sel" id="focusSel">${Object.entries(FOCUS).filter(([k,F])=>(k!=='giup'||a>=10)&&(!F.side||a>=12)&&(a>=12||['nghi','hoc','vo','ren','cam','phat','giup'].includes(k))).map(([k,F])=>`<option value="${k}" ${c.focus===k?'selected':''} ${affordFocus(c,k)||c.focus===k?'':'disabled'}>${F.n}${k===pf?' · ý thích':''} · ${F.side?'kiếm thêm':F.cost>0?money(focusCost(c,k))+'/tháng':'miễn phí'}</option>`).join('')}</select>
     <div class="kvline muted">${c.focusUntil&&c.focusUntil>S.t?`Theo sắp đặt, còn giữ khoảng ${c.focusUntil-S.t} tháng rồi quay về ${esc(FOCUS[pf].n.toLowerCase())}`:`Tự chọn theo ý mình. Ép theo việc khác thì giữ được khoảng ${focusHold(c)} tháng`}${side?` · kiếm thêm ${money(side)} tháng này`:FOCUS[c.focus].side?' · tháng này không có việc':''}</div>${loveNow(c)?`<div class="kvline up small">Đang làm việc mình yêu thích: chỉ số lên nhanh hơn 20%, tâm trạng cao hơn 3${FOCUS[c.focus].side?', kiếm thêm hơn 12%':''}.</div>`:''}</div>`}
-  if(a>=6&&a<18){const lvl=a<10?1:a<14?2:3;const sc=SCHOOL[lvl][c.school];h+=`<div class="dsec"><h3>Học đường</h3><div class="acts"><span class="kvline">${sc?(o=>esc(sc.n)+(o&&o.tro?`, trọ học ở ${o.noi===2?'thành':'trấn'}`:'')+(sc.fee+(o&&o.tro||0)?` · ${money(sc.fee+(o&&o.tro||0))}/tháng`:''))(X.EC.truongO(c.school,lvl)):'Ở nhà'}</span><button class="btn small" data-do="school">Đổi trường</button></div></div>`}
+  if(a>=6&&a<18){const lvl=a<10?1:a<14?2:3;const sc=SCHOOL[lvl][c.school];h+=`<div class="dsec"><h3>Học đường</h3><div class="acts"><span class="kvline">${sc?(o=>esc(X.EC.tenTruong(c.school,sc.n))+(o&&o.tro?`, trọ học ở ${o.noi===2?'thành':'trấn'}`:'')+(sc.fee+(o&&o.tro||0)?` · ${money(sc.fee+(o&&o.tro||0))}/tháng`:''))(X.EC.truongO(c.school,lvl)):'Ở nhà'}</span><button class="btn small" data-do="school">Đổi trường</button></div></div>`}
   if(a>=16){
     h+=`<div class="dsec"><h3>Hôn nhân</h3>`;
     const sp=spouseOf(c);
@@ -75,7 +75,7 @@ function sheetHTML(c){const S=X.S;
       if(pv.length)h+=`<div class="kvline muted">Trước đây: ${pv.map(({m,s})=>`<button class="lnk" data-sel="${s.id}">${esc(nameOf(s))}</button> (${spTag(c,m).toLowerCase()}${s.dead!=null?`, mất ${dOf(s.dead).y}`:''})`).join('; ')}</div>`}
     h+=`</div>`;
   }
-  const fam=alive().filter(p=>p.id!==c.id&&inClan(p)&&age(p)>=4&&(kin(c,p)!=='ho'||p.hh===c.hh)).sort((x,y)=>relOf(c,y)-relOf(c,x));
+  const fam=alive().filter(p=>p.id!==c.id&&inClan(p)&&(age(p)>=4||(p.parents||[]).includes(c.id))&&(kin(c,p)!=='ho'||p.hh===c.hh)).sort((x,y)=>relOf(c,y)-relOf(c,x));
   if(fam.length)h+=`<div class="dsec"><h3>${I('rel','Quan hệ')}</h3><div class="rels">${fam.slice(0,12).map(p=>{const v=Math.round(relOf(c,p));return `<button class="relrow" data-sel="${p.id}">${avatarSVG(p,22)}<span>${esc(p.given)}<small>${KIN_N[kin(c,p)]}</small></span><b class="num ${v<0?'down':v>=60?'up':''}">${relWord(v)}</b></button>`}).join('')}</div></div>`;
   const hd=head();const acts=[];
   if(c.id!==S.head&&a>=18&&!c.away&&hd)acts.push(`<button class="btn small ghost" data-do="head" ${(S.headT||0)>S.t?'disabled':''}>Giao quyền gia chủ${(S.headT||0)>S.t?` · ${S.headT-S.t} tháng`:''}</button>`);
@@ -141,7 +141,7 @@ function pageGiatoc(){const S=X.S;
    <section class="card" style="grid-column:1/-1"><span class="eyebrow">${I('rules','Gia quy')} · ${S.rules.length}/${ruleSlots()}</span><h2>${wait>0?`Thêm điều mới sau ${wait} tháng`:'Gia quy'}</h2>
    <p class="kvline">Uy gia pháp: <b>${uyWord()}</b> <small class="muted">· thi hành nghiêm thì tăng, tha nhiều thì giảm; uy càng cao người nhà càng ít dám phạm, vi phạm càng dễ lộ</small></p>
    ${S.rules.length?`<div class="rulegrid">${S.rules.map(k=>`<div class="btn" aria-pressed="true"><strong>✓ ${RULES[k].n}</strong><small>${RULES[k].d}</small><span><button class="btn small ghost" data-drop="${k}">Bỏ</button></span></div>`).join('')}</div>`:'<p class="kvline muted">Chưa có điều nào.</p>'}
-   <details class="more"><summary>Thêm điều mới</summary><div class="rulegrid">${Object.entries(RULES).filter(([k])=>!S.rules.includes(k)).sort((a,b)=>['tang','phat','truc','tu'].indexOf(ruleG(a[0]))-['tang','phat','truc','tu'].indexOf(ruleG(b[0]))).map(([k,R0])=>{const why=ruleWhy(k);return `<button class="btn" data-rule="${k}" ${why?'disabled':''}><strong>${R0.n}</strong><small>${R0.d}${why?` · <b>${esc(why)}</b>`:''}</small></button>`}).join('')}</div></details></section>
+   <details class="more"><summary>Thêm điều mới</summary><p class="kvline muted">Thêm một điều thì Ổn định giảm 5 vì người nhà phải quen phép mới, và phải đợi 12 tháng mới thêm được điều nữa.</p><div class="rulegrid">${Object.entries(RULES).filter(([k])=>!S.rules.includes(k)).sort((a,b)=>['tang','phat','truc','tu'].indexOf(ruleG(a[0]))-['tang','phat','truc','tu'].indexOf(ruleG(b[0]))).map(([k,R0])=>{const why=ruleWhy(k);return `<button class="btn" data-rule="${k}" ${why?'disabled':''}><strong>${R0.n}</strong><small>${R0.d}${why?` · <b>${esc(why)}</b>`:''}</small></button>`}).join('')}</div></details></section>
    <section class="card"><span class="eyebrow">Thời cuộc</span><ul class="plain">
    <li>${S.war?`Chiến sự: ${esc(S.war.n)}, còn khoảng ${Math.max(0,S.war.until-S.t)} tháng.`:'Thiên hạ thái bình.'}</li>
    ${S.recruit>S.t?`<li>Đang tuyển quân, còn ${S.recruit-S.t} tháng.</li>`:''}
@@ -297,7 +297,7 @@ function ruleSlots(){const S=X.S;if(!S)return 3;let n=3;if(tierIdx()>=3||alive()
 function ruleState(){return {tier:tierIdx(),deg:alive().reduce((m,p)=>Math.max(m,p.degree||0),0),vo:clanTuoc()>0||alive().some(p=>p.job==='quan_ngu'&&p.lv>=3)}}
 function ruleReq(k){const q=RULES[k].req;if(!q)return null;const R0=RULEREQ[q];return R0&&!R0[1](ruleState())?R0[0]:null}
 function ruleClash(k){const S=X.S;const c=RULEX_CONFLICT.find(([a,b])=>(a===k&&S.rules.includes(b))||(b===k&&S.rules.includes(a)));return c?RULES[c[0]===k?c[1]:c[0]].n:null}
-function ruleWhy(k){const S=X.S;if(S.rules.includes(k))return '';const w=(S.ruleT||-99)+12-S.t;if(w>0)return `Đợi ${w} tháng`;if(S.rules.length>=ruleSlots())return 'Hết chỗ';const q=ruleReq(k);if(q)return 'Cần: '+q.toLowerCase();const x=ruleClash(k);if(x)return 'Trái với: '+x.toLowerCase();return ''}
+function ruleWhy(k){const S=X.S;if(S.rules.includes(k))return '';const w=(S.ruleT||-99)+12-S.t;const q=ruleReq(k),x=ruleClash(k),L=[];/* d.1.5.141 (Tin 82): điều kiện còn thiếu vẫn hiện trong lúc phải đợi */if(q)L.push('Cần: '+q.toLowerCase());if(x)L.push('Trái với: '+x.toLowerCase());if(w>0)L.push(`Đợi ${w} tháng`);else if(S.rules.length>=ruleSlots())L.push('Hết chỗ');return L.join(' · ')}
 function ruleHit(c,o,ctrl){const k=vioOf(o);if(!k||isHead(c)||!inClan(c))return;vioAdd(c,k,ctrl?1:null)}
 function rulechgPopup(h,it){const S=X.S;const k=it.k;if(!S.rules.includes(k)){setTimeout(nextPopup,0);return}
   const fans=alive().filter(p=>p.id!==h.id&&age(p)>=20&&!(RULE_HATE[k]&&RULE_HATE[k](p)));
@@ -306,7 +306,7 @@ function rulechgPopup(h,it){const S=X.S;const k=it.k;if(!S.rules.includes(k)){se
     {l:'Giữ phép cũ',f:x=>{fans.forEach(p=>addRel(p,h,3));return 'Gia chủ nén lòng, giữ lời tổ dặn.'+fx(h,{tam:-3})}}])}
 function rulepropPopup(p,it){const S=X.S;const h=head();const k=it.k;if(!h||S.rules.includes(k)){setTimeout(nextPopup,0);return}const full=S.rules.length>=ruleSlots();
   choicePopup(h,'Gia quy',`${p.given} đề nghị gia quy`,`${esc(nameOf(p))} xin gia chủ thêm điều "${esc(RULES[k].n)}" vào gia quy: ${esc((s=>s.charAt(0).toLowerCase()+s.slice(1))(String(RULES[k].d).replace(/\.\s*$/,'')))}.${full?' Gia quy đã đủ chỗ, muốn thêm phải bỏ một điều cũ.':''}`,[
-    {l:'Chấp thuận',c:()=>!full,f:x=>{addRule(k,'theo đề nghị của '+p.given);addRel(p,h,8);return 'Người đề nghị mừng rỡ, cả họ khen gia chủ biết nghe.'}},
+    {l:'Chấp thuận',c:()=>!full,f:x=>{const o0=S.on;addRule(k,'theo đề nghị của '+p.given);addRel(p,h,8);const g=Math.round(S.on-o0);return `${esc(p.given)} mừng ra mặt. Trong nhà có người khen gia chủ biết nghe, có người lẩm bẩm lại thêm phép mới.`+(g?`<span class="fx"><span class="down">Ổn định ${g}</span></span>`:'')}},
     {l:'Để lúc khác',f:x=>{addRel(p,h,-3);return `${esc(p.given)} hơi thất vọng.`}}])}
 function ruleforcePopup(h,it){const S=X.S;const k=it.k;
   choicePopup(h,'Gia quy','Họ hàng đòi lập gia pháp',`Trong họ có kẻ làm điều bại hoại, tiếng xấu lan khắp vùng. Các bậc trưởng lão họp ở từ đường, đòi thêm điều "${esc(RULES[k].n.toLowerCase())}" vào gia quy.`,[
@@ -428,7 +428,7 @@ function mkSpouse(c,free,o){const DRY=X.DRY;const S=X.S;
   {const cur=spouseOf(c);if(cur&&inClan(cur)&&cur.spouse===c.id)return cur}
   const p=o||mkMatch(c,{hh:c.hh});
   p.inLaw=true;p.gen=c.gen;sphAdd(c,p);sphAdd(p,c);p.spouse=c.id;c.spouse=p.id;p.hh=c.hh;ledAdd('cuoi',[c.id,p.id],null,{uniq:1});
-  if(!DRY)inlawLink(c,p);
+  if(!DRY)inlawLink(c,p);if(!DRY)X.EC.dutTinh(c,p); /* d.1.5.141 */
   STATS.forEach(([k])=>p.ms[k]=MS.filter(t=>p[k]>=t));
   if(!p.job||p.job==='none'){const fitL=STARTJOBS.filter(id=>meets(p,id)&&JOBS[id].inc&&jobOk(p,id));const best=fitL.length?fitPick(p,fitL):null;
     p.job=p.g==='nữ'&&chance(0.55)?'noi':(best||'nong');p.m=R(0,30);(p.mms[p.job]=[]).push(...[20].filter(t=>t<=p.m))}

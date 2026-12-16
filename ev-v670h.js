@@ -22,7 +22,7 @@ QT({id:'qt5_doi_thu_gap_lai',t:'Đối thủ cũ trở lại',rmin:1,w:2,mem:{ne
   {l:'Tìm cách hạ hắn trước',r:[{tri:1,muu:0.6},40],y:c=>{L.drop(c,'doi_thu');return 'Một sơ suất của hắn bị đưa ra ánh sáng. Hắn bị điều đi nơi khác.'+fx(c,{fame:5,liem:-4,risk:5})},n:c=>{L.add('bi_hac',[c.id],rival(c,d),{w:60});return 'Việc bại lộ. Mình mang tiếng ghen ghét đồng liêu.'+fx(c,{fame:-8,risk:8,tam:-6})}},
   {l:'Coi như không có chuyện gì',f:c=>'Hai bên giữ khoảng cách. Mối thù vẫn nằm đó, nhưng chưa ai đụng tới.'+fx(c,{m:1})}]}),
 QT({id:'qt5_quy_nhan_tien_cu',t:'Người xưa nay đã có chỗ đứng',rmin:1,w:2.2,mem:{any:['cuu','day_hoc'],not:['tien_cu']},
- x:c=>`Một người ${L.has(c,'day_hoc')?'từng học dưới tay':'từng được giúp một phen'} của ${N(c)} nay có tiếng nói trong triều. Ông ta ghé thăm, ngỏ ý nói giúp cho ${N(c)} một lời khi có chỗ trống.`,
+ x:c=>`Một người từng được ${N(c)} giúp một phen nay có tiếng nói trong triều. Ông ta ghé thăm, ngỏ ý nói giúp cho ${N(c)} một lời khi có chỗ trống.`,
  o:c=>[{l:'Nhận lời, đa tạ',f:c=>{L.add('tien_cu',[c.id],null,{w:75});c.flags.noPromoUntil=0;return 'Một lời nhắc đúng lúc có thể đáng bằng nhiều năm khổ công.'+fx(c,{fav:6,tam:5})}},
   {l:'Từ chối, bảo mình tự lo được',f:c=>'Ông ta kính nể sự thanh liêm ấy.'+fx(c,{liem:4,fame:3})}]}),
 QT({id:'qt5_nguoi_bi_hac',t:'Người bị hặc năm xưa tìm đến',rmin:1,w:2,mem:{need:['bi_hac']},c:c=>{const e=L.find(c.id,'bi_hac');const n=e&&e.d&&e.d.np?L.np.get(e.d.np):null;return !n||n.ok},

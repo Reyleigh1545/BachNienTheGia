@@ -111,7 +111,7 @@ function lawCase(c,id,o){if(!c||!LAWM(id))return;enqueue('law',c.id,{law:id,o:o|
 function lawPopup(c,it){const S=X.S;const L=LAWM(it.law);if(!L||c.dead!=null||!inClan(c)){setTimeout(nextPopup,0);return}
   const o=it.o||{};const base=clamp(L.lv+(o.ag||0)-(o.mi||0)+(memHas('tienan:'+c.id)?1:0),0,5);
   const priv=lawPriv(c,L);const l0=clamp(base-priv,0,5);const gr=L.gr;const ev=o.ev==null?50:o.ev;
-  const tc=memHas('thay_cai');const fin=lawFine(l0,gr),c20=mm(tc?10:20),c15=mm(15),cl=mm(30+20*l0);
+  const tc=memHas('thay_cai');const fin=lawFine(l0,gr),c20=mm(tc?10:20),c15=mm(15),cl=Math.max(mm(30+20*l0),(30+20*l0)*1000); /* d.1.5.142 (Tin 87): lo lót quan xử án ít cũng 30 bạc */
   const text=`${o.ctx?esc(o.ctx):esc(nameOf(c))+' bị đưa ra công đường'}. Tội: <b>${esc(L.n.toLowerCase())}</b>.${priv?` Nhờ phẩm cấp được giảm ${priv} bậc.`:''}${L.tc?' Thuộc thập ác, không được chuộc.':''} Hình định: <b>${lawLvText(l0,gr)}</b>.`;
   const helper=alive().some(p=>inClan(p)&&p.id!==c.id&&((p.job==='quan'&&p.lv>=4)||(p.tuoc||0)>0))||(c.tuoc||0)>0;
   const opts=[{l:'Nhận tội, chịu hình',f:c=>lawApply(c,L,l0,gr)},

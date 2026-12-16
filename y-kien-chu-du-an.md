@@ -1667,3 +1667,48 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 - Sảy thai có hộp riêng, bốn cách gượng dậy.
 
 *Đã làm (16/12, d.1.5.139):* viết câu kể riêng cho khoảng 500 kết quả lựa chọn trước để trống hoặc chỉ có một hai chữ. Còn lại của bản đánh giá: kết L5 Loạn thế chưa có chỗ kích hoạt, cảnh quê ở nhà giàu trong thành, trạng thái họ khác đổi đột ngột. Tiện tay sửa lỗi cũ bộ kiểm lộ ra: chín chỗ mua hay được cấp đất mà không hiện dòng cộng đất, và một chỗ thua kiện vẫn được giữ đất.
+
+**Trả lời hộp hay câu hỏi của Claude (16/12):** "push lên đi" (bốn nhánh .136 đến .139, đã push; chủ dự án tự gộp vào `main` bằng PR #86).
+
+**Tin 68b (15/12, phiên khác, lấy từ PR #84):** "Mày đọc code game và Claude.md thì mày thấy thế nào"
+*Trả lời (15/12):* kỷ luật làm game và bộ công cụ kiểm tốt, nhưng CLAUDE.md quá dài (58 KB, phần lớn là luật game nên quy tắc làm việc bị chìm, vài dòng đã cũ) và code ngày càng khó tìm, khó sửa (tên tệp theo số bản, engine.js 678 KB, không có CI, xúc xắc không gieo hạt). Đề nghị trước hết rút CLAUDE.md và chuyển luật game sang docs, rồi thêm GitHub Action chạy check-all cho mỗi PR.
+
+**Tin 69b (15/12, phiên khác, lấy từ PR #84):** "Mày giúp tao làm việc đó được không"
+*Kết quả (15/12, nhánh v7.0.0-d.1.5.114-tai-lieu, chỉ tài liệu và CI, không đổi mã game):* mục 3 đến 8 của CLAUDE.md chuyển nguyên văn sang 10 tệp trong `docs/luat/` (mục 6 tách năm tệp 6a đến 6e theo nhóm có sẵn), kiểm bằng script: 179 dòng luật, không mất dòng nào. CLAUDE.md còn quy tắc làm việc, game là gì, cấu trúc mã, đã bỏ, 17 bài học và danh sách tệp luật. Sửa dòng cũ: `main` đã gộp tới d.1.5.114 (PR #83), không phải v6.7.10-d9.7; lịch sử nhánh ở đầu file chuyển sang `docs/VIEC-DANG-LAM.md`; thứ tự nạp script ở CLAUDE.md và `docs/CAU-TRUC.md` ghi đủ theo `index.html`; `data-map48.js` ở `docs/CAU-TRUC.md` ghi 62 khu, chín nước, 14 cặp biên giới; dòng `avatar3.js` ở mục 9 ghi rõ tệp còn, chỉ `avatar-gallery.html` dùng. Thêm `.github/workflows/check-all.yml` chạy `node tools/check-all.js --nhanh` cho mỗi PR và mỗi lần push `main`. Chưa xóa tệp nào, chưa đổi `.gitignore`: các việc ấy chờ chủ dự án quyết.
+
+**Tin 83 (16/12):** "mày đọc được github của tao đang có một pull request để làm gọn file game không"
+*Trả lời:* đọc được, PR #84. Nó làm gọn tài liệu, không phải mã game. Tách từ .114 nên xung đột; gộp thẳng dễ mất 44 dòng luật thêm hay sửa sau đó.
+
+**Tin 84 (16/12):** "có" (đồng ý làm lại trên nhánh `v7.0.0-d.1.5.140` từ `main`, chỉ commit ở máy, chưa push, chưa đóng PR #84)
+*Đã làm (16/12, d.1.5.140):* CLAUDE.md từ 85 KB còn khoảng 17 KB; 199 luật mục 3 đến 8 chuyển nguyên văn sang 10 tệp `docs/luat/`, script đếm đủ 199; sửa số bài học bị trùng 16; thêm tự kiểm trên GitHub. Không đổi mã game, chỉ nâng nhãn phiên bản.
+
+**Tin 85 (16/12):** "đã xử lí hết vấn đề trong file save và trong file md chưa"
+- Trả lời: chưa; tao báo trước đó chỉ còn ba mục là sai, đọc lại cả bản đánh giá thì còn vài chục lỗi nhỏ chưa nhắc tới.
+- **Đã làm ở d.1.5.141** (chưa chơi tay):
+  - Giá: khoảng 330 lựa chọn trả tiền trước đây giấu giá nay ghi giá trong nhãn (giá vốn nằm ở dòng chú thích đã bỏ từ d0). Giá ghi khớp tiền trừ. Dòng tiền nói rõ ra từ túi nào.
+  - Kết Loạn thế có chỗ kích hoạt. Họ vừa vỡ nợ thì hai năm không mở tiệc. Họ bên vợ, bên chồng được gọi là thông gia.
+  - Đỡ đẻ: nói rõ mẹ mất sức nhiều hay ít; đứa bé ốm yếu thì không ghi "Mẹ tròn con vuông"; ở phố là bà mụ trong phường.
+  - Gia quy: đang phải đợi vẫn hiện điều kiện còn thiếu; nói trước Ổn định giảm 5; mở trang gia quy thì đồng hồ dừng.
+  - Trường học: đúng tuổi, ở kinh là Trường phủ; Quốc tử giám bận thật sáu tháng.
+  - Dời nhà, lên bậc gia thế: nhật ký nói mất gì, tốn thêm gì.
+  - Đề thi Hội khác đề thi Hương; thi thay không ra ở thi Đình; hồ sơ cha mẹ có cả con dưới 4 tuổi; người nghèo tạ ơn thì lễ nhỏ; nhà Hào phú không còn nuôi lợn, làm thuê.
+
+**Tin 86 (16/12):** "mày thấy lỗi trong save có vợ rồi vẫn có ý trung nhân các thứ chưa"
+- Trả lời: chưa, tao sót. Soi save họ Nam Cung: Văn Hưng cưới Vương Vân Oanh tháng 67, nhưng tháng 77 tới 117 vẫn mang lễ, hứa đợi rồi xin cưới Lưu Kiều Nguyệt; vợ bị ghi thành một người quen riêng, vai "người thương", tự sinh ba con ngoài gia phả; hai mươi sáu năm sau vẫn còn "người thương" và "tình địch".
+- **Đã làm ở d.1.5.141** (chưa chơi tay): thành thân bằng đường nào cũng dứt mọi mối tình dở dang, nhật ký ghi một dòng; đang theo đuổi một người thì không gặp thêm ý trung nhân; người cưới về thôi là người quen riêng; người thương, tình địch cũ thành người quen; mỗi người nhà có người thương riêng (trước đây hai anh em dùng chung một người). Save cũ nạp vào thì tự dọn.
+
+**Trả lời câu hỏi của Claude (16/12):** "push lên đi" (hai nhánh .140 và .141, push 16/12).
+
+**Tin 87 (16/12):** "tiện thể sửa lại giá tiền một số việc như lấy lòng quan, thân vương, đi dự lễ của quan, thân vương đi, cái đó ít cũng phải tốn vài chục đến vài trăm bạc"
+- **Đã làm ở d.1.5.142** (chưa chơi tay):
+  - Lễ tính theo thân phận người nhận, giá sàn: quan huyện, đồng liêu 20 đến 50 bạc; thượng quan, quan phủ, quan tỉnh 30 đến 100 (dập lời gièm 150); đại thần, thế gia 60 đến 200; quốc công, thân vương, hoàng tử, công chúa, hoàng hậu 80 đến 200, lễ nạp thái cưới công chúa 300. Con số do Claude đặt trong khoảng chủ dự án nêu.
+  - Đi dự tiệc của Thượng thư, Quốc công, thượng quan trước đây không tốn gì nay phải mang lễ; mỗi sự kiện vẫn còn cách không tốn tiền. Lễ lớn thì được việc hơn trước (quan hệ, danh vọng).
+  - Lại nhỏ (thư lại, nha dịch, lý trưởng, lính) giữ giá cũ. Chạy chức giữ 500 bạc, mỗi phẩm gấp đôi.
+  - Người nhà tự quyết không tự ý tiêu quá một phần mười công quỹ vào các lễ này.
+  - Lỗi tìm thấy khi thử: 14 sự kiện thượng quan, đồng liêu (mở tiệc, mừng thọ, làm khó, tranh công…) không ra được từ 24/11 vì `engine-npc.js` ghi đè `G.npc`; đã sửa.
+
+**Tin 88 (16/12):** "vẽ thêm avatar đi"
+
+- **Đã làm ở d.1.5.143** (chưa chơi tay): thêm bốn khuôn mặt, mỗi khuôn đủ nghề, tuổi, nét mặt và thân phận hiếm: `nam_19` (da rám, râu quai hàm, buộc khăn trán), `nam_20` (thanh mảnh, râu gọn, tóc mai điểm bạc, chỉ cho người từ 30 tuổi), `nu_19` (mặt tròn đầy, cài hoa trà), `nu_20` (bông tai ngọc, búi tóc cao). Vẽ lại mũ nữ quan xấu của `nu_4`, `nu_5`, `nu_12`, `nu_13`. Tổng 33 khuôn, 945 ảnh.
+
+**Tin 89 (16/12):** "push lên đi" (hai nhánh .142 và .143)

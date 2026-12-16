@@ -44,7 +44,7 @@ J({id:'n633_nghe_doithu',t:'Gánh hát đối thủ',job:['nghe'],age:[18,60],cd
  x:c=>`Gánh hát đối thủ cùng thị trấn trả gấp đôi để lôi kéo hai người giỏi nhất gánh nhà ${N(c)}, đồng thời rỉ tai khán giả rằng gánh này "diễn cũ, hết thời".`,
  o:c=>[
   {l:'Soạn vở mới trong mười ngày, diễn thử cho chính họ xem',r:RR({tri:0.7,mi:0.6,khau:0.5},0.5),y:c=>`Vở mới đông nghịt khán giả. Hai người giỏi nhất ở lại, thêm hai người từ gánh đối thủ chuyển sang.`+fx(c,{money:m(R(3,6)),fame:R(4,7),m:R(4,7),tam:8}),n:c=>`Soạn vội nên hụt hơi. Hai người giỏi nhất chuyển đi.`+fx(c,{money:-m(1),fame:-2,tam:-6})},
-  {l:'Tăng lương để giữ người',c:()=>G.money()>=m(5),f:c=>`Giữ được người nhưng tiền mất. Cả gánh vẫn sống.`+fx(c,{money:-m(5),tam:1})},
+  {l:'Tăng lương để giữ người',gia:5,c:()=>G.money()>=m(5),f:c=>`Giữ được người nhưng tiền mất. Cả gánh vẫn sống.`+fx(c,{money:-m(5),tam:1})},
   {l:'Để họ đi, tìm người mới',f:c=>`Gánh yếu đi mấy tháng rồi dần hồi.`+fx(c,{fame:-1,tam:-3})}]}),
 J({id:'n633_nghe_lenh',t:'Quan sai hát chúc thọ',job:['nghe'],age:[18,65],cd:96,
  x:c=>`Quan huyện sai ${N(c)} hát chúc thọ mẹ ông tại tiệc. Bà cụ vốn nổi tiếng hà khắc với người ăn kẻ làm. Quan còn dặn thêm: "Hát câu nào khen đức độ của bà ấy cho thật hay."`,
@@ -58,7 +58,7 @@ J({id:'n633_tieu_mai',t:'Chuyến tiêu bị mai phục',job:['tieu'],age:[20,60
  o:c=>[
   {l:'Dàn trận đánh trả',r:RR({vo:1,gan:0.7,muu:0.4},0.45),y:c=>`Hai bên giao chiến nửa canh giờ, ${N(c)} chém ngã hai tên, bọn còn lại bỏ chạy. Hàng nguyên vẹn, danh tiếng tiêu cục vang xa.`+fx(c,{money:m(R(4,8)),vo:2,fame:R(5,9),m:R(4,6),tam:7}),n:c=>`Địch đông hơn ước tính, ${N(c)} bị thương nặng, mất một nửa số bạc. Đền cho khách.`+fx(c,{money:-m(R(6,10)),suc:-14,fame:-3,tam:-8})},
   {l:'Chia nhỏ đoàn, cho một người mang bạc đi đường tắt',r:RR({muu:1,tri:0.6,vo:0.4},0.5),y:c=>`Bọn cướp đuổi theo đoàn chính chứa hàng giả. Bạc thật đến nơi an toàn, một chuyến khôn.`+fx(c,{money:m(R(4,8)),sk:{muu:3},fame:5,tam:7}),n:c=>`Người đi đường tắt cũng bị chặn. Mất cả hai đường.`+fx(c,{money:-m(R(6,10)),fame:-3,tam:-7})},
-  {l:'Thương lượng, đưa một phần bạc mua đường',c:()=>G.money()>=m(5),f:c=>`Bọn cướp nhận bạc, nhường đường. Hàng đến nơi nhưng tiêu cục phải gánh khoản thiệt.`+fx(c,{money:-m(R(4,6)),fame:-2,tam:-3})}]}),
+  {l:'Thương lượng, đưa một phần bạc mua đường',gia:5,c:()=>G.money()>=m(5),f:c=>`Bọn cướp nhận bạc, nhường đường. Hàng đến nơi nhưng tiêu cục phải gánh khoản thiệt.`+fx(c,{money:-m(5),fame:-2,tam:-3})}]}),
 K({id:'n633_tieu_thung',t:'Cô dâu trong thùng hàng',job:['tieu'],age:[20,55],
  x:c=>`Dừng nghỉ đêm giữa đường, ${N(c)} nghe tiếng thút thít trong một thùng hàng lớn. Mở ra: một cô gái trẻ mặc áo cưới, tóc rối, mắt đỏ hoe. Cô van lạy: "Cha ép tôi gả cho ông già nhà giàu. Xin đừng báo."`,
  o:c=>[

@@ -115,6 +115,7 @@ const TRUONG_NOI={1:{lang:[0,0],vodo:[0,2],nucong:[0,2],daychu:[0,2,1],tu:[1,2],
  3:{thaydo:[0,0],hocdet:[0,2],phu:[1,2],vohk:[1,2],hocbep:[1,2],thoi:[1,2],daychu:[1,2,1],yhd:[2,2],vop:[2,2],khue:[2,2],qtg:[2,2,2]}};
 const TIEN_TRO=[0,150,300];
 /* trả về null nếu nơi ở không tới được cơ sở ấy; còn lại {tro: tiền ăn trọ mỗi tháng} */
+const tenTruong=(k,n)=>k==='huyen'&&S.loc&&PROV[S.loc.p]&&PROV[S.loc.p].k==='kinh'?'Trường phủ':n; /* d.1.5.141: ở kinh không có trường huyện */
 function truongO(k,lv){const z=(TRUONG_NOI[lv]||{})[k];if(!z)return {tro:0};const t=noiT();
   if(z[2]===2)return t===2&&S.loc&&PROV[S.loc.p]&&PROV[S.loc.p].k==='kinh'?{tro:0}:null; /* Quốc tử giám chỉ có ở kinh đô */
   if(t>z[1])return null;if(t>=z[0])return {tro:0};if(z[2]===1)return null; /* thầy tới tận nhà thì không có chuyện đi trọ */
@@ -193,7 +194,10 @@ const FLAT_CHI=3;const mmF=v=>Math.round(v*60*FLAT_CHI);
 /* d.1.5.68 (chủ dự án 28/11: "cùng một nơi cùng một người cùng 1 tác dụng mà chỉ vì nhà giàu hơn lại tốn nhiều tiền hơn thì không đúng"): chuyện chữa bệnh và thầy dạy tính một giá cho mọi nhà */
 /* d.1.5.110 (chủ dự án 10/12, Tin 57; chọn qua hộp): trong sự kiện chỉ việc thể diện (e.ms, danh sách ở ev-d15110a.js) còn nhân theo bậc (CHI); mọi khoản khác một giá cho mọi nhà, hệ số FLAT_SK = 1,5. Hộp của engine ngoài sự kiện vẫn CHI. */
 const FLAT_SK=1.5;
-const mm=v=>{if(MMCTX&&MMCTX.phang)return mmF(v);if(MMCTX&&!MMCTX.ms)return Math.max(Math.round(v*60*FLAT_SK),quanTien(v));return Math.max(Math.round(v*60*MM_CHI[mmTier()]),quanTien(v))};
+/* d.1.5.142 (Tin 87): lễ với quan, với hoàng tộc có giá sàn theo thân phận người nhận, bảng BN_LE ở ev-d15142a.js */
+const leSan=v=>{const L=MMCTX&&window.BN_LE&&window.BN_LE[MMCTX.id];return L&&L[v]?L[v]*1000:0};
+const mm=v=>{const le=leSan(v);return le?Math.max(le,mmGoc(v)):mmGoc(v)};
+const mmGoc=v=>{if(MMCTX&&MMCTX.phang)return mmF(v);if(MMCTX&&!MMCTX.ms)return Math.max(Math.round(v*60*FLAT_SK),quanTien(v));return Math.max(Math.round(v*60*MM_CHI[mmTier()]),quanTien(v))};
 const mmn=v=>Math.round(v*60*MM_NHE[mmTier()]);
 const mmt=v=>Math.round(v*60*MM_THU[mmTier()]);
 const MS_RE=/tiệc|yến tiệc|đám cưới|lễ cưới|sính|mừng thọ|lễ mừng|đám tang|tang lễ|biếu|hối lộ|quyên|từ thiện|chủ tế|khao quân|cúng|xây từ đường|xây nhà|sửa nhà|tế lễ|lễ vật|trọng thưởng|chiêu đãi/i;
@@ -231,6 +235,11 @@ function wrapPro(){EVENTS.forEach(e=>{if(e._pw||PRO_CODINH.test(e.id))return;e._
     if(typeof e.x==='function'){const x0=e.x;e.x=function(c,d){return fixR(x0.apply(this,arguments),npcOf(d))}}
     if(typeof e.o==='function'){const o0=e.o;e.o=function(c,d){const arr=o0.apply(this,arguments);const n=npcOf(d);if(!n||!Array.isArray(arr))return arr;
       return arr.map(o=>{if(!o||typeof o!=='object')return o;const q=Object.assign({},o);if(typeof q.l==='string')q.l=proFix(q.l,n);['f','y','n','yy','nn'].forEach(k=>{if(typeof q[k]==='function'){const f0=q[k];q[k]=function(){return fixR(f0.apply(this,arguments),npcOf(d))}}});return q})}}})}
+/* d.1.5.141 (Tin 82, 85: "mời thú y −450 đồng không báo giá"; luật 16): lựa chọn trả tiền ngay thì nhãn ghi giá. `gia` là số theo m() của sự kiện, `giaD` là số đồng sẵn; giá cũ nằm ở dòng chú thích `s` (đã thôi hiện từ d0) thì đưa lên nhãn */
+function ghiGia(q){if(typeof q.l!=='string'||/\([^()]*(?:vàng|bạc|đồng)[^()]*\)\s*$/.test(q.l))return q;let t='';
+  if(q.gia!=null&&S)t=money(mm(q.gia));else if(q.giaD!=null&&S)t=money(Math.round(q.giaD));
+  else if(q.s){const x=String(q.s).match(/^(?:Tốn khoảng|Mất khoảng|Bỏ ra khoảng|Cho vay) ([0-9][^,]*?(?:vàng|bạc|đồng))(?=$|,| đường)/);if(x)t=x[1]}
+  if(t)q.l=`${q.l} (${t})`;return q}
 function wrapEvMoney(){
   EVENTS.forEach(e=>{if(e._mw)return;e._mw=1;if(e.ms===undefined)e.ms=!e.ky&&!MS_NO.has(e.id)&&(MS_YES.has(e.id)||/^(ts_|rv_|wl_)/.test(e.id)||MS_RE.test(typeof e.t==='string'?e.t:''));
     const ai=a=>a&&a.id&&a.born!=null?a:null;
@@ -244,7 +253,8 @@ function wrapEvMoney(){
       L.forEach(([n,v])=>{const re=new RegExp('<span class="(?:up|down)">'+n+' ([+-]?[0-9]+)</span>');const m=r.match(re);if(m){const t=(+m[1])+v;r=r.replace(re,t?`<span class="${t>0?'up':'down'}">${n} ${t>0?'+':''}${t}</span>`:'')}else them.push([n,v])});
       if(!them.length)return r;return r+`<span class="fx">${them.map(([n,v])=>`<span class="${v>0?'up':'down'}">${n} ${v>0?'+':''}${v}</span>`).join('')}</span>`};
     const wr=f=>typeof f==='function'?function(){const pt=RELTR,pr=RECON;RELTR=[];RECON={};const sn=recSnap(arguments[0]);try{let r=f.apply(this,arguments);r=recLines(sn,r);if(typeof r==='string'&&RELTR.length&&!/Quan hệ với/.test(r)){const ag={};RELTR.forEach(([n,v])=>{ag[n]=(ag[n]||0)+v});const ls=Object.entries(ag).filter(([n,v])=>Math.round(v)).map(([n,v])=>`<span class="${v>0?'up':'down'}">Quan hệ với ${esc(n)} ${v>0?'+':''}${Math.round(v)}</span>`).join('');if(ls)r+=`<span class="fx">${ls}</span>`}return r}finally{RELTR=pt;RECON=pr}}:f;
-    const wo=arr=>Array.isArray(arr)?arr.map(o=>{if(!o||typeof o!=='object')return o;const q=Object.assign({},o);['f','y','n','yy','nn','c'].forEach(k=>{if(q[k])q[k]=['f','y','n','yy','nn'].includes(k)?wr(wf(q[k])):wf(q[k])});return q}):arr;
+    const wo=arr=>Array.isArray(arr)?arr.map(o=>{if(!o||typeof o!=='object')return o;const q=ghiGia(Object.assign({},o));['f','y','n','yy','nn','c'].forEach(k=>{if(q[k])q[k]=['f','y','n','yy','nn'].includes(k)?wr(wf(q[k])):wf(q[k])});return q}):arr;
+    if(Array.isArray(e.o)&&e.o.some(o=>o&&o.gia!=null)){const tinh=e.o;e.o=()=>tinh} /* giá theo bậc nhà lúc hộp hiện, không phải lúc nạp */
     if(typeof e.o==='function'){const o0=e.o;e.o=function(){const p=MMCTX,w=MMWHO;MMCTX=e;MMWHO=ai(arguments[0])||w;try{return wo(o0.apply(this,arguments))}finally{MMCTX=p;MMWHO=w}}}else e.o=wo(e.o);
     if(typeof e.x==='function')e.x=wf(e.x);if(typeof e.c==='function')e.c=wf(e.c)})}
 const famLuck=()=>{const a=alive();return a.length?a.reduce((s,p)=>s+p.duyen,0)/a.length:50};
@@ -286,7 +296,7 @@ function fx(c,d){
     if(KY&&v>0&&['tri','vo','mi','eq','m'].includes(k))v=Math.ceil(v*1.5);
     {const tn=MMCTX&&MMCTX.tune&&MMCTX.tune[k];if(tn&&typeof v==='number'&&v>0){if(tn.mul)v=Math.round(v*tn.mul);if(tn.min)v=Math.max(v,tn.min)}} /* d9.12: bảng TUNE (ev-d912.js): nhân hoặc sàn cho khoản NHẬN của từng sự kiện, theo số HIỂN THỊ chủ dự án yêu cầu */
     if(CHN){const tt=mmTier();if(v>0&&k==='money')v=Math.round(v*MM_THU[tt]/MM_NHE[tt]);else if(v>0&&(k==='fame'||k==='cfame'))v=Math.round(v*(1+0.3*tt));else if(v<0&&k==='hpMax')v=Math.max(v,-3);else if(v<0&&k==='suc')v=Math.max(v,-30)}if(['over','lethal','habit','unhabit','trait','untrait','ax','sk'].includes(k)||!v)continue;
-    if(k==='money'){const lb=isHead(c)||(age(c)<16&&inMain(c))?'Công quỹ':!inMain(c)&&S.hh[c.hh]?'Quỹ hộ':v>0?'Tiền riêng':'Tiền';const a0=S.money;if(v>0)gain(c,v);else charge(c,-v);FXMN+=S.money-a0;out.push([lb,v,'$'])}
+    if(k==='money'){ghiVi(c,v,out)}
     else if(k==='quy'){/* d.1.5.128: công quỹ nhà chính, đúng số, không nhân thưởng kỳ ngộ hay thang bậc */S.money+=v;FXMN+=v;out.push(['Công quỹ',v,'$'])}
     else if(k==='quyDa'){/* d.1.5.128: khoản công quỹ sự kiện đã trừ tại chỗ (S().money-=) để giữ thứ tự với hàm đọc tiền ở giữa; fx chỉ ghi dòng */FXMN+=v;out.push(['Công quỹ',v,'$'])}
     else if(k==='purse'){c.purse+=v;out.push(['Túi riêng',v,'$'])}
@@ -315,7 +325,7 @@ function fx(c,d){
   if(d.trait&&addTrait(c,d.trait)){const T=TRAITS[d.trait];out.push([`Đặc tính: ${T.n}`,T.c==='r'?'-':'+',T.c])}
   if(d.untrait&&has(c,d.untrait)){removeTrait(c,d.untrait);out.push([`Mất đặc tính: ${TRAITS[d.untrait].n}`,TRAITS[d.untrait].c==='r'?'+':'-'])}
   if(close)out.push(['Thập tử nhất sinh','-']);
-  if(bongRa){const lb=isHead(c)||(age(c)<16&&inMain(c))?'Công quỹ':!inMain(c)&&S.hh[c.hh]?'Quỹ hộ':bongRa>0?'Tiền riêng':'Tiền';const a0=S.money;if(bongRa>0)gain(c,bongRa);else charge(c,-bongRa);FXMN+=S.money-a0;out.push([lb,bongRa,'$'])}
+  if(bongRa)ghiVi(c,bongRa,out);
   const axs=d.ax?shiftAx(c,d.ax):'';
   if(RECON){const R0=RECON[c.id]=RECON[c.id]||{};out.forEach(([n,v,t])=>{if(typeof v==='number'&&t!=='$'&&t!=='p'){if(n==='Danh vọng gia tộc'||n==='Hưng thịnh'||n==='Ổn định')RECON._clan=RECON._clan||{},RECON._clan[n]=(RECON._clan[n]||0)+v;else R0[n]=(R0[n]||0)+v}})}
   const shown=out.filter(([,v])=>v!==0); /* v6.7.0-d1: hiện đủ mọi dòng cộng trừ, kể cả ±1 */
@@ -537,7 +547,7 @@ function advance(){
   // ứng viên làm thuê làm mới mỗi quý
   if(S.t-S.candT>=3){S.cand=[0,1,2,3].map(()=>mkStaff());S.candT=S.t}
   // gia thế
-  const ti=tierIdx();if(ti>S.tierSeen){S.tierSeen=ti;log(`Gia tộc ${S.surname} được người đời xếp vào hàng ${TIERS[ti][0]}.`,'gd');S.hung=clamp(S.hung+4,0,100)}
+  const ti=tierIdx();if(ti>S.tierSeen){S.tierSeen=ti;log(`Gia tộc ${S.surname} được người đời xếp vào hàng ${TIERS[ti][0]}. Ăn ở, giao thiệp theo nếp mới cũng tốn hơn trước.`,'gd');S.hung=clamp(S.hung+4,0,100)}
   if(S.t%12===0||(!DRY&&Date.now()-LUUT>20000))save(); /* d.1.5.137 (Tin 82: trình duyệt chết là mất tới mười một tháng): ngoài đầu năm, đang chạy thì cứ khoảng 20 giây lưu một lần */
 }
 function clanDrift(){
@@ -685,7 +695,7 @@ function checkMilestones(c,a){
   if(['y'].includes(c.job)&&c.m>=80&&c.tri>=80&&!c.flags.ngu&&c.fame+S.fame*0.2>=120&&nguOpen(c)){c.flags.ngu=1;enqueue('ev',c.id,{ev:'y_chieumo'})}
 }
 function die(c,cause){
-  if(c.dead!=null)return;c.dead=S.t;c.preg=null;ledDeath(c,cause);
+  if(c.dead!=null)return;c.dead=S.t;c.preg=null;ledDeath(c,cause);if(/binh lửa|sa trường|giặc/.test(cause||''))c.flags.chetBinh=1;
   if(c.seat||c.pst)leaveSeat(c);else if(followers(c).length)unpostFol(c);
   if(c.away){S.trips=S.trips.filter(t=>t.cid!==c.id);c.away=null}
   if(c.biz){const b=S.biz.find(x=>x.id===c.biz);if(b)b.owner=null}
@@ -977,7 +987,7 @@ function canPromote(c){
 function farmerLv(){const o=S.farm.own;return o>=40?3:o>=15?2:o>=3?1:0}
 /* ================= chọn kỳ ngộ ================= */
 let EVENTS=[],EVMAP={};
-function buildEvents(){EVENTS=[];window.EVMEM=window.EVMEM||{};(window.EVF||[]).forEach(f=>{try{EVENTS.push(...f(G))}catch(e){console.error(e)}});(window.EVPATCH||[]).forEach(f=>{try{EVENTS=f(EVENTS,G)||EVENTS}catch(e){console.error('EVPATCH',e)}});EVMAP=Object.fromEntries(EVENTS.map(e=>[e.id,e]));classifyEvents();tagEvents();patchEvents();initBrk62();guard6415();guard6416();guard653();attachMeta();attachMem();wrapEvMoney();wrapPro()}
+function buildEvents(){EVENTS=[];window.EVMEM=window.EVMEM||{};(window.EVF||[]).forEach(f=>{try{EVENTS.push(...f(G))}catch(e){console.error(e)}});(window.EVPATCH||[]).forEach(f=>{try{EVENTS=f(EVENTS,G)||EVENTS}catch(e){console.error('EVPATCH',e)}});EVMAP=Object.fromEntries(EVENTS.map(e=>[e.id,e]));classifyEvents();tagEvents();patchEvents();initBrk62();guard6415();guard6416();guardYeu();guard653();attachMeta();attachMem();wrapEvMoney();wrapPro()}
 /* v6.5.4: gắn metadata kho sự kiện (window.EVMETA, sinh bởi tools/classify.js) để lọc và thống kê ở trang admin. Không ảnh hưởng cách game chọn sự kiện. */
 /* d9.6 Q5: mức sự kiện và kỳ ngộ (chủ dự án 22/11): 0 vặt, 1 thường, 2 quan trọng, 3 lớn. Khóa e.lv ghi đè; mặc định suy từ loại (cốt truyện 3, kỳ ngộ và việc cố định 2) và độ hiếm (rare trở lên 3, uncommon 2). */
 function evLvOf(...a){return ENGX.fn.evLvOf(...a)}
@@ -1299,7 +1309,7 @@ function showPopup(it,c){
       if(G.dt&&!ep){const kq=G.dt.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}}
       if(G.gh&&!ep){const kq=G.gh.chan(c,ev,it);if(kq!=='qua'){stt('drop');skip();return}} /* d.1.5.84: người đi giang hồ không gặp chuyện ở quê */ /* d.1.5.65: chuyện ở quê không tới tay người ở doanh trại; có người lớn ở nhà thì chuyển cho họ */
       if(it.rnd&&!ep){let okE=false;try{okE=eligible(ev,c)}catch(e){}if(!okE||(c.away&&c.away.type==='army'&&!ev.job)){stt('drop');skip();return}commitEv(c,ev)}
-      const txt=typeof ev.x==='function'?ev.x(c,d):ev.x;
+      const txt=(typeof ev.x==='function'?ev.x(c,d):ev.x)+thongGiaCau(it.ev,d);
       const opts=typeof ev.o==='function'?ev.o(c,d):ev.o;
       const ttl=typeof ev.t==='function'?ev.t(c,d):ev.t;
       /* v6.7.0-d5: một lựa chọn duy nhất, không xúc xắc, không tiền: không bắt người chơi bấm, ghi vào nhật ký */
@@ -1474,6 +1484,9 @@ const ROUNDS=[
   [['Kinh nghĩa','Giải nghĩa Tứ thư Ngũ kinh'],['Chiếu biểu','Thảo chiếu, biểu, luận'],['Văn sách','Bàn việc nước']],
   [['Kinh nghĩa','Đề hiểm hóc hơn, giám khảo khắt khe'],['Thơ phú','Phú theo đề bài'],['Văn sách','Kế sách trị quốc']],
   [['Điện thí','Vua ra đề sách vấn'],['Sách vấn','Vua hỏi kế trị nước'],['Luận sử','Bàn chuyện hưng vong đời trước'],['Thơ ứng chế','Làm thơ theo đề vua ra'],['Đối đáp','Vua hỏi trực tiếp']]];
+const AP1={ /* d.1.5.141 (Tin 82: đề thi Hội y hệt thi Hương): vòng trùng tên ở thi Hội có đề riêng, độ khó như cũ */
+  'Kinh nghĩa':[['Theo sát lời chú, giải từng chữ khó',{tri:1},0,0],['Phá lối cũ, lập ý mới từ câu hiểm',{tri:1,mi:0.2},-15,22],['Đối chiếu nhiều nhà chú giải',{tri:1},-5,10]],
+  'Văn sách':[['Bàn việc kho lẫm, cứu đói',{tri:1},0,4],['Bàn phép dùng binh giữ nước lâu dài',{tri:1,vo:0.3},-6,12],['Vạch mối tệ mua quan bán tước',{tri:1,eq:-0.2},-20,25]]};
 const AP={
   'Kinh nghĩa':[['Bám sát chú giải của tiên nho',{tri:1},0,0],['Đưa kiến giải riêng',{tri:1,mi:0.2},-15,22],['Dẫn nhiều điển tích',{tri:1},-5,10]],
   'Chiếu biểu':[['Văn phong trang trọng chuẩn mực',{tri:1,eq:0.3},0,0],['Lời lẽ hoa mỹ',{tri:0.6,mi:0.6},-10,15]],
@@ -1487,7 +1500,7 @@ const AP={
 function examPopup(c,stage,round){
   const rs=ROUNDS[stage];const [rn,rd]=rs[round];
   if(round===0)c.exam.cur=[];
-  const aps=AP[rn].slice();
+  const aps=((stage===1&&AP1[rn])||AP[rn]).slice();
   const opts=aps.map(([l,spec,lo,hi])=>({l,s:hi?`Có thể cao hơn hoặc thấp hơn hẳn`:'Chắc chắn, ít bất ngờ',f:c=>{
     let v=0,w=0;for(const k in spec){v+=c[k]*spec[k];w+=Math.abs(spec[k])}
     /* v6.4.1.5.1: điểm mỗi vòng tối đa 100, kể cả cộng danh hiệu; chỉ số nặng ít hơn, cộng danh hiệu còn một nửa */
@@ -2115,7 +2128,7 @@ function termPopup(c){
 }
 
 /* ================= nghề ================= */
-const jobName=c=>{if(c.job==='none'&&age(c)<18){const a=age(c);const T=a>=6&&c.school&&c.school!=='nha'?(SCHOOL[a<10?1:a<14?2:3]||{})[c.school]:null;if(T)return T.n;if(a<16)return a>=6?'Ở nhà':'Còn nhỏ'} /* d.1.5.137 (Tin 82) */
+const jobName=c=>{if(c.job==='none'&&age(c)<18){const a=age(c);const T=a>=6&&c.school&&c.school!=='nha'?(SCHOOL[a<10?1:a<14?2:3]||{})[c.school]:null;if(T)return tenTruong(c.school,T.n);if(a<16)return a>=6?'Ở nhà':'Còn nhỏ'} /* d.1.5.137 (Tin 82) */
   if(c.job==='quan'){const k=seatOfC(c);return (k&&seatTm(k)?seatName(k).replace(/ \(\d+\)$/,'')+' · ':'')+rankTxt(c)};if(c.job==='chu'){const b=bizOf(c);return b?`Chủ ${BIZ[b.type].lv[b.lv][0].toLowerCase()}`:'Chủ cơ sở'}
   if(c.job==='quan_ngu'){const k=c.seat;const vc=G.kc?G.kc.chucVo(c):'';const ten=vc&&vc!==ARMY[c.lv][0]?`${vc} (${ARMY[c.lv][0]})`:ARMY[c.lv][0];return k&&seatTm(k)?`${ten} · ${seatName(k)}`:ten} /* d.1.5.89: chức danh trong cấp */
   if(c.job==='nguy'&&c.seat&&seatTm(c.seat))return seatName(c.seat).replace(/ \(\d+\)$/,'')+' · '+phTxt(seatTm(c.seat));
@@ -2224,11 +2237,11 @@ function schoolPopup(c,lvl){
   const exTxt=k=>{if(k==='cha'){const ps=S.people.filter(p=>c.parents.includes(p.id)&&inClan(p)&&!p.away&&age(p)>=18);if(!ps.length)return '';const best=['tri','vo','mi','eq'].map(s=>[s,Math.max(...ps.map(p=>p[s]))]).sort((a,b)=>b[1]-a[1])[0];return ` · theo ${ps.map(p=>p.given).join(' và ')}, học nhất về ${SN[best[0]].toLowerCase()}`}
     if(k==='hocviec'){const j=apprJob(c,k);return j&&JOBS[j]?` · học nghề ${JOBS[j].n.toLowerCase()}`:''}
     if(k==='gui'&&S.biz.length)return ` · học việc ở ${BIZ[S.biz[0].type].n.toLowerCase()}`;return ''};
-  openModal(`${hdrEv(c)}<span class="eyebrow">${['','Sáu tuổi','Mười tuổi','Mười bốn tuổi'][lvl]} · ${['','Vỡ lòng','Trung học','Cao học'][lvl]}</span><h2>Cho ${esc(c.given)} đi học ở đâu?</h2>
+  openModal(`${hdrEv(c)}<span class="eyebrow">${age(c)} tuổi · ${['','Vỡ lòng','Trung học','Cao học'][lvl]}</span><h2>Cho ${esc(c.given)} đi học ở đâu?</h2>
    <p class="muted">Học phí tính theo tháng. Mức tăng là mỗi năm, nhân với tư chất bẩm sinh và tâm trạng.</p>
    <p class="kvline"><b>Tư chất của ${esc(c.given)}:</b> ${potLine(c)}</p>${girl?`<p class="muted"><b>Nếp nhà:</b> ${STANCE_TXT[gs]}</p>`:''}
    <div class="choices">${Object.entries(opts).filter(([k,s])=>(girl||!s.girlOnly)&&!s.army&&truongO(k,lvl)).map(([k,s])=>{const ok=can(s)&&schoolCan62(c,k);const noi=truongO(k,lvl);const sd=SPEC_D[k];const g=Object.entries(s.g).map(([kk,v])=>`${SN[kk]} +${v}`).concat(Object.entries(s.pre||{}).map(([j,v])=>`học việc ${JOBS[j].n.toLowerCase()} +${v}`)).join(', ');
-     return `<button class="btn" data-s="${k}" ${ok?'':'disabled'}><strong>${s.n}${noi.tro?`, trọ học ở ${noi.noi===2?'thành':'trấn'}`:''}${s.fee||noi.tro?` · ${money(s.fee+noi.tro)}/tháng`:''}</strong><small>${sd?sd+(g?' · '+g:''):(g||'Không học gì thêm')}${exTxt(k)}${ok?'':' · '+(why(s)||(k==='cha'?'Cha mẹ không ở nhà':k==='gui'?'Gia tộc chưa có cơ sở làm ăn':'Chưa đủ chữ để tự học'))}</small></button>`}).join('')}</div>`);
+     return `<button class="btn" data-s="${k}" ${ok?'':'disabled'}><strong>${tenTruong(k,s.n)}${noi.tro?`, trọ học ở ${noi.noi===2?'thành':'trấn'}`:''}${s.fee||noi.tro?` · ${money(s.fee+noi.tro)}/tháng`:''}</strong><small>${sd?sd+(g?' · '+g:''):(g||'Không học gì thêm')}${exTxt(k)}${ok?'':' · '+(why(s)||(k==='cha'?'Cha mẹ không ở nhà':k==='gui'?'Gia tộc chưa có cơ sở làm ăn':'Chưa đủ chữ để tự học'))}</small></button>`}).join('')}</div>`);
   M.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;c.school=k;const sc=opts[k];c.appr=(sc.appr||sc.gui)?apprJob(c,k):null;if(c.focus==='nghi'&&!sc.chore)c.focus='hoc';log(`${nameOf(c)} ${k==='nha'?'ở nhà':sc.appr?'theo người học nghề '+JOBS[c.appr].n.toLowerCase():sc.gui?'được gửi vào cơ sở của gia tộc học việc '+JOBS[c.appr].n.toLowerCase():sc.par?'ở nhà theo cha mẹ học':sc.chore?'ở nhà phụ việc':'vào '+sc.n.toLowerCase()}.`);closeModal()});
 }
 
@@ -2244,12 +2257,13 @@ function pregPopup(c){
 const MIDWIFE=[['Tự đỡ ở nhà',0,0.22,1.3],['Bà mụ trong làng',3,0.12,1],['Bà đỡ có tiếng',20,0.06,0.7],['Thầy thuốc giỏi',80,0.03,0.5]];
 function birthMW(m){const mw=home().filter(p=>p.job==='mo'&&p.id!==m.id&&!p.away).sort((a,b)=>b.lv-a.lv||b.m-a.m)[0];
   return mw?[[`${mw.given} trong nhà đỡ`,0,Math.max(0.03,0.13-mw.lv*0.03-mw.m/2000),Math.max(0.5,1-mw.lv*0.15)],...MIDWIFE]:MIDWIFE}
+const baMu=n=>n==='Bà mụ trong làng'&&S.loc&&S.loc.t?(S.loc.t===2?'Bà mụ trong phường':'Bà mụ trong trấn'):n; /* d.1.5.141 */
 function birthPopup(m){
   const MW=birthMW(m);
   openModal(`${hdrEv(m,m.preg&&P(m.preg.father))}<span class="eyebrow">Chuyển dạ · ${dateStr(S.t)}</span><h2>Mời ai đỡ đẻ?</h2>
    <p>${esc(m.given)} trở dạ.${m.preg.twins?' Song thai, ca sinh nguy hiểm hơn.':''} Người đỡ đẻ quyết định nhiều đến sống chết của cả mẹ và con.</p>
-   <div class="choices">${MW.map(([n,c,r],i)=>`<button class="btn" data-w="${i}" ${S.money<mmF(c/10)*1&&c?'disabled':''}><strong>${n}${c?` · ${money(mmF(c/10))}`:''}</strong><small>Rủi ro sinh khó ${(x=>x<0.06?'rất thấp':x<0.12?'thấp':x<0.2?'khá cao':'cao')(r+(age(m)>35?0.08:0)+(m.preg.twins?0.12:0)-(m.preg.care*0.06))}</small></button>`).join('')}</div>`);
-  M.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const [n,cost,risk,harmF]=MW[+b.dataset.w];S.money-=cost?mmF(cost/10):0;doBirth(m,risk,harmF,n)});
+   <div class="choices">${MW.map(([n,c,r,h],i)=>`<button class="btn" data-w="${i}" ${S.money<mmF(c/10)*1&&c?'disabled':''}><strong>${baMu(n)}${c?` · ${money(mmF(c/10))}`:''}</strong><small>Rủi ro sinh khó ${(x=>x<0.06?'rất thấp':x<0.12?'thấp':x<0.2?'khá cao':'cao')(r+(age(m)>35?0.08:0)+(m.suc<50?0.08:0)+(m.preg.twins?0.12:0)-(m.preg.care*0.06))} · mẹ mất sức ${h>=1.2?'nhiều':h>=0.9?'vừa':h>=0.65?'ít':'rất ít'}</small></button>`).join('')}</div>`);
+  M.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const [n,cost,risk,harmF]=MW[+b.dataset.w];S.money-=cost?mmF(cost/10):0;doBirth(m,risk,harmF,baMu(n))});
 }
 function childOf(m,f,g){
   const blood=m.inLaw&&f?f:m;
@@ -2289,7 +2303,7 @@ function doBirth(m,risk,harmF,who){
   log(`${nameOf(m)} hạ sinh ${live.map(k=>nameOf(k)).join(' và ')||'nhưng con không qua khỏi'}.${comp?' Ca sinh khó.':''}`,lost.length?'hi':'gd');
   m.preg=null;m.flags.ppUntil=S.t+R(24,36)+(comp?R(4,8):0); /* v6.5.4: cách nhau lâu hơn (trước 10 đến 16 tháng) */if(live.length)overBirth(m);
   if(AUTO_B){AUTO_B=false;if(m.suc<=0)die(m,'mất sau khi sinh');letterAdd(m,`${esc(m.given)} hạ sinh ${live.map(k=>esc(k.given)).join(' và ')||'nhưng con không qua khỏi'}${comp?', ca sinh khó':''}.`,2);setTimeout(nextPopup,0);return}
-  openModal(`${hdrEv(m,f)}<span class="eyebrow">${comp?'Sinh khó':'Mẹ tròn con vuông'} · ${dateStr(S.t)}</span><h2>Chào đời</h2>
+  openModal(`${hdrEv(m,f)}<span class="eyebrow">${comp?'Sinh khó':live.some(k=>has(k,'omyeu')||has(k,'doanmenh'))?'Đứa bé yếu ớt':'Mẹ tròn con vuông'} · ${dateStr(S.t)}</span><h2>Chào đời</h2>
    <p>${txt} Sức khỏe người mẹ giảm ${harm}, sức khỏe tối đa giảm ${lossHp}.</p>
    ${live.map((k,i)=>`<div class="field"><label for="kn${i}">Tên ${k.g==='nam'?'bé trai':'bé gái'}, họ ${esc(k.surname)}${traitsOf(k).length?` · bẩm sinh: ${traitsOf(k).map(t=>TRAITS[t].n).join(', ')}`:''}</label><input id="kn${i}" maxlength="20" value="${esc(k.given)}"></div>`).join('')}
    <p class="note">Vợ chồng vẫn giữ ý định có thêm con. Muốn dừng thì bấm trong hồ sơ.</p>
@@ -2323,9 +2337,11 @@ function heirPopup(){
 }
 function gameOver(why,title){
   if(DRY)return;
-  {const w=String(why||'');metaEnd(!why?'L3':/Tự bỏ xứ/.test(w)?'L6':/Nợ nần/.test(w)?'L2':/một sống một còn/i.test(w)?'L4':/tru di/i.test(w)?'L1':'L3')}
+  /* d.1.5.141 (Tin 82: kết Loạn thế không ai tới được): nhà tuyệt người mà trong ba năm cuối có người chết vì binh lửa thì là Loạn thế, không phải tuyệt tự thường */
+  const loan=!why&&S.people.some(p=>p.dead!=null&&S.t-p.dead<=36&&p.flags&&p.flags.chetBinh);
+  {const w=String(why||'');metaEnd(!why?(loan?'L5':'L3'):/Tự bỏ xứ/.test(w)?'L6':/Nợ nần/.test(w)?'L2':/một sống một còn/i.test(w)?'L4':/tru di/i.test(w)?'L1':'L3')}
   S.over=true;save();running=false;
-  openModal(`<span class="eyebrow">Hết một dòng họ</span><h2>${title||(why?'Tru di':'Hương khói lạnh tanh')}</h2><p>${why?esc(why)+' ':''}Gia tộc ${esc(S.surname)} khép lại sau ${Math.floor(S.t/12)} năm, ${S.people.length} người trong gia phả.</p>
+  openModal(`<span class="eyebrow">Hết một dòng họ</span><h2>${title||(why?'Tru di':loan?'Loạn thế':'Hương khói lạnh tanh')}</h2><p>${why?esc(why)+' ':loan?'Binh lửa cuốn qua, người trong nhà lần lượt ngã xuống. ':''}Gia tộc ${esc(S.surname)} khép lại sau ${Math.floor(S.t/12)} năm, ${S.people.length} người trong gia phả.</p>
    <p class="muted">Danh vọng ${fmt(S.fame)} · Gia thế ${tierName()}</p>${gbLine()}
    <div class="choices"><button class="btn primary" data-n>Lập gia tộc mới</button></div>`);
   M.querySelector('[data-n]').onclick=()=>{S=null;O.hidden=true;mainMenu()};
@@ -3035,6 +3051,11 @@ function keepTxt(c){
   if(a>=60)return kidsOf(c).some(k=>inClan(k)&&k.dead==null&&k.hh===c.hh&&age(k)>=18)?' · con cháu phụng dưỡng':' · gia tộc đỡ đần';
   return c.parents.some(id=>{const q=P(id);return q&&inClan(q)&&q.dead==null&&q.hh===c.hh})?' · cha mẹ lo ăn tiêu':spouseOf(c)&&inClan(spouseOf(c))?' · vợ chồng lo ăn tiêu':' · gia tộc đỡ đần'}
 /* trả một khoản cho người này: tiền riêng trước (nếu tự lo), thiếu thì quỹ hộ hoặc công quỹ bù */
+/* d.1.5.141 (Tin 82: lúc ghi "Tiền", lúc ghi "Công quỹ"): khoản chi ghi đúng tiền ra từ túi nào; tiền riêng không đủ thì công quỹ bù, ghi thành hai dòng */
+function ghiVi(c,v,out){const a0=S.money;if(v>0)gain(c,v);else charge(c,-v);const q=Math.round(S.money-a0);FXMN+=S.money-a0;
+  if(!inMain(c)&&S.hh[c.hh]){out.push(['Quỹ hộ',v,'$']);return}
+  if(v>0){out.push([q?'Công quỹ':'Tiền riêng',v,'$']);return}
+  if(q)out.push(['Công quỹ',q,'$']);if(Math.round(v-q))out.push(['Tiền riêng',v-q,'$'])}
 function charge(c,v){
   if(!inMain(c)&&S.hh[c.hh]){S.hh[c.hh].money-=v;return}
   if(!clanKeeps(c)){const t=Math.min(Math.max(0,c.purse),v);c.purse-=t;v-=t}
@@ -3355,7 +3376,7 @@ function focusCost(c,k){const F=FOCUS[k];const h=HH(c.hh)||HH(mainHH());return F
 const FOCUS_THUE=['phu','cui','ca','thue'];
 /* d.1.5.116 (Tin 70, chủ dự án chọn 14/12): người nhà chính của nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không đi làm thuê lúc rảnh; hết tiền đọc sách thì chuyển nghỉ ngơi, việc nhà */
 const nhaQuyen=c=>inMain(c)&&alive().some(q=>inClan(q)&&inMain(q)&&(['quan','nguy','vua'].includes(q.job)||(q.job==='quan_ngu'&&(q.lv||0)>=3)||(q.tuoc||0)>0));
-const viecCam=(c,k)=>(FOCUS_THUE.includes(k)&&(hocViQuan(c)||nhaQuyen(c)))||(['ca','cui'].includes(k)&&inMain(c)&&S.loc&&S.loc.t===2); /* d.1.5.112: ở thành không có sông chài, rừng củi cho nhà chính */
+const viecCam=(c,k)=>(FOCUS_THUE.includes(k)&&(hocViQuan(c)||nhaQuyen(c)||(inMain(c)&&tierIdx()>=4)))||(['ca','cui'].includes(k)&&inMain(c)&&S.loc&&S.loc.t===2); /* d.1.5.112: ở thành không có sông chài, rừng củi cho nhà chính */
 const hocViQuan=c=>['quan','nguy','vua'].includes(c.job)||(c.job==='quan_ngu'&&(c.lv||0)>=3)||(c.degree||0)>=1;
 function affordFocus(c,k){const v=focusCost(c,k);if(!v)return true;
   if(['hoc','vo'].includes(k)&&inMain(c)&&((c.degree||0)>=1||(c.job==='none'&&age(c)<25)))return S.money>v*12||c.purse>v*3; /* d.1.5.112: người chưa có nghề dưới 25 tuổi (đang chờ thi, chờ việc) cũng được nhà nuôi học */
@@ -3794,7 +3815,7 @@ function divorce(out,stay,mode,takeKids){
   return `${esc(out.given)} thu dọn đồ đạc, lặng lẽ ra khỏi cổng.${tk}${mode==='trai'?' Người ngoài chê gia tộc bạc tình.':''} Từ nay ${esc(stay.given)} có thể lập gia thất mới.`}
 
 /* ---------- con gái gả đi vẫn ở cây gia phả ---------- */
-function marryOut(c,p){c.left='xuatgia';c.leftT=S.t;c.outSp={n:nameOf(p),sur:p.surname,tier:p.needT||0,t0:tierIdx(),kids:0,son:0};outLink(c,p);const got=Math.round(p.fee*0.6);S.money+=got;cf(3,'Gả con gái');S.hung=clamp(S.hung+2,0,100);
+function marryOut(c,p){dutTinh(c,p);c.left='xuatgia';c.leftT=S.t;c.outSp={n:nameOf(p),sur:p.surname,tier:p.needT||0,t0:tierIdx(),kids:0,son:0};outLink(c,p);const got=Math.round(p.fee*0.6);S.money+=got;cf(3,'Gả con gái');S.hung=clamp(S.hung+2,0,100);
   (S.inlaws=S.inlaws||[]).push({sur:p.surname,tier:p.needT||0,pid:c.id,t:S.t});log(`${nameOf(c)} xuất giá về nhà họ ${p.surname}, nhà trai đưa sính lễ ${money(got)}.`,'gd')}
 function outsTick(){const outs=S.people.filter(p=>p.dead==null&&p.left&&!['luuvong'].includes(p.left));
   outs.forEach(p=>{const a=Math.floor((S.t-p.born)/12);if(a>58&&chance(0.0012*(a-50))){p.dead=S.t;ledAdd('chet',[p.id],{cause:'tuổi già'},{m:false});if(p.left==='xuatgia')log(`Tin từ nhà họ ${p.outSp?p.outSp.sur:'bên chồng'}: ${nameOf(p)} đã qua đời, hưởng ${a} tuổi.`,'hi');return}
@@ -3902,6 +3923,10 @@ function clanBySur(sur,pv){if(!S.w||!S.loc||!sur)return null;return w_clans(pv||
 function inlawLink(c,p){p.bf={sur:p.surname};c.flags.wedT=S.t;p.flags.wedT=S.t;const cl=clanBySur(p.surname,whereP(c));
   const k=marKind(c,p.famT||0,cl);c.marT=p.marT=k;if(k==='cuongep')addStat(c,'tam',-10);
   if(cl){relEns(cl);p.bf.cid=cl.id;p.bf.p=whereP(c);cl.hon++;cl.rel=clamp(cl.rel+12,-100,100);relBook(cl,`${nameOf(c)} cưới người họ ${cl.sur}`)}}
+/* d.1.5.141 (Tin 82: họ Hạng là nhà vợ mà lời kể coi như người lạ): chuyện với một họ đã có dâu rể đang sống với nhà mình thì nói rõ */
+function thongGiaCau(id,d){const cid=d&&(d.cl||(d.rr&&d.rr.t==='C'&&d.rr.id));if(!cid||!/^(w63|w631|rg)_/.test(id))return '';
+  const p=alive().find(q=>inClan(q)&&q.bf&&q.bf.cid===cid)||S.people.find(q=>q.dead==null&&q.outSp&&q.outSp.cid===cid);if(!p)return '';
+  return p.bf&&p.bf.cid===cid?` Đây là nhà mẹ đẻ của ${esc(nameOf(p))}, hai nhà vốn là thông gia.`:` Đây là nhà chồng của ${esc(nameOf(p))}, hai nhà vốn là thông gia.`}
 function outLink(c,p){const cl=clanBySur(p.surname,whereP(c));const k=marKind(c,p.needT||0,cl);c.marT=k;
   if(cl){relEns(cl);c.outSp.cid=cl.id;c.outSp.p=whereP(c);cl.hon++;cl.rel=clamp(cl.rel+15,-100,100);relBook(cl,`Gả ${nameOf(c)} về họ ${cl.sur}`)}}
 /* thế đứng của con gái đã gả đi ở nhà chồng */
@@ -3971,6 +3996,23 @@ function romOk(c){const a=age(c);if(a<18||a>25||c.spouse||c.away||c.left)return 
   const duc=(axv(c,'ht')+axv(c,'thanh')+axv(c,'rong')+axv(c,'tiet'))/4>=50;return tal&&duc} /* d9.12: ngưỡng đức 60 -> 50 */
 const romP=c=>clamp(0.45+(axv(c,'hd')-50)/100+(50-axv(c,'tiet'))/150-(axv(c,'tv')>=70?0.1:0),0.1,0.9);
 function guard6416(){ROM_OPEN.forEach(id=>{const e=EVMAP[id];if(!e||e._r)return;e._r=1;const oc=e.c;e.age=[18,25];e.w=(e.w||1)*1.3;e.c=(c,d)=>romOk(c)&&(!oc||oc(c,d))})}
+/* d.1.5.141 (Tin 86, save họ Nam Cung: cưới Vương Vân Oanh tháng 67 mà tháng 77 tới 117 vẫn theo đuổi, xin cưới Lưu Kiều Nguyệt): thành thân bằng đường nào cũng dứt mọi mối tình dở dang.
+   YEU_BUOC: bước giữa chừng của các chuỗi yêu đương, chỉ ra khi còn độc thân; người trong cuộc là data.who (bước gửi tới gia chủ) hoặc chính người nhận */
+const YEU_BUOC=['td_b','td_c','td_d','td_e','c7_b','c7_c','tt_c','tt_d','tinh_hoi_xuan_b','tinh_tieu_thu_b','tinh_tieu_thu_c','rd_don_phuong','rd_thien_cam','rd_nay_sinh','rd_lua_chon','rd_ra_mat','rd_tieng_don','rd_xa_cach'];
+const yeuAi=x=>(x.data&&x.data.who)||x.cid;
+const laBuocYeu=(x,c)=>YEU_BUOC.includes(x.ev)&&yeuAi(x)===c.id;
+const dangYeu=c=>!!(c.tinh&&c.tinh.pt)||S.sched.some(x=>laBuocYeu(x,c))||(S.queue||[]).some(x=>laBuocYeu(x,c));
+function guardYeu(){YEU_BUOC.forEach(id=>{const e=EVMAP[id];if(!e||e._yb)return;e._yb=1;const oc=e.c;e.c=(c,d)=>{const w=d&&d.who?P(d.who):c;return !!w&&!married(w)&&(!oc||oc(c,d))}});
+  ['y_trung_nhan','td_gap','rd_gap','tinh_hoi_xuan','tinh_thu_tinh','tinh_thanh_mai','tinh_tieu_thu','tt_a','lnh_a','c7_thu'].forEach(id=>{const e=EVMAP[id];if(!e||e._yc)return;e._yc=1;const oc=e.c;e.c=(c,d)=>!dangYeu(c)&&(!oc||oc(c,d))})}
+function dutTinh(c,p,im){if(!S||!c||!p)return;const ten=nameOf(p),cu=new Set();const bo=x=>{if(!laBuocYeu(x,c))return false;const n=x.data&&x.data.npc&&npGet(x.data.npc);if(n&&n.n!==ten)cu.add(n.n);return true};
+  S.sched=(S.sched||[]).filter(x=>!bo(x));S.queue=(S.queue||[]).filter(x=>!bo(x));
+  if(c.tinh&&c.tinh.pt&&c.tinh.pt.sur){const t=c.tinh.pt.sur+' '+c.tinh.pt.given;if(t!==ten&&!c.tinh.don)cu.add(t)}
+  c.tinh=null;delete c.flags.yeu;delete c.flags.lvP;
+  Object.values((S.np&&S.np.l)||{}).forEach(n=>{if(n.src!==c.id||!n.vai)return;const th=n.vai.includes('nguoi_thuong'),td=n.vai.includes('tinh_dich');
+    if(n.n===ten&&n.g===p.g){n.vai=[];n.vaiTxt='';n.key=null;Object.values(S.np.l).forEach(k=>{if(k.parent===n.id){k.vai=[];k.vaiTxt=''}});return} /* nay là người trong gia phả, không còn là người quen có đời sống riêng */
+    if(!th&&!td)return;
+    n.vai=n.vai.filter(v=>v!=='nguoi_thuong'&&v!=='tinh_dich');if(!n.vai.length)n.vai=['quen'];n.vaiTxt=n.vai.map(v=>(G.tie.VAI&&G.tie.VAI[v])||v).join(', ');n.key=null;n.nghe=th?`người quen từ thuở ${c.given} còn trẻ`:`từng để ý cùng một người với ${c.given}`;if(n.ngheDay)delete n.ngheDay});
+  if(!im&&!DRY&&cu.size)log(`${nameOf(c)} đã thành thân, chuyện với ${[...cu].join(', ')} từ đó khép lại.`)}
 const ROM_TINH=['hiền hậu','kiêu kỳ','phóng khoáng','e lệ','sắc sảo','chân chất','nhanh nhẹn','đa sầu đa cảm'];
 function romPartner(c){const g=c.g==='nam'?'nữ':'nam';const L=(S.w&&S.loc)?w_clans(whereP(c)):[];const cl=pick(L.filter(x=>x.kids.some(k=>k.g===g&&k.age>=16&&k.age<=28)));
   const base={g,tri:R(35,80),mi:R(40,85),eq:R(35,80),tinh:pick(ROM_TINH),age:clamp(age(c)+R(-3,3),16,30)};
@@ -4259,7 +4301,7 @@ function vioTick(){nuoiYear();nhaChat();
 /* mỗi năm một lần: còn chỗ trống gia quy và đã hết thời gian chờ thì nhắc gia chủ */
 function ruleRemindPopup(h){const free=ruleSlots()-S.rules.length;if(!h||free<=0||S.noRuleRemind){setTimeout(nextPopup,0);return}
   choicePopup(h,'Gia quy','Gia quy còn chỗ trống',`Gia quy của họ ${esc(S.surname)} còn trống ${free} điều. Lập thêm gia quy giúp người nhà, nhất là những người ở xa không ở dưới mắt gia chủ, biết điều gì được làm, điều gì không. Gia quy chia bốn nhóm: tăng trưởng; phạt tiền, đòn roi; trục xuất; xử tử tại gia.`,[
-    {l:'Mở trang Gia tộc để lập gia quy',go:()=>{closeModal();page='giatoc';render()}},
+    {l:'Mở trang Gia tộc để lập gia quy',go:()=>{running=false;closeModal();page='giatoc';render()}},
     {l:'Để sau, năm sau nhắc lại',f:()=>'Gia chủ gác chuyện gia quy lại.'},
     {l:'Thôi, đừng nhắc nữa',f:()=>{S.noRuleRemind=1;return 'Từ nay không nhắc chuyện gia quy nữa.'}}])}
 function dropRule(k){if(!S.rules.includes(k))return;S.rules=S.rules.filter(x=>x!==k);if(S.t>0)S.on=clamp(S.on-3-(rule('tohuan')&&k!=='tohuan'?4:0),0,100);log(`Bỏ gia quy: ${RULES[k].n.toLowerCase()}.`)}
@@ -4809,6 +4851,7 @@ function migrate(st){if(st&&st.farm&&st.farm.fld==null){st.farm.fld=0;st.farm.cl
     const tmP=st.people.filter(p=>p.dead==null&&(p.traits||[]).some(t=>TRAITS[t]&&TRAITS[t].tm)).sort((a,b)=>a.born-b.born);
     tmP.slice(4).forEach(p=>{p.traits=p.traits.filter(t=>!(TRAITS[t]&&TRAITS[t].tm))});
     tmP.slice(0,4).forEach(p=>{let seen=false;p.traits=p.traits.filter(t=>{if(!(TRAITS[t]&&TRAITS[t].tm))return true;if(seen)return false;seen=true;return true})});}
+  {const real=S;S=st;try{alive().forEach(c=>{const sp=spouseOf(c);if(sp&&sp.dead==null&&!c.inLaw)dutTinh(c,sp,true)})}catch(e){}finally{S=real}} /* d.1.5.141 (Tin 86): save cũ, người đã có vợ chồng mà còn mối tình dở dang */
   st.ver=6.41;return st;
 }
 function playSlot(n){
@@ -5093,6 +5136,7 @@ function doMove(to,tier,flee,paid){
   const mo=paid?0:info.mo;S.moveUntil=S.t+(paid?6:mo);
   alive().forEach(p=>{if(inClan(p)){if(age(p)>=5&&mo>0)p.busyUntil=Math.max(p.busyUntil||0,S.t+Math.min(mo,6));addStat(p,'tam',sameProv?2:-5)}});
   S.hung=clamp(S.hung-(sameProv?0:4),0,100);S.on=clamp(S.on-(sameProv?0:3),0,100);
+  if(!sameProv&&!DRY)log(`Rời ${provN(from)}, mối quen cũ thưa dần: danh vọng gia tộc giảm ${flee?15:10} phần trăm, hưng thịnh giảm 4, ổn định giảm 3.`,'hi'); /* d.1.5.141 */
   S.mk=S.mk||{};
   if(!paid)log(`Cả nhà ${flee?'chạy nạn':'dọn'} về ${locName()}. Tốn ${money(cost)}.`,'hi');
   if(!sameProv&&mo>=2&&!flee&&!paid){const hd=head();if(hd)enqueue('ev',hd.id,{ev:'w63_duong_xa',data:{mo}},true)}
@@ -5819,7 +5863,7 @@ G.brief=personBrief;Object.assign(G,{seatTm,seatWh,phTxt,voCapTen:c=>ARMY[c.flag
   slot:id=>ENGX.slot(id),rai:ENGX.rai,xMonth,
   getSel:()=>sel,setSel:v=>{sel=v},running:()=>running,speed:()=>speed,setRun:(r,sp)=>{running=!!r;if(sp)speed=sp;renderTop()},
   setS:st=>{S=st;sel=P(sel)?sel:S.head;O.hidden=true;M.innerHTML='';render();nextPopup()},page:()=>page,ensurePersona};
-{const X={get S(){return S},R,chance,log,alive,inClan,P,head,later,enqueue,mm,mmF,nameOf,shuf,pick,clamp,provN,qtLog,age,fx,esc,money,dateStr,openModal,closeModal,infoPopup,inKinh,BIGS,get M(){return M},get EVENTS(){return EVENTS},get EVMAP(){return EVMAP},get DRY(){return DRY},get RELTR(){return RELTR},get mapProv(){return mapProv},get mapSel(){return mapSel},get qKind(){return qKind},get qOpenB(){return qOpenB},get qOpenT(){return qOpenT},get qProv(){return qProv},EC:{assignPost,holderNp,rivalNote,seatCands,bacOf,tigOk,barReason,kinPosts,myAb,gnTien,GIA_NHAN,discharge,nhaKinhHop,HOMES,homeWhy,incThem,voThiNhanh,isCtrl,retirePopup,ARMY_TRI,TUOC_PAY,tuocCheck,tuocNote,startMove,kidsOf,placeOf,matchmaker,mkGiven,nextPopup,truongO,schoolAuto,homeCost,homeUp,traders,mainHH,alive,inClan,isCtrl,esc,HH,P,RULES,chance,nextPopup,money,mm,enqueue,head,G,addRel,leaveSeat,setJob,addStat,log,nameOf,choicePopup,dOf,tuocCheck,cf,landDelta,age,WP,openModal,metaEnd,qtLog,infoPopup,gbLine,finishGame,tierNow,clamp,memSet,hdrEv,TIERS,famLine,closeModal,projOn,inheritTitle,inMain,fmt,fundAdd,spouseOf,gameOver,usU,usSteps,bar,US_N,shuf,usActors,R,clanSupport,court,US_COST,qtOf,qtSentence,qtAdd,kType,tmOf,home,homeP,PROV,US_START,usTarget,pmOpen,ARMY,thanHolder,elderOf,kin,relOf,isHead,canPunish,VWORK,vlv,ensurePersona,axv,VICES,rule,addHabit,HABITS,isVice,dropHabit,TK,tierIdx,married,KIN_N,FAME_SELF,cutVice,fx,shiftAx,VTXT,tsum,ledAdd,memAdd,yrs,qtDismiss,qtConfiscate,QT,die,LAWM,memHas,ROLES,stAge,ageEff,stfSnap,stfRemove,BIZ,stfEvent,STACC,stfHazard,BIZX,pick,wealth,giftRecent,M,save,vget,FAR_RE,BRK100,hashN,gateCap,charge,BRK_MID,SN,window,nextGate,hardCap,has,addTrait,achieve,dynEns,provN,relW,mkGiven,SURN,FACK,famProvs,inKinh,baseFollow,mkCfg,FM_CAP,projOf,projAc,wildAcres,projDef,projCost,projLed,projK,projN,projCap,HOUSE_DEF,termYears,house,hdef,relBase,houseName,clanSucc,w_news,hnear,outsiderName,w_mo,NEAR_MO,w_closed,SEATS,w_clans,I,hinfo,HOUSE_TIER,REGIONS,houseRelTxt,staffEff,skv,viceWork,offV,season,thanHas,staffTick,raiseReq,month,relJob,relNames,jobM,BM_NEED,JOBS,qlOf,QL_NEED,ownPerson,fundGet,stHealthTxt,ROLE_ST,bizOwnName,expandWhy,WPOL,bizHH,mgrWhy,jobName,MGR_QL,render,modalOpen,hirePopup,confirmBox,expandBiz,sellBiz,becomeChu,qtH,facN,CRIME_N,clanQuan,courtTick,mkStaff,wageFor,prob,popOpt,runOpt,letterAdd,letterLvEv,stt,AXKW,kidsOf,newBranch,ENGX,AUTO_K,vioOf,ruleG,obey,optOk,optTook,ruleHit,bizOf,wishOf,meets,jobFit,passion,interviewPopup,pathPopup,working,JOBMETA,growStat,gbItems,meta,U2,seatOfC,GPK,rinfo,w_genClan,LED_CAP,memP,mFind,LAB_RULES,MEM_CAP,ARC,arcSt,metaFlag,houseAlly,vilQuan,vilFighters,kPow,vAdd,KIEN,DUY,vWPick,KPOW,D_ok,vilReady,VBR,pickWho,routes,KRANK,cardInfo,avatarSVG,npGet,ID_N,ID_P,npCard,TRAITS,axLabels,setLabel,expressed,innateMap,innateGenes,catchUpYoung,capOf,viceAlert,BORDER,VILL63,w_sea,homeNat,NAT,w_rel,pairName63,DIS,disActive,clanLv,mmt,COMPOUND_SUR,HOUSE_TITLE,CTR63,cHeadFull,cname,GOODS,locP,mk,moveBlock,locName,w_label,dateStr,w_clan,giftPopup,giftNorm,cnameU,w_wealthTxt,NPCJ63,npcLv,w_kidJob,CJOB63,mkMatch,mkSpouse,marryOut,w_ensure,expenses,headBSync,w633Month,ctierC,relation,selfPerks,TUOC,ctChips,isOff,awayText,realTraits,traitChip,habChips,viceChips,axChips,statBlock,STATS,natOf,awayFromHome,whereP,keepTxt,offOf,CLANOFF,obeyWord,willTxt,thoughts,income,sideIncome,postOf,QST_N,selfEmp,pieceJob,nextReq,SCHOOL,bigAvail,BIGS,promoWhy,canOwn,canOpenAny,bizSkillWhy,OFFJ,EXAM_N,prefFocus,sideInc,FOCUS,affordFocus,focusCost,focusHold,loveNow,remarryOk,HOMES,hhCount,loveWord,wantsKid,spList,spTag,relWord,hKeep,mmn,viceOf,viceBy,SM,earnOf,mapSVG,tierName,tierScore,fameWhy,famLuck,TUOC_CONG,TIER_GATE,perksCard,thoiTheCard,famCard,usCard,wpCard,courtCard,CTRL_N,ctrlLv,uyWord,ensureEcon,EXPECT,econEst,clanKeeps,FLOWN,hhExpense,homeSVG,LIFE,GOP,clanFormed,offHolder,offOk,branches,branchLeader,vacantHomes,bookSweep,booksOf,landTotal,farmArea,clrN,projUsedAc,allocated,CROPS,landRight,landCost,toEst,TOLV,REG,projCard,priceOf,maxTrips,inPost,DX,seatWh,followers,seatTm,seatName,rankTxt,phTxt,OFFICES,RANKS,SALARY,offState,w_provPanel,w_situation,bizCalc,bizStaffInfo,clanTuoc,RULEREQ,RULEX_CONFLICT,vioAdd,RULE_HATE,dropRule,addRule,houseSur,npAge,npNew,FUNRE,CTX,protect,laborOk,ctStat,STITLE,ctRank,confer,ctEvents,CT_P,uid,rollGenes,rollTraitGenes,randomTraits,pot,innateStats,ensureNat,rollHealthTitle,NPC_TC,sphAdd,inlawLink,MS,STARTJOBS,jobOk,fitPick,setLove,usedGivens,MMID,FMID,MGIV,FGIV,standOf,miLoss,MTAL,innate,mjobFor,setNpcJob,STF_KEY,staffInit,KT_N,famEnsure,crRes,famPerson,ERA_A,ERA_B,famReign,dynSnap,later,crMonth,kingT,fundOf,kidCap},yearly:ENGX.yearly,monthly:ENGX.monthly,rai:ENGX.rai,slot:ENGX.slot,fn:ENGX.fn};(window.ENGX||[]).forEach(f=>{try{f(X)}catch(e){console.error(e)}});Object.assign(G._adm,ENGX.fn)} /* d9.10: nạp engine-x.js */
+{const X={get S(){return S},R,chance,log,alive,inClan,P,head,later,enqueue,mm,mmF,nameOf,shuf,pick,clamp,provN,qtLog,age,fx,esc,money,dateStr,openModal,closeModal,infoPopup,inKinh,BIGS,get M(){return M},get EVENTS(){return EVENTS},get EVMAP(){return EVMAP},get DRY(){return DRY},get RELTR(){return RELTR},get mapProv(){return mapProv},get mapSel(){return mapSel},get qKind(){return qKind},get qOpenB(){return qOpenB},get qOpenT(){return qOpenT},get qProv(){return qProv},EC:{assignPost,holderNp,rivalNote,seatCands,bacOf,tigOk,barReason,kinPosts,myAb,gnTien,GIA_NHAN,discharge,nhaKinhHop,HOMES,homeWhy,incThem,voThiNhanh,isCtrl,retirePopup,ARMY_TRI,TUOC_PAY,tuocCheck,tuocNote,startMove,kidsOf,placeOf,matchmaker,mkGiven,nextPopup,truongO,tenTruong,dutTinh,schoolAuto,homeCost,homeUp,traders,mainHH,alive,inClan,isCtrl,esc,HH,P,RULES,chance,nextPopup,money,mm,enqueue,head,G,addRel,leaveSeat,setJob,addStat,log,nameOf,choicePopup,dOf,tuocCheck,cf,landDelta,age,WP,openModal,metaEnd,qtLog,infoPopup,gbLine,finishGame,tierNow,clamp,memSet,hdrEv,TIERS,famLine,closeModal,projOn,inheritTitle,inMain,fmt,fundAdd,spouseOf,gameOver,usU,usSteps,bar,US_N,shuf,usActors,R,clanSupport,court,US_COST,qtOf,qtSentence,qtAdd,kType,tmOf,home,homeP,PROV,US_START,usTarget,pmOpen,ARMY,thanHolder,elderOf,kin,relOf,isHead,canPunish,VWORK,vlv,ensurePersona,axv,VICES,rule,addHabit,HABITS,isVice,dropHabit,TK,tierIdx,married,KIN_N,FAME_SELF,cutVice,fx,shiftAx,VTXT,tsum,ledAdd,memAdd,yrs,qtDismiss,qtConfiscate,QT,die,LAWM,memHas,ROLES,stAge,ageEff,stfSnap,stfRemove,BIZ,stfEvent,STACC,stfHazard,BIZX,pick,wealth,giftRecent,M,save,vget,FAR_RE,BRK100,hashN,gateCap,charge,BRK_MID,SN,window,nextGate,hardCap,has,addTrait,achieve,dynEns,provN,relW,mkGiven,SURN,FACK,famProvs,inKinh,baseFollow,mkCfg,FM_CAP,projOf,projAc,wildAcres,projDef,projCost,projLed,projK,projN,projCap,HOUSE_DEF,termYears,house,hdef,relBase,houseName,clanSucc,w_news,hnear,outsiderName,w_mo,NEAR_MO,w_closed,SEATS,w_clans,I,hinfo,HOUSE_TIER,REGIONS,houseRelTxt,staffEff,skv,viceWork,offV,season,thanHas,staffTick,raiseReq,month,relJob,relNames,jobM,BM_NEED,JOBS,qlOf,QL_NEED,ownPerson,fundGet,stHealthTxt,ROLE_ST,bizOwnName,expandWhy,WPOL,bizHH,mgrWhy,jobName,MGR_QL,render,modalOpen,hirePopup,confirmBox,expandBiz,sellBiz,becomeChu,qtH,facN,CRIME_N,clanQuan,courtTick,mkStaff,wageFor,prob,popOpt,runOpt,letterAdd,letterLvEv,stt,AXKW,kidsOf,newBranch,ENGX,AUTO_K,vioOf,ruleG,obey,optOk,optTook,ruleHit,bizOf,wishOf,meets,jobFit,passion,interviewPopup,pathPopup,working,JOBMETA,growStat,gbItems,meta,U2,seatOfC,GPK,rinfo,w_genClan,LED_CAP,memP,mFind,LAB_RULES,MEM_CAP,ARC,arcSt,metaFlag,houseAlly,vilQuan,vilFighters,kPow,vAdd,KIEN,DUY,vWPick,KPOW,D_ok,vilReady,VBR,pickWho,routes,KRANK,cardInfo,avatarSVG,npGet,ID_N,ID_P,npCard,TRAITS,axLabels,setLabel,expressed,innateMap,innateGenes,catchUpYoung,capOf,viceAlert,BORDER,VILL63,w_sea,homeNat,NAT,w_rel,pairName63,DIS,disActive,clanLv,mmt,COMPOUND_SUR,HOUSE_TITLE,CTR63,cHeadFull,cname,GOODS,locP,mk,moveBlock,locName,w_label,dateStr,w_clan,giftPopup,giftNorm,cnameU,w_wealthTxt,NPCJ63,npcLv,w_kidJob,CJOB63,mkMatch,mkSpouse,marryOut,w_ensure,expenses,headBSync,w633Month,ctierC,relation,selfPerks,TUOC,ctChips,isOff,awayText,realTraits,traitChip,habChips,viceChips,axChips,statBlock,STATS,natOf,awayFromHome,whereP,keepTxt,offOf,CLANOFF,obeyWord,willTxt,thoughts,income,sideIncome,postOf,QST_N,selfEmp,pieceJob,nextReq,SCHOOL,bigAvail,BIGS,promoWhy,canOwn,canOpenAny,bizSkillWhy,OFFJ,EXAM_N,prefFocus,sideInc,FOCUS,affordFocus,focusCost,focusHold,loveNow,remarryOk,HOMES,hhCount,loveWord,wantsKid,spList,spTag,relWord,hKeep,mmn,viceOf,viceBy,SM,earnOf,mapSVG,tierName,tierScore,fameWhy,famLuck,TUOC_CONG,TIER_GATE,perksCard,thoiTheCard,famCard,usCard,wpCard,courtCard,CTRL_N,ctrlLv,uyWord,ensureEcon,EXPECT,econEst,clanKeeps,FLOWN,hhExpense,homeSVG,LIFE,GOP,clanFormed,offHolder,offOk,branches,branchLeader,vacantHomes,bookSweep,booksOf,landTotal,farmArea,clrN,projUsedAc,allocated,CROPS,landRight,landCost,toEst,TOLV,REG,projCard,priceOf,maxTrips,inPost,DX,seatWh,followers,seatTm,seatName,rankTxt,phTxt,OFFICES,RANKS,SALARY,offState,w_provPanel,w_situation,bizCalc,bizStaffInfo,clanTuoc,RULEREQ,RULEX_CONFLICT,vioAdd,RULE_HATE,dropRule,addRule,houseSur,npAge,npNew,FUNRE,CTX,protect,laborOk,ctStat,STITLE,ctRank,confer,ctEvents,CT_P,uid,rollGenes,rollTraitGenes,randomTraits,pot,innateStats,ensureNat,rollHealthTitle,NPC_TC,sphAdd,inlawLink,MS,STARTJOBS,jobOk,fitPick,setLove,usedGivens,MMID,FMID,MGIV,FGIV,standOf,miLoss,MTAL,innate,mjobFor,setNpcJob,STF_KEY,staffInit,KT_N,famEnsure,crRes,famPerson,ERA_A,ERA_B,famReign,dynSnap,later,crMonth,kingT,fundOf,kidCap},yearly:ENGX.yearly,monthly:ENGX.monthly,rai:ENGX.rai,slot:ENGX.slot,fn:ENGX.fn};(window.ENGX||[]).forEach(f=>{try{f(X)}catch(e){console.error(e)}});Object.assign(G._adm,ENGX.fn)} /* d9.10: nạp engine-x.js */
 /* d.1.5.83 (chủ dự án 3/12: nâng admin để định đoạt ván và test sâu): bộ công cụ cho admin.js */
 G._adm.tool={
   seatName:k=>{try{return seatName(k)}catch(e){return k}},

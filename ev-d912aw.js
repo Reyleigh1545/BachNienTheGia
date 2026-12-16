@@ -8,6 +8,8 @@ const T=d=>d&&d.npc?G.tie.get(d.npc):null;const nm=n=>esc(n?n.n:'người ấy')
 const ax=(n,k)=>G.npc.ax(n,k);
 const addVai=(n,v)=>{if(n&&!n.vai.includes(v)){n.vai.push(v);n.vaiTxt=n.vai.map(x=>G.tie.VAI[x]||x).join(', ')}};
 const delVai=(n,v)=>{if(n){n.vai=n.vai.filter(x=>x!==v);n.vaiTxt=n.vai.map(x=>G.tie.VAI[x]||x).join(', ')}};
+const le=(n,v,s)=>window.BN_LE_QUEN&&window.BN_LE_QUEN(n)?Math.max(s*1000,m(v)):m(v); /* d.1.5.142 (Tin 87) */
+const payD=(l,v,o)=>Object.assign({l:`${l} (${FM(v)})`,c:()=>G.money()>=v},o);
 const pay=(l,v,o)=>Object.assign({l:`${l} (${FM(m(v))})`,c:()=>G.money()>=m(v)},o);
 const gone=()=>[{l:'Thôi',f:()=>''}];
 const NP=o=>Object.assign({tags:{},k:'Người quen',fixed:1,head:0,ms:1},o);
@@ -22,7 +24,7 @@ NP({id:'np_thanh_dat',t:'Người quen đổi đời',
   const past=n.past&&n.past.length?` Ai cũng biết ${nm(n)} ${esc((n.past[0].x||'').toLowerCase())}.`:'';
   return `${nm(n)}, ${esc(n.nghe)}, ${what}, ghé thăm ${N(c)}. Người ấy vốn ${esc(G.npc.desc(n))}; hôm nay ${esc(manner(n))}.${past}`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
-  pay('Chúc mừng, tặng một món lễ',4,{f:c=>{G.tie.rel(n,14,'được chúc mừng khi đổi đời');if(ax(n,'rong')>=55&&chance(0.5))G.tie.later(n,c,'tie_quy_nhan_giup',R(18,60),{});return `${nm(n)} nhận lễ, cười thật tươi và nhắc: ${ax(n,'thanh')>=55?'"Có gì cần cứ nói, tôi không quên nhà mình".':'"Rồi sẽ có dịp".'}`+fx(c,{money:-m(4),tam:3,qh:[n.n,14]})}}),
+  payD('Chúc mừng, tặng một món lễ',le(n,4,40),{f:c=>{G.tie.rel(n,14,'được chúc mừng khi đổi đời');if(ax(n,'rong')>=55&&chance(0.5))G.tie.later(n,c,'tie_quy_nhan_giup',R(18,60),{});return `${nm(n)} nhận lễ, cười thật tươi và nhắc: ${ax(n,'thanh')>=55?'"Có gì cần cứ nói, tôi không quên nhà mình".':'"Rồi sẽ có dịp".'}`+fx(c,{money:-le(n,4,40),tam:3,qh:[n.n,14]})}}),
   {l:'Nhờ giúp một việc',r:[{_g:1,eq:0.6,khau:0.5},pr(46,n,(ax(n,'rong')-50)/3+(n.rel||0)/4)],y:c=>{G.tie.rel(n,8,'giúp việc khi đổi đời');addVai(n,'quy_nhan');return `${nm(n)} nhận lời ngay. Có thế trong tay, ông giải quyết trong một buổi việc mà nhà mình lo cả năm.`+fx(c,{money:m(R(8,16)),bonus:0.05,fav:1,eq:1,tam:3,qh:[n.n,8]})},n:c=>{G.tie.rel(n,-10,'bị nhờ vả khi vừa đổi đời');return `${nm(n)} lảng sang chuyện khác, rồi tiễn khách sớm. Mình thấy mình nhờ quá vội${ax(n,'rong')<=40?', nhất là với một người vốn ích kỷ':''}.`+fx(c,{tam:-3,eq:-1,qh:[n.n,-10]})}},
   {l:'Khuyên giữ mình, đừng kiêu',r:[{_g:1,eq:0.8,tri:0.3},pr(50,n,(ax(n,'diem')-50)/3)],y:c=>{G.tie.rel(n,16,'nghe lời khuyên giữ mình');if(n.sub)n.sub.tv=Math.max(5,n.sub.tv-3);return `${nm(n)} im lặng một lúc, rồi gật: "Chỉ người nhà mình mới nói thẳng thế". Từ đó ông giữ nếp sống khiêm tốn hơn.`+fx(c,{eq:2,tam:3,qh:[n.n,16]})},n:c=>{G.tie.rel(n,-6,'bị nhắc nhở khi đang đắc ý');return `${nm(n)} nhăn mặt, cho rằng nhà mình ghen tị. Câu chuyện nguội nhanh.`+fx(c,{tam:-2,qh:[n.n,-6]})}},
   {l:'Giữ khoảng cách, không nhờ vả gì',f:c=>{G.tie.rel(n,-3,'giữ khoảng cách khi đổi đời');return `Hai bên chuyện trò khách sáo rồi chia tay. Người ngoài thấy nhà mình không chạy theo kẻ có thế, nể.`+fx(c,{liem:2,fame:1,tam:1,qh:[n.n,-3]})}}]}}),
@@ -38,10 +40,10 @@ NP({id:'np_sa_co',t:'Người quen sa sút',
 /* ============ NPC báo ơn ============ */
 NP({id:'np_bao_an',t:'Người nhớ ơn trở lại',
  x:(c,d)=>{const n=T(d);if(!n)return 'Có người đến tạ ơn.';return `${nm(n)}, ${esc(n.nghe)}, nay ${n.tier>=3?'đã khá giả':'tuy chưa dư dả'}, đến nhà ${N(c)} với một tấm lòng: "Ơn xưa tôi chưa trả". Ông ${ax(n,'thanh')>=60?'nói rất thật':'nói nhiều lời hoa mỹ'}. Cả đời ông, từ lúc ${esc(((n.past&&n.past[0])?n.past[0].x:'quen biết nhà').toLowerCase())}, nhà mình là một mốc lớn.`},
- o:(c,d)=>{const n=T(d);if(!n)return gone();const big=m(R(16,34)*(0.6+ax(n,'rong')/100));return [
+ o:(c,d)=>{const n=T(d);if(!n)return gone();const big=m((n.tier>=3?R(16,34):n.tier>=2?R(9,18):R(3,8))*(0.6+ax(n,'rong')/100));return [
   {l:'Nhận lễ, giữ tình',f:c=>{G.tie.rel(n,10,'đã tạ ơn');G.tie.on(n,-6);return `${nm(n)} ra về nhẹ lòng, hẹn còn lui tới.`+fx(c,{money:big,tam:3,qh:[n.n,10]})}},
   {l:'Từ chối, bảo coi như duyên phận',r:[{eq:1.1,mi:0.3},58],y:c=>{G.tie.rel(n,28,'nhà không lấy gì');G.tie.on(n,-6);addVai(n,'ban_than');G.tie.later(n,c,'tie_ban_nho',R(36,108),{});return `${nm(n)} sững người, rồi cúi chào thật sâu: ${ax(n,'thanh')>=55?'từ nay nhà mình là người ruột thịt của ông.':'ông ghi nhớ.'}`+fx(c,{eq:2,tam:5,cfame:2,qh:[n.n,28]})},n:c=>{G.tie.rel(n,-6,'bị từ chối tạ ơn');return `${nm(n)} nhìn như bị coi thường, để lễ lại rồi đi.`+fx(c,{money:big,tam:-1,qh:[n.n,-6]})}},
-  {l:'Nhờ một việc đáng giá',f:c=>{G.tie.on(n,-6);if(n.tier>=3||n.sk.ql>=60){addVai(n,'quy_nhan');return `${nm(n)} nhận lời ngay, vì ${ax(n,'thanh')>=55?'ông là người trọng chữ tín':'ông muốn hết nợ này cho gọn'}. Việc ấy mở thêm một cánh cửa.`+fx(c,{bonus:0.06,eq:1,qh:[n.n,6]})+(G.tie.rel(n,6,'nhờ việc'),'')}G.tie.rel(n,4,'nhờ việc');return `${nm(n)} cố hết sức nhưng thân phận có hạn, chỉ giúp được chút ít.`+fx(c,{money:big,qh:[n.n,4]})}},
+  {l:'Nhờ một việc đáng giá',f:c=>{G.tie.on(n,-6);if(n.tier>=3||n.sk.ql>=60){addVai(n,'quy_nhan');return `${nm(n)} nhận lời ngay, vì ${ax(n,'thanh')>=55?'ông là người trọng chữ tín':'ông muốn hết nợ này cho gọn'}. Việc ấy mở thêm một cánh cửa.`+fx(c,{bonus:0.06,eq:1,qh:[n.n,6]})+(G.tie.rel(n,6,'nhờ việc'),'')}G.tie.rel(n,4,'nhờ việc');return `${nm(n)} cố hết sức nhưng thân phận có hạn, không lo nổi việc ấy, đành gom ít bạc gửi sang cho phải đạo.`+fx(c,{money:big,qh:[n.n,4]})}},
   {l:'Nhờ ông đỡ đầu việc học cho một người trẻ trong nhà',c:()=>G.kinList(c,p=>G.age(p)<=22).length>0,f:c=>{G.tie.on(n,-6);G.tie.rel(n,14,'đỡ đầu việc học');G.pickKin(c,{eyebrow:'Người nhớ ơn',title:'Ai được đỡ đầu',text:`${esc(n.n)} nhận đỡ đầu cho người trẻ được chọn: lo sách vở, dẫn đến gặp người giỏi.`,filter:p=>G.age(p)<=22,cb:w=>{G.addStat(w,'tri',R(3,5));G.addStat(w,'eq',2);return `${nm(n)} lo cho ${esc(w.given)} đến nơi đến chốn, ${ax(n,'rong')>=55?'còn tặng thêm sách quý':'cũng không để thiếu thốn'}.`+fx(w,{tri:3,eq:2,tam:4})}});return ''}}]}}),
 /* ============ NPC báo thù ============ */
 NP({id:'np_bao_thu',t:'Mối oán cũ trỗi dậy',
@@ -57,9 +59,9 @@ NP({id:'np_bao_thu',t:'Mối oán cũ trỗi dậy',
 NP({id:'np_cuoi_hoi',t:'Người quen lấy vợ lấy chồng',
  x:(c,d)=>{const n=T(d);if(!n)return 'Có người quen mời dự cưới.';return `${nm(n)}, ${esc(n.nghe)}, sắp ${n.g==='nam'?'cưới vợ':'lấy chồng'}, cho người mời ${N(c)} đến dự. Cả nhà bàn nhau nên đi thế nào.`},
  o:(c,d)=>{const n=T(d);if(!n)return gone();return [
-  pay('Đến dự và tặng lễ',5,{f:c=>{G.tie.rel(n,16,'dự cưới');return `Tiệc cưới vui, ${nm(n)} nhớ mãi người đến dự. ${ax(n,'hd')>=55?'Ông giới thiệu nhà mình với cả họ nhà bên kia.':''}`+fx(c,{money:-m(5),tam:3,cfame:1,qh:[n.n,16]})}}),
+  payD('Đến dự và tặng lễ',le(n,5,40),{f:c=>{G.tie.rel(n,16,'dự cưới');return `Tiệc cưới vui, ${nm(n)} nhớ mãi người đến dự. ${ax(n,'hd')>=55?'Ông giới thiệu nhà mình với cả họ nhà bên kia.':''}`+fx(c,{money:-le(n,5,40),tam:3,cfame:1,qh:[n.n,16]})}}),
   {l:'Nhờ ông bà giới thiệu một mối duyên cho người trẻ trong nhà',c:()=>G.kinList(c,p=>G.age(p)>=17&&G.age(p)<=32&&!p.spouse).length>0,f:c=>{G.tie.rel(n,10,'được nhờ mối');G.pickKin(c,{eyebrow:'Dự cưới',title:'Ai được giới thiệu',text:'Người được chọn sẽ gặp vài người đáng quen trong tiệc cưới.',filter:p=>G.age(p)>=17&&G.age(p)<=32&&!p.spouse,cb:w=>{w.duyen=Math.min(100,(w.duyen||50)+R(6,12));G.addStat(w,'tam',5);return `${esc(w.given)} gặp được vài người đáng quý ở tiệc cưới, ${ax(n,'hd')>=55?'nhờ nhà bên kia ra sức nối':'tuy chưa chắc duyên'}. Chữ duyên tăng thêm.`+fx(w,{tam:5})}});return ''}},
-  pay('Cử người nhà dự thay, gửi lễ nhỏ',1.5,{f:c=>{G.tie.rel(n,6,'cử người dự thay');return `Người nhà đi thay, ${nm(n)} ${ax(n,'rong')>=50?'thông cảm':'có hơi phật ý'}.`+fx(c,{money:-m(1.5),qh:[n.n,6]})}}),
+  payD('Cử người nhà dự thay, gửi lễ nhỏ',le(n,1.5,20),{f:c=>{G.tie.rel(n,6,'cử người dự thay');return `Người nhà đi thay, ${nm(n)} ${ax(n,'rong')>=50?'thông cảm':'có hơi phật ý'}.`+fx(c,{money:-le(n,1.5,20),qh:[n.n,6]})}}),
   {l:'Không đi',f:c=>{G.tie.rel(n,-10,'không dự cưới');return `${nm(n)} nghe tin nhà không đến, ${ax(n,'rong')>=55?'chỉ thở dài':'ghi nhớ trong lòng'}.`+fx(c,{tam:-1,qh:[n.n,-10]})}}]}}),
 /* ============ NPC qua đời ============ */
 NP({id:'np_qua_doi',t:'Tin người quen mất',

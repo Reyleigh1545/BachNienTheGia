@@ -36,14 +36,14 @@ ev('wlo_buon','Thương đoàn ghé qua',(c,d,o)=>{const n=npc(c,d,o);return `M�
 ev('wlo_quan','Quan mới đi nhậm chức qua',(c,d,o)=>{const n=npc(c,d,o);const tg=window.D.OFFICES[o.key.split('|')[0]];return `Kiệu quan và đoàn tùy tùng đi ngang khu nhà mình. Người ngồi kiệu là ${ten(n)}, đang trên đường từ ${tenP(o.tu)} tới ${tenP(o.muc)} nhậm chức ${esc(tg?tg.n:'quan')}.`},
  (c,d,o)=>{const n=npc(c,d,o);const v=m(5);const L=[
   {l:`Ra đón ở đầu đường, biếu lễ đi đường (${FM(v)})`,c:()=>co(v),f:cc=>`${ten(n)} nhận lễ, hỏi tên họ nhà mình.`+fx(cc,Object.assign({money:-v},rel(n,15,'đón đường biếu lễ')))},
-  {l:'Mời quan dừng chân nghỉ ngựa, trò chuyện',r:[{_g:1,eq:0.6,mi:0.4},55],y:cc=>`Hai bên trò chuyện hợp chuyện, ${ten(n)} hẹn có dịp sẽ thư từ.`+fx(cc,Object.assign({money:-m(1),fame:3},rel(n,12,'mời nghỉ chân'))),n:cc=>'Quan đi vội, chỉ gật đầu rồi lên kiệu.'+fx(cc,{money:-m(1)})},
+  {l:'Mời quan dừng chân nghỉ ngựa, trò chuyện',gia:1,r:[{_g:1,eq:0.6,mi:0.4},55],y:cc=>`Hai bên trò chuyện hợp chuyện, ${ten(n)} hẹn có dịp sẽ thư từ.`+fx(cc,Object.assign({money:-m(1),fame:3},rel(n,12,'mời nghỉ chân'))),n:cc=>'Quan đi vội, chỉ gật đầu rồi lên kiệu.'+fx(cc,{money:-m(1)})},
   {l:'Đứng xem như mọi người',f:cc=>'Đoàn kiệu đi qua trong tiếng chiêng mở đường.'}];
   if(c.job==='quan'&&c.seat)L.splice(2,0,{l:'Lấy danh nghĩa đồng liêu ra chào',f:cc=>'Hai bên chào nhau theo lễ đồng triều.'+fx(cc,rel(n,8,'đồng liêu chào đường'))});return L}),
 /* ---------- sứ đoàn ---------- */
 ev('wlo_su','Sứ đoàn đi ngang',(c,d,o)=>{const n=npc(c,d,o);return `Sứ đoàn ${tenN(o.nuoc)} đi lên kinh, nghỉ lại ở khu nhà mình. Chánh sứ là ${ten(n)}. Tùy tùng mang theo nhiều thổ sản lạ, người trong khu kéo tới xem.`},
  (c,d,o)=>{const n=npc(c,d,o);const v=m(6);const L=[
   {l:`Đổi mua thổ sản của tùy tùng (${FM(v)})`,c:()=>co(v),r:[{_g:1,tri:0.5,eq:0.5},50],y:cc=>`Mua được món hàng lạ, có người trả giá gấp rưỡi.`+fx(cc,{money:Math.round(v*0.5)}),n:cc=>'Hàng lạ nhưng không ai mua lại, đành để trong nhà.'+fx(cc,{money:-Math.round(v*0.5)})},
-  {l:'Mời chánh sứ dùng trà',r:[{_g:1,eq:0.6,mi:0.4},50],y:cc=>`${ten(n)} kể nhiều chuyện ở ${tenN(o.nuoc)}.`+fx(cc,Object.assign({money:-m(1),fame:4,tri:1},rel(n,12,'mời trà'))),n:cc=>'Hai bên bất đồng ngôn ngữ, buổi trà ngượng ngập.'+fx(cc,{money:-m(1),tam:-2})},
+  {l:'Mời chánh sứ dùng trà',gia:1,r:[{_g:1,eq:0.6,mi:0.4},50],y:cc=>`${ten(n)} kể nhiều chuyện ở ${tenN(o.nuoc)}.`+fx(cc,Object.assign({money:-m(1),fame:4,tri:1},rel(n,12,'mời trà'))),n:cc=>'Hai bên bất đồng ngôn ngữ, buổi trà ngượng ngập.'+fx(cc,{money:-m(1),tam:-2})},
   {l:'Tránh xa, sợ dính chuyện với người ngoại quốc',f:cc=>'Nhà đóng cửa tới khi sứ đoàn đi.'}];
   const tt=G.alive().filter(p=>G.inClan(p)&&!p.away&&G.age(p)>=16&&(p.tri||0)>=75).sort((a,b)=>b.tri-a.tri)[0];
   if(tt)L.splice(2,0,{l:`Để ${tt.given} xin theo làm người viết thư, thông ngôn một chặng`,r:[{_g:1,tri:0.8,eq:0.3},48],y:cc=>`${esc(tt.given)} làm việc chu đáo, được chánh sứ trả công và khen.`+fx(tt,Object.assign({purse:m(3),fame:6,tri:1},rel(n,15,'giúp việc sứ đoàn'))),n:cc=>`${esc(tt.given)} viết sai một chữ trong thư, bị trách nặng lời.`+fx(tt,{tam:-5,fame:-2})});return L}),
@@ -57,7 +57,7 @@ ev('wlo_cuop','Toán cướp đi ngang',(c,d,o)=>{const n=npc(c,d,o);const f=FZ(
 /* ---------- đệ tử phái ---------- */
 ev('wlo_phai','Đệ tử môn phái đi ngang',(c,d,o)=>{const n=npc(c,d,o);const f=FZ(o);return `Mấy đệ tử ${f?esc(f.n):'một môn phái'} ${esc(o.viec||'đi việc phái')}, nghỉ chân ở khu nhà mình. Người dẫn đầu là ${ten(n)}, tay cầm kiếm, nói năng khá lễ độ.`},
  (c,d,o)=>{const n=npc(c,d,o);const f=FZ(o);const tre=G.alive().filter(p=>G.inClan(p)&&!p.away&&G.age(p)>=14&&G.age(p)<=30&&!p.seat).sort((a,b)=>(b.vo||0)-(a.vo||0))[0];const v=m(3);const L=[
-  {l:'Mời cơm, hỏi chuyện giang hồ',f:cc=>`${ten(n)} cảm ơn, nói sẽ kể lại với sư môn.`+fzRel(f,5)+fx(cc,Object.assign({money:-m(1)},rel(n,10,'mời cơm')))},
+  {l:'Mời cơm, hỏi chuyện giang hồ',gia:1,f:cc=>`${ten(n)} cảm ơn, nói sẽ kể lại với sư môn.`+fzRel(f,5)+fx(cc,Object.assign({money:-m(1)},rel(n,10,'mời cơm')))},
   {l:'Giữ khoảng cách, tránh dây vào chuyện giang hồ',f:cc=>'Đệ tử phái nghỉ một đêm rồi đi.'}];
   if(tre){L.splice(1,0,{l:`Để ${tre.given} xin thử vài đường`,r:[{_g:1,vo:1},40],y:cc=>`${esc(tre.given)} đỡ được ba chiêu, ${ten(n)} gật gù khen.`+fzRel(f,6)+fx(tre,Object.assign({vo:1,fame:4},rel(n,8,'thử võ'))),n:cc=>`${esc(tre.given)} ngã sấp sau một chiêu, cả xóm cười.`+fx(tre,{tam:-4,vo:1})});
     L.splice(2,0,{l:`Biếu lộ phí, nhờ chỉ điểm cho ${tre.given} vài ngày (${FM(v)})`,c:()=>co(v),f:cc=>`${ten(n)} ở lại ba ngày chỉ dạy.`+fzRel(f,4)+fx(tre,{vo:2})+fx(cc,Object.assign({money:-v},rel(n,6,'nhờ chỉ điểm')))})}return L}),

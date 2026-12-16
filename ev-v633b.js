@@ -115,7 +115,7 @@ H('vu',{id:'h_vu_cauthan',t:'Cô Thanh Vân đối thơ kén chồng',hw:0.6,hcd
  o:c=>{const k=daughter(S().w.houses.vu,19,29);if(!k)return [{l:'Thôi',f:()=>''}];return [
   {l:'Đối ba vế đối',r:RR({tri:1,eq:0.4},0.35),y:c=>{wedKid(c,'vu',k,{main:'tri',traits:['thongminh'],job:'noi'});return `Đến vế thứ ba, cô ngẩng lên nhìn. Vũ Thượng thư đứng sau bình phong khẽ nói: "Được." Hai nhà thành thân, tiệc cưới có cả quan bộ Lại đến chung vui.`+hr('vu',20)+fx(c,{fame:8,cfame:3,tam:10,tri:2})},
    n:c=>`Vế thứ hai ${N(c)} bí, cô mỉm cười: "Đọc thêm vài năm nữa." Nhưng câu nói ấy không có ý chê.`+hr('vu',3)+fx(c,{tam:-4,tri:1})},
-  {l:'Mang lễ vật xin gặp cha cô trước',c:()=>G.money()>=m(25),f:c=>`Thượng thư không nhận lễ, chỉ ra đề thi một bài. ${N(c)} làm xong, ông đọc rất lâu rồi bảo: "Chờ thêm một năm."`+hr('vu',4)+fx(c,{money:-m(25),tri:1,tam:-1})},
+  {l:'Mang lễ vật xin gặp cha cô trước',gia:25,c:()=>G.money()>=m(25),f:c=>`Thượng thư cho người cất lễ, rồi ra đề thi một bài. ${N(c)} làm xong, ông đọc rất lâu rồi bảo: "Chờ thêm một năm."`+hr('vu',9)+fx(c,{money:-m(25),tri:1,tam:-1})},
   {l:'Đến xem, không thử',f:c=>`Cô ấy đối đáp hay làm cả sân nức nở khen. ${N(c)} ra về, có người trầm trồ nhìn theo.`+fx(c,{tam:1})}]}}),
 H('vu',{id:'h_vu_giaothu',t:'Mời dạy con em Vũ phủ',hw:0.7,hcd:96,hwho:p=>age(p)>=24&&age(p)<=58&&!p.away&&((p.job==='su'&&p.lv>=2)||(p.tri>=75&&p.degree>=1)),hc:(c,h)=>h.rel>=15,
  x:c=>`${hn('vu')} cần một người thầy giỏi dạy cho cháu nội mùa hè này. Nghe tiếng ${N(c)} dạy học có nghề, ông gửi thư mời, hứa trả hậu.`,
@@ -163,7 +163,7 @@ H('duong',{id:'h_du_cuoi',t:'Cô Tuệ Lâm tìm người cùng nghề',hw:0.6,h
  o:c=>{const k=daughter(S().w.houses.duong,22,33);if(!k)return [{l:'Thôi',f:()=>''}];return [
   {l:'Đến xin thử một ca khó cùng cô',r:RR({tri:1,eq:0.5,diem:0.3},0.4),y:c=>{wedKid(c,'duong',k,{main:'tri',traits:['thongminh'],job:'y'});return `Hai người cùng chữa một ca sốt rét lâu năm, đến sáng thì bệnh nhân hạ sốt. Cô Dương cười: "Người này ở được với tôi." Hai nhà thành thân.`+hr('duong',20)+fx(c,{fame:7,cfame:3,tam:10,tri:2,m:6})},
    n:c=>`${N(c)} không bắt được mạch, bệnh nhân vẫn sốt. Cô Dương lặng lẽ tự tay làm tiếp. Chuyện không thành nhưng cô không chê.`+hr('duong',3)+fx(c,{tam:-5,m:3})},
-  {l:'Mang lễ đến xin ra mắt',c:()=>G.money()>=m(25),f:c=>`Ông Dương nhận lễ nhưng bảo: "Trước hết phải xem tay nghề." ${N(c)} được hẹn lại sang năm.`+hr('duong',3)+fx(c,{money:-m(25),tam:-1})},
+  {l:'Mang lễ đến xin ra mắt',gia:25,c:()=>G.money()>=m(25),f:c=>`Ông Dương nhận lễ nhưng bảo: "Trước hết phải xem tay nghề." ${N(c)} được hẹn lại sang năm.`+hr('duong',3)+fx(c,{money:-m(25),tam:-1})},
   {l:'Chúc cô lấy được người xứng',f:c=>`Một lời chúc đẹp. Cô nhìn ${N(c)} rồi mỉm cười, không nói gì.`}]}}),
 HK('duong',{id:'h_du_benhnhan',t:'Người bệnh không tên',hwho:p=>age(p)>=18&&!p.away,hc:(c,h)=>h.rel>=10,
  x:c=>`Một người lạ mặt ngất ở cổng nhà ${N(c)}, thân mình đầy vết thương cũ, trong áo giấu một ống tre niêm kín. ${hn('duong')} đang ở gần nên được mời đến chữa. Ông xem mạch rồi lắc đầu: "Sống được là nhờ mệnh."`,
@@ -225,8 +225,8 @@ HK('vu',{id:'h_xx_hoinghi',t:'Bốn nhà thế gia họp mặt',hw:0.4,hcd:360,
  hc:()=>V().HOUSE_DEF.filter(d=>V().houseAlly(d.id,30)).length>=3&&S().fame>=300,
  x:()=>`Hiếm khi bốn nhà thế gia ngồi cùng một bàn. Nhân lễ thượng thọ ${hn('vu')}, các nhà ${hn('nguyen')}, ${hn('duong')}, ${hn('kieu')} đều về kinh. Cả bốn đồng ý mời một gia tộc ngoài bốn nhà tham dự, và lời mời ấy gửi đến nhà mình.`,
  o:()=>[
-  {l:'Đến dự, mang lễ trọng',c:()=>G.money()>=m(40),f:c=>`Ngồi cùng bàn bốn người đứng đầu bốn phương, ${N(c)} nghe bàn chuyện nước chuyện nhà đến nửa đêm. Nhà mình từ đó được các nhà kia xem như người nhà.`+hr('vu',10)+hr('nguyen',10)+hr('duong',10)+hr('kieu',10)+fx(c,{money:-m(40),fame:R(10,16),cfame:6,tam:10})},
-  {l:'Đến dự, lễ vật vừa phải',c:()=>G.money()>=m(15),f:c=>`Bữa tiệc vui vẻ, người ta nhớ mặt.`+hr('vu',5)+hr('nguyen',5)+hr('duong',5)+hr('kieu',5)+fx(c,{money:-m(15),fame:5,cfame:2,tam:5})},
+  {l:'Đến dự, mang lễ trọng',gia:40,c:()=>G.money()>=m(40),f:c=>`Ngồi cùng bàn bốn người đứng đầu bốn phương, ${N(c)} nghe bàn chuyện nước chuyện nhà đến nửa đêm. Nhà mình từ đó được các nhà kia xem như người nhà.`+hr('vu',10)+hr('nguyen',10)+hr('duong',10)+hr('kieu',10)+fx(c,{money:-m(40),fame:R(10,16),cfame:6,tam:10})},
+  {l:'Đến dự, lễ vật vừa phải',gia:15,c:()=>G.money()>=m(15),f:c=>`Bữa tiệc vui vẻ, người ta nhớ mặt.`+hr('vu',5)+hr('nguyen',5)+hr('duong',5)+hr('kieu',5)+fx(c,{money:-m(15),fame:5,cfame:2,tam:5})},
   {l:'Từ chối vì sợ cao sang',f:c=>`Lời mời đến mà không nhận. Bốn nhà tiếc nhưng hiểu.`+fx(c,{tam:-4})}]})
 ];
 });

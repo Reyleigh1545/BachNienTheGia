@@ -68,7 +68,7 @@ QV('dan',{id:'qtv_dan10',t:'Hộ tịch man trá',
 QV('dan',{id:'qtv_dan11',t:'Tuần phủ về kinh lý',
  x:(c,d)=>{const n=npc(c,d,{key:'qtv_dan11',vai:['quan'],nghe:'quan trên về kinh lý',g:'nam',age:R(45,62),tier:5,why:'về kinh lý'});
   return `${esc(n.n)}, quan trên, sắp về kinh lý. Nha lại xin bày cờ hoa, dời dân nghèo khỏi đường đi "cho quan trên vui".`},
- o:(c,d)=>{const n=ng(d);const tien=bong(c)*2;return [
+ o:(c,d)=>{const n=ng(d);const tien=Math.max(bong(c)*2,40000); /* d.1.5.142 (Tin 87) */return [
   {l:'Để nguyên như ngày thường, dẫn đi xem cả chỗ khó',r:[{eq:0.5,tri:0.5},55],y:cc=>'Quan trên thấy tận mắt, khen là thật thà, xin trên cấp thêm tiền sửa đê.'+cong(cc,7)+vung(cc,3,0)+fx(cc,rel(n,10,'được thấy thật')),
    n:cc=>'Quan trên nhăn mặt vì đường lầy chợ bẩn, ghi vào sổ là "trị dân lỏng".'+cong(cc,-2)+fx(cc,rel(n,-6,'không vừa ý'))},
   {l:'Dọn dẹp vừa phải, không đuổi ai',f:cc=>'Quan trên đi một vòng, gật đầu rồi đi.'+cong(cc,3)+fx(cc,rel(n,3,'được đón tiếp'))},

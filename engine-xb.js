@@ -309,8 +309,10 @@ function autoPick(c,ok,probs){const S=X.S;ensurePersona(c);const uy=S.uy??50;con
     return s+Math.random()*0.8});
   let bi=0;sc.forEach((s,i)=>{if(s>sc[bi])bi=i});return bi}
 function autoEv(c,ev,d,ttl,txt,opts,uq){const S=X.S;
-  const ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))&&optOk(c,o)}catch(e){return false}});
+  let ok=(opts||[]).filter(o=>{try{return !o.go&&(!o.c||o.c(c,d))&&optOk(c,o)}catch(e){return false}});
   if(!ok.length)return false;
+  /* d.1.5.142 (Tin 87): lễ với quan, hoàng tộc nay vài chục tới vài trăm bạc; người tự quyết không tự ý tiêu quá một phần mười công quỹ khi còn cách khác */
+  if(!uq&&ev&&window.BN_LE&&window.BN_LE[ev.id]&&ENGX.fn.uqCost){const re=ok.filter(o=>ENGX.fn.uqCost(c,o,d)<Math.max(0,S.money)*0.1);if(re.length)ok=re}
   const probs=ok.map(o=>o.r?prob(c,o.r[0],o.r[1]):null);const i=uq&&uq.uq==='nt'&&ENGX.fn.uqPick?ENGX.fn.uqPick(c,ok,probs,d):autoPick(c,ok,probs);const o=ok[i];
   if(uq&&ENGX.fn.uqCost&&ENGX.fn.uqCost(c,o,d)>=uq.max)return false; /* d.1.5.107: việc giao mà cách định chọn tốn từ một phần mười công quỹ thì vẫn hỏi gia chủ */
   popOpt(c,o);optTook(c,o);
@@ -389,13 +391,13 @@ function relTick(){const EVENTS=X.EVENTS;const S=X.S;const hd=head();if(!hd||!S.
   const refs=relRefs();if(!refs.length)return;const cand=[];
   const poor=tierIdx()<2;
   refs.forEach(r=>{const I=rinfo(r);if(!I)return;if(r.t==='H'&&tierIdx()<3)return;if(I.tier>=4&&tierIdx()<2)return;
-    EVENTS.forEach(e=>{if(!e.rg)return;const g=e.rg;if(poor&&g.f)return;   /* nhà nghèo thì không ai đến làm thân */if(g.b&&!g.b.includes(I.band))return;if(g.d&&!g.d.includes(I.dir))return;
+    EVENTS.forEach(e=>{if(!e.rg)return;const g=e.rg;if(poor&&g.f)return;   /* nhà nghèo thì không ai đến làm thân */if(g.b&&!g.b.includes(I.band))return;if(g.d&&!g.d.includes(I.dir))return;if(e.id==='rg_thiep_moi'&&S.t-(I.obj.nanT??-999)<24)return; /* d.1.5.141: nhà vừa gặp nạn thì chưa mở tiệc */
       if(g.init&&I.tier>=6&&I.rel<70)return;   /* Danh môn vọng tộc không chủ động kết thân */
       if(window.BN_OFF&&window.BN_OFF.has(e.id))return;if(window.BN_TIERBLOCK&&window.BN_TIERBLOCK.has(e.id)&&tierIdx()<2)return;if(window.BN_DISPUTE&&window.BN_DISPUTE.has(e.id)&&!X.EC.traders().length)return; /* d.1.5.43 */
       const ck=e.id+'|'+r.key;if((S.cool[ck]||-1e9)>S.t||(S.cool[e.id]||-1e9)>S.t)return;try{if(g.c&&!g.c(I,hd))return}catch(err){return}
       cand.push({e,r,I,w:(e.w||1)*(r.at?1.4:1),ck})})});
   if(!cand.length)return;let tot=cand.reduce((a,x)=>a+x.w,0),rr=Math.random()*tot,pk=cand[0];for(const x of cand){rr-=x.w;if(rr<=0){pk=x;break}}
-  S.cool[pk.ck]=S.t+(pk.e.rgcd||60);S.cool[pk.e.id]=S.t+(pk.e.rgg||12);const tg=(window.BN_DISPUTE&&window.BN_DISPUTE.has(pk.e.id))?(()=>{const L=X.EC.traders();return L[Math.floor(Math.random()*L.length)]})():null;enqueue('ev',(tg||hd).id,{ev:pk.e.id,data:{rr:pk.r}})}
+  if(pk.e.id==='rg_nho_giup')pk.I.obj.nanT=S.t;S.cool[pk.ck]=S.t+(pk.e.rgcd||60);S.cool[pk.e.id]=S.t+(pk.e.rgg||12);const tg=(window.BN_DISPUTE&&window.BN_DISPUTE.has(pk.e.id))?(()=>{const L=X.EC.traders();return L[Math.floor(Math.random()*L.length)]})():null;enqueue('ev',(tg||hd).id,{ev:pk.e.id,data:{rr:pk.r}})}
 function relWin(I){const S=X.S;const o=I.obj;o.fame=Math.round(o.fame*0.4);o.wealth=Math.round((o.wealth||50)*0.4);o.rel=-30;o.oan=40;relBook(o,'Thua trong cuộc một sống một còn, phải dời đi');
   if(I.t==='C'){const L=S.w.clans[I.p]||[];const i=L.indexOf(o);if(i>=0){L[i]=w_genClan(I.p);L[i].fame=Math.round(L[i].fame/2)}}
   const land=R(2,8);S.farm.own+=land;cf(25,'Thắng cuộc một sống một còn');S.hung=clamp(S.hung+8,0,100);return `${esc(I.name)} suy sụp, phải bán nhà dời đi nơi khác. Nhà mình lấy được ${land} mẫu ruộng và mối làm ăn của họ.`}
