@@ -1,0 +1,45 @@
+# Mục 3. Luật: gia tộc, người, chỉ số
+
+Chuyển nguyên văn từ CLAUDE.md ngày 16/12/2026 (bản d.1.5.139). Mỗi luật một dòng; chi tiết (con số phụ, tên hàm, lý do) tìm tên luật trong `docs/luu-tru/CLAUDE-day-du-2026-12-09.md`. Thêm hay sửa luật của hệ thống này thì sửa ở đây, cùng commit với mã.
+
+- **Khởi đầu:** chỉ chọn họ, tên, giới; xuất thân, nghề, nơi ngẫu nhiên; hai chỉ số cao nhất trong trí, võ, mị, EQ ít nhất 60; có thể mang thói tốt rẻ (55%), tật nhẹ (20%), đặc tính tốt (40%). Họ Nguyễn là hoàng tộc, người chơi không chọn được.
+- **Việc lớn** (nút ở trang người, 10 việc `BIGS`): từ 30 tuổi, thông thạo nghề 100 (bế quan 80) cùng chỉ số liên quan, giá khoảng gấp 5, thành hạ 12 điểm, thất bại đau, chờ 3 năm sau mỗi việc, cùng việc chờ 10 năm. Không còn hộp thông thạo.
+- **Rèn theo tiềm năng:** hệ số `potSpeed` (xuất chúng 1; cao 0,82; khá 0,66; trung bình 0,52; thấp 0,42; kém 0,34) nhân cho trí, võ, mị, EQ ở mọi đường rèn.
+- **Sau 100:** hệ số 0,6 (100–119), 0,48 (120–149), 0,41 (từ 150). Chỉ số tăng tự do tới 150; vượt 150 chỉ bằng **Thiên cơ** (mở tới 200, 1,2%/tháng nhân duyên, mở cả cho người đi xa). Chạm 100, 120, 140 thì 40/30/25% tự nhận một danh hiệu hợp người, không hộp.
+- **Bệnh theo nhà ở và mức sống:** hệ số nhà (Lều tranh 1,4 … Trang viên 0,62) nhân mức sống (Kham khổ 1,45 … Xa hoa 0,68), giới hạn 0,4–2; làng 1,2, trấn 1, thành 0,9.
+- **Tuổi thọ:** từ tuổi suy ẩn (32–42) trần sức khỏe giảm theo nghề, võ (võ 160 chậm khoảng nửa), nhà và mức sống, danh hiệu; trung bình 60 thường dân, 70 hương thân tới hào phú, 80–90 từ thế gia; mỗi ván có người tới 90, hiếm người quá 100 (Trường thọ).
+- **Tăng chỉ số theo nghề và việc rảnh** (bảng `JOBMETA.g`, `FOCUS` trong `data.js`): nghề nào cũng tăng ít nhất một chỉ số thấy được (Nội trợ EQ, Chăn nuôi và Nông võ); Rèn thân thể hồi sức 1,6 mỗi tháng, hơn Nghỉ ngơi 1,2 nhưng không thêm tâm trạng. Tốc độ giữ nguyên: nghề khoảng +0,1 đến +0,4 mỗi năm, việc rảnh chuyên (Đọc sách, Luyện võ) khoảng +3 mỗi năm.
+- **Nghỉ hưu:** không ép; hộp nghỉ hưu hiện một lần khi sức khỏe dưới 10; nút Nghỉ hưu ở trang Việc và tiền.
+- **Sức khỏe:** tối đa cố định 100, không rèn; danh hiệu sức khỏe bẩm sinh 8 mức (ít bệnh, già chậm 5–35%).
+- **Mị lực** giảm từ 38 tuổi (0,6/năm; từ 50 là 1,2; từ 60 là 1,8). Võ không cần trí để rèn.
+- **Danh hiệu chỉ số** chỉ tác dụng lên người mang; mô tả ghi tác dụng, ngắn.
+- **Danh hiệu Thần:** không ai sinh ra đã có; 9 danh hiệu, mỗi cái hai bước khảo nghiệm; mất khi người giữ chết. Thiên mệnh lúc sinh 1/2.000. Giám Chính cần trí 200.
+- **Sinh con:** gia quy số con là tuyệt đối, kể cả qua sự kiện; giãn cách sinh dài; tiềm năng con theo cha mẹ lúc mang thai (62–92% gen).
+- **Nhãn quan hệ:** vợ chồng gia chủ là "Chủ mẫu" ("Phu quân gia chủ"); người cưới vào từ đời hai là "Con dâu", "Con rể"; "Người được mai mối" chỉ cho người chưa vào gia phả.
+- **Hôn nhân:** một vợ một chồng, không thiếp; tái hôn giữ người cũ trên gia phả; hộp Hôn lễ ba mức, mức nào cũng để dấu; họ khác chỉ ngỏ thông gia khi nhà mình ngang hoặc cao và đã thân.
+- **Lính về phép** chỉ cưới khi đã định hôn hoặc có người trong lòng; cưới nhân phép mở danh sách ba ứng viên như hộp Mối (miễn tiền bà mối, vẫn trả sính lễ, có "Chưa ưng ai").
+- **Hộp mai mối:** mỗi lần một người, tối đa ba người mỗi lần trả công, chỉ mối cưới được; không mối thì không mất công. Không liệt kê chỉ số, bấm thẻ xem. Lựa chọn: làm quen (một lần, tốn tiền, thành 15–85%, thành thì người chơi quyết cưới), cưới luôn (tình cảm ×0,7, tối đa 42), bỏ tìm mối khác.
+- **Tình duyên:** tách khỏi hôn nhân, nhiều bước, mở cho người 18–25 có tài có đức; người ấy có tên và thẻ "Người thương" ở mọi bước; cưới đúng người đã gặp.
+- **Người nhà chữa bệnh:** người chữa là người khác, nghề y, từ 16 tuổi, ở nhà, khỏe; nêu tên, hiện thẻ, có xúc xắc, kém danh y. Thầy thuốc tự chữa bệnh mức 1–2, kém 10 điểm. Chữa hỏng thì bệnh kéo dài 3–5 tháng.
+- **Con em đánh người:** nêu đúng đứa trẻ, cha mẹ nó xử (`lw_02b`); đụng con cháu thế gia thật cùng khu thì gia chủ ra mặt (`lw_02c`).
+- **Tang lễ:** ba mức; giá chung mọi bậc (`mmF`, hằng `FLAT_CHI`=3; tang 540/5.400/18.000, hôn lễ 540/3.600/10.800); mức "xứng" theo danh vọng người mất hoặc gia thế; không đủ tiền mức xứng thì danh vọng giảm tối đa 12, không tiếng xấu. Tang người ở chi trừ quỹ chi.
+- **Tiêu nhiều lợi nhiều:** cưới, tang, chăm thai trên mức hợp thì mỗi bậc thêm lợi (danh vọng gia tộc, tình cảm, ổn định; chăm thai giảm rủi ro sinh khó); dưới mức hợp vẫn bị trừ.
+- **Di chúc:** thuế thừa kế 30% nhà chính, 10% chi; phần hiến về quỹ đúng hộ.
+- **Gia quy:** mỗi luật cấm một nhóm phạt cố định; vi phạm không phải lúc nào cũng lộ; tha nhiều thì uy giảm; xử tử tại gia có giá; gia quy tăng tốc cho trẻ phải có giá; gia quy không cộng danh vọng; luật rượu, cờ bạc chỉ khớp hành vi.
+- **Gia chủ và chi họ:** tách họ gốc, hộ, chi; bổ nhiệm và người ra mặt chỉ lấy người nhà chính; chi rỗng thì tiền về quỹ, nhà bán 50%; vợ về ở với chồng; tự lập `dl` từ 80 thì muốn ra ở riêng ×3, từ 70 ×1,6, ≤40 ×0,5.
+- **Phái người làm** (nhà từ Tiểu hộ): chỉ việc xã giao nhẹ (thăm nhà xa, viếng họ khác, thắp nhang người làm mất); lợi khoảng 1/5 người nhà; không cho dự tiệc, duyệt binh, việc nặng.
+- **Người nhà làm quan không bị kéo theo** khi gia chủ dời: ở lại giữ chức cùng vợ con nhỏ; chỉ chạy nạn mới đi cả nhà. Gia chủ giữ ghế tại chỗ thì ở quan xá đúng cấp (huyện, ải, cảng ở trấn; phủ trở lên ở thành).
+- **Trao hay kế vị gia chủ** cho người giữ chức ở khu khác: hộp chọn dời cả nhà tới nơi làm quan hoặc từ quan.
+- **Khen thưởng** chỉ khi được danh hiệu, đỗ khoa cử, hay quan được thăng; quan ở xa thì gia chủ nghe tin rồi gửi tiền.
+- **Danh hiệu cho người ở xa:** giang hồ, lính, quan ở xa đều được xét; lính và quan được gọi thẳng, không cảnh ở quê.
+- **Con nuôi:** thẻ trước và sau khi nhận giống nhau (chỉ số, tư chất, mặt); con dâu nhận thì mang họ chồng; mọi đường nhận đi qua `kidOffer`, `kidTake`, `kidVe`.
+- **Trục xuất:** người bị trục xuất và con cháu biến khỏi gia phả.
+- **Nghề đời sau:** Thợ săn, Lái đò chỉ mở từ đời thứ ba (khóa `gen`). **Thợ rèn** là nghề khởi đầu (sức 50, 5 bậc, mở Lò rèn từ Thợ rèn cả, 4 sự kiện `rn_*`).
+- **Thông thạo đúng nghề:** người theo nghề dùng `c.m`; chưa theo có vốn `c.pre[nghề]`; bỏ nghề giữ `c.mexp`; sự kiện gắn nghề mà người gặp không theo thì cất vào `pre`. Sự kiện học nghề chỉ cho người đang theo nghề hoặc trẻ 12–16 chưa đi làm. Giấu tài chỉ cho trẻ 4–18 có tài thật.
+- **Việc người lớn không giao cho trẻ:** sự kiện có lựa chọn chi công quỹ cho việc nhà (cứu lũ, tích gạo, cúng dường, Tết, xây mộ…) chỉ ra từ 16 tuổi; việc của trẻ do cha mẹ trả (bệnh, mời thầy) giữ nguyên. Trẻ ốm mời thầy thường bằng giá thầy lang người lớn.
+- **Người lớn mới gặp việc người lớn** (d.1.5.112): kỳ ngộ gia tộc (`u:'clan'`) chỉ cho người từ 16 tuổi; chào mua đất (`lw_31`, `lw_36`) chỉ hỏi gia chủ. "Chị em dâu" là vợ của hai anh em, chỉ nhắc mẹ chồng khi bà còn sống.
+- **Lời kết quả đúng người** (d.1.5.112): sự kiện của trẻ dưới 16 mà lựa chọn không có lời kể riêng thì câu mở đầu đứng tên cha hay mẹ đang ở nhà, không thì gia chủ (`withLead`); dòng cộng trừ của người thứ hai có tên người ấy đứng trước (`FXLEAD`, thẻ `fxwho`); đặc tính mất rồi được lại trong cùng tháng thì không ghi hai dòng ngược nhau. Nhật ký sự kiện một lựa chọn không ghi khi kết quả rỗng.
+- **Mệnh phụ không làm nghề thuê** (d.1.5.112, chủ dự án 12/12): được phong thì thôi nghề làm thuê (`MP_THUE`: bà đỡ, gia nhân, tiểu nhị, khuân vác, hàng rong, đầu bếp, tiều phu, ngư phủ, lái đò, chăn nuôi, nông, nghệ nhân, thợ săn, thợ, nha dịch, tiêu sư), chuyển nội trợ, và không chọn lại các nghề ấy; nghề y, dạy học, dệt thêu vẫn giữ.
+- **Con nhà quyền quý không làm thuê** (d.1.5.116, Tin 70, chủ dự án chọn 14/12): người nhà chính của nhà có quan, ngự y, quan võ từ Bách hộ hay có tước không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`nhaQuyen` trong `viecCam`), kể cả khi đã có nghề và hết tiền đọc sách; hết tiền thì chuyển việc rảnh khác.
+- **Việc rảnh hợp thân phận** (d.1.5.112): quan, ngự y, quan võ từ Bách hộ, người có học vị từ Cử nhân không đi phu, đốn củi, chài lưới, làm thuê lúc rảnh (`FOCUS_THUE`, `hocViQuan`); người có học vị và người chưa có nghề dưới 25 tuổi ở nhà chính được công quỹ trả tiền đọc sách, luyện võ; nhà chính ở thành không chài lưới, đốn củi lúc rảnh.
+- **Học tập:** trẻ tự vào trường hợp tiềm năng; học phí ×1,6; con lính học trong doanh, 14 tuổi chọn tiếp; nữ muốn thi khi trí trên 100 và tham vọng cao, giả nam có nguy cơ bị bắt.
