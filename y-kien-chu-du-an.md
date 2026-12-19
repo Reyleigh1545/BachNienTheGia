@@ -1712,3 +1712,8 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 - **Đã làm ở d.1.5.143** (chưa chơi tay): thêm bốn khuôn mặt, mỗi khuôn đủ nghề, tuổi, nét mặt và thân phận hiếm: `nam_19` (da rám, râu quai hàm, buộc khăn trán), `nam_20` (thanh mảnh, râu gọn, tóc mai điểm bạc, chỉ cho người từ 30 tuổi), `nu_19` (mặt tròn đầy, cài hoa trà), `nu_20` (bông tai ngọc, búi tóc cao). Vẽ lại mũ nữ quan xấu của `nu_4`, `nu_5`, `nu_12`, `nu_13`. Tổng 33 khuôn, 945 ảnh.
 
 **Tin 89 (16/12):** "push lên đi" (hai nhánh .142 và .143)
+
+**Tin 90 (19/12):** "vẽ thêm ảnh nào"
+Hộp chọn: "Hoàng tộc nữ, Nghề của nữ (Recommended), Nhân vật cốt truyện già, Thêm khuôn mặt mới" (chọn cả bốn).
+- **Đã làm ở d.1.5.144** (chưa chơi tay): đàn bà làm chăn nuôi, ngư phủ, lái đò, tiều phu, thợ săn có ảnh riêng cho cả 17 khuôn nữ; hoàng hậu, thái hậu, phi mặc áo phượng, công chúa mặc áo công chúa; ảnh lúc già cho Lư Tố Cầm, Hà Nương, Vũ Minh Khải, Cố Văn Tụ. Sửa lỗi thái hậu bị tạo thành đàn ông khi nhà gặp. Tổng 33 khuôn, 1048 ảnh.
+  - Còn dở: bốn khuôn mới `nam_21`, `nam_22`, `nu_21`, `nu_22` đã vẽ mặt gốc và 46 ảnh, hết hạn mức Cloudflare trong ngày; vẽ nốt rồi mới đưa vào game.
