@@ -1725,3 +1725,6 @@ Hộp chọn: "Hoàng tộc nữ, Nghề của nữ (Recommended), Nhân vật c
 
 **Tin 93 (21/12):** "thế vẽ cho hết đi"
 *Kết quả (21/12):* hạn mức đã hết sau 119 ảnh, lần gọi đầu cho khuôn `nam_23` bị từ chối (mã 4006); chưa vẽ được tấm nào thêm. Lời tả `nam_23` (mặt hồng, râu dài tới ngực) đã viết sẵn. Còn lại: khuôn `nam_23`, rồi vá bộ cũ (nhà sư, đạo sĩ, ni cô, long bào còn thiếu, ảnh trẻ con trông lớn).
+
+**Tin 94 (21/12):** "game còn gì không"
+*Kết quả kiểm:* không có việc dở trong mã; `main` đã tới .143, `.144` chưa push. Còn: chơi tay các bản từ .84; vẽ nam_23 và vá bộ cũ; bốn câu nhỏ từ PR #84; việc hoãn (thế giới Tin 42, ba giai đoạn gia tộc, sổ sự kiện chung).
