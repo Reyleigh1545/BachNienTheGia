@@ -59,14 +59,14 @@ const MEM=['nam_5','nam_8'];
 /* d.1.5.77: đàn bà trưởng thành không mang mặt trẻ con (nu_4, nu_6), người dưới 48 tuổi không mang mặt bà cụ (nu_9) */
 const NU_TRE=['nu_4','nu_6'],NU_GIA=['nu_9'];
 /* d.1.5.113: nu_15 tóc đã điểm bạc, chỉ cho người từ 42 tuổi */
-const NU_GIA42=['nu_15'];
+const NU_GIA42=['nu_15','nu_22']; /* d.1.5.144: nu_22 bà cười to, tóc điểm bạc */
 /* d.1.5.114: nu_17 tóc bạc trắng, chỉ cho người từ 50 tuổi */
 const NU_GIA50=['nu_17'];
 /* d.1.5.80: nam_13 mặt hằn nếp, chỉ cho người từ 38 tuổi */
 const NAM_GIA=['nam_13'];
 /* d.1.5.135: nam_17 ông béo tóc bạc hói trán, chỉ cho người từ 48 tuổi; nu_18 tết tóc cài hoa, chỉ cho người dưới 40 tuổi */
 /* d.1.5.143: nam_20 tóc mai điểm bạc, râu quai nón, chỉ cho người từ 30 tuổi */
-const NAM_GIA30=['nam_20'];
+const NAM_GIA30=['nam_20','nam_22'];
 const NAM_GIA48=['nam_17'],NU_TRE40=['nu_18'];
 const namHop=(x,a)=>!(a<30&&NAM_GIA30.includes(x))&&!(a<38&&NAM_GIA.includes(x))&&!(a<48&&NAM_GIA48.includes(x));
 const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x)&&namHop(x,a));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}

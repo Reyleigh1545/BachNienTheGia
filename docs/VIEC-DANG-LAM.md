@@ -35,7 +35,7 @@ Tách từ CLAUDE.md ngày 9/12/2026 (Tin 45): mục 11 (đang làm dở) và m�
 | Ghi giá mọi lựa chọn trả tiền, kết Loạn thế, các lỗi lẻ còn lại của bản đánh giá; cưới rồi thì dứt tình cũ | d.1.5.141 | chưa | chưa |
 | Giá lễ với quan, hoàng tộc từ vài chục bạc; 14 sự kiện thượng quan, đồng liêu ra lại được | d.1.5.142 | chưa | chưa |
 | Bốn khuôn ảnh đại diện mới, vẽ lại mũ nữ quan của bốn khuôn cũ | d.1.5.143 | chưa | chưa |
-| Ảnh nghề cho nữ, áo hoàng tộc nữ, ảnh già nhân vật cốt truyện; bốn khuôn nam_21, nam_22, nu_21, nu_22 còn vẽ dở trong `bo_cho/` | d.1.5.144 | chưa | chưa |
+| Ảnh nghề cho nữ, áo hoàng tộc nữ, ảnh già nhân vật cốt truyện, bốn khuôn mới nam_21, nam_22, nu_21, nu_22 | d.1.5.144 | chưa | chưa |
 
 ## Việc mở (mới nhất trước)
 

@@ -1717,3 +1717,6 @@ Hiểu là làm cả ba: `.138` rải tháng 3, phím dừng, hộp sảy thai; 
 Hộp chọn: "Hoàng tộc nữ, Nghề của nữ (Recommended), Nhân vật cốt truyện già, Thêm khuôn mặt mới" (chọn cả bốn).
 - **Đã làm ở d.1.5.144** (chưa chơi tay): đàn bà làm chăn nuôi, ngư phủ, lái đò, tiều phu, thợ săn có ảnh riêng cho cả 17 khuôn nữ; hoàng hậu, thái hậu, phi mặc áo phượng, công chúa mặc áo công chúa; ảnh lúc già cho Lư Tố Cầm, Hà Nương, Vũ Minh Khải, Cố Văn Tụ. Sửa lỗi thái hậu bị tạo thành đàn ông khi nhà gặp. Tổng 33 khuôn, 1048 ảnh.
   - Còn dở: bốn khuôn mới `nam_21`, `nam_22`, `nu_21`, `nu_22` đã vẽ mặt gốc và 46 ảnh, hết hạn mức Cloudflare trong ngày; vẽ nốt rồi mới đưa vào game.
+
+**Tin 91 (21/12):** "vẽ tiếp đi"
+- **Đã làm ở d.1.5.144** (chưa chơi tay): vẽ xong bốn khuôn `nam_21` (trai mập, râu dê), `nam_22` (ông gầy, sẹo, ria dài, từ 30 tuổi), `nu_21` (tóc mái bằng, hai búi), `nu_22` (bà cười to, chít khăn xanh, từ 42 tuổi), đủ nghề, tuổi, thân phận hiếm; nữ có thêm áo hoàng tộc. Tổng 37 khuôn, 1176 ảnh. Không còn việc vẽ dở.
