@@ -23,13 +23,13 @@ function trangPhuc(c,giau){const j=c.job;
   if(j==='y'||j==='nguy')return ['thaythuoc'];if(j==='vua')return ['hoangbao','quan'];
   if(j==='quan')return ['quan'];if(j==='thulai')return ['thulai','nhosi'];if(j==='quan_ngu')return ['linh'];if(j==='tieu')return ['tieusu','hiepkhach'];if(j==='nhadich')return ['nhadich','linh'];if(NGHE_RIENG[j])return NGHE_RIENG[j];if(BUON.includes(j)||(c.tuoc||0)>0)return ['thuongnhan'];if(DAN.includes(j))return ['danthuong'];return []}
 /* người ngoài gia tộc: đọc lời mô tả. Thứ tự quan trọng: thân phận tu hành, ăn mày trước, nghề sau */
-const TA=[[/ni cô|ni sư|sư cô|sư bà/,['nico']],[/trụ trì|hòa thượng|nhà sư|sư thầy|sư già|tăng nhân|thiền sư|tiểu tăng|vị tăng|sư ông/,['tang','nico']],[/đạo sĩ|đạo nhân|đạo cô|chân nhân/,['daosi','nudaosi']],[/ăn mày|hành khất/,['anmay']],
+const TA=[[/hoàng hậu|thái hậu|phi tần/,['phuongbao','phunhan']],[/công chúa/,['congchua','phunhan']],[/ni cô|ni sư|sư cô|sư bà/,['nico']],[/trụ trì|hòa thượng|nhà sư|sư thầy|sư già|tăng nhân|thiền sư|tiểu tăng|vị tăng|sư ông/,['tang','nico']],[/đạo sĩ|đạo nhân|đạo cô|chân nhân/,['daosi','nudaosi']],[/ăn mày|hành khất/,['anmay']],
   [/quốc vương|hoàng đế/,['hoangbao']],[/thầy thuốc|lang y|danh y|y sư|thầy lang|nữ y/,['thaythuoc']],[/thầy đồ|nho sinh|thư sinh|nho sĩ|đồng khoa/,['nhosi']],[/hiệp khách|kiếm khách|kiếm sĩ|võ lâm|chưởng môn|sư huynh|sư tỷ|người giang hồ/,['hiepkhach']],
   [/nha dịch|bộ khoái|sai nha/,['nhadich','linh']],[/tiêu sư|tiêu đầu|tiêu cục/,['tieusu','hiepkhach']],[/thư lại|đề lại|điển lại/,['thulai','nhosi']],[/thầy địa lý|thầy phong thủy/,['diaky','nhosi']],[/tiều phu|đốn củi/,['tieuphu']],[/mục đồng|người chăn/,['muctu']],[/nông dân|lão nông|tá điền/,['nongdan']],[/gia nhân|người hầu|quản gia/,['gianhan']],
   [/trấn thủ|trại chủ|thủ lĩnh|đầu lĩnh/,['linh','nulinh']],[/thợ rèn/,['thoren']],[/thợ săn/,['thosan']],[/ngư phủ|dân chài|lái đò|chủ thuyền/,['nguphu']],[/đầu bếp|bà bếp|ông bếp/,['daubep']],[/đào hát|kép hát|ca kỹ|gảy đàn|phường hát|hát rong/,['daokep']],
   [/tri huyện|tri phủ|quan huyện|thượng thư|án sát|ngự sử|quan viên|vị quan|tuần phủ|bố chính/,['quan','nuquan']],[/tướng|người lính|lính |võ quan|đội trưởng|bách hộ|thiên hộ|đồng đội/,['linh','nulinh']],[/thương nhân|lái buôn|phú thương|chủ tiệm|chưởng quỹ|chủ hiệu/,['thuongnhan']]];
 function trangPhucNgoai(c){const t=(' '+String(c._nghe||'')+' ').toLowerCase();const x=TA.find(z=>z[0].test(t));if(x)return x[1];if((c._vai||[]).includes('quan'))return c.g==='nữ'?['nuquan','phunhan']:['quan'];return null}
-const TU=['nico','tang','daosi','nudaosi','anmay','hoangbao']; /* thân phận hiếm: chỉ vài khuôn có, người ngoài mang thân phận này lấy đúng các khuôn ấy */
+const TU=['nico','tang','daosi','nudaosi','anmay','hoangbao','phuongbao','congchua']; /* thân phận hiếm: chỉ vài khuôn có, người ngoài mang thân phận này lấy đúng các khuôn ấy */
 /* khuôn mặt riêng cho nhân vật cốt truyện, ảnh ở av/<tên>/; chưa có ảnh thì dùng khuôn chung */
 const RIENG={'Nguyễn Hoàng Long Vũ':'dg_nguyen','Vũ Quang Tuấn':'dg_vu','Dương Văn Phương':'dg_duong','Kiều Quang Duy':'dg_kieu','Nguyễn Thành Duy':'nv_duy','Lư Tố Cầm':'tk_cam','Lư Bá Ngôn':'tk_ngon','Vũ Minh Khải':'tk_khai','Hà Nương':'tk_ha','Cố Văn Tụ':'tk_tu','Tạ Thị Nhài':'tk_nhai','Nguyễn Thành Trung':'hoangde','Phạm Trung Kiên':'pham_kien','Phạm Nhật Vượng':'pham_vuong','Phạm Xuân Huấn':'pham_huan','Phạm Thái Phi':'pham_thaiphi','Phạm Thái phi':'pham_thaiphi'};
 const rieng=c=>{const k=RIENG[((c.surname||'')+' '+(c.given||'')).trim()];return k&&CO[k]?k:null};
@@ -59,14 +59,14 @@ const MEM=['nam_5','nam_8'];
 /* d.1.5.77: đàn bà trưởng thành không mang mặt trẻ con (nu_4, nu_6), người dưới 48 tuổi không mang mặt bà cụ (nu_9) */
 const NU_TRE=['nu_4','nu_6'],NU_GIA=['nu_9'];
 /* d.1.5.113: nu_15 tóc đã điểm bạc, chỉ cho người từ 42 tuổi */
-const NU_GIA42=['nu_15'];
+const NU_GIA42=['nu_15','nu_22']; /* d.1.5.144: nu_22 bà cười to, tóc điểm bạc */
 /* d.1.5.114: nu_17 tóc bạc trắng, chỉ cho người từ 50 tuổi */
 const NU_GIA50=['nu_17'];
 /* d.1.5.80: nam_13 mặt hằn nếp, chỉ cho người từ 38 tuổi */
 const NAM_GIA=['nam_13'];
 /* d.1.5.135: nam_17 ông béo tóc bạc hói trán, chỉ cho người từ 48 tuổi; nu_18 tết tóc cài hoa, chỉ cho người dưới 40 tuổi */
 /* d.1.5.143: nam_20 tóc mai điểm bạc, râu quai nón, chỉ cho người từ 30 tuổi */
-const NAM_GIA30=['nam_20'];
+const NAM_GIA30=['nam_20','nam_22'];
 const NAM_GIA48=['nam_17'],NU_TRE40=['nu_18'];
 const namHop=(x,a)=>!(a<30&&NAM_GIA30.includes(x))&&!(a<38&&NAM_GIA.includes(x))&&!(a<48&&NAM_GIA48.includes(x));
 const nguoiLon=(c,k,a)=>{if(c.g!=='nữ'&&a>=30&&MEM.includes(k)){const L=BO.nam.filter(x=>!MEM.includes(x)&&namHop(x,a));if(L.length)return L[bam((c.surname||'')+' '+(c.given||''))%L.length]}
