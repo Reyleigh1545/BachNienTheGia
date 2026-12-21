@@ -1728,3 +1728,5 @@ Hộp chọn: "Hoàng tộc nữ, Nghề của nữ (Recommended), Nhân vật c
 
 **Tin 94 (21/12):** "game còn gì không"
 *Kết quả kiểm:* không có việc dở trong mã; `main` đã tới .143, `.144` chưa push. Còn: chơi tay các bản từ .84; vẽ nam_23 và vá bộ cũ; bốn câu nhỏ từ PR #84; việc hoãn (thế giới Tin 42, ba giai đoạn gia tộc, sổ sự kiện chung).
+
+**Tin 95 (21/12):** "push đi" (nhánh .144)
