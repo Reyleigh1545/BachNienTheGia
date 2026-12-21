@@ -1720,3 +1720,8 @@ Hộp chọn: "Hoàng tộc nữ, Nghề của nữ (Recommended), Nhân vật c
 
 **Tin 91 (21/12):** "vẽ tiếp đi"
 - **Đã làm ở d.1.5.144** (chưa chơi tay): vẽ xong bốn khuôn `nam_21` (trai mập, râu dê), `nam_22` (ông gầy, sẹo, ria dài, từ 30 tuổi), `nu_21` (tóc mái bằng, hai búi), `nu_22` (bà cười to, chít khăn xanh, từ 42 tuổi), đủ nghề, tuổi, thân phận hiếm; nữ có thêm áo hoàng tộc. Tổng 37 khuôn, 1176 ảnh. Không còn việc vẽ dở.
+
+**Tin 92 (21/12):** "vẽ hết hạn mức chưa"
+
+**Tin 93 (21/12):** "thế vẽ cho hết đi"
+*Kết quả (21/12):* hạn mức đã hết sau 119 ảnh, lần gọi đầu cho khuôn `nam_23` bị từ chối (mã 4006); chưa vẽ được tấm nào thêm. Lời tả `nam_23` (mặt hồng, râu dài tới ngực) đã viết sẵn. Còn lại: khuôn `nam_23`, rồi vá bộ cũ (nhà sư, đạo sĩ, ni cô, long bào còn thiếu, ảnh trẻ con trông lớn).
